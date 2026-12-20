@@ -485,8 +485,8 @@ def tmdb_find(p, tm):
                         continue
                     # and the name must really match, not just contain a word ("North" is not "North by Northwest")
                     got = {tkey(r0.get(k) or '') for k in ('title', 'original_title', 'name', 'original_name')}
-                    if not (names & got):
-                        continue
+                    if not year and not (names & got):
+                        continue  # without a year filter the name must match exactly ("North" is not "North by Northwest")
                     return r0['poster_path']
     return ''
 
@@ -508,7 +508,7 @@ def add_tmdb_posters(prods, limit=2600):
         if p.get('poster'):
             continue
         ck = f"{p['title']}|{p.get('y1') or ''}"
-        ck2 = ck + '|v4'  # a miss with the old narrow search gets one more try with the wider one
+        ck2 = ck + '|v5'  # a miss with the old narrow search gets one more try with the wider one
         if ck2 not in cache:
             if done >= limit:
                 continue
@@ -517,7 +517,7 @@ def add_tmdb_posters(prods, limit=2600):
                 save_cache('tmdb', cache)
         if cache[ck2]:
             p['poster'] = 'https://image.tmdb.org/t/p/w342' + cache[ck2]
-    for k in [k for k in cache if not k.endswith('|v4')]:
+    for k in [k for k in cache if not k.endswith('|v5')]:
         del cache[k]  # older, looser matches
     save_cache('tmdb', cache)
     log('tmdb: looked up', done)
