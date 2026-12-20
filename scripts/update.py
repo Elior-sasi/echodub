@@ -440,7 +440,7 @@ def src_hotcinema(limit):
         showing = set()
         for mid, slug in set(re.findall(r'/movie/(\d+)/([^"\'#\s]+)', h)):
             showing.add(mid)
-            if mid in cache and 'v' in cache[mid]:
+            if mid in cache and cache[mid].get('v') == 3:
                 continue
             slug = urllib.parse.quote(slug, safe='%:-_.&')
             p = html.unescape(get(f'https://hotcinema.co.il/movie/{mid}/{slug}', 'utf-8'))
@@ -448,7 +448,9 @@ def src_hotcinema(limit):
             title = norm(t.group(1)) if t else ''
             prem = re.search(r'בכורה:\s*(\d\d)\.(\d\d)\.(\d{4})', text(p))
             hebrew_dub = 'מדובב' in title and not re.search(r'מדובב\s+ל(?!עברית)', title)
-            cache[mid] = {'v': 2, 'prod': {'title': norm(re.sub(r'\s*[-–]?\s*מדובב לעברית', '', title)), 'y1': int(prem.group(3)) if prem else None, 'kind': 'סרט',
+            # the cinema's own poster (the big one on the film page); always the right film, unlike a name search
+            img = re.search(r'(?:https://hotcinema\.co\.il)?/images/([^"\'?\s]+\.(?:jpe?g|png|webp))\?w=314', p)
+            cache[mid] = {'v': 3, 'prod': {'poster': 'https://hotcinema.co.il/images/' + urllib.parse.quote(img.group(1)) if img else '', 'poster_sure': bool(img),'title': norm(re.sub(r'\s*[-–]?\s*מדובב לעברית', '', title)), 'y1': int(prem.group(3)) if prem else None, 'kind': 'סרט',
                           'premiere': f'{prem.group(3)}-{prem.group(2)}-{prem.group(1)}' if prem else '',
                           'cr': [], 'url': f'https://hotcinema.co.il/movie/{mid}/{slug}'} if hebrew_dub else None}
             save_cache('hotcinema', cache)
@@ -659,7 +661,7 @@ def merge(base, found):
                     p['poster'] = it['poster']
                 prods.append(p); by.setdefault(tkey(p['title']), []).append(p); added_p += 1
             else:
-                if it.get('poster') and not p.get('poster'):
+                if it.get('poster') and (it.get('poster_sure') or not p.get('poster')):
                     p['poster'] = it['poster']
                 for f in ('studio', 'platform', 'orig'):
                     if not p.get(f) and it.get(f):
@@ -947,11 +949,37 @@ def clean_titles(prods):
         allc = list(dict.fromkeys([c for c in chans + toks if c]))
         p['channels'] = allc
         p['platform'] = ', '.join(allc)
-        o = (p.get('orig') or '').lower()
-        if p.get('kind') == 'סרט' and ('tv series' in o or int((re.search(r'\d+', str(p.get('eps') or '')) or [0])[0] or 0) > 1 or (p.get('y2') and p.get('y1') and p['y2'] > p['y1'])):
-            p['kind'] = 'סדרה'
         keep.append(p)
     prods[:] = keep
+    finish_titles(prods)
+
+def finish_titles(prods):
+    """Checks that need the merged details, so they run again after titles are joined."""
+    studios = {}
+    for p in prods:
+        if p.get('studio'):
+            studios.setdefault(re.sub(r'[^a-z0-9]', '', p['studio'].lower()), p['studio'])
+    for p in prods:
+        # "!Totally Spies" -> "Totally Spies!": end punctuation that a right-to-left source put first
+        o = p.get('orig') or ''
+        m = re.match(r'^([!?.,:]+)\s*(.*[A-Za-z0-9].*)$', o)
+        if m and re.search(r'[A-Za-z]', m.group(2)) and not re.search(r'[\u0590-\u05FF]', o):
+            p['orig'] = m.group(2) + m.group(1)
+        # "טוטלי ספייס! (NDG)": the studio in brackets tells two dubs apart; it is the studio, not part of the name
+        m = re.match(r'^(.*\S)\s*\(([A-Za-z][A-Za-z0-9 .&\'-]{1,30})\)$', p['title'])
+        if m:
+            key = re.sub(r'[^a-z0-9]', '', m.group(2).lower())
+            full = studios.get(key) or next((v for k, v in studios.items() if k.startswith(key) and len(key) >= 3), None)
+            if full:
+                p['title'] = m.group(1)
+                p['base'] = m.group(1)
+                if not p.get('studio'):
+                    p['studio'] = full
+                p['variant'] = p.get('variant') or 'דיבוב ' + m.group(2)
+        lo = (p.get('orig') or '').lower()
+        eps = int((re.search(r'\d+', str(p.get('eps') or '')) or [0])[0] or 0)
+        if p.get('kind') == 'סרט' and ('tv series' in lo or eps > 1 or (p.get('y2') and p.get('y1') and p['y2'] > p['y1'])):
+            p['kind'] = 'סדרה'
 
 RERELEASE = re.compile(r'\s*[-–:]?\s*(?:חגיגות\s*\d+\s*שנ(?:ה|ים)|\d+\s*שנה\s*ל\S+|הקרנה\s+מחודשת|הקרנה\s+רגישה|הקרנה\s+חוזרת|גרסה\s+מחודשת|מהדורה\s+מיוחדת|גרסת\s+הבמאי|בתלת[\s-]?מימד|3D|IMAX)\s*!?$')
 
@@ -965,8 +993,8 @@ def fold_rereleases(prods):
     for p in prods:
         if re.match(r'תוצאות חיפוש', p['title']):
             continue
-        if not p['cr'] and (RERELEASE.search(p['title']) or re.search(r'\([^)]*\)\s*$', p['title'])):
-            base = re.sub(r'\s*\([^)]*\)\s*$', '', RERELEASE.sub('', p['title'])).strip(' -–:')
+        if RERELEASE.search(p['title']) or (not p['cr'] and re.search(r'\([^)]*\)\s*$', p['title'])):
+            base = re.sub(r'\s*\([^)]*\)\s*$', '', RERELEASE.sub('', p['title'])).strip(' -–:"״\'')
             cands = by.get(tkey(base), [])
             if cands:
                 orig = min(cands, key=lambda q: q.get('y1') or 9999)
@@ -974,6 +1002,10 @@ def fold_rereleases(prods):
                     orig['rerelease'] = p['y1']
                 if not orig.get('poster') and p.get('poster'):
                     orig['poster'] = p['poster']
+                if p.get('now'):  # back in cinemas: the original shows on the "now in cinema" shelf
+                    orig['now'] = True
+                have = {(c[0], c[1]) for c in orig['cr']}
+                orig['cr'] += [c for c in p['cr'] if (c[0], c[1]) not in have]
                 continue
         keep.append(p)
     prods[:] = keep
@@ -1036,6 +1068,7 @@ def main():
     clean_titles(base['prods'])
     merge_duplicate_titles(base['prods'])
     fold_rereleases(base['prods'])
+    finish_titles(base['prods'])
     merge_spellings(base['prods'])  # joined titles can bring the same person twice
     json.dump(compact(base), open(os.path.join(ROOT, 'public', 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     log(f'merged: +{ap_} titles, +{ac_} credits, total {len(base["prods"])} titles')
