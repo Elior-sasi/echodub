@@ -1255,6 +1255,18 @@ def add_trailers(prods):
             break
     log('trailers: known', len(cache), 'matched', hits)
 
+COMPANY = re.compile(r"\b(?:inc|ltd|llc|corp|gmbh|co)\b\.?|\bstudios?\b|\binternational\b|\bentertainment\b|\bproductions?\b|\bpictures\b|\bfilms?\b|\bmedia\b|\brecords\b|\bdistribution\b|\bcompany\b|\bloops\b|\banimation\b"
+                     r"|בע\"מ|בע״מ|^אולפני\b|\sאולפני\s|\bהפקות\b|^ערוץ\b|^סרטי\s", re.I)
+
+def drop_companies(prods):
+    """Companies (studios, distributors, "Disney Character Voices International, Inc.") are not people: no credit for them."""
+    n = 0
+    for p in prods:
+        keep = [c for c in p['cr'] if not COMPANY.search(c[0])]
+        n += len(p['cr']) - len(keep)
+        p['cr'] = keep
+    log('company names dropped from credits', n)
+
 def assign_parts(prods):
     """In a show dubbed by two studios, a crew credit from the archive that names no studio goes to the part of
     the studio that person almost always works with (a dub director usually works at one studio)."""
@@ -1350,6 +1362,7 @@ def main():
     fold_rereleases(base['prods'])
     finish_titles(base['prods'])
     merge_spellings(base['prods'])  # joined titles can bring the same person twice
+    drop_companies(base['prods'])
     more_posters(base['prods'])
     assign_parts(base['prods'])
     try:
