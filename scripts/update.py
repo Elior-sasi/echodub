@@ -77,12 +77,14 @@ def wt_clean(s):
 
 def split_templates(w, name):
     """Yield the inner text of each {{name|...}} (balanced braces)."""
+    # a template's first letter is not case sensitive ({{infobox media}} = {{Infobox media}}), and spaces may follow {{
+    pat = re.compile(r'\{\{\s*[' + name[0].upper() + name[0].lower() + ']' + re.escape(name[1:]).replace('\\ ', '[ _]'))
     i = 0
-    tag = '{{' + name
     while True:
-        i = w.find(tag, i)
-        if i < 0:
+        m = pat.search(w, i)
+        if not m:
             return
+        i, body = m.start(), m.end()
         depth, j = 0, i
         while j < len(w):
             if w.startswith('{{', j):
@@ -93,7 +95,7 @@ def split_templates(w, name):
                     break
                 continue
             j += 1
-        yield w[i + len(tag):j - 2]
+        yield w[body:j - 2]
         i = j
 
 def split_params(body):
@@ -143,6 +145,8 @@ def note_he(raw):
     if re.search('[\u0590-\u05FF]', t):
         return t
     return next((he for pat, he in NOTE_HE if re.search(pat, t, re.I)), '')
+
+DUBDB_PV = 2  # raise when the page parser changes, so every page is read again
 
 def parse_dubdb(title, w):
     info, raw = {}, {}
@@ -235,7 +239,7 @@ def src_dubdb(limit):
         q = {'action': 'query', 'prop': 'info', 'titles': '|'.join(titles[i:i + 50]), 'format': 'json'}
         d = json.loads(get(DUBDB + '?' + urllib.parse.urlencode(q), 'utf-8', delay=0.5))
         for p in d['query']['pages'].values():
-            if p.get('lastrevid') and cache.get(p['title'], {}).get('rev') != p['lastrevid']:
+            if p.get('lastrevid') and (cache.get(p['title'], {}).get('rev') != p['lastrevid'] or cache.get(p['title'], {}).get('pv') != DUBDB_PV):
                 changed.append(p['title'])
     changed = changed[:limit] if limit else changed
     log('dubdb: changed pages', len(changed))
@@ -250,7 +254,7 @@ def src_dubdb(limit):
             except Exception as e:
                 log('dubdb parse error', p['title'], e); continue
             prod['url'] = 'https://dubdb.fandom.com/wiki/' + urllib.parse.quote(p['title'].replace(' ', '_'))
-            cache[p['title']] = {'rev': rv.get('revid'), 'prod': prod}
+            cache[p['title']] = {'rev': rv.get('revid'), 'pv': DUBDB_PV, 'prod': prod}
         save_cache('dubdb', cache)
     for v in cache.values():  # older cache entries kept a raw <gallery> block as the file name
         pr = v.get('prod') or {}
