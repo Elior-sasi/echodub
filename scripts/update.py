@@ -122,6 +122,28 @@ CREW_HE = [('lingu', 'ייעוץ לשוני'), ('scien', 'ייעוץ מדעי'),
            ('studio manag', 'ניהול אולפן'), ('production assist', 'עוזר הפקה'), ('assist', 'עוזר הפקה'),
            ('chief producer', 'מפיק ראשי'), ('manag', 'ניהול הפקה'), ('casting', 'ליהוק'), ('edit', 'עריכה'), ('dialogue direct', 'בימוי דיאלוגים')]
 
+def section_before(w, pos):
+    hs = [m for m in re.finditer(r'^={2,4}\s*([^=\n]+?)\s*={2,4}\s*$', w[:pos], re.M)]
+    return hs[-1].group(1) if hs else ''
+
+NOTE_HE = [(r'younger|young|child|kid', 'בגיל צעיר'), (r'older|adult|grown', 'בגיל מבוגר'), (r'choir', 'מקהלה'),
+           (r'sing', 'שירה'), (r'first voice', 'קול ראשון'), (r'second voice', 'קול שני'), (r'third voice', 'קול שלישי'),
+           (r'speak', 'דיבור'), (r'teen', 'בגיל ההתבגרות'), (r'baby', 'תינוק')]
+
+def note_he(raw):
+    m = re.search(r'\{\{note\|\(?([^}]*?)\)?\}\}', raw or '')
+    if not m:
+        return ''
+    t = m.group(1).strip()
+    if re.fullmatch(r'(?:19|20)\d\d(?:\s*[-–]\s*(?:19|20)?\d\d)?', t):
+        return t.replace('–', '-').replace(' ', '')
+    e = re.fullmatch(r'eps?\.?\s*([\d\s,\-–]+)', t, re.I)
+    if e:
+        return 'פרקים ' + e.group(1).replace('–', '-').strip()
+    if re.search('[\u0590-\u05FF]', t):
+        return t
+    return next((he for pat, he in NOTE_HE if re.search(pat, t, re.I)), '')
+
 def parse_dubdb(title, w):
     info, raw = {}, {}
     for body in split_templates(w, 'Infobox media'):
@@ -151,16 +173,26 @@ def parse_dubdb(title, w):
         if sub == 'character':
             char = wt_clean(params[1]) if len(params) > 1 else ''
             kv = {p.split('=', 1)[0].strip(): p.split('=', 1)[1] for p in params[2:] if '=' in p}
+            sec = section_before(w, pos)
+            extra = ' (טריילר)' if 'trailer' in sec.lower() or 'טריילר' in sec else ''
             actor = wt_clean(kv.get('actor', ''))
             if actor:
                 rs = int(re.sub(r'\D', '', kv.get('actor_rowspan', '1')) or 1)
-                pending = [actor, rs - 1]
+                pending = [actor, rs - 1, kv.get('actor', '')]
             elif pending and pending[1] > 0:
                 actor = pending[0]; pending[1] -= 1
-            if actor and char:
-                for a in re.split(r'\s{2,}|,', actor):
-                    if a.strip():
-                        prod['cr'].append([a.strip(), 'cast', char])
+            slots = [(actor, kv.get('actor', '') if kv.get('actor') else (pending[2] if pending else ''))]
+            for k in range(2, 13):  # actor2, actor3...: other voices of the same character (younger, singing, later seasons)
+                if kv.get(f'actor{k}'):
+                    slots.append((wt_clean(kv[f'actor{k}']), kv[f'actor{k}']))
+            for name, raw in slots:
+                if not (name and char):
+                    continue
+                note = note_he(raw) if len(slots) > 1 or '{{note' in raw else ''
+                for a in re.split(r'\s{2,}|,', name):
+                    a = re.sub(r'\s*\([^)]*\)\s*$', '', a).strip()
+                    if a:
+                        prod['cr'].append([a, 'cast', char + (f' ({note})' if note else '') + extra])
         elif sub == 'other':
             label = re.sub(r'<[^>]+>', '|', params[1] if len(params) > 1 else '')
             roles = [r.strip() for r in label.split('|') if r.strip()]
