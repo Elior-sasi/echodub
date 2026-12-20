@@ -1,5 +1,5 @@
 dubdb: pages in category 1671
-dubdb: changed pages 1
+dubdb: changed pages 0
 dubdb: posters to resolve 0
 dubdb: 1494 titles with data
 edb: titles known 102 to check 0
@@ -15,9 +15,9 @@ wiki: articles 164
 wiki: 3 titles with data
 hotcinema: 13 titles with data
 tmdb: details filled for 313
-tmdb: streaming services added for 96
-tmdb: looked up 2600
-posters: 3017
+tmdb: streaming services added for 245
+tmdb: looked up 1070
+posters: 3020
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: אנג'לינה בלרינה 2010 <- אנג'לינה בלרינה None
   joined: בוב הבנאי 1999 <- בוב הבנאי 1999
@@ -33,7 +33,7 @@ posters: 3017
   joined: חבובוטף 1988 <- חבובוטף 1988
   joined: חבריי טיגר ופו 2009 <- חברי טיגר ופו 2009
   joined: חקירות חיתיות 2022 <- חקירות חייתיות 2022
-  joined: טוטלי ספייס! (NDG) 2002 <- טוטלי ספייס 2002
+  joined: טוטלי ספייס! 2002 <- טוטלי ספייס 2002
   joined: טום וג'רי 1990 <- טום וג'רי 1990
   joined: יו-גי-הו! GX 2006 <- יו-גי-הו GX 2006
   joined: לשחרר את ווילי 1995 <- לשחרר את ווילי 1995
@@ -55,8 +55,8 @@ posters: 3017
   joined: פו הדוב: סיפורו של פיל נפיל 2005 <- פו הדב: סיפורו של פיל נפיל 2005
   joined: פוקימון: מיוטו מכה שנית - התפתחות 2020 <- פוקמון: מיוטו מכה שנית - התפתחות 2020
   joined: פטר והזאב 2001 <- פטר והזאב 2001
-  joined: ריו 2011 <- ריו (Videofilm International) None
-  joined: ריו 2023 <- ריו (DubiDub Studios) None
+  joined: ריו 2011 <- ריו None
+  joined: ריו 2023 <- ריו None
   joined: מארחת הפוקמונים 2023 <- מארחת הפוקימונים None
   joined: נינג'גו: עליית הדרקונים 2023 <- נינג'גו: עליית הדרקונים 2024
   joined: גארפילד: הסרט 2024 <- גארפילד: הסרט 2024
@@ -68,4 +68,4 @@ posters: 3017
   joined: הדרדסים 1981 <- הדרדסים 1981
   joined: המומינים 1990 <- המומינים 1990
 joined duplicate titles: 49
-merged: +363 titles, +17505 credits, total 3921 titles
+merged: +363 titles, +17505 credits, total 3920 titles
