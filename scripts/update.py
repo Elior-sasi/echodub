@@ -579,6 +579,16 @@ def merge_spellings(prods):
         if k not in best or c > cnt[best[k]]:
             best[k] = n
     for p in prods:
+        # inside one production, two spellings with the same consonants are the same person (קרוקט / קורקט)
+        local = {}
+        for r in p['cr']:
+            if len(r[0].split()) >= 2:
+                k = spell_key(r[0])
+                if k not in local or cnt.get(r[0], 0) > cnt.get(local[k], 0):
+                    local[k] = r[0]
+        for r in p['cr']:
+            if len(r[0].split()) >= 2:
+                r[0] = local[spell_key(r[0])]
         seen, out = set(), []
         for r in p['cr']:
             if len(r[0].split()) >= 2:
