@@ -1,5 +1,5 @@
 dubdb: pages in category 1671
-dubdb: changed pages 0
+dubdb: changed pages 1
 dubdb: posters to resolve 0
 dubdb: 1491 titles with data
 edb: titles known 102 to check 0
@@ -16,4 +16,4 @@ wiki: 3 titles with data
 hotcinema: 18 titles with data
 tmdb: looked up 0
 posters: 3351
-merged: +361 titles, +17152 credits, total 3973 titles
+merged: +361 titles, +17153 credits, total 3973 titles

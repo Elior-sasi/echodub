@@ -62621,7 +62621,7 @@
 }
 },
 "הדומי'ס": {
-"rev": 2491170,
+"rev": 2614151,
 "prod": {
 "title": "הדומי'ס",
 "orig": "The Doomies",
@@ -62712,6 +62712,11 @@
 "רדוייד"
 ],
 [
+"ענת ניב",
+"guest",
+""
+],
+[
 "אלונה אלכסנדר",
 "guest",
 ""
@@ -62752,7 +62757,7 @@
 ""
 ]
 ],
-"img_file": "<gallery>\nThe Doomies - poster (Hebrew, 1).png",
+"img_file": "The Doomies - poster (Hebrew, 1).png",
 "url": "https://dubdb.fandom.com/wiki/%D7%94%D7%93%D7%95%D7%9E%D7%99%27%D7%A1"
 }
 },
