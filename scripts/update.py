@@ -146,9 +146,13 @@ def note_he(raw):
         return t
     return next((he for pat, he in NOTE_HE if re.search(pat, t, re.I)), '')
 
-DUBDB_PV = 3  # raise when the page parser changes, so every page is read again
+DUBDB_PV = 4
+NAME_HE = {}  # "eran mor" -> "ערן מור", from {{native name|Eran Mor|he|ערן מור}} on every page  # raise when the page parser changes, so every page is read again
 
 def parse_dubdb(title, w):
+    for en, he in re.findall(r'\{\{\s*native name\s*\|\s*([^|{}]+?)\s*\|\s*he\s*\|\s*([^|{}]+?)\s*\}\}', w, re.I):
+        if re.search('[A-Za-z]', en) and re.search('[\u0590-\u05FF]', he):
+            NAME_HE[en.lower()] = he
     info, raw = {}, {}
     for body in split_templates(w, 'Infobox media'):
         for p in split_params(body)[1:]:
@@ -253,6 +257,7 @@ def parse_dubdb(title, w):
 
 def src_dubdb(limit):
     cache = load_cache('dubdb')
+    NAME_HE.update(load_cache('names_he'))
     titles, cont = [], {}
     while True:
         q = {'action': 'query', 'list': 'categorymembers', 'cmtitle': 'Category:Hebrew-language_dubs', 'cmlimit': '500',
@@ -315,6 +320,8 @@ def src_dubdb(limit):
             if im and im[0] and im[2] >= im[1] * 1.2 and 'title card' not in pr['img_file'].lower() and 'logo' not in pr['img_file'].lower():
                 pr['poster'] = im[0]
             out.append(pr)
+    save_cache('names_he', NAME_HE)
+    log('dubdb: english-hebrew name pairs', len(NAME_HE))
     return out, 'המאגר הקהילתי'
 
 # ---------------------------------------------------------------- edb
@@ -1353,6 +1360,14 @@ def main():
             for it in items:
                 it['cr'] = []
     ap_, ac_ = merge(base, found)
+    # a page that lists the cast in English letters ("Eran Mor"): the Hebrew spelling the other pages give for that person
+    NAME_HE.update(load_cache('names_he'))
+    tr = 0
+    for p in base['prods']:
+        for c in p['cr']:
+            if not re.search('[\u0590-\u05FF]', c[0]) and c[0].lower() in NAME_HE:
+                c[0] = NAME_HE[c[0].lower()]; tr += 1
+    log('english names given in hebrew:', tr)
     add_tmdb_posters(base['prods'])
     log('posters:', sum(1 for p in base['prods'] if p.get('poster')))
     base['updated'] = datetime.datetime.utcnow().strftime('%Y-%m-%d')
