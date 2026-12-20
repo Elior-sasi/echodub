@@ -71,7 +71,8 @@ table{width:100%;border-collapse:collapse;font-size:.95rem}
 th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
 th{color:var(--mu);font-weight:500}
 .scroll{overflow-x:auto}
-.tag{font-size:.75rem;color:var(--tx2);border:1px solid var(--ln2);border-radius:6px;padding:1px 6px}
+.tag{font-size:.75rem;color:var(--tx2);border:1px solid var(--ln2);border-radius:6px;padding:3px 8px;white-space:nowrap;flex:none}
+.row>.tag{width:7.4em;box-sizing:border-box;text-align:center}
 .hero-logo{display:flex;align-items:center;gap:14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .note{font-size:.9rem;color:var(--mu);background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px}
@@ -312,7 +313,6 @@ function browse(prm){
  <label>עשור<select name="d">${opt("","הכול",dec)}${decs.map(d=>opt(String(d),"שנות ה-"+d,dec)).join("")}</select></label>
  <label>גוף שידור<select name="ch">${opt("","הכול",ch)}${chans.map(c=>opt(c,c,ch)).join("")}</select></label>
  <label>מיון<select name="sort">${opt("new","מהחדש לישן",sort)}${opt("abc","לפי א-ב",sort)}${opt("cr","הכי הרבה קרדיטים",sort)}</select></label>
- <label style="flex-direction:row;align-items:center;gap:10px;color:var(--tx)"><input type="checkbox" name="cr" value="1" ${only?"checked":""} style="width:24px;min-height:24px">רק עם קרדיטים</label>
  </form>
  <p class="muted" role="status">${L.length.toLocaleString("he")} כותרים${pages>1?` · עמוד ${cur} מתוך ${pages}`:""}</p>
  <div class="rows">${shown.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div><span class="tag">${crN(p.cr.length)}</span></div>`).join("")||'<p class="muted">אין תוצאות.</p>'}</div>
