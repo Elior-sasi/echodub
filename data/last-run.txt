@@ -1,5 +1,5 @@
 dubdb: pages in category 1671
-dubdb: changed pages 0
+dubdb: changed pages 1671
 dubdb: posters to resolve 0
 dubdb: 1494 titles with data
 edb: titles known 102 to check 0
@@ -7,10 +7,10 @@ edb: 22 titles with data
 seret list error https://www.seret.co.il/movies/movies.asp?type=premiere HTTP Error 403: Forbidden
 seret list error https://www.seret.co.il/movies/index.asp HTTP Error 403: Forbidden
 seret list error https://www.seret.co.il/ HTTP Error 403: Forbidden
-seret: ids 0 to check 0
-seret: 0 titles with data
+seret: ids 40 to check 0
+seret: 1 titles with data
 movieland list error HTTP Error 403: Forbidden
-movieland: 0 titles with data
+movieland: 17 titles with data
 wiki: articles 164
 wiki: 3 titles with data
 hotcinema: 13 titles with data
@@ -74,4 +74,4 @@ posters: 2666
   joined: הדרדסים None <- הדרדסים None
   joined: המומינים None <- המומינים None
 joined duplicate titles: 57
-merged: +357 titles, +17496 credits, total 3906 titles
+merged: +363 titles, +17505 credits, total 3913 titles
