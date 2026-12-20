@@ -61,13 +61,41 @@ export default async function handler(req, res) {
       const cur = await gh('/contents/public/overrides.json?ref=main');
       const all = cur ? JSON.parse(Buffer.from(cur.content, 'base64').toString('utf8') || '{}') : {};
       for (const [key, f, replace] of ready) {
-        if (f === false) delete all[key];
-        else all[key] = replace ? f : Object.assign(all[key] || {}, f);
+        const keepPoster = all[key] && all[key].poster ? { poster: all[key].poster } : null; // the poster has its own button
+        if (f === false) { if (keepPoster) all[key] = keepPoster; else delete all[key]; }
+        else all[key] = replace ? Object.assign(f, keepPoster || {}) : Object.assign(all[key] || {}, f);
       }
       const what = ready.length === 1 ? ready[0][0].split('|')[0] : `${ready.length} כותרים`;
       await gh('/contents/public/overrides.json', 'PUT', { message: `עריכת פרטי כותר: ${what}`, branch: 'main',
         content: Buffer.from(JSON.stringify(all, null, 0)).toString('base64'), ...(cur ? { sha: cur.sha } : {}) });
       return res.status(200).json({ ok: true, n: ready.length });
+    } catch (e) {
+      return res.status(502).json({ error: String(e.message || e) });
+    }
+  }
+  if (b.action === 'poster' || b.action === 'posterDelete') {
+    // a title's poster, uploaded by hand; it wins over every source
+    const key = String(b.key || '').slice(0, 300);
+    if (!key) return res.status(400).json({ error: 'key' });
+    const pid = crypto.createHash('sha1').update(key).digest('hex').slice(0, 12);
+    const pfile = `public/posters/${pid}.jpg`;
+    try {
+      const curImg = await gh('/contents/' + pfile + '?ref=main');
+      if (b.action === 'poster') {
+        const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(b.image || ''));
+        const bytes = m ? Buffer.from(m[1], 'base64') : null;
+        if (!bytes || bytes.length < 1000 || bytes.length > 900000 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return res.status(400).json({ error: 'image' });
+        await gh('/contents/' + pfile, 'PUT', { message: `כרזה: ${key.split('|')[0]}`, branch: 'main', content: bytes.toString('base64'), ...(curImg ? { sha: curImg.sha } : {}) });
+      } else if (curImg) {
+        await gh('/contents/' + pfile, 'DELETE', { message: `הסרת כרזה: ${key.split('|')[0]}`, branch: 'main', sha: curImg.sha });
+      }
+      const cur = await gh('/contents/public/overrides.json?ref=main');
+      const all = cur ? JSON.parse(Buffer.from(cur.content, 'base64').toString('utf8') || '{}') : {};
+      if (b.action === 'poster') all[key] = Object.assign(all[key] || {}, { poster: `/posters/${pid}.jpg?v=${Date.now().toString(36)}` });
+      else if (all[key]) { delete all[key].poster; if (!Object.keys(all[key]).length) delete all[key]; }
+      await gh('/contents/public/overrides.json', 'PUT', { message: `כרזה: ${key.split('|')[0]}`, branch: 'main',
+        content: Buffer.from(JSON.stringify(all, null, 0)).toString('base64'), ...(cur ? { sha: cur.sha } : {}) });
+      return res.status(200).json({ ok: true, poster: all[key] && all[key].poster });
     } catch (e) {
       return res.status(502).json({ error: String(e.message || e) });
     }

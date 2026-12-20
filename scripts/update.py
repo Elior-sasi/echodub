@@ -505,7 +505,8 @@ def tmdb_find(p, tm):
                     got = {tkey(r0.get(k) or '') for k in ('title', 'original_title', 'name', 'original_name')}
                     if not year and not (names & got):
                         continue  # without a year filter the name must match exactly ("North" is not "North by Northwest")
-                    return hebrew_poster(tm, kind, r0) or r0['poster_path']
+                    he = hebrew_poster(tm, kind, r0)
+                    return ('he:' + he) if he else r0['poster_path']
     return ''
 
 def hebrew_poster(tm, kind, r0):
@@ -566,7 +567,10 @@ def add_tmdb_posters(prods, limit=2600):
             if done % 100 == 0:
                 save_cache('tmdb', cache)
         if cache[ck2]:
-            p['poster'] = 'https://image.tmdb.org/t/p/w342' + cache[ck2]
+            v = cache[ck2]
+            p['poster'] = 'https://image.tmdb.org/t/p/w342' + v.replace('he:', '', 1)
+            if v.startswith('he:'):
+                p['poster_he'] = True
     # details that are missing (year, original title, film or series): fill them from TMDB when the name matches exactly.
     # This has its own budget, so a long poster backlog never starves it.
     done = 0
@@ -1025,8 +1029,7 @@ def fold_rereleases(prods):
                     orig['poster'] = p['poster']
                 if p.get('now'):  # back in cinemas: the original shows on the "now in cinema" shelf
                     orig['now'] = True
-                have = {(c[0], c[1]) for c in orig['cr']}
-                orig['cr'] += [c for c in p['cr'] if (c[0], c[1]) not in have]
+                # its own credits are not used: cinema sites list the original English cast for re-releases
                 continue
         keep.append(p)
     prods[:] = keep
@@ -1037,6 +1040,92 @@ KINDS = ['cast', 'guest', 'director', 'producer', 'music', 'other']
 TMDB_IMG = 'https://image.tmdb.org/t/p/w342'
 WIKIA_IMG = 'https://static.wikia.nocookie.net/'
 
+def more_posters(prods, limit=300):
+    """Hebrew posters from EDB (the Israeli film site) and Hebrew Wikipedia, for titles with no poster
+    or with TMDB's (often English) one. Only tall images count as posters."""
+    cache = load_cache('posters2')
+    now, done = time.time(), 0
+    def edb(p):
+        h = html.unescape(get('https://www.edb.co.il/find.php?s=' + urllib.parse.quote(p['title']), 'utf-8', delay=0.4))
+        tids = list(dict.fromkeys(re.findall(r'href="/title/(t\d+)/"[^>]*goto-title-exactmatch', h)))[:3]
+        for tid in tids:
+            t = get(f'https://www.edb.co.il/title/{tid}/', 'utf-8', delay=0.4)
+            y = re.search(r'<title>[^<]*\((\d{4})\)', t)
+            img = re.search(r'<img src="(https://www\.edb\.co\.il/photos/[^"]+\.jpe?g)"[^>]*itemprop="image"', t)
+            if not img:
+                continue
+            if p.get('y1') and y and abs(int(y.group(1)) - p['y1']) > 1:
+                continue
+            if not p.get('y1') and len(tids) > 1:
+                continue  # several films by that name and no year to tell them apart
+            return img.group(1)
+        return ''
+    def wget(url):
+        # Wikimedia asks for a User-Agent that names the site; a browser-like one gets 429
+        req = urllib.request.Request(url, headers={'User-Agent': 'echodub/1.0 (https://www.echodub.org)'})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            out = r.read().decode('utf-8')
+        time.sleep(0.5)
+        return out
+    def wiki(p):
+        q = {'action': 'query', 'list': 'search', 'srsearch': p['title'], 'srlimit': 4, 'format': 'json'}
+        d = json.loads(wget('https://he.wikipedia.org/w/api.php?' + urllib.parse.urlencode(q)))
+        want = tkey(p['title'])
+        hits = [r['title'] for r in d.get('query', {}).get('search', []) if tkey(re.sub(r'\s*\([^)]*\)\s*$', '', r['title'])) == want]
+        if not hits:
+            return ''
+        q = {'action': 'query', 'prop': 'pageimages|revisions', 'rvprop': 'content', 'rvslots': 'main', 'rvsection': 0, 'piprop': 'original', 'titles': '|'.join(hits[:2]), 'format': 'json'}
+        d = json.loads(wget('https://he.wikipedia.org/w/api.php?' + urllib.parse.urlencode(q)))
+        for pg in d.get('query', {}).get('pages', {}).values():
+            o = pg.get('original') or {}
+            w0 = (pg.get('revisions') or [{}])[0].get('slots', {}).get('main', {}).get('*', '')
+            if p.get('y1') and not re.search(r'(?:19|20)\d\d', w0[:4000] or ''):
+                continue
+            if p.get('y1') and not any(abs(int(y) - p['y1']) <= 1 for y in re.findall(r'(?:19|20)\d\d', w0[:4000])):
+                continue  # a different film or series with the same name
+            if o.get('source') and o.get('height', 0) >= 1.2 * o.get('width', 1):
+                return o['source'].split('?')[0]
+        return ''
+    got = 0
+    for p in prods:
+        if not p['cr'] or (p.get('poster') and not p['poster'].startswith(TMDB_IMG)) or p.get('poster_he'):
+            continue
+        k = f"{p['title']}|{p.get('y1') or ''}"
+        c = cache.get(k)
+        if not c or (not c.get('u') and now - c.get('at', 0) > 30 * 86400):
+            if done >= limit:
+                continue
+            u, failed = '', False
+            for f in (edb, wiki):
+                try:
+                    u = f(p)
+                except Exception as e:
+                    log('poster lookup error', f.__name__, p['title'], e); failed = True
+                if u:
+                    break
+            done += 1
+            if failed and not u:
+                continue  # try again next time rather than remember a miss
+            cache[k] = c = {'u': u, 'at': now}
+            if done % 50 == 0:
+                save_cache('posters2', cache)
+        if c.get('u'):
+            p['poster'] = c['u']; got += 1
+    save_cache('posters2', cache)
+    log('more posters: looked up', done, 'in use', got)
+    # an extra dub of the same show with no picture of its own: don't repeat the other dub's poster on it
+    groups = {}
+    for p in prods:
+        if p.get('poster') and p['cr']:
+            groups.setdefault((tkey(p.get('orig') or p['title']), p['poster']), []).append(p)
+    for (_, _), L in groups.items():
+        if len(L) > 1:
+            own = [p for p in L if p['poster'].startswith(WIKIA_IMG)]
+            keep = own[0] if own else min(L, key=lambda q: q.get('y1') or 9999)
+            for p in L:
+                if p is not keep:
+                    p.pop('poster', None)
+
 def compact(base):
     """Smaller file for phones: each name stored once, credits as [name#, kind#, role], no source lists (not shown)."""
     names = sorted({r[0] for p in base['prods'] for r in p['cr']})
@@ -1046,6 +1135,7 @@ def compact(base):
     prods = []
     for p in base['prods']:
         q = {k: v for k, v in p.items() if k not in ('src', 'cr') and v not in (None, '', [], False)}
+        q.pop('poster_he', None)
         if q.get('poster', '').startswith(TMDB_IMG):
             q['poster'] = 't' + q['poster'][len(TMDB_IMG):]
         elif q.get('poster', '').startswith(WIKIA_IMG):
@@ -1080,6 +1170,11 @@ def main():
             c = load_cache(name)
             label = {'dubdb': 'המאגר הקהילתי', 'edb': 'אידיבי', 'seret': 'סרט', 'movieland': 'מובילנד', 'wiki': 'ויקיפדיה', 'hotcinema': 'הוט סינמה'}[name]
             found.append((label, [v['prod'] for v in c.values() if v.get('prod')]))
+    # movieland's "שחקנים" line names the original (English) cast even on dubbed films' pages, so its credits are not used
+    for label, items in found:
+        if label == 'מובילנד':
+            for it in items:
+                it['cr'] = []
     ap_, ac_ = merge(base, found)
     add_tmdb_posters(base['prods'])
     log('posters:', sum(1 for p in base['prods'] if p.get('poster')))
@@ -1091,6 +1186,7 @@ def main():
     fold_rereleases(base['prods'])
     finish_titles(base['prods'])
     merge_spellings(base['prods'])  # joined titles can bring the same person twice
+    more_posters(base['prods'])
     json.dump(compact(base), open(os.path.join(ROOT, 'public', 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     log(f'merged: +{ap_} titles, +{ac_} credits, total {len(base["prods"])} titles')
     open(os.path.join(ROOT, 'data', 'last-run.txt'), 'w', encoding='utf-8').write('\n'.join(LOG) + '\n')
