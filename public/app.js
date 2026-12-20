@@ -294,7 +294,7 @@ function admin(prm){
    <div id="crop" class="stack" hidden>
     <canvas id="crop-c" class="crop" tabindex="0" role="img" aria-label="מסגור התמונה. גוררים להזזה, צובטים להגדלה, או מזיזים עם החצים במקלדת."></canvas>
     <label>הגדלה<input id="crop-z" type="range" min="0" max="100" step="1"></label>
-    <div class="chips"><button class="btn" type="button" id="crop-auto">סידור אוטומטי</button><button class="btn" type="button" id="crop-reset">כל התמונה</button></div>
+    <div class="chips"><button class="btn" type="button" id="crop-auto">סידור אוטומטי</button><button class="btn" type="button" id="crop-reset">הכי גדול</button></div>
     <p id="crop-s" role="status" class="muted"></p>
    </div>
    <button class="btn pri" type="submit">העלאה לאתר</button><p id="ups" role="status" class="muted"></p></form></section>
@@ -323,9 +323,9 @@ function admin(prm){
   <p class="muted">תמונה חדשה מופיעה באתר תוך דקה-שתיים.</p>
   <button class="btn" id="out">יציאה</button></div>`,"ניהול");
   const cr={img:null,cx:0,cy:0,side:0};const cv=$("#crop-c"),cz=$("#crop-z");
-  const fullSide=()=>Math.max(cr.img.width,cr.img.height),minSide=()=>Math.max(40,Math.min(cr.img.width,cr.img.height)/10);
-  const clamp=()=>{cr.side=Math.min(fullSide()*1.05,Math.max(minSide(),cr.side));const fit=(v,len)=>cr.side<=len?Math.min(len-cr.side/2,Math.max(cr.side/2,v)):len/2;cr.cx=fit(cr.cx,cr.img.width);cr.cy=fit(cr.cy,cr.img.height);
-   cz.value=Math.round(100*Math.log(fullSide()/cr.side)/Math.log(fullSide()/minSide()))};
+  const fullSide=()=>Math.max(cr.img.width,cr.img.height),maxSide=()=>Math.min(cr.img.width,cr.img.height),minSide=()=>Math.max(40,Math.min(cr.img.width,cr.img.height)/10);
+  const clamp=()=>{cr.side=Math.min(maxSide(),Math.max(minSide(),cr.side)); // the circle stays inside the photo, so no empty cornersconst fit=(v,len)=>cr.side<=len?Math.min(len-cr.side/2,Math.max(cr.side/2,v)):len/2;cr.cx=fit(cr.cx,cr.img.width);cr.cy=fit(cr.cy,cr.img.height);
+   cz.value=Math.round(100*Math.log(maxSide()/cr.side)/Math.log(maxSide()/minSide()))};
   const draw=()=>{if(!cr.img)return;const S=cv.width,g=cv.getContext("2d");g.fillStyle="#0B0B0D";g.fillRect(0,0,S,S);
    const k=S/cr.side;g.drawImage(cr.img,(-cr.cx+cr.side/2)*k,(-cr.cy+cr.side/2)*k,cr.img.width*k,cr.img.height*k);
    g.save();g.fillStyle="rgba(0,0,0,.6)";g.beginPath();g.rect(0,0,S,S);g.arc(S/2,S/2,S/2-2,0,Math.PI*2,true);g.fill("evenodd");
@@ -352,7 +352,7 @@ function admin(prm){
   const up=e=>{pts.delete(e.pointerId);pinch=0};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
   cv.addEventListener("wheel",e=>{if(!cr.img)return;e.preventDefault();cr.side*=e.deltaY>0?1.08:1/1.08;clamp();draw()},{passive:false});
   cv.addEventListener("keydown",e=>{if(!cr.img)return;const m=cr.side*.05,K={ArrowLeft:[-m,0],ArrowRight:[m,0],ArrowUp:[0,-m],ArrowDown:[0,m]}[e.key];if(K){e.preventDefault();cr.cx+=K[0];cr.cy+=K[1];clamp();draw()}});
-  cz.addEventListener("input",()=>{if(!cr.img)return;cr.side=fullSide()*Math.pow(minSide()/fullSide(),cz.value/100);clamp();draw()});
+  cz.addEventListener("input",()=>{if(!cr.img)return;cr.side=maxSide()*Math.pow(minSide()/maxSide(),cz.value/100);clamp();draw()});
   $("#crop-auto").addEventListener("click",auto);$("#crop-reset").addEventListener("click",()=>{whole();$("#crop-s").textContent=""});
   const output=()=>{const c=document.createElement("canvas");c.width=c.height=600;const g=c.getContext("2d");g.fillStyle="#16171B";g.fillRect(0,0,600,600);const k=600/cr.side;
    g.drawImage(cr.img,(-cr.cx+cr.side/2)*k,(-cr.cy+cr.side/2)*k,cr.img.width*k,cr.img.height*k);return c.toDataURL("image/jpeg",.88)};
