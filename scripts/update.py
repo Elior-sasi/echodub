@@ -721,6 +721,19 @@ def merge_spellings(prods):
     for p in prods:
         for r in p['cr']:
             cnt[r[0]] = cnt.get(r[0], 0) + 1
+    # "אביב ביקל-שגיא" / "אביב ביקל שגיא": a hyphen or a space between the names is the same person; keep the more common form
+    joined = {}
+    for n, c in cnt.items():
+        k = re.sub(r'[\s\-־–]+', '', n)
+        if k not in joined or c > cnt[joined[k]]:
+            joined[k] = n
+    for p in prods:
+        for r in p['cr']:
+            r[0] = joined[re.sub(r'[\s\-־–]+', '', r[0])]
+    cnt = {}
+    for p in prods:
+        for r in p['cr']:
+            cnt[r[0]] = cnt.get(r[0], 0) + 1
     best = {}
     for n, c in cnt.items():
         if len(n.split()) < 2:
@@ -758,6 +771,10 @@ def merge_spellings(prods):
         # the same voice written once in English letters and once in Hebrew ("Gilad Kletter" / "גלעד קלטר"): keep the Hebrew one
         heb_roles = {(x[1], x[2]) for x in out if len(x) > 2 and x[2] and re.search('[\u0590-\u05FF]', x[0])}
         out = [o for o in out if not (len(o) > 2 and o[2] and not re.search('[\u0590-\u05FF]', o[0]) and (o[1], o[2]) in heb_roles)]
+        # the same voice twice, once as "טובי" and once as "טובי / דמויות שונות": the fuller role says it all
+        def parts(x):
+            return {t.strip() for t in re.split(r'\s*[/,]\s*', x[2])} if len(x) > 2 and x[2] else set()
+        out = [o for o in out if not any(x is not o and x[0] == o[0] and x[1] == o[1] and parts(o) and parts(o) < parts(x) for x in out)]
         voices = {x[0] for x in out if x[1] == 'cast'}
         out = [o for o in out if not (o[1] == 'guest' and not (len(o) > 2 and o[2]) and o[0] in voices)]
         p['cr'] = out
