@@ -924,6 +924,10 @@ def main():
             found.append((label, items))
         except Exception as e:
             log(f'{name}: FAILED {type(e).__name__}: {e}')
+            items = [v['prod'] for v in load_cache(name).values() if isinstance(v, dict) and v.get('prod')]
+            if items:  # keep what was collected before (some sites are read from Elior's own computer)
+                log(f'{name}: using {len(items)} saved titles')
+                found.append(({'dubdb': 'המאגר הקהילתי', 'edb': 'אידיבי', 'seret': 'סרט', 'movieland': 'מובילנד', 'wiki': 'ויקיפדיה', 'hotcinema': 'הוט סינמה'}[name], items))
     # sources were run with fresh caches; also include cached results of sources not run now
     for name in SOURCES:
         if name not in names:
