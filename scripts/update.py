@@ -561,7 +561,9 @@ def add_tmdb_posters(prods, limit=2600):
                 save_cache('tmdb', cache)
         if cache[ck2]:
             p['poster'] = 'https://image.tmdb.org/t/p/w342' + cache[ck2]
-    # details that are missing (year, original title, film or series): fill them from TMDB when the name matches exactly
+    # details that are missing (year, original title, film or series): fill them from TMDB when the name matches exactly.
+    # This has its own budget, so a long poster backlog never starves it.
+    done = 0
     filled = 0
     for p in prods:
         if p.get('y1') and p.get('orig') and p.get('kind') in ('סרט', 'סדרה'):

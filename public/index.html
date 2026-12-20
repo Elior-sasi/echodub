@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>אקודאב - מאגר הדיבוב העברי</title>
 <meta name="claude:search" content="מאגר כהה של קרדיטי דיבוב לעברית: מי דיבב את מי בסרטים ובסדרות. אפשר לחפש כותר, שם או דמות, לראות דף לכל הפקה ולכל מי שדיבב בה, להשוות גרסאות דיבוב ולדווח על קרדיט חסר. דומה לאתר אישים ולמאגרי קרדיטים כמו IMDb.">
-<style>
+<style>[hidden]{display:none!important}
 :root{--bg:#0B0B0D;--sf:#16171B;--sf2:#1D1F24;--ln:#2A2C33;--ln2:#3A3D46;--tx:#F3F4F6;--tx2:#D1D5DB;--mu:#C4C8D0;--or:#FF8A3D;--bl:#3B82F6;--link:#7AB4FF;--linkh:#B3D4FF}
 *{box-sizing:border-box}
 html{font-size:100%}
@@ -386,7 +386,7 @@ function admin(prm){
    </div>
    <button class="btn pri" type="submit">העלאה לאתר</button><p id="ups" role="status" class="muted"></p></form></section>
   <section class="card stack"><h2>עריכת פרטי כותר</h2>
-  <label>כותר<input id="ed-q" list="ed-list" autocomplete="off" placeholder="התחילו להקליד שם"></label><datalist id="ed-list">${P.filter(p=>p.cr.length||p.now).map(p=>`<option value="${esc(p.title+(p.y1?" · "+p.y1:"")+" #"+p.id)}">`).join("")}</datalist>
+  <label>כותר<input id="ed-q" list="ed-list" autocomplete="off" placeholder="התחילו להקליד שם"></label><datalist id="ed-list">${P.map(p=>`<option value="${esc(p.title+(p.y1?" · "+p.y1:"")+" #"+p.id)}">`).join("")}</datalist>
   <form id="ed" class="stack" hidden novalidate>
    <p id="ed-t" class="muted"></p>
    <label>גוף שידור (אפשר כמה, עם פסיק ביניהם)<input id="ed-pl"></label>
@@ -454,7 +454,7 @@ function admin(prm){
    catch(c){if(c===401){login();return}st.textContent="ההסרה נכשלה. נסו שוב."}}));
   let cur=null;const pick=id=>{cur=P[id];if(!cur)return;$("#ed").hidden=false;$("#ed-t").textContent=cur.title+(cur.edited?" · נערך ידנית":"");
    $("#ed-pl").value=cur.platform||"";$("#ed-y1").value=cur.y1||"";$("#ed-y2").value=cur.y2||"";$("#ed-k").value=["סרט","סדרה","תוכנית","אחר"].includes(cur.kind)?cur.kind:"אחר";$("#ed-st").value=cur.studio||"";$("#eds").textContent="";const g=cur.studio?null:guessStudio(cur);$("#ed-sth").textContent=g?`הצעה לפי במאי הדיבוב ${g.dir}: ${g.studio} (${g.n} מתוך ${g.of} ההפקות בבימוי זה באותן שנים). בדקו לפני שמירה.`:"";if(g)$("#ed-st").value=g.studio};
-  $("#ed-q").addEventListener("change",e=>{const m=/#(\d+)$/.exec(e.target.value);if(m)pick(+m[1])});
+  $("#ed-q").addEventListener("change",e=>{const v=e.target.value.trim(),m=/#(\d+)$/.exec(v);if(m)return pick(+m[1]);const hit=P.filter(p=>p.title===v);if(hit.length===1)pick(hit[0].id);else{$("#ed").hidden=true;cur=null}});
   if(prm&&prm.get("edit"))pick(+prm.get("edit")),$("#ed-q").value=cur?cur.title:"";
   const saveEd=async fields=>{const st=$("#eds");if(!cur)return;st.textContent="שומר...";
    try{await call({action:"edit",key:cur.okey,fields});const o=fields;
