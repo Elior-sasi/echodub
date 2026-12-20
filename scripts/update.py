@@ -116,12 +116,12 @@ CREW_HE = {'manag': 'ניהול הפקה', 'translation': 'תרגום', 'mix': '
            'recording': 'הקלטה', 'casting': 'ליהוק'}
 
 def parse_dubdb(title, w):
-    info = {}
+    info, raw = {}, {}
     for body in split_templates(w, 'Infobox media'):
         for p in split_params(body)[1:]:
             if '=' in p:
                 k, v = p.split('=', 1)
-                info[k.strip()] = wt_clean(v)
+                info[k.strip()] = wt_clean(v); raw[k.strip()] = v.strip()
         break
     years = re.findall(r'(?:19|20)\d\d', info.get('release', ''))
     t0 = info.get('title') or wt_clean(title)
@@ -132,7 +132,8 @@ def parse_dubdb(title, w):
     prod = {'title': t0, 'orig': info.get('media', ''),
             'y1': int(years[0]) if years else None, 'y2': int(years[-1]) if len(years) > 1 else None,
             'studio': studio, 'platform': ', '.join(x for x in (info.get('channel', ''), info.get('service', '')) if x),
-            'kind': 'סדרה' if info.get('seasons') or info.get('episodes') else 'סרט', 'cr': []}
+            'kind': 'סדרה' if info.get('seasons') or info.get('episodes') else 'סרט', 'cr': [],
+            'img_file': re.sub(r'^(?:File|קובץ):', '', raw.get('image', '').split('|')[0]).strip()}
     crew_part = w.find('{{crew list/start}}')
     pending = None
     for body in split_templates(w, 'cast list/'):
@@ -206,7 +207,30 @@ def src_dubdb(limit):
             prod['url'] = 'https://dubdb.fandom.com/wiki/' + urllib.parse.quote(p['title'].replace(' ', '_'))
             cache[p['title']] = {'rev': rv.get('revid'), 'prod': prod}
         save_cache('dubdb', cache)
-    return [v['prod'] for v in cache.values() if v.get('prod') and v['prod']['cr']], 'המאגר הקהילתי'
+    imgs = load_cache('dubdb_img')
+    need = sorted({v['prod'].get('img_file') for v in cache.values() if v.get('prod') and v['prod'].get('img_file')} - set(imgs))
+    log('dubdb: posters to resolve', len(need))
+    for i in range(0, len(need), 50):
+        q = {'action': 'query', 'prop': 'imageinfo', 'iiprop': 'url', 'iiurlwidth': '342', 'format': 'json',
+             'titles': '|'.join('File:' + f for f in need[i:i + 50])}
+        try:
+            d = json.loads(get(DUBDB + '?' + urllib.parse.urlencode(q), 'utf-8', delay=0.5))
+        except Exception as e:
+            log('dubdb image error', e); break
+        norm_map = {n['to']: n['from'] for n in d['query'].get('normalized', [])}
+        for p in d['query']['pages'].values():
+            name = norm_map.get(p['title'], p['title']).split(':', 1)[-1]
+            ii = (p.get('imageinfo') or [{}])[0]
+            imgs[name] = ii.get('thumburl') or ii.get('url') or ''
+        save_cache('dubdb_img', imgs)
+    out = []
+    for v in cache.values():
+        pr = v.get('prod')
+        if pr and pr['cr']:
+            if pr.get('img_file') and imgs.get(pr['img_file']):
+                pr['poster'] = imgs[pr['img_file']]
+            out.append(pr)
+    return out, 'המאגר הקהילתי'
 
 # ---------------------------------------------------------------- edb
 def parse_edb_cast(h):
@@ -377,6 +401,53 @@ def src_hotcinema(limit):
         log('hotcinema error', e)
     return [v['prod'] for v in cache.values() if v.get('prod')], 'הוט סינמה'
 
+def add_tmdb_posters(prods, limit=1500):
+    key = os.environ.get('TMDB_KEY', '').strip()
+    if not key:
+        log('tmdb: no TMDB_KEY, skipped'); return 0
+    cache = load_cache('tmdb')
+    auth = {'Authorization': 'Bearer ' + key} if len(key) > 40 else {}
+    def tm(path, **q):
+        if not auth:
+            q['api_key'] = key
+        url = 'https://api.themoviedb.org/3' + path + '?' + urllib.parse.urlencode(q)
+        req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/json', **auth})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read().decode())
+    done = 0
+    for p in prods:
+        if p.get('poster'):
+            continue
+        ck = f"{p['title']}|{p.get('y1') or ''}"
+        if ck not in cache:
+            if done >= limit:
+                continue
+            kind = 'tv' if p.get('kind') == 'סדרה' else 'movie'
+            path = ''
+            for q in [p.get('orig'), p['title']]:
+                if not q:
+                    continue
+                args = {'query': q, 'language': 'he-IL', 'include_adult': 'false'}
+                if p.get('y1') and kind == 'movie':
+                    args['year'] = p['y1']
+                try:
+                    res = tm('/search/' + kind, **args).get('results', [])
+                    if not res and p.get('y1'):
+                        args.pop('year', None); res = tm('/search/' + kind, **args).get('results', [])
+                except Exception as e:
+                    log('tmdb error', e); res = []
+                time.sleep(0.05)
+                if res and res[0].get('poster_path'):
+                    path = res[0]['poster_path']; break
+            cache[ck] = path; done += 1
+            if done % 100 == 0:
+                save_cache('tmdb', cache)
+        if cache.get(ck):
+            p['poster'] = 'https://image.tmdb.org/t/p/w342' + cache[ck]
+    save_cache('tmdb', cache)
+    log('tmdb: looked up', done)
+    return done
+
 SOURCES = {'dubdb': src_dubdb, 'edb': src_edb, 'seret': src_seret, 'movieland': src_movieland, 'wiki': src_wiki, 'hotcinema': src_hotcinema}
 
 # ---------------------------------------------------------------- merge
@@ -406,8 +477,12 @@ def merge(base, found):
                      'id': len(prods)}
                 if it.get('premiere'):
                     p['premiere'] = it['premiere']
+                if it.get('poster'):
+                    p['poster'] = it['poster']
                 prods.append(p); by.setdefault(tkey(p['title']), []).append(p); added_p += 1
             else:
+                if it.get('poster') and not p.get('poster'):
+                    p['poster'] = it['poster']
                 for f in ('studio', 'platform', 'orig'):
                     if not p.get(f) and it.get(f):
                         p[f] = it[f]
@@ -449,6 +524,8 @@ def main():
             label = {'dubdb': 'המאגר הקהילתי', 'edb': 'אידיבי', 'seret': 'סרט', 'movieland': 'מובילנד', 'wiki': 'ויקיפדיה', 'hotcinema': 'הוט סינמה'}[name]
             found.append((label, [v['prod'] for v in c.values() if v.get('prod')]))
     ap_, ac_ = merge(base, found)
+    add_tmdb_posters(base['prods'])
+    log('posters:', sum(1 for p in base['prods'] if p.get('poster')))
     base['updated'] = datetime.datetime.utcnow().strftime('%Y-%m-%d')
     os.makedirs(os.path.join(ROOT, 'public'), exist_ok=True)
     json.dump(base, open(os.path.join(ROOT, 'public', 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

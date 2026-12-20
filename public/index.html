@@ -70,6 +70,12 @@ th{color:var(--mu);font-weight:500}
 .hero-logo{display:flex;align-items:center;gap:14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .note{font-size:.9rem;color:var(--mu);background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px}
+.pst{width:120px;aspect-ratio:2/3;border-radius:10px;object-fit:cover;background:var(--sf2);flex:none}
+.pss{width:42px;aspect-ratio:2/3;border-radius:6px;object-fit:cover;background:var(--sf2);flex:none}
+.hero{display:flex;gap:16px;align-items:flex-start}
+.av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0B0B0D;flex:none;font-size:.95rem}
+.tile.av-on{flex-direction:row;align-items:center;gap:10px}
+.rowl{display:flex;gap:10px;align-items:center;min-width:0}
 footer{border-top:1px solid var(--ln);padding:20px 0 40px;color:var(--mu);font-size:.9rem}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -92,6 +98,7 @@ footer{border-top:1px solid var(--ln);padding:20px 0 40px;color:var(--mu);font-s
 <main id="main" tabindex="-1"><div class="wrap" id="view"><p class="muted" role="status">טוען את המאגר...</p></div></main>
 <footer><div class="wrap">
 <p id="upd"></p><p>אקודאב הוא מאגר עצמאי. הנתונים שוחזרו מאתר אישים דרך ארכיון האינטרנט, והושלמו ממקורות נוספים.</p>
+<p lang="en" dir="ltr" style="text-align:right">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
 </div></footer>
 <script>
 "use strict";
@@ -107,6 +114,10 @@ const pl=id=>"#/p/"+id, nl=n=>"#/n/"+encodeURIComponent(n);
 function go(h){location.hash=h}
 function srcTag(i){const s=D.src[i];if(!s)return"";const ok=/^https:\/\//.test(s.u);
  return ok?'<a class="src" href="'+esc(s.u)+'" target="_blank" rel="noopener" aria-label="מקור: '+esc(s.l)+' (נפתח בחלון חדש)" title="'+esc(s.n)+'">'+esc(s.l)+"</a>":'<span class="src">'+esc(s.l)+"</span>"}
+const AVC=["#FF8A3D","#7AB4FF","#C4B5FD","#5EEAD4","#F9A8D4","#FCD34D"];
+function ini(n){const w=String(n).replace(/[^\p{L}\s'-]/gu,"").trim().split(/\s+/);return (w[0]?w[0][0]:"")+(w.length>1?'"'+w[w.length-1][0]:"")}
+function av(n,big){let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))|0;return '<span class="av" aria-hidden="true" style="background:'+AVC[Math.abs(h)%AVC.length]+(big?';width:72px;height:72px;font-size:1.4rem':'')+'">'+esc(ini(n))+"</span>"}
+function pst(p,sm){return p.poster&&/^https:\/\//.test(p.poster)?'<img class="'+(sm?"pss":"pst")+'" src="'+esc(p.poster)+'" alt="'+(sm?"":"פוסטר של "+esc(p.title))+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">':(sm?'<span class="pss" aria-hidden="true"></span>':"")}
 function prodLink(p){return '<a href="'+pl(p.id)+'">'+esc(p.title)+"</a>"}
 function prodSub(p){return [p.kind!=="אחר"?p.kind:"",yrs(p)?ltr(yrs(p)):"",p.platform?esc(p.platform):""].filter(Boolean).join(" · ")}
 
@@ -147,23 +158,23 @@ function home(){
  <p class="muted">מי דיבב את מי, בכל הסרטים והסדרות המדובבים לעברית.</p>
  <dl class="stats"><div><dt>כותרים</dt><dd>${P.length.toLocaleString("he")}</dd></div><div><dt>עם קרדיטים</dt><dd>${withCr.toLocaleString("he")}</dd></div><div><dt>אנשים</dt><dd>${people.size.toLocaleString("he")}</dd></div></dl></section>
  <section class="sec" aria-labelledby="nh"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="nh">חדש בדיבוב</h2><a href="#/new">לכל החדשים</a></div>
- <div class="rows">${nw.map(p=>`<div class="row"><div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div><span class="tag">${p.cr.length} קרדיטים</span></div>`).join("")}</div></section>
+ <div class="rows">${nw.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div><span class="tag">${p.cr.length} קרדיטים</span></div>`).join("")}</div></section>
  <section class="sec"><h2>לפי סוג</h2><div class="chips">${["סרט","סדרה"].map(k=>`<a class="btn" href="#/browse?type=${encodeURIComponent(k)}">${k==="סרט"?"סרטים":"סדרות"}</a>`).join("")}<a class="btn" href="#/directors">במאי דיבוב</a></div></section>
  </div>`,"")
 }
 
 function crewBlock(p,kinds){return kinds.map(k=>{const L=p.cr.filter(c=>c[1]===k);if(!L.length)return"";
- if(VOICE.includes(k))return `<section class="sec"><h2>${KIND[k]} <span class="muted" style="font-size:.95rem;font-weight:400">(${L.length})</span></h2><div class="grid">${L.map(c=>`<div class="tile"><a class="nm" href="${nl(c[0])}">${esc(c[0])}</a><span class="rl">${c[2]?"בתפקיד "+esc(c[2]):"תפקיד לא צוין"}</span></div>`).join("")}</div></section>`;
+ if(VOICE.includes(k))return `<section class="sec"><h2>${KIND[k]} <span class="muted" style="font-size:.95rem;font-weight:400">(${L.length})</span></h2><div class="grid">${L.map(c=>`<div class="tile av-on">${av(c[0])}<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><a class="nm" href="${nl(c[0])}">${esc(c[0])}</a><span class="rl">${c[2]?"בתפקיד "+esc(c[2]):"תפקיד לא צוין"}</span></div></div>`).join("")}</div></section>`;
  return `<section class="sec"><h2>${KIND[k]}</h2><div class="rows">${L.map(c=>`<div class="row"><div class="l"><a class="t" href="${nl(c[0])}">${esc(c[0])}</a>${c[2]?`<span class="s">${esc(c[2])}</span>`:""}</div></div>`).join("")}</div></section>`}).join("")}
 function prod(id){const p=P[id];if(!p)throw 0;
  const vers=(byBase.get(tkey(p.base))||[]).filter(x=>x!==p);
  const hasCrew=CREW.some(k=>p.cr.some(c=>c[1]===k));
  render(`<div class="stack">
  <nav class="crumb" aria-label="מיקום"><a href="#/browse?type=${encodeURIComponent(p.kind)}">${p.kind==="סרט"?"סרטים":p.kind==="סדרה"?"סדרות":"כותרים"}</a>${p.y1?" › "+p.y1:""}</nav>
- <section class="card"><div class="chips"><span class="chip on">${esc(p.kind==="אחר"?"כותר":p.kind)}</span>${p.variant?`<span class="chip">גרסה: ${esc(p.variant)}</span>`:""}${p.ongoing?'<span class="chip">ממשיך</span>':""}</div>
+ <section class="card hero">${pst(p)}<div style="flex:1;min-width:0"><div class="chips"><span class="chip on">${esc(p.kind==="אחר"?"כותר":p.kind)}</span>${p.variant?`<span class="chip">גרסה: ${esc(p.variant)}</span>`:""}${p.ongoing?'<span class="chip">ממשיך</span>':""}</div>
  <h1>${esc(p.title)}</h1>${p.orig?`<p class="muted" style="margin:0" lang="en" dir="ltr" align="right">${esc(p.orig)}</p>`:""}
  <dl class="stats">${yrs(p)?`<div><dt>שנים</dt><dd>${ltr(yrs(p))}</dd></div>`:""}${p.platform?`<div><dt>פלטפורמה / ערוץ</dt><dd>${esc(p.platform)}</dd></div>`:""}${p.studio?`<div><dt>אולפן</dt><dd><a href="#/s/${encodeURIComponent(p.studio)}">${esc(p.studio)}</a></dd></div>`:""}${p.eps?`<div><dt>פרקים</dt><dd>${esc(p.eps)}</dd></div>`:""}</dl>
- ${p.plot?`<p style="margin:12px 0 0">${esc(p.plot)}</p>`:""}</section>
+ ${p.plot?`<p style="margin:12px 0 0">${esc(p.plot)}</p>`:""}</div></section>
  ${vers.length?`<section class="sec"><h2>גרסאות דיבוב נוספות</h2><div class="rows">${vers.map(v=>`<div class="row"><div class="l"><span class="t">${prodLink(v)}</span><span class="s">${[v.variant?esc(v.variant):"",prodSub(v)].filter(Boolean).join(" · ")}</span></div></div>`).join("")}</div><a class="btn" href="#/c/${encodeURIComponent(p.base)}">השוואה בין הגרסאות</a></section>`:""}
  ${hasCrew?crewBlock(p,CREW):""}
  ${crewBlock(p,VOICE)}
@@ -189,11 +200,11 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  const roleTags=[voice.length?"מדבב":"",crew.some(x=>x.k==="director")?"במאי דיבוב":"",crew.some(x=>x.k==="producer")?"הפקת דיבוב":"",crew.some(x=>x.k==="music")?"מוזיקה":""].filter(Boolean);
  render(`<div class="stack">
  <nav class="crumb" aria-label="מיקום"><a href="#/browse">אנשים וכותרים</a></nav>
- <section class="card"><div class="chips">${roleTags.map((t,i)=>`<span class="chip${i?"":" on"}">${t}</span>`).join("")}</div><h1>${esc(name)}</h1>
- <dl class="stats">${voice.length?`<div><dt>דיבוב</dt><dd>${prodsV.size} הפקות</dd></div><div><dt>דמויות</dt><dd>${ltr(chars.size)}</dd></div>`:""}${crew.length?`<div><dt>צוות</dt><dd>${new Set(crew.map(x=>x.p)).size} הפקות</dd></div>`:""}${isFinite(y1)?`<div><dt>שנים</dt><dd style="white-space:nowrap">${ltr(y1===y2?y1:y1+"-"+y2)}</dd></div>`:""}</dl></section>
+ <section class="card hero">${av(name,1)}<div style="flex:1;min-width:0"><div class="chips">${roleTags.map((t,i)=>`<span class="chip${i?"":" on"}">${t}</span>`).join("")}</div><h1>${esc(name)}</h1>
+ <dl class="stats">${voice.length?`<div><dt>דיבוב</dt><dd>${prodsV.size} הפקות</dd></div><div><dt>דמויות</dt><dd>${ltr(chars.size)}</dd></div>`:""}${crew.length?`<div><dt>צוות</dt><dd>${new Set(crew.map(x=>x.p)).size} הפקות</dd></div>`:""}${isFinite(y1)?`<div><dt>שנים</dt><dd style="white-space:nowrap">${ltr(y1===y2?y1:y1+"-"+y2)}</dd></div>`:""}</dl></div></section>
  <div class="two"><div class="stack">
  ${voice.length?`<div role="group" aria-label="סינון לפי שנה" class="chips"><button type="button" class="chip" aria-pressed="${!yf}" onclick="go('${nl(name)}')">הכול</button>${allG.map(g=>`<button type="button" class="chip" aria-pressed="${yf===g}" onclick="go('${nl(name)}?y=${encodeURIComponent(g)}')">${esc(g)}</button>`).join("")}</div>
- ${[...groups].map(([g,xs])=>`<section class="sec"><h2>${esc(g)} <span class="muted" style="font-size:.95rem;font-weight:400">(${xs.length})</span></h2><div class="rows">${xs.map(x=>`<div class="row"><div class="l"><span class="t">${prodLink(x.p)} ${x.p.ongoing?'<span class="tag">ממשיך</span>':""} ${x.k==="guest"?'<span class="tag">אורח</span>':""}</span><span class="s">${x.r?esc(x.r):"תפקיד לא צוין"}</span></div></div>`).join("")}</div></section>`).join("")}`:""}
+ ${[...groups].map(([g,xs])=>`<section class="sec"><h2>${esc(g)} <span class="muted" style="font-size:.95rem;font-weight:400">(${xs.length})</span></h2><div class="rows">${xs.map(x=>`<div class="row"><div class="rowl">${pst(x.p,1)}<div class="l"><span class="t">${prodLink(x.p)} ${x.p.ongoing?'<span class="tag">ממשיך</span>':""} ${x.k==="guest"?'<span class="tag">אורח</span>':""}</span><span class="s">${x.r?esc(x.r):"תפקיד לא צוין"}</span></div></div></div>`).join("")}</div></section>`).join("")}`:""}
  ${crew.length?`<section class="sec"><h2>בצוות הדיבוב</h2><div class="rows">${crew.sort((a,b)=>(b.p.y1||0)-(a.p.y1||0)).map(x=>`<div class="row"><div class="l"><span class="t">${prodLink(x.p)}</span><span class="s">${KIND[x.k]}${x.r&&x.k!=="director"?" · "+esc(x.r):""}${x.p.y1?" · "+x.p.y1:""}</span></div></div>`).join("")}</div></section>`:""}
  </div><aside class="stack" aria-label="קשרים">
  ${top.length?`<section class="sec"><h2>עבדו יחד</h2><div class="rows">${top.map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${c} הפקות משותפות</span></div>`).join("")}</div></section>`:""}
@@ -213,7 +224,7 @@ function compare(base){const vs=(byBase.get(tkey(base))||[]).slice().sort((a,b)=
 function studio(s){const L=studios.get(s);if(!L)throw 0;
  const ppl=new Map();L.forEach(p=>p.cr.forEach(c=>{if(VOICE.includes(c[1]))ppl.set(c[0],(ppl.get(c[0])||0)+1)}));
  render(`<div class="stack"><h1>${esc(s)}</h1><p class="muted">אולפן דיבוב · ${L.length} הפקות במאגר</p>
- <section class="sec"><h2>הפקות</h2><div class="rows">${L.map(p=>`<div class="row"><div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div>`).join("")}</div></section>
+ <section class="sec"><h2>הפקות</h2><div class="rows">${L.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div></div>`).join("")}</div></section>
  <section class="sec"><h2>מדבבים באולפן</h2><div class="chips">${[...ppl].sort((a,b)=>b[1]-a[1]).slice(0,40).map(([n])=>`<a class="chip" href="${nl(n)}">${esc(n)}</a>`).join("")}</div></section></div>`,s)
 }
 
@@ -226,7 +237,7 @@ function directors(){
 }
 
 function newest(){const L=newList();
- render(`<div class="stack"><h1>חדש בדיבוב</h1><p class="muted">הפקות מ-2025 ואילך, וסדרות שעדיין משודרות.</p><div class="rows">${L.map(p=>`<div class="row"><div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div><span class="tag">${p.cr.length} קרדיטים</span></div>`).join("")}</div></div>`,"חדש בדיבוב")
+ render(`<div class="stack"><h1>חדש בדיבוב</h1><p class="muted">הפקות מ-2025 ואילך, וסדרות שעדיין משודרות.</p><div class="rows">${L.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div><span class="tag">${p.cr.length} קרדיטים</span></div>`).join("")}</div></div>`,"חדש בדיבוב")
 }
 
 function browse(prm){
@@ -246,7 +257,7 @@ function browse(prm){
  <label style="flex-direction:row;align-items:center;gap:10px;color:var(--tx)"><input type="checkbox" name="cr" value="1" ${only?"checked":""} style="width:24px;min-height:24px">רק עם קרדיטים</label>
  </form>
  <p class="muted" role="status">${L.length.toLocaleString("he")} כותרים${pages>1?` · עמוד ${cur} מתוך ${pages}`:""}</p>
- <div class="rows">${shown.map(p=>`<div class="row"><div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div><span class="tag">${p.cr.length} קרדיטים</span></div>`).join("")||'<p class="muted">אין תוצאות.</p>'}</div>
+ <div class="rows">${shown.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div><span class="tag">${p.cr.length} קרדיטים</span></div>`).join("")||'<p class="muted">אין תוצאות.</p>'}</div>
  ${pages>1?`<nav class="chips" aria-label="עמודים">${cur>1?`<a class="btn" href="${bq(prm,{pg:cur-1})}">הקודם</a>`:""}${cur<pages?`<a class="btn" href="${bq(prm,{pg:cur+1})}">הבא</a>`:""}</nav>`:""}
  </div>`,"עיון וסינון");
  $("#ff").addEventListener("change",e=>{const f=new FormData(e.currentTarget);const o={};for(const [k,v] of f)if(v)o[k]=v;go("#/browse?"+new URLSearchParams(o))});
@@ -259,7 +270,7 @@ function search(qs){
  const N=[...people.keys()].filter(n=>tkey(n).includes(q)).slice(0,40);
  const C=[];for(const p of P){for(const c of p.cr){if(c[2]&&VOICE.includes(c[1])&&tkey(c[2]).includes(q)){C.push([p,c]);if(C.length>=60)break}}if(C.length>=60)break}
  render(`<div class="stack"><h1>תוצאות עבור "${esc(qs)}"</h1><p class="muted" role="status">${T.length} כותרים, ${N.length} אנשים, ${C.length} דמויות</p>
- ${T.length?`<section class="sec"><h2>כותרים</h2><div class="rows">${T.map(p=>`<div class="row"><div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div>`).join("")}</div></section>`:""}
+ ${T.length?`<section class="sec"><h2>כותרים</h2><div class="rows">${T.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div></div>`).join("")}</div></section>`:""}
  ${N.length?`<section class="sec"><h2>אנשים</h2><div class="chips">${N.map(n=>`<a class="btn" href="${nl(n)}">${esc(n)}</a>`).join("")}</div></section>`:""}
  ${C.length?`<section class="sec"><h2>דמויות</h2><div class="rows">${C.map(([p,c])=>`<div class="row"><div class="l"><span class="t">${esc(c[2])}</span><span class="s"><a href="${nl(c[0])}">${esc(c[0])}</a> · ${prodLink(p)}${p.y1?" · "+p.y1:""}</span></div></div>`).join("")}</div></section>`:""}
  ${!T.length&&!N.length&&!C.length?'<p class="muted">לא נמצא דבר. נסו כתיב אחר.</p>':""}</div>`,"חיפוש")
