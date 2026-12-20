@@ -14,6 +14,6 @@ movieland: 0 titles with data
 wiki: articles 164
 wiki: 3 titles with data
 hotcinema: 18 titles with data
-tmdb: looked up 2600
-posters: 2467
+tmdb: looked up 463
+posters: 2787
 merged: +362 titles, +17496 credits, total 3972 titles
