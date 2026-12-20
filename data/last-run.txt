@@ -1,7 +1,7 @@
 dubdb: pages in category 1671
-dubdb: changed pages 0
+dubdb: changed pages 1671
 dubdb: posters to resolve 0
-dubdb: 1491 titles with data
+dubdb: 1494 titles with data
 edb: titles known 102 to check 0
 edb: 22 titles with data
 seret list error https://www.seret.co.il/movies/movies.asp?type=premiere HTTP Error 403: Forbidden
@@ -14,6 +14,6 @@ movieland: 0 titles with data
 wiki: articles 164
 wiki: 3 titles with data
 hotcinema: 18 titles with data
-tmdb: looked up 0
+tmdb: looked up 1
 posters: 3351
-merged: +361 titles, +17153 credits, total 3973 titles
+merged: +362 titles, +17496 credits, total 3974 titles
