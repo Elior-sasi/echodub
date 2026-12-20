@@ -140,7 +140,7 @@ def parse_dubdb(title, w):
             'y1': int(years[0]) if years else None, 'y2': int(years[-1]) if len(years) > 1 else None,
             'studio': studio, 'platform': ', '.join(x for x in (info.get('channel', ''), info.get('service', '')) if x),
             'kind': 'סדרה' if info.get('seasons') or info.get('episodes') else 'סרט', 'cr': [],
-            'img_file': re.sub(r'^(?:File|קובץ):', '', raw.get('image', '').split('|')[0]).strip()}
+            'img_file': re.sub(r'^(?:File|קובץ):', '', re.sub(r'</?gallery>', '', raw.get('image', '')).strip().split('\n')[0].split('|')[0]).strip()}
     crew_part = w.find('{{crew list/start}}')
     pending = None
     for body in split_templates(w, 'cast list/'):
@@ -216,11 +216,15 @@ def src_dubdb(limit):
             prod['url'] = 'https://dubdb.fandom.com/wiki/' + urllib.parse.quote(p['title'].replace(' ', '_'))
             cache[p['title']] = {'rev': rv.get('revid'), 'prod': prod}
         save_cache('dubdb', cache)
-    imgs = load_cache('dubdb_img')
+    for v in cache.values():  # older cache entries kept a raw <gallery> block as the file name
+        pr = v.get('prod') or {}
+        if pr.get('img_file'):
+            pr['img_file'] = re.sub(r'^(?:File|קובץ):', '', re.sub(r'</?gallery>', '', pr['img_file']).strip().split('\n')[0].split('|')[0]).strip()
+    imgs = load_cache('dubdb_img2')  # file -> [url, width, height]
     need = sorted({v['prod'].get('img_file') for v in cache.values() if v.get('prod') and v['prod'].get('img_file')} - set(imgs))
     log('dubdb: posters to resolve', len(need))
     for i in range(0, len(need), 50):
-        q = {'action': 'query', 'prop': 'imageinfo', 'iiprop': 'url', 'iiurlwidth': '342', 'format': 'json',
+        q = {'action': 'query', 'prop': 'imageinfo', 'iiprop': 'url|size', 'iiurlwidth': '342', 'format': 'json',
              'titles': '|'.join('File:' + f for f in need[i:i + 50])}
         try:
             d = json.loads(get(DUBDB + '?' + urllib.parse.urlencode(q), 'utf-8', delay=0.5))
@@ -230,14 +234,16 @@ def src_dubdb(limit):
         for p in d['query']['pages'].values():
             name = norm_map.get(p['title'], p['title']).split(':', 1)[-1]
             ii = (p.get('imageinfo') or [{}])[0]
-            imgs[name] = ii.get('thumburl') or ii.get('url') or ''
-        save_cache('dubdb_img', imgs)
+            imgs[name] = [ii.get('thumburl') or ii.get('url') or '', ii.get('width') or 0, ii.get('height') or 0]
+        save_cache('dubdb_img2', imgs)
     out = []
     for v in cache.values():
         pr = v.get('prod')
         if pr and pr['cr']:
-            if pr.get('img_file') and imgs.get(pr['img_file']):
-                pr['poster'] = imgs[pr['img_file']]
+            im = imgs.get(pr.get('img_file') or '')
+            # only real posters: taller than wide. Title cards and logos are left for TMDB to fill
+            if im and im[0] and im[2] >= im[1] * 1.2 and 'title card' not in pr['img_file'].lower() and 'logo' not in pr['img_file'].lower():
+                pr['poster'] = im[0]
             out.append(pr)
     return out, 'המאגר הקהילתי'
 
