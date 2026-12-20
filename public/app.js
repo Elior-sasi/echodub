@@ -178,7 +178,7 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  const roleTags=[voice.length?"דיבוב":"",crew.some(x=>x.k==="director")?"בימוי דיבוב":"",crew.some(x=>x.k==="producer")?"הפקת דיבוב":"",crew.some(x=>x.k==="music")?"מוזיקה":""].filter(Boolean);
  render(`<div class="stack">
  <nav class="crumb" aria-label="מיקום"><a href="/browse">אנשים וכותרים</a></nav>
- <section class="card hero">${av(name,1)}<div style="flex:1;min-width:0"><div class="chips">${roleTags.map((t,i)=>`<span class="chip${i?"":" on"}">${t}</span>`).join("")}</div><h1>${esc(name)}</h1>${shareBtn(name+" - קרדיטי דיבוב")}
+ <section class="card hero">${av(name,1)}<div style="flex:1;min-width:0"><div class="chips">${roleTags.map((t,i)=>`<span class="chip${i?"":" on"}">${t}</span>`).join("")}</div><h1>${esc(name)}</h1>${shareBtn(name+" - קרדיטי דיבוב")}${(()=>{try{return localStorage.getItem("ed-admin")}catch(e){return null}})()?`<a class="btn" style="align-self:flex-start;margin-top:8px" href="/admin?photo=${encodeURIComponent(name)}">${PH[name]?"החלפת התמונה":"הוספת תמונה"}</a>`:""}
  <dl class="stats">${voice.length?`<div><dt>דיבוב</dt><dd>${prodsV.size} הפקות</dd></div><div><dt>דמויות</dt><dd>${ltr(chars.size)}</dd></div>`:""}${crew.length?`<div><dt>צוות</dt><dd>${new Set(crew.map(x=>x.p)).size} הפקות</dd></div>`:""}${isFinite(y1)?`<div><dt>שנים</dt><dd style="white-space:nowrap">${ltr(y1===y2?y1:y1+"-"+y2)}</dd></div>`:""}</dl></div></section>
  ${knownFor(name,voice)}
  <div class="two"><div class="stack">
@@ -289,7 +289,7 @@ function admin(prm){
   render(`<div class="stack"><h1>ניהול האתר</h1>
   <section class="card stack"><h2>הוספת תמונה</h2>
   <form id="up" class="stack" novalidate>
-   <label>שם<input id="up-name" list="up-names" autocomplete="off" required></label><datalist id="up-names">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+   <label>שם<input id="up-name" list="up-names" autocomplete="off" required placeholder="מספיק להתחיל להקליד" aria-describedby="up-hint"></label><div id="up-sug" class="chips" aria-label="שמות מתאימים"></div><p id="up-hint" class="sr">אחרי שתי אותיות יופיעו שמות מתאימים לבחירה.</p><datalist id="up-names">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
    <label>תמונה<input id="up-file" type="file" accept="image/*" required></label>
    <div id="crop" class="stack" hidden>
     <canvas id="crop-c" class="crop" tabindex="0" role="img" aria-label="מסגור התמונה. גוררים להזזה, צובטים להגדלה, או מזיזים עם החצים במקלדת."></canvas>
@@ -365,7 +365,7 @@ function admin(prm){
    if(!people.has(n)){st.textContent="צריך לבחור שם מהרשימה.";return}
    if(!cr.img){st.textContent="צריך לבחור תמונה.";return}
    st.textContent="מעלה...";const data=output();
-   try{await call({action:"upload",name:n,image:data});PH[n]=data;form.reset();cr.img=null;$("#crop").hidden=true;st.textContent="התמונה של "+n+" נשמרה."}
+   try{await call({action:"upload",name:n,image:data});PH[n]=data;await panel();$("#ups").textContent="התמונה של "+n+" נשמרה, והיא מופיעה ברשימה למטה. באתר עצמו היא תופיע תוך דקה-שתיים.";$("#ups").scrollIntoView({block:"center"})}
    catch(c){if(c===401){login();return}st.textContent=c===503?"חסר מפתח GitHub ב-Vercel.":"ההעלאה נכשלה. נסו שוב."}});
   document.querySelectorAll("[data-del]").forEach(bt=>bt.addEventListener("click",async()=>{const n=bt.dataset.del,st=$("#dls");
    if(!confirm("להסיר את התמונה של "+n+"?"))return;st.textContent="מסיר...";
@@ -386,6 +386,12 @@ function admin(prm){
    catch(c){if(c===401){login();return}st.textContent="ההסרה נכשלה. נסו שוב."}});
   $("#ed-q").addEventListener("change",e=>{const v=e.target.value.trim(),m=/#(\d+)$/.exec(v);if(m)return pick(+m[1]);const hit=P.filter(p=>p.title===v);if(hit.length===1)pick(hit[0].id);else{$("#ed").hidden=true;cur=null}});
   if(prm&&prm.get("edit"))pick(+prm.get("edit")),$("#ed-q").value=cur?cur.title:"";
+  // the name field: a few letters are enough - matching people show as buttons to tap
+  const un=$("#up-name"),us=$("#up-sug"),sug=()=>{const q=tkey(un.value);if(q.length<2||names.includes(un.value)){us.innerHTML="";return}
+   const L=names.filter(n=>tkey(n).includes(q)).sort((a,b)=>tkey(b).startsWith(q)-tkey(a).startsWith(q)).slice(0,6);
+   us.innerHTML=L.map(n=>`<button type="button" class="chip" data-un="${esc(n)}">${esc(n)}</button>`).join("")||'<span class="muted">אין אדם כזה במאגר.</span>'};
+  un.addEventListener("input",sug);us.addEventListener("click",e=>{const b=e.target.closest("[data-un]");if(!b)return;un.value=b.dataset.un;us.innerHTML="";un.dispatchEvent(new Event("change"));$("#up-file").focus()});
+  if(prm&&prm.get("photo")){un.value=prm.get("photo");$("#up").scrollIntoView({block:"start"})}
   const saveEd=async fields=>{const st=$("#eds");if(!cur)return;st.textContent="שומר...";
    try{await call({action:"edit",key:cur.okey,fields});const o=fields;
     if(o){cur.platform=o.platform;cur.channels=o.platform?o.platform.split(/\s*,\s*/):[];cur.studio=o.studio;cur.kind=o.kind;cur.y1=o.y1?+o.y1:null;cur.y2=o.y2?+o.y2:null;cur.edited=true;st.textContent="נשמר. באתר זה יופיע תוך דקה-שתיים."}
