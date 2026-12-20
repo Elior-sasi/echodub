@@ -14,7 +14,10 @@ header.top{background:var(--sf);border-bottom:1px solid var(--ln)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
 .bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 0}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tx);min-height:44px}
-.brand b{font-size:1.5rem;font-weight:700;letter-spacing:.01em}
+@font-face{font-family:"EchoLogo";src:url(/fonts/echo-logo.woff2) format("woff2");font-weight:900;font-display:swap}
+.brand b{font-family:EchoLogo,"Noto Sans Hebrew",Arial,sans-serif;font-size:1.6rem;font-weight:900;letter-spacing:.01em;line-height:1}
+.brand .dub{background:linear-gradient(90deg,#FF8A3D,#6FA8FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(forced-colors:active){.brand .dub{color:CanvasText;background:none}}
 .brand small{display:block;font-size:.8rem;color:var(--mu);font-weight:400;line-height:1.1}
 nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
 nav.main a{color:var(--tx2);text-decoration:none;padding:10px 10px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
