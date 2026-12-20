@@ -1177,6 +1177,117 @@ def more_posters(prods, limit=300):
                 if p is not keep:
                     p.pop('poster', None)
 
+# Official channels only: the Israeli distributors and the studios' own Israeli channels
+TRAILER_CHANNELS = {
+    'UCc74QaDjgMGc_PVYj9wEkZQ': 'Disney Israel',
+    'UCrvdtDwElJhV4b-WnjXOPXw': 'Disney Channel Israel',
+    'UC2FtQO6HiTYejqkbqrowGSw': 'Disney Junior Israel',
+    'UCygYHNdgpa2U3Sh2MYAq6CA': 'Tulip Entertainment',
+    'UC2IAMxGcmYcN5SHbgFFz1uQ': 'Filmhouse Israel',
+    'UC7MDjOvwR6K9-R_nNWgJCww': 'Filmhouse Israel',
+    'UCm8IDoHXBASu3gj7xJfvE8g': 'Filmhouse Israel',
+    'UClrEEQqKPGZhKYegC2--T7w': 'Red Cape',
+    'UCGOhiv4Mmqmk2GL_fROIukA': 'סרטי נחשון',
+    'UCWf6fxz4OrF3woGgou8BBpg': 'Netflix Israel',
+}
+TR_NOISE = re.compile(r'טריילר|מדובב(?:ת|ים)?|לעברית|בעברית|רשמי|ראשון|שני|חדש|סופי|טיזר|קדימון|בקולנוע|בבתי הקולנוע|בקרוב|רק|HD|4K|official|trailer|dubbed|hebrew|\d{1,2}[./]\d{1,2}(?:[./]\d{2,4})?', re.I)
+
+def add_trailers(prods):
+    """A dubbed trailer for a title, from the official channels' videos whose name says "מדובב"."""
+    cache = load_cache('trailers')
+    def page(url):
+        return get(url, 'utf-8', delay=0.5)
+    for cid, chname in TRAILER_CHANNELS.items():
+        found = {}
+        try:  # the newest uploads
+            x = page('https://www.youtube.com/feeds/videos.xml?channel_id=' + cid)
+            for vid, t, pub in re.findall(r'<yt:videoId>([\w-]{11})</yt:videoId>.*?<title>(.*?)</title>.*?<published>(\d{4})', x, re.S):
+                found[vid] = (html.unescape(t), int(pub))
+        except Exception as e:
+            log('trailers feed error', chname, e)
+        try:  # older ones, by searching the channel
+            h = page(f'https://www.youtube.com/channel/{cid}/search?query=' + urllib.parse.quote('מדובב'))
+            m = re.search(r'var ytInitialData = (\{.*?\});</script>', h, re.S)
+            this_year = datetime.datetime.utcnow().year
+            def walk(o):
+                if isinstance(o, dict):
+                    v = o.get('videoRenderer') or o.get('gridVideoRenderer')
+                    if v and v.get('videoId'):
+                        t = v.get('title', {})
+                        t = t.get('simpleText') or ''.join(r.get('text', '') for r in t.get('runs', []))
+                        ago = (v.get('publishedTimeText') or {}).get('simpleText', '')
+                        n = re.search(r'(\d+)\s*שנ', ago)
+                        y = this_year - int(n.group(1)) if n else (this_year - 1 if re.search(r'לפני שנה|year', ago) else (this_year if ago else None))
+                        if n is None and re.search(r'שנתיים', ago):
+                            y = this_year - 2
+                        found.setdefault(v['videoId'], (t, y))
+                    for x in o.values():
+                        walk(x)
+                elif isinstance(o, list):
+                    for x in o:
+                        walk(x)
+            if m:
+                walk(json.loads(m.group(1)))
+        except Exception as e:
+            log('trailers search error', chname, e)
+        for vid, (t, pub) in found.items():
+            if 'מדובב' in t and 'כתוביות' not in t:
+                old = cache.get(vid, {})
+                cache[vid] = {'t': t, 'ch': chname, 'y': pub or old.get('y'), 'at': old.get('at') or time.time()}
+    save_cache('trailers', cache)
+    by = {}
+    for p in prods:
+        if p['cr'] or p.get('now'):
+            by.setdefault(tkey(p['title']), []).append(p)
+    hits = 0
+    for vid, v in sorted(cache.items(), key=lambda kv: kv[1].get('at', 0)):
+        for seg in re.split(r'\s*[|–—]\s*|\s+-\s+', v['t']):
+            k = tkey(TR_NOISE.sub(' ', seg))
+            if len(k) < 2 or k not in by:
+                continue
+            cands = by[k]
+            if v.get('y') and len(cands) > 1:
+                cands = sorted(cands, key=lambda p: abs((p.get('y1') or 0) - v['y']))
+            p = cands[0]
+            if v.get('y') and p.get('y1') and abs(p['y1'] - v['y']) > 2:
+                continue  # an old film's name reused by a new one
+            p['trailer'] = {'id': vid, 'ch': v['ch']}; hits += 1
+            break
+    log('trailers: known', len(cache), 'matched', hits)
+
+def assign_parts(prods):
+    """In a show dubbed by two studios, a crew credit from the archive that names no studio goes to the part of
+    the studio that person almost always works with (a dub director usually works at one studio)."""
+    home = {}
+    for p in prods:
+        st = p.get('studio') or ''
+        if not st or ', ' in st:
+            continue
+        for c in p['cr']:
+            if c[1] in CREW_KINDS:
+                home.setdefault(c[0], {}).setdefault(st, 0)
+                home[c[0]][st] += 1
+    moved = 0
+    for p in prods:
+        if not p.get('parts'):
+            continue
+        studios = [x['studio'] for x in p['parts']]
+        for c in p['cr']:
+            if c[1] not in CREW_KINDS or pt(c) is not None:
+                continue
+            h = home.get(c[0]) or {}
+            if not h:
+                continue
+            st, n = max(h.items(), key=lambda kv: kv[1])
+            if n >= 3 and n >= 0.75 * sum(h.values()) and st in studios:
+                while len(c) < 4:
+                    c.append('')
+                c[4:] = [studios.index(st)]
+                moved += 1
+    log('studio parts: archive crew credits placed', moved)
+
+CREW_KINDS = ('director', 'producer', 'music', 'other')
+
 def compact(base):
     """Smaller file for phones: each name stored once, credits as [name#, kind#, role], no source lists (not shown)."""
     names = sorted({r[0] for p in base['prods'] for r in p['cr']})
@@ -1240,6 +1351,11 @@ def main():
     finish_titles(base['prods'])
     merge_spellings(base['prods'])  # joined titles can bring the same person twice
     more_posters(base['prods'])
+    assign_parts(base['prods'])
+    try:
+        add_trailers(base['prods'])
+    except Exception as e:
+        log('trailers FAILED', e)
     json.dump(compact(base), open(os.path.join(ROOT, 'public', 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     log(f'merged: +{ap_} titles, +{ac_} credits, total {len(base["prods"])} titles')
     open(os.path.join(ROOT, 'data', 'last-run.txt'), 'w', encoding='utf-8').write('\n'.join(LOG) + '\n')
