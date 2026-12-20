@@ -501,6 +501,31 @@ def merge(base, found):
                 p['cr'].append([n, k, norm(r), s]); have.add((n, k)); have_names.add(n); added_c += 1
     return added_p, added_c
 
+HEB = '\u0590-\u05FF'
+def fix_punct(v, is_name):
+    """Punctuation that a reversed RTL copy put on the wrong side moves back to the end."""
+    v = (v or '').replace("''", '"').replace('[[', '').replace(']]', '').strip()
+    v = re.sub(r'^[-\s]+', '', v) if is_name else v
+    m = re.match(r"^(['!?.,:;]+)\s*(?=[" + HEB + "])", v)
+    if m:
+        v = v[m.end():] + m.group(1)
+    if v.count('"') % 2 and v.startswith('"'):
+        v = v[1:] + '"'
+    return v.strip()
+
+def fix_all(prods):
+    for p in prods:
+        out = []
+        for r in p.get('cr', []):
+            r = list(r)
+            r[0] = fix_punct(r[0], True)
+            if len(r) > 2 and r[2]:
+                r[2] = fix_punct(r[2], False)
+            r[0] = re.sub(r'<!--|-->', '', r[0]).strip(' "')
+            if re.search(r'[^\W\d_]', r[0]):
+                out.append(r)
+        p['cr'] = out
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--only', default='')
@@ -528,6 +553,7 @@ def main():
     log('posters:', sum(1 for p in base['prods'] if p.get('poster')))
     base['updated'] = datetime.datetime.utcnow().strftime('%Y-%m-%d')
     os.makedirs(os.path.join(ROOT, 'public'), exist_ok=True)
+    fix_all(base['prods'])
     json.dump(base, open(os.path.join(ROOT, 'public', 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     log(f'merged: +{ap_} titles, +{ac_} credits, total {len(base["prods"])} titles')
     open(os.path.join(ROOT, 'data', 'last-run.txt'), 'w', encoding='utf-8').write('\n'.join(LOG) + '\n')
