@@ -142,8 +142,10 @@ function prodLink(p){return '<a href="'+pl(p.id)+'">'+esc(p.title)+"</a>"}
 function prodSub(p){return [p.kind!=="אחר"?p.kind:"",yrs(p)?ltr(yrs(p)):"",p.platform?esc(p.platform):""].filter(Boolean).join(" · ")}
 
 let PH={};
+let readyRes;const READY=new Promise(r=>readyRes=r);const onAdmin=()=>location.hash.startsWith("#/admin");
 async function init(){
- fetch("photos.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(j=>{PH=j||{};if(Object.keys(PH).length)route()}).catch(()=>{});
+ if(onAdmin())admin(); // the admin page doesn't wait for the whole database
+ fetch("photos.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(j=>{PH=j||{};if(Object.keys(PH).length&&!onAdmin()&&D)route()}).catch(()=>{});
  try{D=await (await fetch("data.json")).json();if(D.v===2){const N=D.names,K=D.kinds;for(const p of D.prods){p.cr=p.cr.map(c=>[N[c[0]],K[c[1]],c[2]||""]);const s=p.poster;if(s)p.poster=s[0]==="t"?"https://image.tmdb.org/t/p/w342"+s.slice(1):s[0]==="w"?"https://static.wikia.nocookie.net/"+s.slice(1):s;for(const k of["title","base","variant","orig","plot","len","type","kind","studio","platform"])if(p[k]==null)p[k]="";for(const k of["genres","channels"])if(!p[k])p[k]=[];if(p.id==null)p.id=D.prods.indexOf(p)}D.src=[]}}catch(e){$("#view").innerHTML='<p role="alert">לא הצלחנו לטעון את המאגר. נסו לרענן את הדף.</p>';return}
  P=D.prods;if(D.updated){const u=D.updated.split("-");$("#upd").textContent="עודכן לאחרונה: "+u[2]+"."+u[1]+"."+u[0]}
  for(const p of P){
@@ -151,7 +153,7 @@ async function init(){
   if(p.studio){if(!studios.has(p.studio))studios.set(p.studio,[]);studios.get(p.studio).push(p)}
   for(const c of p.cr){if(!people.has(c[0]))people.set(c[0],[]);people.get(c[0]).push({p,k:c[1],r:c[2],s:c[3]})}
  }
- window.addEventListener("hashchange",route);route();
+ readyRes();window.addEventListener("hashchange",route);if(!onAdmin())route();
 }
 function setNav(){const h=location.hash||"#/";document.querySelectorAll("nav.main a, nav.tabs a").forEach(a=>{const on=a.getAttribute("href")===h||(a.getAttribute("href")!=="#/"&&h.startsWith(a.getAttribute("href")));on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")})}
 function render(html,title){const v=$("#view");v.innerHTML=html;document.title=(title?title+" - ":"")+"אקודאב";setNav();const m=$("#main");m.focus({preventScroll:true});window.scrollTo(0,0)}
@@ -329,7 +331,7 @@ function admin(){
   $("#adm-login").addEventListener("submit",async e=>{e.preventDefault();const st=$("#adm-ls");pw=$("#adm-pw").value;st.textContent="בודק...";
    try{await call({action:"check"});try{localStorage.setItem("ed-admin",pw)}catch(e){}panel()}
    catch(c){st.textContent=c===401?"הסיסמה שגויה.":c===503?"עוד לא הוגדרה סיסמה לאתר ב-Vercel.":"הכניסה נכשלה. נסו שוב."}})};
- const panel=()=>{const names=[...people.keys()].sort((a,b)=>a.localeCompare(b,"he"));const have=Object.keys(PH).sort((a,b)=>a.localeCompare(b,"he"));
+ const panel=async()=>{if(!D){render('<div class="stack"><h1>ניהול האתר</h1><p class="muted" role="status">טוען את רשימת המדבבים...</p></div>',"ניהול");await READY}const names=[...people.keys()].sort((a,b)=>a.localeCompare(b,"he"));const have=Object.keys(PH).sort((a,b)=>a.localeCompare(b,"he"));
   render(`<div class="stack"><h1>ניהול האתר</h1>
   <section class="card stack"><h2>הוספת תמונה למדבב</h2>
   <form id="up" class="stack" novalidate>
