@@ -28,7 +28,7 @@ function guessStudio(p){
  // the studio a dubbing director worked at in the same years; only a suggestion for the admin form, never shown on the site
  const dirs=p.cr.filter(c=>c[1]==="director").map(c=>c[0]);let best=null;
  for(const d of dirs){const cnt=new Map();let of=0;
-  for(const x of people.get(d)||[]){if(x.k!=="director"||!x.p.studio||x.p===p)continue;if(p.y1&&x.p.y1&&Math.abs(x.p.y1-p.y1)>5)continue;of++;cnt.set(x.p.studio,(cnt.get(x.p.studio)||0)+1)}
+  for(const x of people.get(d)||[]){const st=x.part!=null&&x.p.parts?(x.p.parts[x.part]||{}).studio:x.p.studio;if(x.k!=="director"||!st||st.includes(", ")||x.p===p)continue;if(p.y1&&x.p.y1&&Math.abs(x.p.y1-p.y1)>5)continue;of++;cnt.set(st,(cnt.get(st)||0)+1)}
   for(const [studio,n] of cnt)if(n>=2&&n/of>=.6&&(!best||n>best.n))best={dir:d,studio,n,of}}
  return best}
 function shareBtn(text){return `<button type="button" class="btn share" data-share="${esc(text)}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>שיתוף</button><span class="sr" role="status" data-share-st></span>`}
@@ -66,12 +66,12 @@ async function init(){
  if(location.hash.startsWith("#/"))history.replaceState(null,"",location.hash.slice(1)); // old links with # keep working
  if(onAdmin())admin(); // the admin page doesn't wait for the whole database
  fetch("/photos.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(j=>{PH=j||{};for(const k in PH)if(!/^(\/|https?:|data:)/.test(PH[k]))PH[k]="/"+PH[k];if(Object.keys(PH).length&&!onAdmin()&&D)route()}).catch(()=>{});
- try{const ovP=fetch("/overrides.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}));D=await (await fetch("/data.json")).json();if(D.v===2){const N=D.names,K=D.kinds;for(const p of D.prods){p.cr=p.cr.map(c=>[N[c[0]],K[c[1]],c[2]||""]);const s=p.poster;if(s)p.poster=s[0]==="t"?"https://image.tmdb.org/t/p/w342"+s.slice(1):s[0]==="w"?"https://static.wikia.nocookie.net/"+s.slice(1):s;for(const k of["title","base","variant","orig","plot","len","type","kind","studio","platform"])if(p[k]==null)p[k]="";for(const k of["genres","channels"])if(!p[k])p[k]=[];if(p.id==null)p.id=D.prods.indexOf(p)}D.src=[]}SLUG=buildSlugs(D.prods);OV=await ovP;for(const p of D.prods){p.okey=p.title+"|"+(p.y1||"");const o=OV[p.okey];if(!o)continue;if("platform" in o){p.platform=o.platform||"";p.channels=o.platform?o.platform.split(/\s*,\s*/):[]}if("studio" in o)p.studio=o.studio||"";if(o.kind)p.kind=o.kind;if("y1" in o)p.y1=o.y1;if("y2" in o)p.y2=o.y2;if(o.poster)p.poster=o.poster;p.edited=true}}catch(e){$("#view").innerHTML='<p role="alert">לא הצלחנו לטעון את המאגר. נסו לרענן את הדף.</p>';return}
+ try{const ovP=fetch("/overrides.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}));D=await (await fetch("/data.json")).json();if(D.v===2){const N=D.names,K=D.kinds;for(const p of D.prods){p.cr=p.cr.map(c=>c.length>3?[N[c[0]],K[c[1]],c[2]||"",c[3]]:[N[c[0]],K[c[1]],c[2]||""]);const s=p.poster;if(s)p.poster=s[0]==="t"?"https://image.tmdb.org/t/p/w342"+s.slice(1):s[0]==="w"?"https://static.wikia.nocookie.net/"+s.slice(1):s;for(const k of["title","base","variant","orig","plot","len","type","kind","studio","platform"])if(p[k]==null)p[k]="";for(const k of["genres","channels"])if(!p[k])p[k]=[];if(p.id==null)p.id=D.prods.indexOf(p)}D.src=[]}SLUG=buildSlugs(D.prods);OV=await ovP;for(const p of D.prods){p.okey=p.title+"|"+(p.y1||"");const o=OV[p.okey];if(!o)continue;if("platform" in o){p.platform=o.platform||"";p.channels=o.platform?o.platform.split(/\s*,\s*/):[]}if("studio" in o)p.studio=o.studio||"";if(o.kind)p.kind=o.kind;if("y1" in o)p.y1=o.y1;if("y2" in o)p.y2=o.y2;if(o.poster)p.poster=o.poster;p.edited=true}}catch(e){$("#view").innerHTML='<p role="alert">לא הצלחנו לטעון את המאגר. נסו לרענן את הדף.</p>';return}
  P=D.prods;if(D.updated){const u=D.updated.split("-");$("#upd").textContent="עודכן לאחרונה: "+u[2]+"."+u[1]+"."+u[0]}
  for(const p of P){
   const k=tkey(p.base);if(!byBase.has(k))byBase.set(k,[]);byBase.get(k).push(p);
-  if(p.studio){if(!studios.has(p.studio))studios.set(p.studio,[]);studios.get(p.studio).push(p)}
-  for(const c of p.cr){if(!people.has(c[0]))people.set(c[0],[]);people.get(c[0]).push({p,k:c[1],r:c[2],s:c[3]})}
+  if(p.studio)for(const st of p.studio.split(", ")){if(!studios.has(st))studios.set(st,[]);studios.get(st).push(p)}
+  for(const c of p.cr){if(!people.has(c[0]))people.set(c[0],[]);people.get(c[0]).push({p,k:c[1],r:c[2],part:c[3]})}
  }
  for(const n of people.keys()){let s=nameSlug(n),k=s,i=2;while(NBY.has(k))k=s+"-"+i++;NBY.set(k,n);NSL.set(n,k)}
  readyRes();suggest();if(!onAdmin())route();
@@ -112,6 +112,11 @@ function home(){
  </div>`,"")
 }
 
+// one show dubbed by two studios: each studio's episodes with its own crew and voices
+function partsBlock(p){if(!p.parts||p.parts.length<2)return"";const sub=f=>({...p,cr:p.cr.filter(f)}),h3=x=>x.replace(/<h2/g,"<h3").replace(/<\/h2>/g,"</h3>");
+ const one=(q,title,i)=>`<section class="card stack part" aria-labelledby="part-${i}"><h2 id="part-${i}">${title}</h2>${h3(crewBlock(q,CREW)+crewBlock(q,VOICE))}</section>`;
+ const rest=sub(c=>c[3]==null);
+ return p.parts.map((x,i)=>one(sub(c=>c[3]===i),`<a href="/s/${encodeURIComponent(x.studio)}">${esc(x.studio)}</a>${x.eps?` <span class="muted" style="font-weight:400;font-size:.95rem">· ${esc(x.eps)}</span>`:""}`,i)).join("")+(rest.cr.length?one(rest,"קרדיטים נוספים","x"):"")}
 function crewBlock(p,kinds){return kinds.map(k=>{const L=p.cr.filter(c=>c[1]===k);if(!L.length)return"";
  if(VOICE.includes(k))return `<section class="sec"><h2>${KIND[k]} <span class="muted" style="font-size:.95rem;font-weight:400">(${L.length})</span></h2><div class="grid">${L.map(c=>`<div class="tile av-on">${av(c[0])}<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><a class="nm" href="${nl(c[0])}">${esc(c[0])}</a><span class="rl">${c[2]?esc(c[2]):""}</span></div></div>`).join("")}</div></section>`;
  return `<section class="sec"><h2>${KIND[k]}</h2><div class="rows">${L.map(c=>`<div class="row"><div class="l"><a class="t" href="${nl(c[0])}">${esc(c[0])}</a>${c[2]?`<span class="s">${esc(c[2])}</span>`:""}</div></div>`).join("")}</div></section>`}).join("")}
@@ -122,12 +127,11 @@ function prod(id){const p=P[id];if(!p)throw 0;
  <nav class="crumb" aria-label="מיקום"><a href="/browse?type=${encodeURIComponent(p.kind)}">${p.kind==="סרט"?"סרטים":p.kind==="סדרה"?"סדרות":"כותרים"}</a>${p.y1?" › "+p.y1:""}</nav>
  <section class="card hero">${pst(p)}<div style="flex:1;min-width:0"><div class="chips"><span class="chip on">${esc(p.kind==="אחר"?"כותר":p.kind)}</span>${p.variant?`<span class="chip">גרסה: ${esc(p.variant)}</span>`:""}${p.ongoing?'<span class="chip">ממשיך</span>':""}</div>
  <h1>${esc(p.title)}</h1>${p.orig?`<p class="muted orig" style="margin:0"><bdi dir="auto">${esc(p.orig)}</bdi></p>`:""}${shareBtn(p.title+(p.y1?" ("+p.y1+")":"")+" - מי דיבב בעברית")}
- <dl class="stats">${yrs(p)?`<div><dt>${p.y2&&p.y2!==p.y1?"שנים":"שנה"}</dt><dd>${ltr(yrs(p))}</dd></div>`:""}${p.rerelease?`<div><dt>הקרנה מחודשת</dt><dd>${ltr(p.rerelease)}</dd></div>`:""}${p.platform?`<div><dt>${p.kind==="סרט"?"הקרנה וצפייה":"גוף שידור"}</dt><dd>${p.platform.split(", ").map(x=>`<bdi dir="auto">${esc(x)}</bdi>`).join(", ")}</dd></div>`:""}${p.studio?`<div><dt>אולפן</dt><dd><a href="/s/${encodeURIComponent(p.studio)}">${esc(p.studio)}</a></dd></div>`:""}${p.eps?`<div><dt>פרקים</dt><dd>${esc(p.eps)}</dd></div>`:""}</dl>
+ <dl class="stats">${yrs(p)?`<div><dt>${p.y2&&p.y2!==p.y1?"שנים":"שנה"}</dt><dd>${ltr(yrs(p))}</dd></div>`:""}${p.rerelease?`<div><dt>הקרנה מחודשת</dt><dd>${ltr(p.rerelease)}</dd></div>`:""}${p.platform?`<div><dt>${p.kind==="סרט"?"הקרנה וצפייה":"גוף שידור"}</dt><dd>${p.platform.split(", ").map(x=>`<bdi dir="auto">${esc(x)}</bdi>`).join(", ")}</dd></div>`:""}${p.studio?`<div><dt>${p.studio.includes(", ")?"אולפנים":"אולפן"}</dt><dd>${p.studio.split(", ").map(x=>`<a href="/s/${encodeURIComponent(x)}">${esc(x)}</a>`).join(", ")}</dd></div>`:""}${p.eps?`<div><dt>פרקים</dt><dd>${esc(p.eps)}</dd></div>`:""}</dl>
  ${p.plot?`<p style="margin:12px 0 0">${esc(p.plot)}</p>`:""}</div></section>
  ${vers.length?`<section class="sec"><h2>גרסאות דיבוב נוספות</h2><div class="rows">${vers.map(v=>`<div class="row"><div class="l"><span class="t">${prodLink(v)}</span><span class="s">${[v.variant&&v.variant!==v.kind&&!/^\d{4}/.test(v.variant)?esc(v.variant):"",prodSub(v)].filter(Boolean).join(" · ")}</span></div></div>`).join("")}</div><a class="btn" href="/c/${encodeURIComponent(p.base)}">השוואה בין הגרסאות</a></section>`:""}
  ${alike.length?`<section class="sec"><h2>כותרים נוספים באותו שם</h2><div class="rows">${alike.map(v=>`<div class="row"><div class="l"><span class="t">${prodLink(v)}</span><span class="s">${prodSub(v)}</span></div></div>`).join("")}</div></section>`:""}
- ${hasCrew?crewBlock(p,CREW):""}
- ${crewBlock(p,VOICE)}
+ ${partsBlock(p)||((hasCrew?crewBlock(p,CREW):"")+crewBlock(p,VOICE))}
  ${!p.cr.length?`<p class="note">עדיין אין קרדיטים לכותר הזה.</p>`:""}
  ${(()=>{try{return localStorage.getItem("ed-admin")}catch(e){return null}})()?`<a class="btn" href="/admin?edit=${p.id}">עריכת פרטי הכותר</a>`:""}
  <section class="card"><h2>חסר קרדיט או שיש טעות?</h2><p class="muted">ספרו לנו מה חסר, ואם אפשר צרפו קישור למקור.</p><a class="btn pri" href="/fix?p=${p.id}">דיווח על קרדיט חסר</a></section>

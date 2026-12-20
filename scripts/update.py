@@ -146,7 +146,7 @@ def note_he(raw):
         return t
     return next((he for pat, he in NOTE_HE if re.search(pat, t, re.I)), '')
 
-DUBDB_PV = 2  # raise when the page parser changes, so every page is read again
+DUBDB_PV = 3  # raise when the page parser changes, so every page is read again
 
 def parse_dubdb(title, w):
     info, raw = {}, {}
@@ -171,13 +171,43 @@ def parse_dubdb(title, w):
             'kind': 'סדרה' if info.get('seasons') or info.get('episodes') or re.search(r'\{\{article/dubbing start[^}]*\|\s*(?:series|show|tv)\s*=', w) else 'סרט', 'cr': [],
             'premiere': premiere,
             'img_file': re.sub(r'^(?:File|קובץ):', '', re.sub(r'</?gallery>', '', raw.get('image', '')).strip().split('\n')[0].split('|')[0]).strip()}
-    crew_part = w.find('{{crew list/start}}')
+    # one show dubbed by two studios, each with its own section, cast and crew ("===[[NDG Studios]] <small>(ep. 89, 105-131)</small>===")
+    cast_at = w.find('==Cast==')
+    end_at = min([i for i in (w.find('==Notes=='), w.find('==Errors=='), w.find('==References==')) if i > cast_at] or [len(w)])
+    heads = [m for m in re.finditer(r'^===\s*\[\[([^\]|]+)(?:\|[^\]]*)?\]\]\s*(?:<small>\s*\((.*?)\)\s*</small>)?\s*===\s*$', w, re.M)
+             if cast_at >= 0 and cast_at < m.start() < end_at]
+    if len(heads) >= 2:
+        prod['parts'] = [{'studio': m.group(1).strip(), 'eps': note_he('{{note|(' + m.group(2) + ')}}') if m.group(2) else ''} for m in heads]
+        prod['studio'] = ', '.join(dict.fromkeys(x['studio'] for x in prod['parts']))
+    else:
+        heads = []
+        more = [info.get(f'recording_studio{i}', '') for i in range(2, 6) if info.get(f'recording_studio{i}')]
+        if more and studio:
+            prod['studio'] = ', '.join(dict.fromkeys([studio] + more))
+    for i in range(2, 6):
+        if info.get(f'channel{i}'):
+            prod['platform'] = ', '.join(x for x in (prod['platform'], info[f'channel{i}']) if x)
+    crews = [m.start() for m in re.finditer(r'\{\{crew list/start\}\}', w)]
+    def part_of(pos):
+        k = None
+        for i, m in enumerate(heads):
+            if m.start() < pos:
+                k = i
+        return k
     pending = None
+    seen_at = 0
     for body in split_templates(w, 'cast list/'):
-        pos = w.find(body)
+        pos = w.find(body, seen_at)
+        if pos < 0:
+            pos = w.find(body)
+        else:
+            seen_at = pos + 1
         sub = body.split('|', 1)[0].strip()
         params = split_params(body)
-        in_crew = crew_part >= 0 and pos > crew_part
+        part = part_of(pos)
+        start = heads[part].start() if part is not None else 0
+        in_crew = any(start < c < pos for c in crews)
+        add = (lambda r: prod['cr'].append(r + [part])) if part is not None else prod['cr'].append
         if sub == 'character':
             char = wt_clean(params[1]) if len(params) > 1 else ''
             kv = {p.split('=', 1)[0].strip(): p.split('=', 1)[1] for p in params[2:] if '=' in p}
@@ -200,14 +230,14 @@ def parse_dubdb(title, w):
                 for a in re.split(r'\s{2,}|,', name):
                     a = re.sub(r'\s*\([^)]*\)\s*$', '', a).strip()
                     if a:
-                        prod['cr'].append([a, 'cast', char + (f' ({note})' if note else '') + extra])
+                        add([a, 'cast', char + (f' ({note})' if note else '') + extra])
         elif sub == 'other':
             label = re.sub(r'<[^>]+>', '|', params[1] if len(params) > 1 else '')
             roles = [r.strip() for r in label.split('|') if r.strip()]
             names = [wt_clean(p) for p in params[2:] if wt_clean(p)]
             if not in_crew:
                 for n in names:
-                    prod['cr'].append([n, 'guest', ''])
+                    add([n, 'guest', ''])
                 continue
             pairs = list(zip(roles, names)) if len(roles) == len(names) else [(r, n) for r in roles for n in names]
             for r, n in pairs:
@@ -218,7 +248,7 @@ def parse_dubdb(title, w):
                 he = next((v for key, v in CREW_HE if key in rl), '')
                 if not he and not re.search(r'[a-zA-Z]', r):
                     he = r
-                prod['cr'].append([n, kind, '' if kind == 'guest' else he])
+                add([n, kind, '' if kind == 'guest' else he])
     return prod
 
 def src_dubdb(limit):
@@ -682,9 +712,26 @@ def merge(base, found):
                     p['now'] = True
             have = {(c[0], c[1]) for c in p['cr']}
             have_names = {c[0] for c in p['cr']}
-            for n, k, r in it['cr']:
+            if it.get('parts') and not p.get('parts'):
+                p['parts'] = it['parts']
+                p['studio'] = it.get('studio') or p.get('studio', '')
+            for c0 in it['cr']:
+                n, k, r = c0[:3]
+                part = c0[3] if len(c0) > 3 else None
                 n = norm(n)
-                if not n or (n, k) in have or (k == 'cast' and n in have_names and not r):
+                if not n:
+                    continue
+                if part is not None:  # a credit of one studio's part: mark the same credit from the archive with it
+                    for ex in p['cr']:
+                        if ex[0] == n and ex[1] == k and len(ex) < 5 and (not ex[2] or ex[2] == norm(r)):
+                            ex[:] = (ex + [s])[:4] + [part]
+                            if not ex[2] and r:
+                                ex[2] = norm(r)
+                            break
+                    else:
+                        p['cr'].append([n, k, norm(r), s, part]); have.add((n, k)); have_names.add(n); added_c += 1
+                    continue
+                if (n, k) in have or (k == 'cast' and n in have_names and not r):
                     continue
                 # fill a missing role on an existing credit instead of adding a duplicate
                 ex = next((c for c in p['cr'] if c[0] == n and c[1] == k), None)
@@ -723,6 +770,10 @@ def only_vowel_letters_added(a, b):
         elif ch not in "יו'\"":
             return False
     return i == len(a)
+
+def pt(r):
+    """Which studio's part of a two-studio dub a credit belongs to (None when the title has one)."""
+    return r[4] if len(r) > 4 else None
 
 def merge_spellings(prods):
     cnt = {}
@@ -766,15 +817,15 @@ def merge_spellings(prods):
                 b = best.get(spell_key(r[0]), r[0])
                 if only_vowel_letters_added(r[0], b):
                     r[0] = b
-            key = (r[0], r[1], r[2] if len(r) > 2 else '')
+            key = (r[0], r[1], r[2] if len(r) > 2 else '', pt(r))
             if key in seen:
                 continue
             # the same person twice in one kind, once without a role: keep the one with the role
-            if len(r) > 2 and not r[2] and any(o[0] == r[0] and o[1] == r[1] for o in out):
+            if len(r) > 2 and not r[2] and any(o[0] == r[0] and o[1] == r[1] and pt(o) == pt(r) for o in out):
                 continue
             seen.add(key)
             out.append(r)
-        out = [o for o in out if not (len(o) > 2 and not o[2] and any(x is not o and x[0] == o[0] and x[1] == o[1] and x[2] for x in out))]
+        out = [o for o in out if not (len(o) > 2 and not o[2] and any(x is not o and x[0] == o[0] and x[1] == o[1] and x[2] and pt(x) == pt(o) for x in out))]
         # a guest credit with no role, for someone already credited as a voice in the same production, says nothing new
         # the same voice written once in English letters and once in Hebrew ("Gilad Kletter" / "גלעד קלטר"): keep the Hebrew one
         heb_roles = {(x[1], x[2]) for x in out if len(x) > 2 and x[2] and re.search('[\u0590-\u05FF]', x[0])}
@@ -782,7 +833,7 @@ def merge_spellings(prods):
         # the same voice twice, once as "טובי" and once as "טובי / דמויות שונות": the fuller role says it all
         def parts(x):
             return {t.strip() for t in re.split(r'\s*[/,]\s*', x[2])} if len(x) > 2 and x[2] else set()
-        out = [o for o in out if not any(x is not o and x[0] == o[0] and x[1] == o[1] and parts(o) and parts(o) < parts(x) for x in out)]
+        out = [o for o in out if not any(x is not o and x[0] == o[0] and x[1] == o[1] and pt(x) == pt(o) and parts(o) and parts(o) < parts(x) for x in out)]
         voices = {x[0] for x in out if x[1] == 'cast'}
         out = [o for o in out if not (o[1] == 'guest' and not (len(o) > 2 and o[2]) and o[0] in voices)]
         p['cr'] = out
@@ -942,7 +993,7 @@ def merge_duplicate_titles(prods):
                         a['cr'].append(c)
                     elif len(c) > 2 and c[2] and not (len(ex) > 2 and ex[2]):
                         ex[2] = c[2]
-                for f in ('poster', 'orig', 'plot', 'studio', 'platform', 'y1', 'y2', 'premiere', 'eps', 'len', 'now'):
+                for f in ('poster', 'orig', 'plot', 'studio', 'platform', 'y1', 'y2', 'premiere', 'eps', 'len', 'now', 'parts'):
                     if not a.get(f) and b.get(f):
                         a[f] = b[f]
                 if a.get('y1') and b.get('y1'):
@@ -1140,7 +1191,9 @@ def compact(base):
             q['poster'] = 't' + q['poster'][len(TMDB_IMG):]
         elif q.get('poster', '').startswith(WIKIA_IMG):
             q['poster'] = 'w' + q['poster'][len(WIKIA_IMG):]
-        q['cr'] = [[ix[r[0]], kx[r[1]]] + ([r[2]] if len(r) > 2 and r[2] else []) for r in p['cr']]
+        q['cr'] = [[ix[r[0]], kx[r[1]]] + ([r[2] if len(r) > 2 else '', pt(r)] if pt(r) is not None else ([r[2]] if len(r) > 2 and r[2] else [])) for r in p['cr']]
+        if not any(pt(r) is not None for r in p['cr']):
+            q.pop('parts', None)
         prods.append(q)
     return {'v': 2, 'names': names, 'kinds': kinds, 'prods': prods, 'updated': base.get('updated')}
 
