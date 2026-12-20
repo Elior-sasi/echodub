@@ -1046,6 +1046,9 @@ def finish_titles(prods):
         if p.get('studio'):
             studios.setdefault(re.sub(r'[^a-z0-9]', '', p['studio'].lower()), p['studio'])
     for p in prods:
+        # "Harry Potter (TV series)" -> "Harry Potter": the wiki's way of telling pages apart, not part of the name
+        if p.get('orig'):
+            p['orig'] = re.sub(r'\s*\((?:(?:19|20)\d\d\s+)?(?:tv series|tv show|series|film|movie|animated series|miniseries)\)\s*$', '', p['orig'], flags=re.I)
         # "!Totally Spies" -> "Totally Spies!": end punctuation that a right-to-left source put first
         o = p.get('orig') or ''
         m = re.match(r'^([!?.,:]+)\s*(.*[A-Za-z0-9].*)$', o)
