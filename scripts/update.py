@@ -645,6 +645,9 @@ def merge_spellings(prods):
             seen.add(key)
             out.append(r)
         out = [o for o in out if not (len(o) > 2 and not o[2] and any(x is not o and x[0] == o[0] and x[1] == o[1] and x[2] for x in out))]
+        # a guest credit with no role, for someone already credited as a voice in the same production, says nothing new
+        voices = {x[0] for x in out if x[1] == 'cast'}
+        out = [o for o in out if not (o[1] == 'guest' and not (len(o) > 2 and o[2]) and o[0] in voices)]
         p['cr'] = out
 
 def clean_name(n):

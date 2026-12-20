@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>אקודאב - מאגר הדיבוב העברי</title>
-<meta name="claude:search" content="מאגר כהה של קרדיטי דיבוב לעברית: מי דיבב את מי בסרטים ובסדרות. אפשר לחפש כותר, מדבב או דמות, לראות דף לכל הפקה ולכל מדבב, להשוות גרסאות דיבוב ולדווח על קרדיט חסר. דומה לאתר אישים ולמאגרי קרדיטים כמו IMDb.">
+<meta name="claude:search" content="מאגר כהה של קרדיטי דיבוב לעברית: מי דיבב את מי בסרטים ובסדרות. אפשר לחפש כותר, שם או דמות, לראות דף לכל הפקה ולכל מי שדיבב בה, להשוות גרסאות דיבוב ולדווח על קרדיט חסר. דומה לאתר אישים ולמאגרי קרדיטים כמו IMDb.">
 <style>
 :root{--bg:#0B0B0D;--sf:#16171B;--sf2:#1D1F24;--ln:#2A2C33;--ln2:#3A3D46;--tx:#F3F4F6;--tx2:#D1D5DB;--mu:#B4B8C1;--or:#FF8A3D;--bl:#3B82F6;--link:#7AB4FF;--linkh:#B3D4FF}
 *{box-sizing:border-box}
@@ -122,8 +122,8 @@ footer{border-top:1px solid var(--ln);padding:20px 0 40px;color:var(--mu);font-s
 <a href="#/">בית</a><a href="#/browse">עיון וסינון</a><a href="#/new">חדש בדיבוב</a><a href="#/directors">במאים ואולפנים</a>
 </nav>
 <form class="search" role="search" onsubmit="event.preventDefault();go('#/search?q='+encodeURIComponent(q.value.trim()))">
-<label for="q">חיפוש כותר, מדבב או דמות</label>
-<input id="q" type="search" autocomplete="off" placeholder="חיפוש כותר, מדבב או דמות">
+<label for="q">חיפוש כותר, שם או דמות</label>
+<input id="q" type="search" autocomplete="off" placeholder="חיפוש כותר, שם או דמות">
 </form>
 </div></div></header>
 <nav class="tabs" aria-label="ניווט ראשי"><a href="#/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>בית</a><a href="#/browse"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>עיון</a><a href="#/new"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg>חדש</a><a href="#/directors"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 8l3-5M9 8l3-5M15 8l3-5"/></svg>במאים</a></nav>
@@ -235,14 +235,14 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  const top=[...co].sort((a,b)=>b[1]-a[1]).slice(0,8).filter(t=>t[1]>1);
  const dirs=new Map();for(const x of voice){for(const c of x.p.cr){if(c[1]==="director"&&c[0]!==name)dirs.set(c[0],(dirs.get(c[0])||0)+1)}}
  const topD=[...dirs].sort((a,b)=>b[1]-a[1]).slice(0,4).filter(t=>t[1]>1);
- const roleTags=[voice.length?"מדבב":"",crew.some(x=>x.k==="director")?"במאי דיבוב":"",crew.some(x=>x.k==="producer")?"הפקת דיבוב":"",crew.some(x=>x.k==="music")?"מוזיקה":""].filter(Boolean);
+ const roleTags=[voice.length?"דיבוב":"",crew.some(x=>x.k==="director")?"בימוי דיבוב":"",crew.some(x=>x.k==="producer")?"הפקת דיבוב":"",crew.some(x=>x.k==="music")?"מוזיקה":""].filter(Boolean);
  render(`<div class="stack">
  <nav class="crumb" aria-label="מיקום"><a href="#/browse">אנשים וכותרים</a></nav>
  <section class="card hero">${av(name,1)}<div style="flex:1;min-width:0"><div class="chips">${roleTags.map((t,i)=>`<span class="chip${i?"":" on"}">${t}</span>`).join("")}</div><h1>${esc(name)}</h1>
  <dl class="stats">${voice.length?`<div><dt>דיבוב</dt><dd>${prodsV.size} הפקות</dd></div><div><dt>דמויות</dt><dd>${ltr(chars.size)}</dd></div>`:""}${crew.length?`<div><dt>צוות</dt><dd>${new Set(crew.map(x=>x.p)).size} הפקות</dd></div>`:""}${isFinite(y1)?`<div><dt>שנים</dt><dd style="white-space:nowrap">${ltr(y1===y2?y1:y1+"-"+y2)}</dd></div>`:""}</dl></div></section>
  <div class="two"><div class="stack">
  ${voice.length?`<div role="group" aria-label="סינון לפי שנה" class="chips"><button type="button" class="chip" aria-pressed="${!yf}" onclick="go('${nl(name)}')">הכול</button>${allG.map(g=>`<button type="button" class="chip" aria-pressed="${yf===g}" onclick="go('${nl(name)}?y=${encodeURIComponent(g)}')">${esc(g)}</button>`).join("")}</div>
- ${[...groups].map(([g,xs])=>`<section class="sec"><h2>${esc(g)} <span class="muted" style="font-size:.95rem;font-weight:400">(${xs.length})</span></h2><div class="rows">${xs.map(x=>`<div class="row"><div class="rowl">${pst(x.p,1)}<div class="l"><span class="t">${prodLink(x.p)} ${x.p.ongoing?'<span class="tag">ממשיך</span>':""} ${x.k==="guest"?'<span class="tag">אורח</span>':""}</span><span class="s">${x.r?esc(x.r):"תפקיד לא צוין"}</span></div></div></div>`).join("")}</div></section>`).join("")}`:""}
+ ${[...groups].map(([g,xs])=>`<section class="sec"><h2>${esc(g)} <span class="muted" style="font-size:.95rem;font-weight:400">(${xs.length})</span></h2><div class="rows">${xs.map(x=>`<div class="row"><div class="rowl">${pst(x.p,1)}<div class="l"><span class="t">${prodLink(x.p)} ${x.p.ongoing?'<span class="tag">ממשיך</span>':""} ${x.k==="guest"?'<span class="tag">תפקיד אורח</span>':""}</span><span class="s">${x.r?esc(x.r):"תפקיד לא צוין"}</span></div></div></div>`).join("")}</div></section>`).join("")}`:""}
  ${crew.length?`<section class="sec"><h2>בצוות הדיבוב</h2><div class="rows">${crew.sort((a,b)=>(b.p.y1||0)-(a.p.y1||0)).map(x=>`<div class="row"><div class="l"><span class="t">${prodLink(x.p)}</span><span class="s">${KIND[x.k]}${x.r&&x.k!=="director"?" · "+esc(x.r):""}${x.p.y1?" · "+x.p.y1:""}</span></div></div>`).join("")}</div></section>`:""}
  </div><aside class="stack" aria-label="קשרים">
  ${top.length?`<section class="sec"><h2>עבדו יחד</h2><div class="rows">${top.map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${c} הפקות משותפות</span></div>`).join("")}</div></section>`:""}
@@ -303,7 +303,7 @@ function browse(prm){
 function bq(prm,ch){const o=Object.fromEntries(prm);Object.assign(o,ch);return "#/browse?"+new URLSearchParams(o)}
 
 function search(qs){
- $("#q").value=qs;const q=tkey(qs);if(!q)return render('<h1>חיפוש</h1><p class="muted">הקלידו שם של כותר, מדבב או דמות.</p>',"חיפוש");
+ $("#q").value=qs;const q=tkey(qs);if(!q)return render('<h1>חיפוש</h1><p class="muted">הקלידו כותר, שם של אדם או דמות.</p>',"חיפוש");
  const yr=p=>Math.max(p.y1||0,p.y2||0);
  const T=P.filter(p=>tkey(p.title).includes(q)||tkey(p.orig).includes(q)).sort((a,b)=>yr(b)-yr(a)).slice(0,40);
  const N=[...people.keys()].filter(n=>tkey(n).includes(q)).slice(0,40);
@@ -346,9 +346,9 @@ function admin(){
    catch(c){st.textContent=c===401?"הסיסמה שגויה.":c===503?"עוד לא הוגדרה סיסמה לאתר ב-Vercel.":"הכניסה נכשלה. נסו שוב."}})};
  const panel=async()=>{if(!D){render('<div class="stack"><h1>ניהול האתר</h1><p class="muted" role="status">טוען את רשימת המדבבים...</p></div>',"ניהול");await READY}const names=[...people.keys()].sort((a,b)=>a.localeCompare(b,"he"));const have=Object.keys(PH).sort((a,b)=>a.localeCompare(b,"he"));
   render(`<div class="stack"><h1>ניהול האתר</h1>
-  <section class="card stack"><h2>הוספת תמונה למדבב</h2>
+  <section class="card stack"><h2>הוספת תמונה</h2>
   <form id="up" class="stack" novalidate>
-   <label>שם המדבב<input id="up-name" list="up-names" autocomplete="off" required></label><datalist id="up-names">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+   <label>שם<input id="up-name" list="up-names" autocomplete="off" required></label><datalist id="up-names">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
    <label>תמונה<input id="up-file" type="file" accept="image/*" required></label>
    <div id="crop" class="stack" hidden>
     <canvas id="crop-c" class="crop" tabindex="0" role="img" aria-label="מסגור התמונה. גוררים להזזה, צובטים להגדלה, או מזיזים עם החצים במקלדת."></canvas>
