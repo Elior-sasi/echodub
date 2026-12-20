@@ -1,0 +1,24 @@
+name: עדכון לילי
+on:
+  schedule:
+    - cron: '17 1 * * *'   # every night, about 03:17-04:17 Israel time
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python scripts/update.py
+      - name: Save changes
+        run: |
+          git config user.name "echodub-bot"
+          git config user.email "echodub-bot@users.noreply.github.com"
+          git add public/data.json data/cache data/last-run.txt
+          git diff --cached --quiet || git commit -m "עדכון נתונים $(date -u +%F)"
+          git push

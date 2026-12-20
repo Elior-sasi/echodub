@@ -1,0 +1,6 @@
+{
+  "outputDirectory": "public",
+  "buildCommand": "",
+  "framework": null,
+  "headers": [{ "source": "/data.json", "headers": [{ "key": "Cache-Control", "value": "public, max-age=600" }] }]
+}

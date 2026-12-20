@@ -1,0 +1,2 @@
+data/cache/*.tmp
+__pycache__/

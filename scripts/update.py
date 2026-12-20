@@ -1,0 +1,459 @@
+"""Nightly update for Echodub.
+
+Reads the archived base data (data/base.json), pulls fresh dubbing credits from live
+sources and writes the merged result to public/data.json.
+
+Sources (each optional; a failing source never breaks the others):
+  dubdb     - the community dubbing wiki (Hebrew-language dubs category, MediaWiki API)
+  edb       - EDB title cast pages, "דיבוב עברי" section
+  movieland - Movieland movie pages marked "(מדובב)", Hebrew cast line
+  seret     - Seret.co.il movie pages of dubbed versions
+  wiki      - Hebrew Wikipedia articles with a "מדבבים" section
+  hotcinema - Hot Cinema dubbed movie pages (title, year, premiere only)
+
+Run: python scripts/update.py [--only dubdb,edb] [--limit N]
+"""
+import json, re, os, sys, time, html, urllib.parse, urllib.request, argparse, datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CACHE = os.path.join(ROOT, 'data', 'cache')
+os.makedirs(CACHE, exist_ok=True)
+UA = 'Mozilla/5.0 (compatible; EchodubBot/1.0; +https://github.com/Elior-sasi/echodub)'
+LOG = []
+KNOWN = set()
+
+def log(*a):
+    s = ' '.join(str(x) for x in a)
+    print(s, flush=True)
+    LOG.append(s)
+
+def get(url, enc=None, tries=3, delay=1.0):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'he,en;q=0.8'})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                raw = r.read()
+            time.sleep(delay)
+            if enc is None:
+                m = re.search(rb'charset=["\']?([\w-]+)', raw[:3000], re.I)
+                enc = m.group(1).decode() if m else 'utf-8'
+                if enc.lower() in ('iso-8859-8', 'iso-8859-8-i'):
+                    enc = 'windows-1255'
+            return raw.decode(enc, 'ignore')
+        except Exception as e:
+            if i == tries - 1:
+                raise
+            time.sleep(3 * (i + 1))
+
+def norm(s):
+    s = html.unescape(str(s or '')).replace('׳', "'").replace('״', '"').replace('־', '-').replace('–', '-')
+    return re.sub(r'\s+', ' ', s).strip()
+
+def tkey(s):
+    return re.sub(r'[^\w]', '', norm(s)).lower()
+
+def text(h):
+    return norm(re.sub(r'<[^>]+>', ' ', h))
+
+def load_cache(name):
+    p = os.path.join(CACHE, name + '.json')
+    return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+
+def save_cache(name, d):
+    json.dump(d, open(os.path.join(CACHE, name + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+
+# ---------------------------------------------------------------- dubdb
+DUBDB = 'https://dubdb.fandom.com/api.php'
+
+def wt_clean(s):
+    s = re.sub(r'\{\{note\|[^{}]*\}\}', '', s)
+    s = re.sub(r'<ref[^>]*>.*?</ref>|<ref[^>]*/>', '', s, flags=re.S)
+    s = re.sub(r'\{\{native name\|(?:page=[^|}]*\|)?[^|}]*\|he\|([^|}]*)\}\}', r'\1', s)
+    s = re.sub(r'\{\{rtl\|([^{}]*)\}\}', r'\1', s)
+    s = re.sub(r'\[\[(?:[^|\]]*\|)?([^\]]*)\]\]', r'\1', s)
+    s = re.sub(r"'''?|<br\s*/?>|\{\{[^{}]*\}\}", ' ', s)
+    s = re.sub(r'<[^>]+>', ' ', s)
+    return norm(s)
+
+def split_templates(w, name):
+    """Yield the inner text of each {{name|...}} (balanced braces)."""
+    i = 0
+    tag = '{{' + name
+    while True:
+        i = w.find(tag, i)
+        if i < 0:
+            return
+        depth, j = 0, i
+        while j < len(w):
+            if w.startswith('{{', j):
+                depth += 1; j += 2; continue
+            if w.startswith('}}', j):
+                depth -= 1; j += 2
+                if depth == 0:
+                    break
+                continue
+            j += 1
+        yield w[i + len(tag):j - 2]
+        i = j
+
+def split_params(body):
+    parts, depth, cur = [], 0, ''
+    k = 0
+    while k < len(body):
+        if body.startswith('{{', k) or body.startswith('[[', k):
+            depth += 1; cur += body[k:k + 2]; k += 2; continue
+        if body.startswith('}}', k) or body.startswith(']]', k):
+            depth -= 1; cur += body[k:k + 2]; k += 2; continue
+        if body[k] == '|' and depth == 0:
+            parts.append(cur); cur = ''; k += 1; continue
+        cur += body[k]; k += 1
+    parts.append(cur)
+    return parts
+
+CREW_MAP = [('direct', 'director'), ('mix', 'other'), ('translat', 'other'), ('lyric', 'music'), ('sing', 'music'),
+            ('music', 'music'), ('production', 'producer'), ('producer', 'producer'), ('manag', 'producer')]
+CREW_HE = {'manag': 'ניהול הפקה', 'translation': 'תרגום', 'mix': 'מיקס', 'lyrics': 'תרגום שירים', 'adaptation': 'עיבוד', 'editing': 'עריכה',
+           'recording': 'הקלטה', 'casting': 'ליהוק'}
+
+def parse_dubdb(title, w):
+    info = {}
+    for body in split_templates(w, 'Infobox media'):
+        for p in split_params(body)[1:]:
+            if '=' in p:
+                k, v = p.split('=', 1)
+                info[k.strip()] = wt_clean(v)
+        break
+    years = re.findall(r'(?:19|20)\d\d', info.get('release', ''))
+    t0 = info.get('title') or wt_clean(title)
+    t0 = re.sub(r'^([!?.,:]+)\s*(.+)$', r'\2\1', t0)
+    studio = info.get('recording_studio', '')
+    if '/' in studio and re.search(r'[\u0590-\u05FF]', studio):
+        studio = next((x.strip() for x in studio.split('/') if re.search(r'[\u0590-\u05FF]', x)), studio)
+    prod = {'title': t0, 'orig': info.get('media', ''),
+            'y1': int(years[0]) if years else None, 'y2': int(years[-1]) if len(years) > 1 else None,
+            'studio': studio, 'platform': ', '.join(x for x in (info.get('channel', ''), info.get('service', '')) if x),
+            'kind': 'סדרה' if info.get('seasons') or info.get('episodes') else 'סרט', 'cr': []}
+    crew_part = w.find('{{crew list/start}}')
+    pending = None
+    for body in split_templates(w, 'cast list/'):
+        pos = w.find(body)
+        sub = body.split('|', 1)[0].strip()
+        params = split_params(body)
+        in_crew = crew_part >= 0 and pos > crew_part
+        if sub == 'character':
+            char = wt_clean(params[1]) if len(params) > 1 else ''
+            kv = {p.split('=', 1)[0].strip(): p.split('=', 1)[1] for p in params[2:] if '=' in p}
+            actor = wt_clean(kv.get('actor', ''))
+            if actor:
+                rs = int(re.sub(r'\D', '', kv.get('actor_rowspan', '1')) or 1)
+                pending = [actor, rs - 1]
+            elif pending and pending[1] > 0:
+                actor = pending[0]; pending[1] -= 1
+            if actor and char:
+                for a in re.split(r'\s{2,}|,', actor):
+                    if a.strip():
+                        prod['cr'].append([a.strip(), 'cast', char])
+        elif sub == 'other':
+            label = re.sub(r'<[^>]+>', '|', params[1] if len(params) > 1 else '')
+            roles = [r.strip() for r in label.split('|') if r.strip()]
+            names = [wt_clean(p) for p in params[2:] if wt_clean(p)]
+            if not in_crew:
+                for n in names:
+                    prod['cr'].append([n, 'guest', ''])
+                continue
+            pairs = list(zip(roles, names)) if len(roles) == len(names) else [(r, n) for r in roles for n in names]
+            for r, n in pairs:
+                rl = r.lower()
+                kind = next((k for key, k in CREW_MAP if key in rl), 'other')
+                he = next((v for key, v in CREW_HE.items() if key in rl), '')
+                if not he and not re.search(r'[a-zA-Z]', r):
+                    he = r
+                prod['cr'].append([n, kind, '' if kind in ('director', 'producer') else he])
+    return prod
+
+def src_dubdb(limit):
+    cache = load_cache('dubdb')
+    titles, cont = [], {}
+    while True:
+        q = {'action': 'query', 'list': 'categorymembers', 'cmtitle': 'Category:Hebrew-language_dubs', 'cmlimit': '500',
+             'cmtype': 'page', 'cmprop': 'title|timestamp', 'format': 'json', **cont}
+        d = json.loads(get(DUBDB + '?' + urllib.parse.urlencode(q), 'utf-8', delay=0.5))
+        titles += [m['title'] for m in d['query']['categorymembers']]
+        if 'continue' not in d:
+            break
+        cont = d['continue']
+    log('dubdb: pages in category', len(titles))
+    # check revision ids in batches; fetch content only for changed pages
+    changed = []
+    for i in range(0, len(titles), 50):
+        q = {'action': 'query', 'prop': 'info', 'titles': '|'.join(titles[i:i + 50]), 'format': 'json'}
+        d = json.loads(get(DUBDB + '?' + urllib.parse.urlencode(q), 'utf-8', delay=0.5))
+        for p in d['query']['pages'].values():
+            if p.get('lastrevid') and cache.get(p['title'], {}).get('rev') != p['lastrevid']:
+                changed.append(p['title'])
+    changed = changed[:limit] if limit else changed
+    log('dubdb: changed pages', len(changed))
+    for i in range(0, len(changed), 20):
+        q = {'action': 'query', 'prop': 'revisions', 'rvprop': 'content|ids', 'rvslots': 'main', 'titles': '|'.join(changed[i:i + 20]), 'format': 'json'}
+        d = json.loads(get(DUBDB + '?' + urllib.parse.urlencode(q), 'utf-8', delay=0.5))
+        for p in d['query']['pages'].values():
+            rv = p.get('revisions', [{}])[0]
+            w = rv.get('slots', {}).get('main', {}).get('*', '')
+            try:
+                prod = parse_dubdb(p['title'], w)
+            except Exception as e:
+                log('dubdb parse error', p['title'], e); continue
+            prod['url'] = 'https://dubdb.fandom.com/wiki/' + urllib.parse.quote(p['title'].replace(' ', '_'))
+            cache[p['title']] = {'rev': rv.get('revid'), 'prod': prod}
+        save_cache('dubdb', cache)
+    return [v['prod'] for v in cache.values() if v.get('prod') and v['prod']['cr']], 'המאגר הקהילתי'
+
+# ---------------------------------------------------------------- edb
+def parse_edb_cast(h):
+    m = re.search(r'tcastpg_role_head">דיבוב עברי</div>(.*?)</table>', h, re.S)
+    if not m:
+        return []
+    out = []
+    for name, role in re.findall(r"tcastpg_st2_name'><a [^>]*>(.*?)</a></td>.*?tcastpg_st2_sep'>.*?</td>\s*<td>(.*?)</td>", m.group(1), re.S):
+        r = text(role).replace('(דיבוב עברי)', '').strip()
+        out.append([text(name), 'cast', r])
+    return out
+
+def src_edb(limit):
+    cache = load_cache('edb')
+    ids = set(cache.keys())
+    for u in ['https://www.edb.co.il/browse/b/t/movies/m/theaters/v/new/', 'https://www.edb.co.il/browse/b/t/movies/m/theaters/v/soon/',
+              'https://www.edb.co.il/browse/b/g/family/t/movies/', 'https://www.edb.co.il/movies/disney.php?view=animated']:
+        try:
+            ids |= set(re.findall(r'/title/(t\d+)/', get(u, 'utf-8')))
+        except Exception as e:
+            log('edb list error', u, e)
+    todo = [i for i in sorted(ids, reverse=True) if (time.time() - cache.get(i, {}).get('at', 0)) > 6 * 86400]
+    todo = todo[:limit or 120]
+    log('edb: titles known', len(ids), 'to check', len(todo))
+    for tid in todo:
+        try:
+            h = get(f'https://www.edb.co.il/title/{tid}/cast/', 'utf-8')
+        except Exception as e:
+            log('edb fetch error', tid, e); continue
+        cr = parse_edb_cast(h)
+        t = re.search(r'<title>(.*?)\((\d{4})\)', h)
+        orig = re.search(r'<h2[^>]*class=[\'"]?tlnm_eng[^>]*>(.*?)</h2>', h)
+        cache[tid] = {'at': time.time(), 'prod': {'title': norm(t.group(1)) if t else tid, 'y1': int(t.group(2)) if t else None,
+                      'orig': text(orig.group(1)) if orig else '', 'kind': 'סרט', 'cr': cr,
+                      'url': f'https://www.edb.co.il/title/{tid}/cast/'} if cr else None}
+        save_cache('edb', cache)
+    return [v['prod'] for v in cache.values() if v.get('prod')], 'אידיבי'
+
+# ---------------------------------------------------------------- movieland
+def src_movieland(limit):
+    cache = load_cache('movieland')
+    try:
+        ids = set(re.findall(r'/movie/(\d+)', get('https://movieland.co.il/', 'utf-8')))
+    except Exception as e:
+        log('movieland list error', e); ids = set()
+    for mid in sorted(ids)[: limit or 150]:
+        if mid in cache and time.time() - cache[mid].get('at', 0) < 6 * 86400:
+            continue
+        try:
+            h = html.unescape(get(f'https://movieland.co.il/movie/{mid}', 'utf-8'))
+        except Exception as e:
+            log('movieland error', mid, e); continue
+        t = re.search(r'<title>(.*?)</title>', h, re.S)
+        title = norm(t.group(1).split(' - ')[0]) if t else ''
+        prod = None
+        if 'מדובב' in title:
+            tx = text(re.sub(r'<script.*?</script>|<style.*?</style>', '', h, flags=re.S))
+            names = re.search(r'שחקנים:\s*(.*?)\s*(?:הגבלת צפיה|ז\'אנר|$)', tx)
+            prem = re.search(r'תאריך בכורה:\s*(\d\d)/(\d\d)/(\d{4})', tx)
+            cr = [[n.strip(), 'cast', ''] for n in (names.group(1).split(',') if names else []) if n.strip() and 'יעודכן' not in n]
+            prod = {'title': norm(re.sub(r'\(מדובב\)', '', title)), 'y1': int(prem.group(3)) if prem else None, 'kind': 'סרט',
+                    'cr': cr, 'url': f'https://movieland.co.il/movie/{mid}', 'premiere': f'{prem.group(3)}-{prem.group(2)}-{prem.group(1)}' if prem else ''}
+        cache[mid] = {'at': time.time(), 'prod': prod}
+        save_cache('movieland', cache)
+    return [v['prod'] for v in cache.values() if v.get('prod')], 'מובילנד'
+
+# ---------------------------------------------------------------- seret
+def src_seret(limit):
+    cache = load_cache('seret')
+    ids = set(cache.keys()) | set(os.environ.get('SERET_IDS', '').split(',')) - {''}
+    for u in ['https://www.seret.co.il/movies/movies.asp?type=premiere', 'https://www.seret.co.il/movies/index.asp', 'https://www.seret.co.il/']:
+        try:
+            ids |= set(re.findall(r's_movies\.asp\?mid=(\d+)', get(u), re.I))
+        except Exception as e:
+            log('seret list error', u, e)
+    todo = [i for i in sorted(ids, key=int, reverse=True) if time.time() - cache.get(i, {}).get('at', 0) > 6 * 86400][: limit or 80]
+    log('seret: ids', len(ids), 'to check', len(todo))
+    for mid in todo:
+        try:
+            h = get(f'https://www.seret.co.il/movies/s_movies.asp?mid={mid}')
+        except Exception as e:
+            log('seret error', mid, e); continue
+        tx = text(re.sub(r'<script.*?</script>|<style.*?</style>', '', h, flags=re.S))
+        prod = None
+        lang = re.search(r'שפה\s+(\S+)', tx)
+        if 'בימוי דיבוב' in tx or ('דיבוב' in tx and lang and lang.group(1) == 'עברית'):
+            t = re.search(r'<title>\s*סרט\s*\|\s*(.*?)\s*\|', h)
+            meta = re.search(r'<meta name="description" content="[^"]*?שחקנים:\s*([^"]*)"', h)
+            cast = meta
+            yr = re.search(r'/\s*((?:19|20)\d\d)', tx)
+            cr = [[norm(n), 'cast', ''] for n in (cast.group(1).split(',') if cast else []) if n.strip()]
+            dd = re.search(r'בימוי דיבוב:?\s*(.*?)\s+(?:אורך|שפה|$)', tx)
+            tr = re.search(r'תרגום:?\s*(.*?)(?:,\s*בימוי|\s+אורך|$)', tx)
+            if dd:
+                cr += [[n.strip(), 'director', ''] for n in dd.group(1).split(',') if n.strip()]
+            if tr:
+                cr += [[n.strip(), 'other', 'תרגום'] for n in tr.group(1).split(',') if n.strip()]
+            prod = {'title': norm(t.group(1)) if t else mid, 'y1': int(yr.group(1)) if yr else None, 'kind': 'סרט', 'cr': cr,
+                    'url': f'https://www.seret.co.il/movies/s_movies.asp?mid={mid}'}
+        cache[mid] = {'at': time.time(), 'prod': prod}
+        save_cache('seret', cache)
+    return [v['prod'] for v in cache.values() if v.get('prod')], 'סרט'
+
+# ---------------------------------------------------------------- hebrew wikipedia
+def src_wiki(limit):
+    cache = load_cache('wiki')
+    api = 'https://he.wikipedia.org/w/api.php'
+    titles, off = [], 0
+    while off is not None and len(titles) < 500:
+        q = {'action': 'query', 'list': 'search', 'srsearch': 'insource:"==מדבבים" OR insource:"== מדבבים"', 'srlimit': '100', 'sroffset': off, 'format': 'json'}
+        d = json.loads(get(api + '?' + urllib.parse.urlencode(q), 'utf-8', delay=0.5))
+        titles += [s['title'] for s in d['query']['search']]
+        off = d.get('continue', {}).get('sroffset')
+    log('wiki: articles', len(titles))
+    for t in titles[: limit or 500]:
+        if t in cache and time.time() - cache[t].get('at', 0) < 14 * 86400:
+            continue
+        q = {'action': 'parse', 'page': t, 'prop': 'wikitext', 'format': 'json'}
+        try:
+            w = json.loads(get(api + '?' + urllib.parse.urlencode(q), 'utf-8', delay=0.3))['parse']['wikitext']['*']
+        except Exception as e:
+            log('wiki error', t, e); continue
+        m = re.search(r'==\s*מדבבים[^=]*==(.*?)(?:\n==[^=]|$)', w, re.S)
+        cr = []
+        if m:
+            for line in m.group(1).split('\n'):
+                line = line.strip()
+                if not line.startswith('*'):
+                    continue
+                s = wt_clean(line.lstrip('*'))
+                mm = re.match(r'(.+?)\s*[-–—:]\s*(.+)', s)
+                if ' בתפקיד ' in s:
+                    a, b = s.split(' בתפקיד ', 1)
+                elif mm:
+                    a, b = mm.group(1), mm.group(2)
+                else:
+                    continue
+                a, b = norm(re.sub(r'\(.*?\)', '', a)), norm(re.sub(r'\(.*?\)', '', b))
+                if a in KNOWN:
+                    cr.append([a, 'cast', b])
+                elif b in KNOWN:
+                    cr.append([b, 'cast', a])
+        if len(cr) < 2:
+            cr = []
+        yr = re.search(r'שנת הפקה\s*=\s*.*?((?:19|20)\d\d)', w)
+        cache[t] = {'at': time.time(), 'prod': {'title': re.sub(r'\s*\([^)]*\)$', '', t), 'y1': int(yr.group(1)) if yr else None, 'kind': 'סרט',
+                    'cr': cr, 'url': 'https://he.wikipedia.org/wiki/' + urllib.parse.quote(t.replace(' ', '_'))} if cr else None}
+        save_cache('wiki', cache)
+    return [v['prod'] for v in cache.values() if v.get('prod')], 'ויקיפדיה'
+
+# ---------------------------------------------------------------- hot cinema (titles only)
+def src_hotcinema(limit):
+    cache = load_cache('hotcinema')
+    try:
+        h = html.unescape(get('https://hotcinema.co.il/', 'utf-8'))
+        for mid, slug in set(re.findall(r'/movie/(\d+)/([^"\'#\s]+)', h)):
+            if mid in cache:
+                continue
+            slug = urllib.parse.quote(slug, safe='%:-_.&')
+            p = html.unescape(get(f'https://hotcinema.co.il/movie/{mid}/{slug}', 'utf-8'))
+            t = re.search(r'הוט סינמה \| (.*?)</title>', p, re.S)
+            title = norm(t.group(1)) if t else ''
+            prem = re.search(r'בכורה:\s*(\d\d)\.(\d\d)\.(\d{4})', text(p))
+            cache[mid] = {'prod': {'title': norm(title.replace('מדובב לעברית', '')), 'y1': int(prem.group(3)) if prem else None, 'kind': 'סרט',
+                          'cr': [], 'url': f'https://hotcinema.co.il/movie/{mid}/{slug}'} if 'מדובב' in title else None}
+            save_cache('hotcinema', cache)
+    except Exception as e:
+        log('hotcinema error', e)
+    return [v['prod'] for v in cache.values() if v.get('prod')], 'הוט סינמה'
+
+SOURCES = {'dubdb': src_dubdb, 'edb': src_edb, 'seret': src_seret, 'movieland': src_movieland, 'wiki': src_wiki, 'hotcinema': src_hotcinema}
+
+# ---------------------------------------------------------------- merge
+def merge(base, found):
+    prods, srcs = base['prods'], base['src']
+    sidx = {(s['l'], s['u']): i for i, s in enumerate(srcs)}
+    def src(label, url):
+        k = (label, url)
+        if k not in sidx:
+            sidx[k] = len(srcs); srcs.append({'l': label, 'u': url, 'n': ''})
+        return sidx[k]
+    by = {}
+    for p in prods:
+        by.setdefault(tkey(p['title']), []).append(p)
+    added_p = added_c = 0
+    for label, items in found:
+        for it in items:
+            if not it or not it.get('title'):
+                continue
+            cands = by.get(tkey(it['title']), [])
+            p = next((c for c in cands if not it.get('y1') or not c.get('y1') or abs(int(c['y1']) - int(it['y1'])) <= 1), None)
+            s = src(label, it.get('url', ''))
+            if p is None:
+                p = {'title': it['title'], 'base': it['title'], 'variant': '', 'y1': it.get('y1'), 'y2': it.get('y2'), 'ongoing': False,
+                     'type': it.get('kind', ''), 'orig': it.get('orig', ''), 'plot': '', 'len': '', 'eps': '', 'genres': [], 'channels': [],
+                     'studio': it.get('studio', ''), 'platform': it.get('platform', ''), 'cr': [], 'src': s, 'kind': it.get('kind', 'אחר'),
+                     'id': len(prods)}
+                if it.get('premiere'):
+                    p['premiere'] = it['premiere']
+                prods.append(p); by.setdefault(tkey(p['title']), []).append(p); added_p += 1
+            else:
+                for f in ('studio', 'platform', 'orig'):
+                    if not p.get(f) and it.get(f):
+                        p[f] = it[f]
+                if not p.get('y2') and it.get('y2'):
+                    p['y2'] = it['y2']
+            have = {(c[0], c[1]) for c in p['cr']}
+            have_names = {c[0] for c in p['cr']}
+            for n, k, r in it['cr']:
+                n = norm(n)
+                if not n or (n, k) in have or (k == 'cast' and n in have_names and not r):
+                    continue
+                # fill a missing role on an existing credit instead of adding a duplicate
+                ex = next((c for c in p['cr'] if c[0] == n and c[1] == k), None)
+                if ex is not None:
+                    continue
+                p['cr'].append([n, k, norm(r), s]); have.add((n, k)); have_names.add(n); added_c += 1
+    return added_p, added_c
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--only', default='')
+    ap.add_argument('--limit', type=int, default=0)
+    a = ap.parse_args()
+    base = json.load(open(os.path.join(ROOT, 'data', 'base.json'), encoding='utf-8'))
+    KNOWN.update(c[0] for p in base['prods'] for c in p['cr'] if c[1] in ('cast', 'guest'))
+    found = []
+    names = [x for x in a.only.split(',') if x] or list(SOURCES)
+    for name in names:
+        try:
+            items, label = SOURCES[name](a.limit)
+            log(f'{name}: {len(items)} titles with data')
+            found.append((label, items))
+        except Exception as e:
+            log(f'{name}: FAILED {type(e).__name__}: {e}')
+    # sources were run with fresh caches; also include cached results of sources not run now
+    for name in SOURCES:
+        if name not in names:
+            c = load_cache(name)
+            label = {'dubdb': 'המאגר הקהילתי', 'edb': 'אידיבי', 'seret': 'סרט', 'movieland': 'מובילנד', 'wiki': 'ויקיפדיה', 'hotcinema': 'הוט סינמה'}[name]
+            found.append((label, [v['prod'] for v in c.values() if v.get('prod')]))
+    ap_, ac_ = merge(base, found)
+    base['updated'] = datetime.datetime.utcnow().strftime('%Y-%m-%d')
+    os.makedirs(os.path.join(ROOT, 'public'), exist_ok=True)
+    json.dump(base, open(os.path.join(ROOT, 'public', 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    log(f'merged: +{ap_} titles, +{ac_} credits, total {len(base["prods"])} titles')
+    open(os.path.join(ROOT, 'data', 'last-run.txt'), 'w', encoding='utf-8').write('\n'.join(LOG) + '\n')
+
+if __name__ == '__main__':
+    main()
