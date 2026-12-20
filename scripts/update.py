@@ -68,7 +68,7 @@ DUBDB = 'https://dubdb.fandom.com/api.php'
 def wt_clean(s):
     s = re.sub(r'\{\{note\|[^{}]*\}\}', '', s)
     s = re.sub(r'<ref[^>]*>.*?</ref>|<ref[^>]*/>', '', s, flags=re.S)
-    s = re.sub(r'\{\{native name\|(?:page=[^|}]*\|)?[^|}]*\|he\|([^|}]*)\}\}', r'\1', s)
+    s = re.sub(r'\{\{\s*native name\s*\|(?:\s*page\s*=[^|}]*\|)?[^|}]*\|\s*he\s*\|\s*([^|}]*?)\s*\}\}', r'\1', s, flags=re.I)  # {{Native name|...}} too
     s = re.sub(r'\{\{rtl\|([^{}]*)\}\}', r'\1', s)
     s = re.sub(r'\[\[(?:[^|\]]*\|)?([^\]]*)\]\]', r'\1', s)
     s = re.sub(r"'''?|<br\s*/?>|\{\{[^{}]*\}\}", ' ', s)
@@ -146,11 +146,11 @@ def note_he(raw):
         return t
     return next((he for pat, he in NOTE_HE if re.search(pat, t, re.I)), '')
 
-DUBDB_PV = 4
+DUBDB_PV = 5
 NAME_HE = {}  # "eran mor" -> "ערן מור", from {{native name|Eran Mor|he|ערן מור}} on every page  # raise when the page parser changes, so every page is read again
 
 def parse_dubdb(title, w):
-    for en, he in re.findall(r'\{\{\s*native name\s*\|\s*([^|{}]+?)\s*\|\s*he\s*\|\s*([^|{}]+?)\s*\}\}', w, re.I):
+    for en, he in re.findall(r'\{\{\s*native name\s*\|(?:\s*page\s*=[^|{}]*\|)?\s*([^|{}]+?)\s*\|\s*he\s*\|\s*([^|{}]+?)\s*\}\}', w, re.I):
         if re.search('[A-Za-z]', en) and re.search('[\u0590-\u05FF]', he):
             NAME_HE[en.lower()] = he
     info, raw = {}, {}
