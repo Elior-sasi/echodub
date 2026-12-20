@@ -1,6 +1,6 @@
 dubdb: pages in category 1671
 dubdb: changed pages 1671
-dubdb: posters to resolve 151
+dubdb: posters to resolve 0
 dubdb: 1547 titles with data
 edb: titles known 102 to check 0
 edb: 22 titles with data
@@ -16,7 +16,7 @@ wiki: 3 titles with data
 hotcinema: 13 titles with data
 tmdb: details filled for 292
 tmdb: streaming services added for 246
-tmdb: looked up 19
+tmdb: looked up 0
 posters: 3048
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: אנג'לינה בלרינה 2010 <- אנג'לינה בלרינה None
@@ -60,4 +60,6 @@ posters: 3048
   joined: המומינים 1990 <- המומינים 1990
 joined duplicate titles: 40
 more posters: looked up 300 in use 31
-merged: +364 titles, +19583 credits, total 3930 titles
+studio parts: archive crew credits placed 9
+trailers: known 125 matched 88
+merged: +364 titles, +19936 credits, total 3930 titles
