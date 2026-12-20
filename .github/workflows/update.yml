@@ -23,4 +23,4 @@ jobs:
           git config user.email "echodub-bot@users.noreply.github.com"
           git add public/data.json data/cache data/last-run.txt
           git diff --cached --quiet || git commit -m "עדכון נתונים $(date -u +%F)"
-          git pull --rebase -X theirs && git push
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; sleep $((i*5)); done

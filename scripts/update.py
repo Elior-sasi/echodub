@@ -243,7 +243,9 @@ def parse_dubdb(title, w):
                 for n in names:
                     add([n, 'guest', ''])
                 continue
-            pairs = list(zip(roles, names)) if len(roles) == len(names) else [(r, n) for r in roles for n in names]
+            # "Dubbing directors<hr>Mixers" over two names: both did both (plural labels); "Director<hr>Mixer": one each
+            plural = any(re.search(r's(?:\s*[\d.]+)?\s*$', r.strip(), re.I) for r in roles)
+            pairs = list(zip(roles, names)) if len(roles) == len(names) and not plural else [(r, n) for r in roles for n in names]
             for r, n in pairs:
                 rl = r.lower()
                 if 'studio' in rl and 'manag' not in rl:
