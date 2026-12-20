@@ -31,8 +31,8 @@ nav.main a[aria-current=page]{background:var(--sf2);color:var(--tx)}
 input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln2);border-radius:12px;min-height:48px;padding:10px 14px;width:100%}
 textarea{min-height:110px}
 main{padding:22px 0 60px}
-h1{font-size:1.9rem;line-height:1.2;margin:4px 0;overflow-wrap:anywhere;padding-inline-end:2px}
-.orig{overflow-wrap:anywhere}
+h1{font-size:1.9rem;line-height:1.2;margin:4px 0;overflow-wrap:break-word;padding-inline-end:2px}
+.orig{overflow-wrap:break-word}
 h2{font-size:1.35rem;margin:0}
 .muted{color:var(--mu)}
 .crumb{font-size:.95rem;color:var(--mu);margin-bottom:10px}
@@ -77,6 +77,7 @@ th{color:var(--mu);font-weight:500}
 .pst{width:120px;height:auto;max-height:70vh;border-radius:10px;object-fit:contain;align-self:flex-start;background:var(--sf2);flex:none}
 .pss{width:42px;aspect-ratio:2/3;border-radius:6px;object-fit:contain;background:var(--sf2);flex:none}
 .hero{display:flex;gap:16px;align-items:flex-start}
+@media(max-width:599px){.hero{flex-direction:column}.hero>.zoom .pst,.hero>.pst{width:150px}.hero>div{width:100%}}
 .crop{border-radius:14px;touch-action:none;cursor:grab;display:block;max-width:100%}
 .crop:focus-visible{outline:3px solid var(--or);outline-offset:3px}
 img.av{object-fit:cover;background:var(--sf2)}
