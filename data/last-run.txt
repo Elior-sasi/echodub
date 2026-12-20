@@ -14,6 +14,8 @@ movieland: 17 titles with data
 wiki: articles 164
 wiki: 3 titles with data
 hotcinema: 13 titles with data
+tmdb: details filled for 0
+tmdb: streaming services added for 0
 tmdb: looked up 2600
 posters: 2666
   joined: חתולים 44 2019 <- 44 חתולים 2019
