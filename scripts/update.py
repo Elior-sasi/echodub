@@ -410,6 +410,38 @@ def src_hotcinema(limit):
         log('hotcinema error', e)
     return [v['prod'] for v in cache.values() if v.get('prod')], 'הוט סינמה'
 
+def tmdb_queries(p):
+    qs = []
+    for raw in [p.get('orig') or '', p['title']]:
+        for part in re.split(r'\s+/\s+|\.{3,}', raw):
+            part = re.sub(r'^[^:]{2,20}:\s*(?=\S)', lambda m: m.group(0) if len(part) < 25 else '', part).strip(' .')
+            for q in (part, re.split(r'\s+[-–:]\s+', part)[0]):
+                q = q.strip(' .')
+                if len(q) > 1 and q not in qs:
+                    qs.append(q)
+    return qs[:5]
+
+def tmdb_find(p, tm):
+    first = 'tv' if p.get('kind') in ('סדרה', 'תוכנית') else 'movie'
+    kinds = [first, 'movie' if first == 'tv' else 'tv']
+    for q in tmdb_queries(p):
+        for kind in kinds:
+            for year in ([p.get('y1'), None] if p.get('y1') else [None]):
+                args = {'query': q, 'language': 'he-IL', 'include_adult': 'false'}
+                if year:
+                    args['year' if kind == 'movie' else 'first_air_date_year'] = year
+                try:
+                    res = tm('/search/' + kind, **args).get('results', [])
+                except Exception as e:
+                    log('tmdb error', e); res = []
+                time.sleep(0.05)
+                # without a year, accept only a result within two years of ours
+                for r0 in res[:3]:
+                    d = (r0.get('release_date') or r0.get('first_air_date') or '')[:4]
+                    if r0.get('poster_path') and (year or not p.get('y1') or not d.isdigit() or abs(int(d) - p['y1']) <= 2):
+                        return r0['poster_path']
+    return ''
+
 def add_tmdb_posters(prods, limit=1500):
     key = os.environ.get('TMDB_KEY', '').strip()
     if not key:
@@ -428,31 +460,18 @@ def add_tmdb_posters(prods, limit=1500):
         if p.get('poster'):
             continue
         ck = f"{p['title']}|{p.get('y1') or ''}"
-        if ck not in cache:
-            if done >= limit:
-                continue
-            kind = 'tv' if p.get('kind') == 'סדרה' else 'movie'
-            path = ''
-            for q in [p.get('orig'), p['title']]:
-                if not q:
-                    continue
-                args = {'query': q, 'language': 'he-IL', 'include_adult': 'false'}
-                if p.get('y1') and kind == 'movie':
-                    args['year'] = p['y1']
-                try:
-                    res = tm('/search/' + kind, **args).get('results', [])
-                    if not res and p.get('y1'):
-                        args.pop('year', None); res = tm('/search/' + kind, **args).get('results', [])
-                except Exception as e:
-                    log('tmdb error', e); res = []
-                time.sleep(0.05)
-                if res and res[0].get('poster_path'):
-                    path = res[0]['poster_path']; break
-            cache[ck] = path; done += 1
-            if done % 100 == 0:
-                save_cache('tmdb', cache)
         if cache.get(ck):
             p['poster'] = 'https://image.tmdb.org/t/p/w342' + cache[ck]
+            continue
+        ck2 = ck + '|v2'  # a miss with the old narrow search gets one more try with the wider one
+        if ck2 not in cache:
+            if done >= limit:
+                continue
+            cache[ck2] = tmdb_find(p, tm); done += 1
+            if done % 100 == 0:
+                save_cache('tmdb', cache)
+        if cache[ck2]:
+            p['poster'] = 'https://image.tmdb.org/t/p/w342' + cache[ck2]
     save_cache('tmdb', cache)
     log('tmdb: looked up', done)
     return done
