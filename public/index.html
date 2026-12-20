@@ -76,6 +76,20 @@ th{color:var(--mu);font-weight:500}
 .av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0B0B0D;flex:none;font-size:.95rem}
 .tile.av-on{flex-direction:row;align-items:center;gap:10px}
 .rowl{display:flex;gap:10px;align-items:center;min-width:0}
+nav.tabs{display:none}
+@media(min-width:860px){#q::placeholder{color:transparent}}
+#q::placeholder{color:#9aa0aa;opacity:1}
+@media(max-width:859px){
+ nav.main{display:none}
+ .bar{padding:10px 0 12px;gap:10px}
+ .search label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ nav.tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;inset-inline:0;z-index:6;background:var(--sf);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;color:var(--mu);text-decoration:none;font-size:.8rem;border-radius:12px}
+ nav.tabs a[aria-current=page]{color:var(--or)}
+ nav.tabs svg{width:24px;height:24px}
+ body{padding-bottom:84px}
+ .sec .grid{grid-template-columns:1fr}
+}
 footer{border-top:1px solid var(--ln);padding:20px 0 40px;color:var(--mu);font-size:.9rem}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -87,14 +101,15 @@ footer{border-top:1px solid var(--ln);padding:20px 0 40px;color:var(--mu);font-s
 <a class="brand" href="#/" aria-label="אקודאב, מאגר הדיבוב העברי - דף הבית">
 <svg aria-hidden="true" width="40" height="36" viewBox="0 0 52 48" fill="none" stroke-width="3.5" stroke-linecap="round"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs><path stroke="url(#lg)" d="M8 20v8M15 14v20M22 8v32M29 14v20M36 18v12M42 21v6"/></svg>
 <span><b>אקודאב</b><small>מאגר הדיבוב העברי</small></span></a>
-<nav class="main" aria-label="ניווט ראשי">
+<nav class="main" aria-label="ניווט ראשי במחשב">
 <a href="#/">בית</a><a href="#/browse">עיון וסינון</a><a href="#/new">חדש בדיבוב</a><a href="#/directors">במאים ואולפנים</a>
 </nav>
 <form class="search" role="search" onsubmit="event.preventDefault();go('#/search?q='+encodeURIComponent(q.value.trim()))">
 <label for="q">חיפוש כותר, מדבב או דמות</label>
-<input id="q" type="search" placeholder="למשל: גדי לוי, נינג'גו, גרג הפלי" autocomplete="off">
+<input id="q" type="search" autocomplete="off" placeholder="חיפוש כותר, מדבב או דמות">
 </form>
 </div></div></header>
+<nav class="tabs" aria-label="ניווט ראשי"><a href="#/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>בית</a><a href="#/browse"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>עיון</a><a href="#/new"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg>חדש</a><a href="#/directors"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 8l3-5M9 8l3-5M15 8l3-5"/></svg>במאים</a></nav>
 <main id="main" tabindex="-1"><div class="wrap" id="view"><p class="muted" role="status">טוען את המאגר...</p></div></main>
 <footer><div class="wrap">
 <p id="upd"></p><p>אקודאב הוא מאגר עצמאי. הנתונים שוחזרו מאתר אישים דרך ארכיון האינטרנט, והושלמו ממקורות נוספים.</p>
@@ -131,7 +146,7 @@ async function init(){
  }
  window.addEventListener("hashchange",route);route();
 }
-function setNav(){const h=location.hash||"#/";document.querySelectorAll("nav.main a").forEach(a=>{const on=a.getAttribute("href")===h||(a.getAttribute("href")!=="#/"&&h.startsWith(a.getAttribute("href")));on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")})}
+function setNav(){const h=location.hash||"#/";document.querySelectorAll("nav.main a, nav.tabs a").forEach(a=>{const on=a.getAttribute("href")===h||(a.getAttribute("href")!=="#/"&&h.startsWith(a.getAttribute("href")));on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")})}
 function render(html,title){const v=$("#view");v.innerHTML=html;document.title=(title?title+" - ":"")+"אקודאב";setNav();const m=$("#main");m.focus({preventScroll:true});window.scrollTo(0,0)}
 function route(){
  const h=decodeURIComponent(location.hash.slice(1)||"/");const [path,qs]=h.split("?");const prm=new URLSearchParams(qs||"");const seg=path.split("/").filter(Boolean);
@@ -164,7 +179,7 @@ function home(){
 }
 
 function crewBlock(p,kinds){return kinds.map(k=>{const L=p.cr.filter(c=>c[1]===k);if(!L.length)return"";
- if(VOICE.includes(k))return `<section class="sec"><h2>${KIND[k]} <span class="muted" style="font-size:.95rem;font-weight:400">(${L.length})</span></h2><div class="grid">${L.map(c=>`<div class="tile av-on">${av(c[0])}<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><a class="nm" href="${nl(c[0])}">${esc(c[0])}</a><span class="rl">${c[2]?"בתפקיד "+esc(c[2]):"תפקיד לא צוין"}</span></div></div>`).join("")}</div></section>`;
+ if(VOICE.includes(k))return `<section class="sec"><h2>${KIND[k]} <span class="muted" style="font-size:.95rem;font-weight:400">(${L.length})</span></h2><div class="grid">${L.map(c=>`<div class="tile av-on">${av(c[0])}<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><a class="nm" href="${nl(c[0])}">${esc(c[0])}</a><span class="rl">${c[2]?esc(c[2]):""}</span></div></div>`).join("")}</div></section>`;
  return `<section class="sec"><h2>${KIND[k]}</h2><div class="rows">${L.map(c=>`<div class="row"><div class="l"><a class="t" href="${nl(c[0])}">${esc(c[0])}</a>${c[2]?`<span class="s">${esc(c[2])}</span>`:""}</div></div>`).join("")}</div></section>`}).join("")}
 function prod(id){const p=P[id];if(!p)throw 0;
  const vers=(byBase.get(tkey(p.base))||[]).filter(x=>x!==p);
@@ -281,7 +296,7 @@ async function fix(prm){const p=prm.has("p")?P[+prm.get("p")]:null, n=prm.get("n
  <form id="fx" class="card stack" novalidate>
  <label>כותר<input id="f-title" name="title" required value="${esc(p?p.title:"")}"></label>
  <label>שם האדם<input id="f-name" name="name" required value="${esc(n)}"></label>
- <label>תפקיד או דמות<input id="f-role" name="role" placeholder="למשל: מדבב בתפקיד גרג, או בימוי דיבוב"></label>
+ <label>תפקיד או דמות<input id="f-role" name="role"></label>
  <label>קישור למקור (לא חובה)<input id="f-url" name="url" type="url" inputmode="url" placeholder="https://"></label>
  <label>הערה<textarea id="f-note" name="note"></textarea></label>
  <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
