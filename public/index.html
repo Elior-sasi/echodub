@@ -228,7 +228,7 @@ function prod(id){const p=P[id];if(!p)throw 0;
  <nav class="crumb" aria-label="מיקום"><a href="#/browse?type=${encodeURIComponent(p.kind)}">${p.kind==="סרט"?"סרטים":p.kind==="סדרה"?"סדרות":"כותרים"}</a>${p.y1?" › "+p.y1:""}</nav>
  <section class="card hero">${pst(p)}<div style="flex:1;min-width:0"><div class="chips"><span class="chip on">${esc(p.kind==="אחר"?"כותר":p.kind)}</span>${p.variant?`<span class="chip">גרסה: ${esc(p.variant)}</span>`:""}${p.ongoing?'<span class="chip">ממשיך</span>':""}</div>
  <h1>${esc(p.title)}</h1>${p.orig?`<p class="muted orig" style="margin:0"><bdi dir="auto">${esc(p.orig)}</bdi></p>`:""}
- <dl class="stats">${yrs(p)?`<div><dt>${p.y2&&p.y2!==p.y1?"שנים":"שנה"}</dt><dd>${ltr(yrs(p))}</dd></div>`:""}${p.rerelease?`<div><dt>הקרנה מחודשת</dt><dd>${ltr(p.rerelease)}</dd></div>`:""}${p.platform?`<div><dt>פלטפורמה / ערוץ</dt><dd>${p.platform.split(", ").map(x=>`<bdi dir="auto">${esc(x)}</bdi>`).join(", ")}</dd></div>`:""}${p.studio?`<div><dt>אולפן</dt><dd><a href="#/s/${encodeURIComponent(p.studio)}">${esc(p.studio)}</a></dd></div>`:""}${p.eps?`<div><dt>פרקים</dt><dd>${esc(p.eps)}</dd></div>`:""}</dl>
+ <dl class="stats">${yrs(p)?`<div><dt>${p.y2&&p.y2!==p.y1?"שנים":"שנה"}</dt><dd>${ltr(yrs(p))}</dd></div>`:""}${p.rerelease?`<div><dt>הקרנה מחודשת</dt><dd>${ltr(p.rerelease)}</dd></div>`:""}${p.platform?`<div><dt>גוף שידור</dt><dd>${p.platform.split(", ").map(x=>`<bdi dir="auto">${esc(x)}</bdi>`).join(", ")}</dd></div>`:""}${p.studio?`<div><dt>אולפן</dt><dd><a href="#/s/${encodeURIComponent(p.studio)}">${esc(p.studio)}</a></dd></div>`:""}${p.eps?`<div><dt>פרקים</dt><dd>${esc(p.eps)}</dd></div>`:""}</dl>
  ${p.plot?`<p style="margin:12px 0 0">${esc(p.plot)}</p>`:""}</div></section>
  ${vers.length?`<section class="sec"><h2>גרסאות דיבוב נוספות</h2><div class="rows">${vers.map(v=>`<div class="row"><div class="l"><span class="t">${prodLink(v)}</span><span class="s">${[v.variant&&v.variant!==v.kind&&!/^\d{4}/.test(v.variant)?esc(v.variant):"",prodSub(v)].filter(Boolean).join(" · ")}</span></div></div>`).join("")}</div><a class="btn" href="#/c/${encodeURIComponent(p.base)}">השוואה בין הגרסאות</a></section>`:""}
  ${alike.length?`<section class="sec"><h2>כותרים נוספים באותו שם</h2><div class="rows">${alike.map(v=>`<div class="row"><div class="l"><span class="t">${prodLink(v)}</span><span class="s">${prodSub(v)}</span></div></div>`).join("")}</div></section>`:""}
@@ -308,7 +308,7 @@ function browse(prm){
  <form class="card filters" id="ff" aria-label="סינון">
  <label>סוג<select name="type">${opt("","הכול",type)}${opt("סרט","סרטים",type)}${opt("סדרה","סדרות",type)}${opt("אחר","ללא פרטים",type)}</select></label>
  <label>עשור<select name="d">${opt("","הכול",dec)}${decs.map(d=>opt(String(d),"שנות ה-"+d,dec)).join("")}</select></label>
- <label>ערוץ / פלטפורמה<select name="ch">${opt("","הכול",ch)}${chans.map(c=>opt(c,c,ch)).join("")}</select></label>
+ <label>גוף שידור<select name="ch">${opt("","הכול",ch)}${chans.map(c=>opt(c,c,ch)).join("")}</select></label>
  <label>מיון<select name="sort">${opt("new","מהחדש לישן",sort)}${opt("abc","לפי א-ב",sort)}${opt("cr","הכי הרבה קרדיטים",sort)}</select></label>
  <label style="flex-direction:row;align-items:center;gap:10px;color:var(--tx)"><input type="checkbox" name="cr" value="1" ${only?"checked":""} style="width:24px;min-height:24px">רק עם קרדיטים</label>
  </form>
