@@ -32,26 +32,42 @@ export default async function handler(req, res) {
     if (!r.ok) throw new Error(path + ' ' + r.status);
     return r.json();
   };
-  if (b.action === 'edit') {
-    // title details set by hand (broadcaster, year, kind, studio); they win over the sources and survive the nightly update
-    const key = String(b.key || '').slice(0, 300);
-    if (!key) return res.status(400).json({ error: 'key' });
-    let f = null;
-    if (b.fields) {
+  if (b.action === 'edit' || b.action === 'editMany') {
+    // title details set by hand (broadcaster, year, kind, studio); they win over the sources and survive the nightly update.
+    // Only the fields sent are set, so a studio approved alone leaves the rest to the sources.
+    const clean = fields => {
       const y = v => (v === '' || v == null) ? null : (Number.isInteger(+v) && +v >= 1900 && +v <= 2100 ? +v : undefined);
-      f = { platform: String(b.fields.platform || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 200),
-            studio: String(b.fields.studio || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 120),
-            kind: ['סרט', 'סדרה', 'תוכנית', 'אחר'].includes(b.fields.kind) ? b.fields.kind : '',
-            y1: y(b.fields.y1), y2: y(b.fields.y2) };
-      if (f.y1 === undefined || f.y2 === undefined) return res.status(400).json({ error: 'year' });
+      const t = (v, n) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
+      const f = {};
+      if ('platform' in fields) f.platform = t(fields.platform, 200);
+      if ('studio' in fields) f.studio = t(fields.studio, 120);
+      if ('kind' in fields) f.kind = ['סרט', 'סדרה', 'תוכנית', 'אחר'].includes(fields.kind) ? fields.kind : '';
+      if ('y1' in fields) f.y1 = y(fields.y1);
+      if ('y2' in fields) f.y2 = y(fields.y2);
+      if (('y1' in f && f.y1 === undefined) || ('y2' in f && f.y2 === undefined)) return null;
+      return f;
+    };
+    const items = b.action === 'edit' ? [{ key: b.key, fields: b.fields }] : (Array.isArray(b.items) ? b.items.slice(0, 500) : []);
+    const ready = [];
+    for (const it of items) {
+      const key = String(it.key || '').slice(0, 300);
+      if (!key) return res.status(400).json({ error: 'key' });
+      const f = it.fields ? clean(it.fields) : false;
+      if (f === null) return res.status(400).json({ error: 'year' });
+      ready.push([key, f, b.action === 'edit']);
     }
+    if (!ready.length) return res.status(400).json({ error: 'empty' });
     try {
       const cur = await gh('/contents/public/overrides.json?ref=main');
       const all = cur ? JSON.parse(Buffer.from(cur.content, 'base64').toString('utf8') || '{}') : {};
-      if (f) all[key] = f; else delete all[key];
-      await gh('/contents/public/overrides.json', 'PUT', { message: `עריכת פרטי כותר: ${key.split('|')[0]}`, branch: 'main',
+      for (const [key, f, replace] of ready) {
+        if (f === false) delete all[key];
+        else all[key] = replace ? f : Object.assign(all[key] || {}, f);
+      }
+      const what = ready.length === 1 ? ready[0][0].split('|')[0] : `${ready.length} כותרים`;
+      await gh('/contents/public/overrides.json', 'PUT', { message: `עריכת פרטי כותר: ${what}`, branch: 'main',
         content: Buffer.from(JSON.stringify(all, null, 0)).toString('base64'), ...(cur ? { sha: cur.sha } : {}) });
-      return res.status(200).json({ ok: true });
+      return res.status(200).json({ ok: true, n: ready.length });
     } catch (e) {
       return res.status(502).json({ error: String(e.message || e) });
     }

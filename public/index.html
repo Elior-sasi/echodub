@@ -183,7 +183,7 @@ let readyRes;const READY=new Promise(r=>readyRes=r);const onAdmin=()=>location.h
 async function init(){
  if(onAdmin())admin(); // the admin page doesn't wait for the whole database
  fetch("photos.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(j=>{PH=j||{};if(Object.keys(PH).length&&!onAdmin()&&D)route()}).catch(()=>{});
- try{const ovP=fetch("overrides.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}));D=await (await fetch("data.json")).json();if(D.v===2){const N=D.names,K=D.kinds;for(const p of D.prods){p.cr=p.cr.map(c=>[N[c[0]],K[c[1]],c[2]||""]);const s=p.poster;if(s)p.poster=s[0]==="t"?"https://image.tmdb.org/t/p/w342"+s.slice(1):s[0]==="w"?"https://static.wikia.nocookie.net/"+s.slice(1):s;for(const k of["title","base","variant","orig","plot","len","type","kind","studio","platform"])if(p[k]==null)p[k]="";for(const k of["genres","channels"])if(!p[k])p[k]=[];if(p.id==null)p.id=D.prods.indexOf(p)}D.src=[]}OV=await ovP;for(const p of D.prods){p.okey=p.title+"|"+(p.y1||"");const o=OV[p.okey];if(!o)continue;p.platform=o.platform||"";p.channels=o.platform?o.platform.split(/\s*,\s*/):[];p.studio=o.studio||"";if(o.kind)p.kind=o.kind;p.y1=o.y1;p.y2=o.y2;p.edited=true}}catch(e){$("#view").innerHTML='<p role="alert">לא הצלחנו לטעון את המאגר. נסו לרענן את הדף.</p>';return}
+ try{const ovP=fetch("overrides.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}));D=await (await fetch("data.json")).json();if(D.v===2){const N=D.names,K=D.kinds;for(const p of D.prods){p.cr=p.cr.map(c=>[N[c[0]],K[c[1]],c[2]||""]);const s=p.poster;if(s)p.poster=s[0]==="t"?"https://image.tmdb.org/t/p/w342"+s.slice(1):s[0]==="w"?"https://static.wikia.nocookie.net/"+s.slice(1):s;for(const k of["title","base","variant","orig","plot","len","type","kind","studio","platform"])if(p[k]==null)p[k]="";for(const k of["genres","channels"])if(!p[k])p[k]=[];if(p.id==null)p.id=D.prods.indexOf(p)}D.src=[]}OV=await ovP;for(const p of D.prods){p.okey=p.title+"|"+(p.y1||"");const o=OV[p.okey];if(!o)continue;if("platform" in o){p.platform=o.platform||"";p.channels=o.platform?o.platform.split(/\s*,\s*/):[]}if("studio" in o)p.studio=o.studio||"";if(o.kind)p.kind=o.kind;if("y1" in o)p.y1=o.y1;if("y2" in o)p.y2=o.y2;p.edited=true}}catch(e){$("#view").innerHTML='<p role="alert">לא הצלחנו לטעון את המאגר. נסו לרענן את הדף.</p>';return}
  P=D.prods;if(D.updated){const u=D.updated.split("-");$("#upd").textContent="עודכן לאחרונה: "+u[2]+"."+u[1]+"."+u[0]}
  for(const p of P){
   const k=tkey(p.base);if(!byBase.has(k))byBase.set(k,[]);byBase.get(k).push(p);
@@ -395,6 +395,9 @@ function admin(prm){
    <label>אולפן<input id="ed-st" aria-describedby="ed-sth"></label><p id="ed-sth" class="muted" style="margin:-4px 0 0"></p>
    <div class="chips"><button class="btn pri" type="submit">שמירה</button><button class="btn" type="button" id="ed-undo">החזרה למה שבמקורות</button></div>
    <p id="eds" role="status" class="muted"></p></form></section>
+  <section class="card stack" aria-labelledby="sg-h"><h2 id="sg-h">הצעות אולפן</h2>
+  <p class="muted">כותרים בלי אולפן, עם האולפן שבו עבד במאי הדיבוב באותן שנים. מה שתאשרו יופיע באתר.</p>
+  <div id="sg"></div></section>
   <section class="card stack"><h2>תמונות באתר (${have.length})</h2>
   ${have.length?`<div class="rows">${have.map(n=>`<div class="row"><div class="rowl">${av(n)}<div class="l"><a class="t" href="${nl(n)}">${esc(n)}</a></div></div><button class="btn" data-del="${esc(n)}">הסרה<span class="vh"> של התמונה של ${esc(n)}</span></button></div>`).join("")}</div>`:'<p class="muted">עוד אין תמונות.</p>'}
   <p id="dls" role="status" class="muted"></p></section>
@@ -460,6 +463,18 @@ function admin(prm){
    catch(c){if(c===401){login();return}st.textContent=c===400?"שנה צריכה להיות מספר בין 1900 ל-2100.":"השמירה נכשלה. נסו שוב."}};
   $("#ed").addEventListener("submit",e=>{e.preventDefault();saveEd({platform:$("#ed-pl").value,y1:$("#ed-y1").value.trim(),y2:$("#ed-y2").value.trim(),kind:$("#ed-k").value,studio:$("#ed-st").value})});
   $("#ed-undo").addEventListener("click",()=>saveEd(null));
+  const SG=P.filter(p=>p.cr.length&&!p.studio).map(p=>({p,g:guessStudio(p)})).filter(x=>x.g).sort((a,b)=>byNew(a.p,b.p));
+  let sgPage=0;const sgDraw=()=>{const box=$("#sg"),per=30,L=SG.filter(x=>!x.done),pages=Math.max(1,Math.ceil(L.length/per));sgPage=Math.min(sgPage,pages-1);const shown=L.slice(sgPage*per,(sgPage+1)*per);
+   box.innerHTML=L.length?`<p class="muted" role="status" id="sg-s">${L.length} הצעות · עמוד ${sgPage+1} מתוך ${pages}</p>
+   <div class="rows">${shown.map(x=>`<div class="row"><label class="ck" style="flex:1;min-width:0"><input type="checkbox" data-sg="${x.p.id}" checked><span class="l"><span class="t">${esc(x.p.title)}${x.p.y1?" · "+x.p.y1:""}</span><span class="s"><bdi dir="auto">${esc(x.g.studio)}</bdi> · לפי ${esc(x.g.dir)} (${x.g.n}/${x.g.of})</span></span></label><button class="btn" type="button" data-one="${x.p.id}">אישור<span class="vh"> ${esc(x.g.studio)} ל${esc(x.p.title)}</span></button></div>`).join("")}</div>
+   <div class="chips"><button class="btn pri" type="button" id="sg-ok">אישור המסומנים בעמוד</button>${pages>1?`<button class="btn" type="button" id="sg-prev" ${sgPage?"":"disabled"}>הקודם</button><button class="btn" type="button" id="sg-next" ${sgPage<pages-1?"":"disabled"}>הבא</button>`:""}</div>`:'<p class="muted">אין הצעות כרגע.</p>';
+   const send=async ids=>{const st=$("#sg-s");const xs=SG.filter(x=>ids.includes(x.p.id));if(!xs.length)return;st.textContent="שומר...";
+    try{await call({action:"editMany",items:xs.map(x=>({key:x.p.okey,fields:{studio:x.g.studio}}))});xs.forEach(x=>{x.done=true;x.p.studio=x.g.studio;x.p.edited=true});sgDraw();$("#sg-s")&&($("#sg-s").textContent=`נשמר אולפן ל-${xs.length} כותרים. באתר זה יופיע תוך דקה-שתיים. `+$("#sg-s").textContent)}
+    catch(c){if(c===401){login();return}st.textContent="השמירה נכשלה. נסו שוב."}};
+   box.querySelectorAll("[data-one]").forEach(b=>b.addEventListener("click",()=>send([+b.dataset.one])));
+   const ok=$("#sg-ok");if(ok)ok.addEventListener("click",()=>send([...box.querySelectorAll("[data-sg]:checked")].map(c=>+c.dataset.sg)));
+   const pv=$("#sg-prev"),nx=$("#sg-next");if(pv)pv.addEventListener("click",()=>{sgPage--;sgDraw();$("#sg-h").scrollIntoView()});if(nx)nx.addEventListener("click",()=>{sgPage++;sgDraw();$("#sg-h").scrollIntoView()})};
+  sgDraw();
   $("#out").addEventListener("click",()=>{try{localStorage.removeItem("ed-admin")}catch(e){}pw="";login()})};
  if(pw)call({action:"check"}).then(panel,login);else login();
 }
