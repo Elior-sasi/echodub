@@ -511,6 +511,29 @@ def hebrew_poster(tm, kind, r0):
     except Exception:
         return ''
 
+def tmdb_meta(p, tm):
+    names = {tkey(x) for x in [p['title'], p.get('orig') or ''] if x}
+    best = None
+    for kind in ('movie', 'tv'):
+        args = {'query': p['title'], 'language': 'he-IL', 'include_adult': 'false'}
+        if p.get('y1'):
+            args['primary_release_year' if kind == 'movie' else 'first_air_date_year'] = p['y1']
+        try:
+            res = tm('/search/' + kind, **args).get('results', [])
+        except Exception:
+            res = []
+        time.sleep(0.05)
+        for r0 in res[:5]:
+            got = {tkey(r0.get(k) or '') for k in ('title', 'name')}
+            if names & got:
+                d = (r0.get('release_date') or r0.get('first_air_date') or '')[:4]
+                cand = {'y1': int(d) if d.isdigit() else None, 'orig': r0.get('original_title') or r0.get('original_name') or '',
+                        'kind': 'סרט' if kind == 'movie' else 'סדרה', 'pop': r0.get('popularity') or 0}
+                if not best or cand['pop'] > best['pop']:
+                    best = cand
+                break
+    return best or {}
+
 def add_tmdb_posters(prods, limit=2600):
     key = os.environ.get('TMDB_KEY', '').strip()
     if not key:
@@ -538,7 +561,27 @@ def add_tmdb_posters(prods, limit=2600):
                 save_cache('tmdb', cache)
         if cache[ck2]:
             p['poster'] = 'https://image.tmdb.org/t/p/w342' + cache[ck2]
-    for k in [k for k in cache if not k.endswith('|v6')]:
+    # details that are missing (year, original title, film or series): fill them from TMDB when the name matches exactly
+    filled = 0
+    for p in prods:
+        if p.get('y1') and p.get('orig') and p.get('kind') in ('סרט', 'סדרה'):
+            continue
+        mk = f"meta|{p['title']}|{p.get('y1') or ''}"
+        if mk not in cache:
+            if done >= limit:
+                continue
+            cache[mk] = tmdb_meta(p, tm); done += 1
+        m = cache.get(mk) or {}
+        if m:
+            if not p.get('y1') and m.get('y1'):
+                p['y1'] = m['y1']
+            if not p.get('orig') and m.get('orig'):
+                p['orig'] = m['orig']
+            if p.get('kind') not in ('סרט', 'סדרה') and m.get('kind'):
+                p['kind'] = m['kind']
+            filled += 1
+    log('tmdb: details filled for', filled)
+    for k in [k for k in cache if not (k.endswith('|v6') or k.startswith('meta|'))]:
         del cache[k]  # older, looser matches
     save_cache('tmdb', cache)
     log('tmdb: looked up', done)
