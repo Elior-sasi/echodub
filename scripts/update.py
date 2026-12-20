@@ -727,7 +727,123 @@ def fix_all(prods):
     split_people(prods)
     merge_spellings(prods)
 
-RERELEASE = re.compile(r'\s*[-–:]?\s*(?:חגיגות\s*\d+\s*שנ(?:ה|ים)|\d+\s*שנה\s*ל\S+|הקרנה\s+מחודשת|הקרנה\s+חוזרת|גרסה\s+מחודשת|מהדורה\s+מיוחדת|גרסת\s+הבמאי|בתלת[\s-]?מימד|3D|IMAX)\s*!?$')
+# ---------------------------------------------------------------- cleanup after merging
+CHANNEL = {'netflix': 'נטפליקס', 'hop!': 'הופ!', 'arutz hayeladim': 'ערוץ הילדים', 'disney channel': 'ערוץ דיסני',
+           'disney channel (israel)': 'ערוץ דיסני', 'nickelodeon': 'ניקולודיאון', 'ניקלודיאון': 'ניקולודיאון', 'nickelodeon ישראל': 'ניקולודיאון',
+           'disney jr.': "דיסני ג'וניור", 'disney junior': "דיסני ג'וניור", 'זום': 'ZOOM', 'zoom': 'ZOOM',
+           'yes vod': 'yes VOD', 'yesvod': 'yes VOD', 'logi': 'לוגי', 'channel 2': 'ערוץ 2', 'nick jr.': "ניק ג'וניור",
+           'israeli educational television': 'חינוכית', 'junior': "ערוץ ג'וניור", 'bigi': 'BIGI', 'amazon prime': 'Amazon Prime Video',
+           'amazon prime video': 'Amazon Prime Video', 'disney+ (hotstar x)': 'Disney+', 'israeli television': 'ערוץ 1'}
+
+def norm_channel(t):
+    t = re.sub(r'<!--.*$|-->', '', t).replace('׳', "'").strip(' -')
+    return CHANNEL.get(t.lower(), t)
+
+def tidy_text(v):
+    if not v:
+        return v
+    v = re.sub(r'\.{4,}', '...', v)
+    v = re.sub(r'(?<=\S)\.{3}(?=[\u0590-\u05FF])', '... ', v)
+    v = re.sub(r'"{2,}', '"', v)
+    v = re.sub(r':(?=[\u0590-\u05FFA-Za-z])', ': ', v)
+    if v.count('(') > v.count(')'):
+        v = v.rstrip() + ')'
+    return re.sub(r'\s{2,}', ' ', v).strip()
+
+SEQ = r'(?:Z|GT|GX|II|III|IV|X|3D)'
+def fix_title(t):
+    t = tidy_text(t)
+    t = re.sub(r'\s*\((?:19|20)\d\d\)\s*$', '', t)      # "גארפילד: הסרט (2024)" - the year is shown anyway
+    t = re.sub(r'^\((?:19|20)\d\d\)\s*', '', t)
+    # visual-order leftovers: "Z דרגון בול" -> "דרגון בול Z", "GX !יו־גי־הו" -> "יו־גי־הו! GX"
+    m = re.match(r'^(' + SEQ + r')\s+(.*[\u0590-\u05FF].*)$', t)
+    if m and not re.search('[A-Za-z]', m.group(2)):
+        t = m.group(2) + ' ' + m.group(1)
+    t = re.sub(r'(^|\s)([!?]+)([\u0590-\u05FF][^\s]*)', lambda m: m.group(1) + m.group(3) + m.group(2), t)
+    return t
+
+FOREIGN_DUB = re.compile(r'מדובב\s+ל(?!עברית)[\u0590-\u05FF]+')
+
+def loose_key(t):
+    t = re.sub(r'\([^)]*\)', ' ', t)
+    t = t.replace(',000', ' אלף ').replace('000', ' אלף ')
+    t = re.sub(r'[^\w\s]', ' ', t).lower()
+    words = [w[:1] + re.sub('[יו]', '', w[1:]) for w in t.split()]
+    return ' '.join(sorted(words))
+
+def merge_duplicate_titles(prods):
+    """One dub listed twice under two spellings ("תעלול של מרוץ" / "תעלול של מירוץ", "מואנה 2" / "2 מואנה"): join them."""
+    groups = {}
+    for p in prods:
+        groups.setdefault(loose_key(p['title']), []).append(p)
+    gone = set()
+    joined = 0
+    for g in groups.values():
+        if len(g) < 2:
+            continue
+        g.sort(key=lambda q: -len(q['cr']))
+        for i, a in enumerate(g):
+            if id(a) in gone:
+                continue
+            for b in g[i + 1:]:
+                if id(b) in gone:
+                    continue
+                ya, yb = a.get('y1'), b.get('y1')
+                if ya and yb and abs(ya - yb) > 1:
+                    continue
+                oa, ob = tkey(a.get('orig') or ''), tkey(b.get('orig') or '')
+                if oa and ob and oa != ob and not (oa in ob or ob in oa):
+                    continue  # different originals (Spider-Woman is not Spider-Man)
+                na = {c[0] for c in a['cr'] if c[1] in ('cast', 'guest')}
+                nb = {c[0] for c in b['cr'] if c[1] in ('cast', 'guest')}
+                if b['cr'] and len(na & nb) < 2 and not (len(na & nb) >= 1 and min(len(na), len(nb)) <= 2):
+                    continue  # two different dubs that happen to share a name
+                have = {(c[0], c[1]) for c in a['cr']}
+                for c in b['cr']:
+                    ex = next((x for x in a['cr'] if x[0] == c[0] and x[1] == c[1]), None)
+                    if ex is None:
+                        a['cr'].append(c)
+                    elif len(c) > 2 and c[2] and not (len(ex) > 2 and ex[2]):
+                        ex[2] = c[2]
+                for f in ('poster', 'orig', 'plot', 'studio', 'platform', 'y1', 'y2', 'premiere', 'eps', 'len'):
+                    if not a.get(f) and b.get(f):
+                        a[f] = b[f]
+                if a.get('y1') and b.get('y1'):
+                    a['y1'] = min(a['y1'], b['y1'])
+                a['channels'] = sorted(set(a.get('channels') or []) | set(b.get('channels') or []))
+                if re.match(r'^\d', a['title']) and re.search(r'\d$', b['title']):
+                    a['title'] = b['title']  # "2 מואנה" is a reversed "מואנה 2"
+                elif not a['cr'] and b['cr']:
+                    a['title'] = b['title']
+                log('  joined:', a['title'], a.get('y1'), '<-', b['title'], b.get('y1'))
+                gone.add(id(b)); joined += 1
+    prods[:] = [p for p in prods if id(p) not in gone]
+    log('joined duplicate titles:', joined)
+
+def clean_titles(prods):
+    keep = []
+    for p in prods:
+        if not p['cr'] and FOREIGN_DUB.search(p['title']):
+            continue  # a dub into another language, not Hebrew
+        p['title'] = fix_title(p['title'])
+        for f in ('plot',):
+            if p.get(f):
+                p[f] = tidy_text(p[f])
+        for c in p['cr']:
+            if len(c) > 2 and c[2]:
+                c[2] = tidy_text(c[2])
+        toks = [norm_channel(t) for t in re.split(r'\s*[,/]\s*', p.get('platform') or '') if t.strip()]
+        chans = [norm_channel(t) for t in (p.get('channels') or [])]
+        allc = list(dict.fromkeys([c for c in chans + toks if c]))
+        p['channels'] = allc
+        p['platform'] = ', '.join(allc)
+        o = (p.get('orig') or '').lower()
+        if p.get('kind') == 'סרט' and ('tv series' in o or (str(p.get('eps') or '').isdigit() and int(p['eps']) > 1) or (p.get('y2') and p.get('y1') and p['y2'] > p['y1'])):
+            p['kind'] = 'סדרה'
+        keep.append(p)
+    prods[:] = keep
+
+RERELEASE = re.compile(r'\s*[-–:]?\s*(?:חגיגות\s*\d+\s*שנ(?:ה|ים)|\d+\s*שנה\s*ל\S+|הקרנה\s+מחודשת|הקרנה\s+רגישה|הקרנה\s+חוזרת|גרסה\s+מחודשת|מהדורה\s+מיוחדת|גרסת\s+הבמאי|בתלת[\s-]?מימד|3D|IMAX)\s*!?$')
 
 def fold_rereleases(prods):
     """A cinema re-release ("שרק - חגיגות 25 שנה") is the same dub as the original: fold it into the original title."""
@@ -739,8 +855,8 @@ def fold_rereleases(prods):
     for p in prods:
         if re.match(r'תוצאות חיפוש', p['title']):
             continue
-        if not p['cr'] and RERELEASE.search(p['title']):
-            base = RERELEASE.sub('', p['title']).strip(' -–:')
+        if not p['cr'] and (RERELEASE.search(p['title']) or re.search(r'\([^)]*\)\s*$', p['title'])):
+            base = re.sub(r'\s*\([^)]*\)\s*$', '', RERELEASE.sub('', p['title'])).strip(' -–:')
             cands = by.get(tkey(base), [])
             if cands:
                 orig = min(cands, key=lambda q: q.get('y1') or 9999)
@@ -803,6 +919,8 @@ def main():
     base['updated'] = datetime.datetime.utcnow().strftime('%Y-%m-%d')
     os.makedirs(os.path.join(ROOT, 'public'), exist_ok=True)
     fix_all(base['prods'])
+    clean_titles(base['prods'])
+    merge_duplicate_titles(base['prods'])
     fold_rereleases(base['prods'])
     json.dump(compact(base), open(os.path.join(ROOT, 'public', 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     log(f'merged: +{ap_} titles, +{ac_} credits, total {len(base["prods"])} titles')
