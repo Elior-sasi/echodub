@@ -2,9 +2,43 @@
   "outputDirectory": "public",
   "buildCommand": "node scripts/prerender.cjs",
   "framework": null,
-  "rewrites": [{ "source": "/:path((?!api/).*)", "destination": "/index.html" }],
+  "rewrites": [
+    {
+      "source": "/:path((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ],
   "headers": [
-    { "source": "/data.json", "headers": [{ "key": "Cache-Control", "value": "public, max-age=600" }] },
-    { "source": "/(app.js|app.css|slug.js)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] }
+    {
+      "source": "/data.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=600"
+        }
+      ]
+    },
+    {
+      "source": "/(app.js|app.css|slug.js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "echodub-mocha.vercel.app"
+        }
+      ],
+      "destination": "https://www.echodub.org/:path*",
+      "permanent": true
+    }
   ]
 }

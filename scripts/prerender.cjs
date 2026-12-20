@@ -6,7 +6,7 @@ const path = require('path');
 const { slugBase, nameSlug, buildSlugs } = require('../public/slug.js');
 
 const PUB = path.join(__dirname, '..', 'public');
-const SITE = (process.env.SITE_URL || 'https://echodub-mocha.vercel.app').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://www.echodub.org').replace(/\/$/, '');
 const KIND = { director: 'בימוי דיבוב', producer: 'הפקת דיבוב', music: 'מוזיקה ושירה', other: 'תפקידים נוספים', cast: 'מדבבים', guest: 'מדבבים אורחים' };
 const ORDER = ['director', 'producer', 'music', 'other', 'cast', 'guest'];
 

@@ -3,4 +3,4 @@ Disallow: /admin
 Disallow: /api/
 Disallow: /fix
 
-Sitemap: https://echodub-mocha.vercel.app/sitemap.xml
+Sitemap: https://www.echodub.org/sitemap.xml
