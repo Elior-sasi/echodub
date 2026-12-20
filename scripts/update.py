@@ -763,7 +763,7 @@ CHANNEL = {'netflix': 'נטפליקס', 'hop!': 'הופ!', 'arutz hayeladim': '�
            'disney jr.': "דיסני ג'וניור", 'disney junior': "דיסני ג'וניור", 'זום': 'ZOOM', 'zoom': 'ZOOM',
            'yes vod': 'yes VOD', 'yesvod': 'yes VOD', 'logi': 'לוגי', 'channel 2': 'ערוץ 2', 'nick jr.': "ניק ג'וניור",
            'israeli educational television': 'חינוכית', 'junior': "ערוץ ג'וניור", 'bigi': 'BIGI', 'amazon prime': 'Amazon Prime Video',
-           'amazon prime video': 'Amazon Prime Video', 'disney+ (hotstar x)': 'Disney+', 'israeli television': 'ערוץ 1'}
+           'amazon prime video': 'Amazon Prime Video', 'disney+ (hotstar x)': 'Disney+', 'israeli television': 'ערוץ 1', 'קולנוע בישראל': 'קולנוע', 'israeli cinemas': 'קולנוע', 'cinema': 'קולנוע', 'theatrical': 'קולנוע'}
 
 def norm_channel(t):
     t = re.sub(r'<!--.*$|-->', '', t).replace('׳', "'").strip(' -')
