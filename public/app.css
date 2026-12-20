@@ -108,7 +108,9 @@ nav.tabs{display:none}
 #lb[open]{display:flex;align-items:center;justify-content:center}
 #lb::backdrop{background:rgba(5,5,7,.94)}
 #lb-img{max-width:94vw;max-height:86dvh;object-fit:contain;border-radius:12px;touch-action:pinch-zoom}
-.lb-x{position:fixed;top:calc(12px + env(safe-area-inset-top));inset-inline-end:12px;width:48px;height:48px;border-radius:50%;border:1px solid #3A3D46;background:#16171B;color:#fff;font-size:1.3rem;cursor:pointer}
+.lb-x{position:fixed;top:calc(14px + env(safe-area-inset-top));inset-inline-end:14px;width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid #3A3D46;background:rgba(22,23,27,.85);color:#fff;font-size:1rem;line-height:1;cursor:pointer}
+.lb-x::before{content:"";position:absolute;inset:-6px}
+#lb:focus{outline:none}
 .lb-x:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){#lb[open] #lb-img{animation:lbin .18s ease-out}@keyframes lbin{from{transform:scale(.96);opacity:0}}}
 .shelf{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}

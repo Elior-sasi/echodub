@@ -406,7 +406,7 @@ function admin(prm){
  if(pw)call({action:"check"}).then(panel,login);else login();
 }
 (function(){const lb=$("#lb"),im=$("#lb-img");let back=null,y0=null;
- document.addEventListener("click",e=>{const z=e.target.closest("[data-zoom]");if(!z)return;back=z;im.src=z.dataset.zoom;im.alt=z.dataset.alt||"";lb.showModal();$("#lb-x").focus()});
+ document.addEventListener("click",e=>{const z=e.target.closest("[data-zoom]");if(!z)return;back=z;im.src=z.dataset.zoom;im.alt=z.dataset.alt||"";lb.showModal();lb.focus()});
  const close=()=>{if(lb.open)lb.close()};
  $("#lb-x").addEventListener("click",close);
  lb.addEventListener("click",e=>{if(e.target===lb)close()});
