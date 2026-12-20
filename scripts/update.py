@@ -110,10 +110,17 @@ def split_params(body):
     parts.append(cur)
     return parts
 
-CREW_MAP = [('direct', 'director'), ('mix', 'other'), ('translat', 'other'), ('lyric', 'music'), ('sing', 'music'),
-            ('music', 'music'), ('production', 'producer'), ('producer', 'producer'), ('manag', 'producer')]
-CREW_HE = {'manag': 'ניהול הפקה', 'translation': 'תרגום', 'mix': 'מיקס', 'lyrics': 'תרגום שירים', 'adaptation': 'עיבוד', 'editing': 'עריכה',
-           'recording': 'הקלטה', 'casting': 'ליהוק'}
+CREW_MAP = [('additional voice', 'guest'), ('music', 'music'), ('lyric', 'music'), ('sing', 'music'), ('direct', 'director'),
+            ('mix', 'other'), ('translat', 'other'), ('assist', 'other'), ('studio manag', 'other'),
+            ('production', 'producer'), ('producer', 'producer'), ('produced', 'producer'), ('manag', 'producer')]
+# English job titles from the community wiki, most specific first
+CREW_HE = [('lingu', 'ייעוץ לשוני'), ('scien', 'ייעוץ מדעי'), ('graphic', 'גרפיקה'), ('title', 'גרפיקה'),
+           ('image edit', 'עריכת תמונה'), ('video edit', 'עריכת וידאו'), ('electronic edit', 'עריכה אלקטרונית'),
+           ('dialogue edit', 'עריכת דיאלוגים'), ('sound edit', 'עריכת סאונד'), ('lyric', 'תרגום שירים'),
+           ('music', 'ניהול מוזיקלי'), ('sing', 'שירה'), ('transcri', 'תמלול'), ('translat', 'תרגום'), ('adapt', 'עיבוד'),
+           ('recording and mix', 'הקלטה ומיקס'), ('mix', 'מיקס'), ('sound engineer', 'טכנאי סאונד'), ('recording', 'הקלטה'),
+           ('studio manag', 'ניהול אולפן'), ('production assist', 'עוזר הפקה'), ('assist', 'עוזר הפקה'),
+           ('chief producer', 'מפיק ראשי'), ('manag', 'ניהול הפקה'), ('casting', 'ליהוק'), ('edit', 'עריכה'), ('dialogue direct', 'בימוי דיאלוגים')]
 
 def parse_dubdb(title, w):
     info, raw = {}, {}
@@ -165,11 +172,13 @@ def parse_dubdb(title, w):
             pairs = list(zip(roles, names)) if len(roles) == len(names) else [(r, n) for r in roles for n in names]
             for r, n in pairs:
                 rl = r.lower()
+                if 'studio' in rl and 'manag' not in rl:
+                    continue  # a studio's name, not a person
                 kind = next((k for key, k in CREW_MAP if key in rl), 'other')
-                he = next((v for key, v in CREW_HE.items() if key in rl), '')
+                he = next((v for key, v in CREW_HE if key in rl), '')
                 if not he and not re.search(r'[a-zA-Z]', r):
                     he = r
-                prod['cr'].append([n, kind, '' if kind in ('director', 'producer') else he])
+                prod['cr'].append([n, kind, '' if kind == 'guest' else he])
     return prod
 
 def src_dubdb(limit):
@@ -513,6 +522,55 @@ def fix_punct(v, is_name):
         v = v[1:] + '"'
     return v.strip()
 
+def spell_key(n):
+    # same name written with or without the vowel letters י/ו (ריכליס / רכליס)
+    n = re.sub(r"['\"]", '', n)
+    # the first name must match exactly; only the surname may differ by inner י/ו
+    w = n.split()
+    return ' '.join([w[0]] + [x[:1] + re.sub('[יו]', '', x[1:-1]) + x[-1:] for x in w[1:]])
+
+def only_vowel_letters_added(a, b):
+    # b is a with some י/ו/geresh added (never a letter swapped: ליז and לוז stay two people)
+    if len(a) > len(b):
+        a, b = b, a
+    i = 0
+    for ch in b:
+        if i < len(a) and a[i] == ch:
+            i += 1
+        elif ch not in "יו'\"":
+            return False
+    return i == len(a)
+
+def merge_spellings(prods):
+    cnt = {}
+    for p in prods:
+        for r in p['cr']:
+            cnt[r[0]] = cnt.get(r[0], 0) + 1
+    best = {}
+    for n, c in cnt.items():
+        if len(n.split()) < 2:
+            continue
+        k = spell_key(n)
+        if k not in best or c > cnt[best[k]]:
+            best[k] = n
+    for p in prods:
+        seen, out = set(), []
+        for r in p['cr']:
+            if len(r[0].split()) >= 2:
+                b = best.get(spell_key(r[0]), r[0])
+                if only_vowel_letters_added(r[0], b):
+                    r[0] = b
+            key = (r[0], r[1], r[2] if len(r) > 2 else '')
+            if key in seen:
+                continue
+            # the same person twice in one kind, once without a role: keep the one with the role
+            if len(r) > 2 and not r[2] and any(o[0] == r[0] and o[1] == r[1] for o in out):
+                continue
+            seen.add(key)
+            out.append(r)
+        out = [o for o in out if not (len(o) > 2 and not o[2] and any(x is not o and x[0] == o[0] and x[1] == o[1] and x[2] for x in out))]
+        p['cr'] = out
+
 def fix_all(prods):
     for p in prods:
         out = []
@@ -525,6 +583,7 @@ def fix_all(prods):
             if re.search(r'[^\W\d_]', r[0]):
                 out.append(r)
         p['cr'] = out
+    merge_spellings(prods)
 
 def main():
     ap = argparse.ArgumentParser()

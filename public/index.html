@@ -283,9 +283,10 @@ function bq(prm,ch){const o=Object.fromEntries(prm);Object.assign(o,ch);return "
 
 function search(qs){
  $("#q").value=qs;const q=tkey(qs);if(!q)return render('<h1>חיפוש</h1><p class="muted">הקלידו שם של כותר, מדבב או דמות.</p>',"חיפוש");
- const T=P.filter(p=>tkey(p.title).includes(q)||tkey(p.orig).includes(q)).slice(0,40);
+ const yr=p=>Math.max(p.y1||0,p.y2||0);
+ const T=P.filter(p=>tkey(p.title).includes(q)||tkey(p.orig).includes(q)).sort((a,b)=>yr(b)-yr(a)).slice(0,40);
  const N=[...people.keys()].filter(n=>tkey(n).includes(q)).slice(0,40);
- const C=[];for(const p of P){for(const c of p.cr){if(c[2]&&VOICE.includes(c[1])&&tkey(c[2]).includes(q)){C.push([p,c]);if(C.length>=60)break}}if(C.length>=60)break}
+ const C=[];for(const p of P){for(const c of p.cr){if(c[2]&&VOICE.includes(c[1])&&tkey(c[2]).includes(q)){C.push([p,c]);}}C.sort((a,b)=>yr(b[0])-yr(a[0]));C.length=Math.min(C.length,60);
  render(`<div class="stack"><h1>תוצאות עבור "${esc(qs)}"</h1><p class="muted" role="status">${T.length} כותרים, ${N.length} אנשים, ${C.length} דמויות</p>
  ${T.length?`<section class="sec"><h2>כותרים</h2><div class="rows">${T.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div></div>`).join("")}</div></section>`:""}
  ${N.length?`<section class="sec"><h2>אנשים</h2><div class="chips">${N.map(n=>`<a class="btn" href="${nl(n)}">${esc(n)}</a>`).join("")}</div></section>`:""}
