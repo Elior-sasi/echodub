@@ -126,3 +126,6 @@ footer{border-top:1px solid var(--ln);padding:20px 0 40px;color:var(--mu);font-s
 .sg-t{font-weight:500;color:var(--tx)}
 .sg-s{font-size:.85rem;color:var(--mu)}
 .btn.share{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:10px}
+
+.cnt-m{display:none}
+@media(max-width:599px){.row>.cnt-d{display:none}.cnt-m{display:block}}

@@ -107,7 +107,7 @@ function home(){
  ${cinema().length?`<section class="sec" aria-labelledby="cn"><h2 id="cn">עכשיו בקולנוע</h2>
  <div class="shelf">${cinema().map(p=>`<a class="cin" href="${pl(p.id)}">${p.poster?`<img src="${esc(p.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:`<span class="cin-ph" aria-hidden="true"></span>`}<span class="cin-t">${esc(p.title)}</span><span class="cin-s">${p.premiere?"בכורה "+ltr(p.premiere.split("-").reverse().join(".")):""}${p.cr.length?"":(p.premiere?" · ":"")+"קרדיטים בקרוב"}</span></a>`).join("")}</div></section>`:""}
  <section class="sec" aria-labelledby="nh"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="nh">חדש בדיבוב</h2><a href="/new">לכל החדשים</a></div>
- <div class="rows">${nw.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div><span class="tag">${crN(p.cr.length)}</span></div>`).join("")}</div></section>
+ <div class="rows">${nw.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span><span class="s cnt-m">${crN(p.cr.length)}</span></div></div><span class="tag cnt-d">${crN(p.cr.length)}</span></div>`).join("")}</div></section>
  <section class="sec"><h2>לפי סוג</h2><div class="chips">${["סרט","סדרה"].map(k=>`<a class="btn" href="/browse?type=${encodeURIComponent(k)}">${k==="סרט"?"סרטים":"סדרות"}</a>`).join("")}<a class="btn" href="/directors">צוות</a></div></section>
  </div>`,"")
 }
@@ -188,7 +188,7 @@ function directors(){
 }
 
 function newest(){const L=newList();
- render(`<div class="stack"><h1>חדש בדיבוב</h1><p class="muted">הפקות מ-2025 ואילך, וסדרות שעדיין משודרות.</p><div class="rows">${L.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div><span class="tag">${crN(p.cr.length)}</span></div>`).join("")}</div></div>`,"חדש בדיבוב")
+ render(`<div class="stack"><h1>חדש בדיבוב</h1><p class="muted">הפקות מ-2025 ואילך, וסדרות שעדיין משודרות.</p><div class="rows">${L.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span><span class="s cnt-m">${crN(p.cr.length)}</span></div></div><span class="tag cnt-d">${crN(p.cr.length)}</span></div>`).join("")}</div></div>`,"חדש בדיבוב")
 }
 
 function browse(prm){
@@ -207,7 +207,7 @@ function browse(prm){
  <label>מיון<select name="sort">${opt("new","מהחדש לישן",sort)}${opt("abc","לפי א-ב",sort)}${opt("cr","הכי הרבה קרדיטים",sort)}</select></label>
  </form>
  <p class="muted" role="status">${L.length.toLocaleString("he")} כותרים${pages>1?` · עמוד ${cur} מתוך ${pages}`:""}</p>
- <div class="rows">${shown.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div><span class="tag">${crN(p.cr.length)}</span></div>`).join("")||'<p class="muted">אין תוצאות.</p>'}</div>
+ <div class="rows">${shown.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span><span class="s cnt-m">${crN(p.cr.length)}</span></div></div><span class="tag cnt-d">${crN(p.cr.length)}</span></div>`).join("")||'<p class="muted">אין תוצאות.</p>'}</div>
  ${pages>1?`<nav class="chips" aria-label="עמודים">${cur>1?`<a class="btn" href="${bq(prm,{pg:cur-1})}">הקודם</a>`:""}${cur<pages?`<a class="btn" href="${bq(prm,{pg:cur+1})}">הבא</a>`:""}</nav>`:""}
  </div>`,"עיון וסינון");
  $("#ff").addEventListener("change",e=>{const f=new FormData(e.currentTarget);const o={};for(const [k,v] of f)if(v)o[k]=v;go("/browse?"+new URLSearchParams(o))});
