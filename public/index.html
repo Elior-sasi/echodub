@@ -165,6 +165,13 @@ function pst(p,sm){if(!(p.poster&&/^https:\/\//.test(p.poster)))return sm?'<span
 function prodLink(p){return '<a href="'+pl(p.id)+'">'+esc(p.title)+"</a>"}
 function cinema(){return P.filter(p=>p.now).sort((a,b)=>(b.premiere||"").localeCompare(a.premiere||""))}
 function byNew(a,b){return (b.y1||0)-(a.y1||0)||(b.premiere||"").localeCompare(a.premiere||"")}
+function guessStudio(p){
+ // the studio a dubbing director worked at in the same years; only a suggestion for the admin form, never shown on the site
+ const dirs=p.cr.filter(c=>c[1]==="director").map(c=>c[0]);let best=null;
+ for(const d of dirs){const cnt=new Map();let of=0;
+  for(const x of people.get(d)||[]){if(x.k!=="director"||!x.p.studio||x.p===p)continue;if(p.y1&&x.p.y1&&Math.abs(x.p.y1-p.y1)>5)continue;of++;cnt.set(x.p.studio,(cnt.get(x.p.studio)||0)+1)}
+  for(const [studio,n] of cnt)if(n>=2&&n/of>=.6&&(!best||n>best.n))best={dir:d,studio,n,of}}
+ return best}
 function crN(n){return n===1?"קרדיט אחד":n+" קרדיטים"}
 function fixDir(root){const he=/[\u0590-\u05FF]/,la=/[A-Za-z]/;
  root.querySelectorAll("a,dd,.t,.s,.tag,.rl,.chip,h1,h2,p,span,bdi").forEach(el=>{if(el.children.length)return;const t=el.textContent;if(la.test(t)&&!he.test(t))el.dir="auto"});
@@ -385,7 +392,7 @@ function admin(prm){
    <label>גוף שידור (אפשר כמה, עם פסיק ביניהם)<input id="ed-pl"></label>
    <div class="chips" style="gap:12px"><label style="flex:1">שנה<input id="ed-y1" inputmode="numeric" maxlength="4"></label><label style="flex:1">עד שנה (לסדרה)<input id="ed-y2" inputmode="numeric" maxlength="4"></label></div>
    <label>סוג<select id="ed-k"><option>סרט</option><option>סדרה</option><option>תוכנית</option><option>אחר</option></select></label>
-   <label>אולפן<input id="ed-st"></label>
+   <label>אולפן<input id="ed-st" aria-describedby="ed-sth"></label><p id="ed-sth" class="muted" style="margin:-4px 0 0"></p>
    <div class="chips"><button class="btn pri" type="submit">שמירה</button><button class="btn" type="button" id="ed-undo">החזרה למה שבמקורות</button></div>
    <p id="eds" role="status" class="muted"></p></form></section>
   <section class="card stack"><h2>תמונות באתר (${have.length})</h2>
@@ -443,7 +450,7 @@ function admin(prm){
    try{await call({action:"delete",name:n});delete PH[n];panel();$("#dls").textContent="התמונה של "+n+" הוסרה."}
    catch(c){if(c===401){login();return}st.textContent="ההסרה נכשלה. נסו שוב."}}));
   let cur=null;const pick=id=>{cur=P[id];if(!cur)return;$("#ed").hidden=false;$("#ed-t").textContent=cur.title+(cur.edited?" · נערך ידנית":"");
-   $("#ed-pl").value=cur.platform||"";$("#ed-y1").value=cur.y1||"";$("#ed-y2").value=cur.y2||"";$("#ed-k").value=["סרט","סדרה","תוכנית","אחר"].includes(cur.kind)?cur.kind:"אחר";$("#ed-st").value=cur.studio||"";$("#eds").textContent=""};
+   $("#ed-pl").value=cur.platform||"";$("#ed-y1").value=cur.y1||"";$("#ed-y2").value=cur.y2||"";$("#ed-k").value=["סרט","סדרה","תוכנית","אחר"].includes(cur.kind)?cur.kind:"אחר";$("#ed-st").value=cur.studio||"";$("#eds").textContent="";const g=cur.studio?null:guessStudio(cur);$("#ed-sth").textContent=g?`הצעה לפי במאי הדיבוב ${g.dir}: ${g.studio} (${g.n} מתוך ${g.of} ההפקות בבימוי זה באותן שנים). בדקו לפני שמירה.`:"";if(g)$("#ed-st").value=g.studio};
   $("#ed-q").addEventListener("change",e=>{const m=/#(\d+)$/.exec(e.target.value);if(m)pick(+m[1])});
   if(prm&&prm.get("edit"))pick(+prm.get("edit")),$("#ed-q").value=cur?cur.title:"";
   const saveEd=async fields=>{const st=$("#eds");if(!cur)return;st.textContent="שומר...";
