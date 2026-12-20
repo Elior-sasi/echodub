@@ -139,7 +139,7 @@ function prodLink(p){return '<a href="'+pl(p.id)+'">'+esc(p.title)+"</a>"}
 function prodSub(p){return [p.kind!=="אחר"?p.kind:"",yrs(p)?ltr(yrs(p)):"",p.platform?esc(p.platform):""].filter(Boolean).join(" · ")}
 
 async function init(){
- try{D=await (await fetch("data.json")).json()}catch(e){$("#view").innerHTML='<p role="alert">לא הצלחנו לטעון את המאגר. נסו לרענן את הדף.</p>';return}
+ try{D=await (await fetch("data.json")).json();if(D.v===2){const N=D.names,K=D.kinds;for(const p of D.prods){p.cr=p.cr.map(c=>[N[c[0]],K[c[1]],c[2]||""]);const s=p.poster;if(s)p.poster=s[0]==="t"?"https://image.tmdb.org/t/p/w342"+s.slice(1):s[0]==="w"?"https://static.wikia.nocookie.net/"+s.slice(1):s;for(const k of["title","base","variant","orig","plot","len","type","kind","studio","platform"])if(p[k]==null)p[k]="";for(const k of["genres","channels"])if(!p[k])p[k]=[];if(p.id==null)p.id=D.prods.indexOf(p)}D.src=[]}}catch(e){$("#view").innerHTML='<p role="alert">לא הצלחנו לטעון את המאגר. נסו לרענן את הדף.</p>';return}
  P=D.prods;if(D.updated){const u=D.updated.split("-");$("#upd").textContent="עודכן לאחרונה: "+u[2]+"."+u[1]+"."+u[0]}
  for(const p of P){
   const k=tkey(p.base);if(!byBase.has(k))byBase.set(k,[]);byBase.get(k).push(p);
@@ -286,7 +286,7 @@ function search(qs){
  const yr=p=>Math.max(p.y1||0,p.y2||0);
  const T=P.filter(p=>tkey(p.title).includes(q)||tkey(p.orig).includes(q)).sort((a,b)=>yr(b)-yr(a)).slice(0,40);
  const N=[...people.keys()].filter(n=>tkey(n).includes(q)).slice(0,40);
- const C=[];for(const p of P){for(const c of p.cr){if(c[2]&&VOICE.includes(c[1])&&tkey(c[2]).includes(q)){C.push([p,c]);}}C.sort((a,b)=>yr(b[0])-yr(a[0]));C.length=Math.min(C.length,60);
+ const C=[];for(const p of P){for(const c of p.cr){if(c[2]&&VOICE.includes(c[1])&&tkey(c[2]).includes(q)){C.push([p,c])}}}C.sort((a,b)=>yr(b[0])-yr(a[0]));C.length=Math.min(C.length,60);
  render(`<div class="stack"><h1>תוצאות עבור "${esc(qs)}"</h1><p class="muted" role="status">${T.length} כותרים, ${N.length} אנשים, ${C.length} דמויות</p>
  ${T.length?`<section class="sec"><h2>כותרים</h2><div class="rows">${T.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div></div>`).join("")}</div></section>`:""}
  ${N.length?`<section class="sec"><h2>אנשים</h2><div class="chips">${N.map(n=>`<a class="btn" href="${nl(n)}">${esc(n)}</a>`).join("")}</div></section>`:""}

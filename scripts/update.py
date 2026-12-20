@@ -604,6 +604,27 @@ def fix_all(prods):
         p['cr'] = out
     merge_spellings(prods)
 
+KINDS = ['cast', 'guest', 'director', 'producer', 'music', 'other']
+TMDB_IMG = 'https://image.tmdb.org/t/p/w342'
+WIKIA_IMG = 'https://static.wikia.nocookie.net/'
+
+def compact(base):
+    """Smaller file for phones: each name stored once, credits as [name#, kind#, role], no source lists (not shown)."""
+    names = sorted({r[0] for p in base['prods'] for r in p['cr']})
+    ix = {n: i for i, n in enumerate(names)}
+    kinds = list(KINDS) + sorted({r[1] for p in base['prods'] for r in p['cr']} - set(KINDS))
+    kx = {k: i for i, k in enumerate(kinds)}
+    prods = []
+    for p in base['prods']:
+        q = {k: v for k, v in p.items() if k not in ('src', 'cr') and v not in (None, '', [], False)}
+        if q.get('poster', '').startswith(TMDB_IMG):
+            q['poster'] = 't' + q['poster'][len(TMDB_IMG):]
+        elif q.get('poster', '').startswith(WIKIA_IMG):
+            q['poster'] = 'w' + q['poster'][len(WIKIA_IMG):]
+        q['cr'] = [[ix[r[0]], kx[r[1]]] + ([r[2]] if len(r) > 2 and r[2] else []) for r in p['cr']]
+        prods.append(q)
+    return {'v': 2, 'names': names, 'kinds': kinds, 'prods': prods, 'updated': base.get('updated')}
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--only', default='')
@@ -632,7 +653,7 @@ def main():
     base['updated'] = datetime.datetime.utcnow().strftime('%Y-%m-%d')
     os.makedirs(os.path.join(ROOT, 'public'), exist_ok=True)
     fix_all(base['prods'])
-    json.dump(base, open(os.path.join(ROOT, 'public', 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(compact(base), open(os.path.join(ROOT, 'public', 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     log(f'merged: +{ap_} titles, +{ac_} credits, total {len(base["prods"])} titles')
     open(os.path.join(ROOT, 'data', 'last-run.txt'), 'w', encoding='utf-8').write('\n'.join(LOG) + '\n')
 
