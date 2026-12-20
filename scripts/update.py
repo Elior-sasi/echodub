@@ -715,6 +715,33 @@ def fix_all(prods):
     split_people(prods)
     merge_spellings(prods)
 
+RERELEASE = re.compile(r'\s*[-–:]?\s*(?:חגיגות\s*\d+\s*שנ(?:ה|ים)|\d+\s*שנה\s*ל\S+|הקרנה\s+מחודשת|הקרנה\s+חוזרת|גרסה\s+מחודשת|מהדורה\s+מיוחדת|גרסת\s+הבמאי|בתלת[\s-]?מימד|3D|IMAX)\s*!?$')
+
+def fold_rereleases(prods):
+    """A cinema re-release ("שרק - חגיגות 25 שנה") is the same dub as the original: fold it into the original title."""
+    by = {}
+    for p in prods:
+        if p['cr']:
+            by.setdefault(tkey(p['title']), []).append(p)
+    keep = []
+    for p in prods:
+        if re.match(r'תוצאות חיפוש', p['title']):
+            continue
+        if not p['cr'] and RERELEASE.search(p['title']):
+            base = RERELEASE.sub('', p['title']).strip(' -–:')
+            cands = by.get(tkey(base), [])
+            if cands:
+                orig = min(cands, key=lambda q: q.get('y1') or 9999)
+                if p.get('y1') and p.get('y1') != orig.get('y1'):
+                    orig['rerelease'] = p['y1']
+                if not orig.get('poster') and p.get('poster'):
+                    orig['poster'] = p['poster']
+                continue
+        keep.append(p)
+    prods[:] = keep
+    for i, p in enumerate(prods):
+        p['id'] = i
+
 KINDS = ['cast', 'guest', 'director', 'producer', 'music', 'other']
 TMDB_IMG = 'https://image.tmdb.org/t/p/w342'
 WIKIA_IMG = 'https://static.wikia.nocookie.net/'
@@ -764,6 +791,7 @@ def main():
     base['updated'] = datetime.datetime.utcnow().strftime('%Y-%m-%d')
     os.makedirs(os.path.join(ROOT, 'public'), exist_ok=True)
     fix_all(base['prods'])
+    fold_rereleases(base['prods'])
     json.dump(compact(base), open(os.path.join(ROOT, 'public', 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     log(f'merged: +{ap_} titles, +{ac_} credits, total {len(base["prods"])} titles')
     open(os.path.join(ROOT, 'data', 'last-run.txt'), 'w', encoding='utf-8').write('\n'.join(LOG) + '\n')
