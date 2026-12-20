@@ -433,17 +433,25 @@ def src_hotcinema(limit):
     cache = load_cache('hotcinema')
     try:
         h = html.unescape(get('https://hotcinema.co.il/', 'utf-8'))
+        showing = set()
         for mid, slug in set(re.findall(r'/movie/(\d+)/([^"\'#\s]+)', h)):
-            if mid in cache:
+            showing.add(mid)
+            if mid in cache and 'v' in cache[mid]:
                 continue
             slug = urllib.parse.quote(slug, safe='%:-_.&')
             p = html.unescape(get(f'https://hotcinema.co.il/movie/{mid}/{slug}', 'utf-8'))
             t = re.search(r'הוט סינמה \| (.*?)</title>', p, re.S)
             title = norm(t.group(1)) if t else ''
             prem = re.search(r'בכורה:\s*(\d\d)\.(\d\d)\.(\d{4})', text(p))
-            cache[mid] = {'prod': {'title': norm(title.replace('מדובב לעברית', '')), 'y1': int(prem.group(3)) if prem else None, 'kind': 'סרט',
-                          'cr': [], 'url': f'https://hotcinema.co.il/movie/{mid}/{slug}'} if 'מדובב' in title else None}
+            hebrew_dub = 'מדובב' in title and not re.search(r'מדובב\s+ל(?!עברית)', title)
+            cache[mid] = {'v': 2, 'prod': {'title': norm(re.sub(r'\s*[-–]?\s*מדובב לעברית', '', title)), 'y1': int(prem.group(3)) if prem else None, 'kind': 'סרט',
+                          'premiere': f'{prem.group(3)}-{prem.group(2)}-{prem.group(1)}' if prem else '',
+                          'cr': [], 'url': f'https://hotcinema.co.il/movie/{mid}/{slug}'} if hebrew_dub else None}
             save_cache('hotcinema', cache)
+        for mid, v in cache.items():
+            if v.get('prod'):
+                v['prod']['now'] = mid in showing  # on the cinema's front page right now
+        save_cache('hotcinema', cache)
     except Exception as e:
         log('hotcinema error', e)
     return [v['prod'] for v in cache.values() if v.get('prod')], 'הוט סינמה'
@@ -552,6 +560,8 @@ def merge(base, found):
                      'id': len(prods)}
                 if it.get('premiere'):
                     p['premiere'] = it['premiere']
+                if it.get('now'):
+                    p['now'] = True
                 if it.get('poster'):
                     p['poster'] = it['poster']
                 prods.append(p); by.setdefault(tkey(p['title']), []).append(p); added_p += 1
@@ -563,6 +573,10 @@ def merge(base, found):
                         p[f] = it[f]
                 if not p.get('y2') and it.get('y2'):
                     p['y2'] = it['y2']
+                if it.get('premiere') and not p.get('premiere'):
+                    p['premiere'] = it['premiere']
+                if it.get('now'):
+                    p['now'] = True
             have = {(c[0], c[1]) for c in p['cr']}
             have_names = {c[0] for c in p['cr']}
             for n, k, r in it['cr']:
@@ -808,7 +822,7 @@ def merge_duplicate_titles(prods):
                         a['cr'].append(c)
                     elif len(c) > 2 and c[2] and not (len(ex) > 2 and ex[2]):
                         ex[2] = c[2]
-                for f in ('poster', 'orig', 'plot', 'studio', 'platform', 'y1', 'y2', 'premiere', 'eps', 'len'):
+                for f in ('poster', 'orig', 'plot', 'studio', 'platform', 'y1', 'y2', 'premiere', 'eps', 'len', 'now'):
                     if not a.get(f) and b.get(f):
                         a[f] = b[f]
                 if a.get('y1') and b.get('y1'):
