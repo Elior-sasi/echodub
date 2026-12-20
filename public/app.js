@@ -277,7 +277,7 @@ async function fix(prm){const p=prm.has("p")?P[+prm.get("p")]:null, n=prm.get("n
 }
 function admin(prm){
  let pw="";try{pw=localStorage.getItem("ed-admin")||""}catch(e){}
- const call=async(body)=>{const r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":pw},body:JSON.stringify(body)});if(!r.ok)throw r.status;return r.json()};
+ const call=async(body)=>{const r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":encodeURIComponent(pw)},body:JSON.stringify(body)});if(!r.ok)throw r.status;return r.json()};
  const login=()=>{render(`<div class="stack"><h1>ניהול האתר</h1><form id="adm-login" class="card stack" novalidate>
   <label>סיסמה<input id="adm-pw" type="password" autocomplete="current-password" required></label>
   <button class="btn pri" type="submit">כניסה</button><p id="adm-ls" role="status" class="muted"></p></form></div>`,"ניהול");

@@ -5,9 +5,13 @@ import crypto from 'node:crypto';
 const REPO = 'Elior-sasi/echodub';
 export const config = { api: { bodyParser: { sizeLimit: '2mb' } } };
 
+// the same password typed on a phone may come with curly quotes or a trailing space; Hebrew letters arrive URL-encoded
+const tidyPw = s => String(s || '').normalize('NFC').replace(/[\u2018\u2019\u05F3]/g, "'").replace(/[\u201C\u201D\u05F4]/g, '"').trim();
 function okPassword(given) {
-  const want = process.env.ADMIN_PASSWORD || '';
+  const want = tidyPw(process.env.ADMIN_PASSWORD);
   if (!want || typeof given !== 'string') return false;
+  try { given = decodeURIComponent(given); } catch (e) {}
+  given = tidyPw(given);
   const a = crypto.createHash('sha256').update(given).digest(), b = crypto.createHash('sha256').update(want).digest();
   return crypto.timingSafeEqual(a, b);
 }
