@@ -528,7 +528,7 @@ def tmdb_meta(p, tm):
             if names & got:
                 d = (r0.get('release_date') or r0.get('first_air_date') or '')[:4]
                 cand = {'y1': int(d) if d.isdigit() else None, 'orig': r0.get('original_title') or r0.get('original_name') or '',
-                        'kind': 'סרט' if kind == 'movie' else 'סדרה', 'pop': r0.get('popularity') or 0}
+                        'kind': 'סרט' if kind == 'movie' else 'סדרה', 'pop': r0.get('popularity') or 0, 'id': r0.get('id'), 'tk': kind}
                 if not best or cand['pop'] > best['pop']:
                     best = cand
                 break
@@ -581,7 +581,42 @@ def add_tmdb_posters(prods, limit=2600):
                 p['kind'] = m['kind']
             filled += 1
     log('tmdb: details filled for', filled)
-    for k in [k for k in cache if not (k.endswith('|v6') or k.startswith('meta|'))]:
+    # where it streams in Israel right now (TMDB watch providers, region IL): Disney+, Netflix and so on
+    PROV = {'netflix': 'נטפליקס', 'disney plus': 'Disney+', 'apple tv plus': 'Apple TV+', 'apple tv+': 'Apple TV+', 'amazon prime video': 'Amazon Prime Video',
+            'hot': 'HOT', 'yes': 'yes', 'partner tv': 'Partner TV', 'cellcom tv': 'Cellcom TV', 'max': 'HBO Max', 'hbo max': 'HBO Max', 'sting tv': 'STING+'}
+    pv = 0
+    year_now = datetime.datetime.utcnow().year
+    for p in prods:
+        if not p['cr'] or (p.get('y1') or 0) < year_now - 12:
+            continue
+        mk = f"meta|{p['title']}|{p.get('y1') or ''}"
+        if mk not in cache or (cache[mk] and 'id' not in cache[mk]):
+            if done >= limit:
+                continue
+            cache[mk] = tmdb_meta(p, tm); done += 1
+        m = cache.get(mk) or {}
+        if not m.get('id'):
+            continue
+        wk = f"watch|{m['tk']}|{m['id']}"
+        w = cache.get(wk)
+        if not w or time.time() - w.get('at', 0) > 20 * 86400:
+            if done >= limit:
+                continue
+            try:
+                res = tm(f"/{m['tk']}/{m['id']}/watch/providers").get('results', {}).get('IL', {})
+                names = [x.get('provider_name', '') for x in res.get('flatrate', [])]
+            except Exception:
+                names = []
+            w = cache[wk] = {'at': time.time(), 'p': names}; done += 1
+            time.sleep(0.05)
+        add = [PROV.get(n.lower(), '') for n in w.get('p', [])]
+        add = [a for a in add if a]
+        if add:
+            chans = list(dict.fromkeys((p.get('channels') or []) + add))
+            if chans != (p.get('channels') or []):
+                p['channels'] = chans; pv += 1
+    log('tmdb: streaming services added for', pv)
+    for k in [k for k in cache if not (k.endswith('|v6') or k.startswith('meta|') or k.startswith('watch|'))]:
         del cache[k]  # older, looser matches
     save_cache('tmdb', cache)
     log('tmdb: looked up', done)
