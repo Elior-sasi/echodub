@@ -153,6 +153,9 @@ def parse_dubdb(title, w):
                 info[k.strip()] = wt_clean(v); raw[k.strip()] = v.strip()
         break
     years = re.findall(r'(?:19|20)\d\d', info.get('release', ''))
+    MON = {m: i + 1 for i, m in enumerate(['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'])}
+    dm = re.search(r'([A-Za-z]+)\s+(\d{1,2}),?\s+((?:19|20)\d\d)', info.get('release', ''))
+    premiere = f'{dm.group(3)}-{MON[dm.group(1).lower()]:02d}-{int(dm.group(2)):02d}' if dm and dm.group(1).lower() in MON else ''
     t0 = info.get('title') or wt_clean(title)
     t0 = re.sub(r'^([!?.,:]+)\s*(.+)$', r'\2\1', t0)
     studio = info.get('recording_studio', '')
@@ -162,6 +165,7 @@ def parse_dubdb(title, w):
             'y1': int(years[0]) if years else None, 'y2': int(years[-1]) if len(years) > 1 else None,
             'studio': studio, 'platform': ', '.join(x for x in (info.get('channel', ''), info.get('service', '')) if x),
             'kind': 'סדרה' if info.get('seasons') or info.get('episodes') or re.search(r'\{\{article/dubbing start[^}]*\|\s*(?:series|show|tv)\s*=', w) else 'סרט', 'cr': [],
+            'premiere': premiere,
             'img_file': re.sub(r'^(?:File|קובץ):', '', re.sub(r'</?gallery>', '', raw.get('image', '')).strip().split('\n')[0].split('|')[0]).strip()}
     crew_part = w.find('{{crew list/start}}')
     pending = None
@@ -495,8 +499,17 @@ def tmdb_find(p, tm):
                     got = {tkey(r0.get(k) or '') for k in ('title', 'original_title', 'name', 'original_name')}
                     if not year and not (names & got):
                         continue  # without a year filter the name must match exactly ("North" is not "North by Northwest")
-                    return r0['poster_path']
+                    return hebrew_poster(tm, kind, r0) or r0['poster_path']
     return ''
+
+def hebrew_poster(tm, kind, r0):
+    # the Israeli poster when TMDB has one (Netflix Israel, cinema posters), else the default one
+    try:
+        imgs = tm(f'/{kind}/{r0["id"]}/images', include_image_language='he').get('posters', [])
+        he = sorted((x for x in imgs if x.get('iso_639_1') == 'he'), key=lambda x: -(x.get('vote_average') or 0))
+        return he[0]['file_path'] if he else ''
+    except Exception:
+        return ''
 
 def add_tmdb_posters(prods, limit=2600):
     key = os.environ.get('TMDB_KEY', '').strip()
@@ -516,7 +529,7 @@ def add_tmdb_posters(prods, limit=2600):
         if p.get('poster'):
             continue
         ck = f"{p['title']}|{p.get('y1') or ''}"
-        ck2 = ck + '|v5'  # a miss with the old narrow search gets one more try with the wider one
+        ck2 = ck + '|v6'  # a miss with the old narrow search gets one more try with the wider one
         if ck2 not in cache:
             if done >= limit:
                 continue
@@ -525,7 +538,7 @@ def add_tmdb_posters(prods, limit=2600):
                 save_cache('tmdb', cache)
         if cache[ck2]:
             p['poster'] = 'https://image.tmdb.org/t/p/w342' + cache[ck2]
-    for k in [k for k in cache if not k.endswith('|v5')]:
+    for k in [k for k in cache if not k.endswith('|v6')]:
         del cache[k]  # older, looser matches
     save_cache('tmdb', cache)
     log('tmdb: looked up', done)

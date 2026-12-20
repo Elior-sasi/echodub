@@ -163,6 +163,7 @@ function av(n,big){const ph=PH[n];if(ph&&big)return '<button type="button" class
 function pst(p,sm){if(!(p.poster&&/^https:\/\//.test(p.poster)))return sm?'<span class="pss" aria-hidden="true"></span>':"";const im='<img class="'+(sm?"pss":"pst")+'" src="'+esc(p.poster)+'" alt="'+(sm?"":"פוסטר של "+esc(p.title))+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest(\'.zoom\')?this.closest(\'.zoom\').remove():this.remove()">';return sm?im:'<button type="button" class="zoom" data-zoom="'+esc(p.poster)+'" data-alt="פוסטר של '+esc(p.title)+'" aria-label="הגדלת הפוסטר של '+esc(p.title)+'">'+im+'</button>'}
 function prodLink(p){return '<a href="'+pl(p.id)+'">'+esc(p.title)+"</a>"}
 function cinema(){return P.filter(p=>p.now).sort((a,b)=>(b.premiere||"").localeCompare(a.premiere||""))}
+function byNew(a,b){return (b.y1||0)-(a.y1||0)||(b.premiere||"").localeCompare(a.premiere||"")}
 function crN(n){return n===1?"קרדיט אחד":n+" קרדיטים"}
 function fixDir(root){const he=/[\u0590-\u05FF]/,la=/[A-Za-z]/;
  root.querySelectorAll("a,dd,.t,.s,.tag,.rl,.chip,h1,h2,p,span,bdi").forEach(el=>{if(el.children.length)return;const t=el.textContent;if(la.test(t)&&!he.test(t))el.dir="auto"});
@@ -248,8 +249,8 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  const yf=prm.get("y")||"";
  const decade=y=>y?(y>=2023?String(y):y>=2010?"2010-2022":"לפני 2010"):"ללא שנה";
  const groups=new Map();
- for(const x of voice.sort((a,b)=>(b.p.y1||0)-(a.p.y1||0))){const g=decade(x.p.y1);if(yf&&g!==yf)continue;if(!groups.has(g))groups.set(g,[]);groups.get(g).push(x)}
- const allG=[...new Set(voice.sort((a,b)=>(b.p.y1||0)-(a.p.y1||0)).map(x=>decade(x.p.y1)))];
+ for(const x of voice.sort((a,b)=>byNew(a.p,b.p))){const g=decade(x.p.y1);if(yf&&g!==yf)continue;if(!groups.has(g))groups.set(g,[]);groups.get(g).push(x)}
+ const allG=[...new Set(voice.sort((a,b)=>byNew(a.p,b.p)).map(x=>decade(x.p.y1)))];
  const co=new Map();for(const x of voice){for(const c of x.p.cr){if(c[0]!==name&&VOICE.includes(c[1]))co.set(c[0],(co.get(c[0])||0)+1)}}
  const top=[...co].sort((a,b)=>b[1]-a[1]).slice(0,8).filter(t=>t[1]>1);
  const dirs=new Map();for(const x of voice){for(const c of x.p.cr){if(c[1]==="director"&&c[0]!==name)dirs.set(c[0],(dirs.get(c[0])||0)+1)}}
@@ -262,7 +263,7 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  <div class="two"><div class="stack">
  ${voice.length?`<div role="group" aria-label="סינון לפי שנה" class="chips"><button type="button" class="chip" aria-pressed="${!yf}" onclick="go('${nl(name)}')">הכול</button>${allG.map(g=>`<button type="button" class="chip" aria-pressed="${yf===g}" onclick="go('${nl(name)}?y=${encodeURIComponent(g)}')">${esc(g)}</button>`).join("")}</div>
  ${[...groups].map(([g,xs])=>`<section class="sec"><h2>${esc(g)} <span class="muted" style="font-size:.95rem;font-weight:400">(${xs.length})</span></h2><div class="rows">${xs.map(x=>`<div class="row"><div class="rowl">${pst(x.p,1)}<div class="l"><span class="t">${prodLink(x.p)} ${x.p.ongoing?'<span class="tag">ממשיך</span>':""} ${x.k==="guest"?'<span class="tag">תפקיד אורח</span>':""}</span><span class="s">${x.r?esc(x.r):"תפקיד לא צוין"}</span></div></div></div>`).join("")}</div></section>`).join("")}`:""}
- ${crew.length?`<section class="sec"><h2>בצוות הדיבוב</h2><div class="rows">${crew.sort((a,b)=>(b.p.y1||0)-(a.p.y1||0)).map(x=>`<div class="row"><div class="l"><span class="t">${prodLink(x.p)}</span><span class="s">${KIND[x.k]}${x.r&&x.k!=="director"?" · "+esc(x.r):""}${x.p.y1?" · "+x.p.y1:""}</span></div></div>`).join("")}</div></section>`:""}
+ ${crew.length?`<section class="sec"><h2>בצוות הדיבוב</h2><div class="rows">${crew.sort((a,b)=>byNew(a.p,b.p)).map(x=>`<div class="row"><div class="l"><span class="t">${prodLink(x.p)}</span><span class="s">${KIND[x.k]}${x.r&&x.k!=="director"?" · "+esc(x.r):""}${x.p.y1?" · "+x.p.y1:""}</span></div></div>`).join("")}</div></section>`:""}
  </div><aside class="stack" aria-label="קשרים">
  ${top.length?`<section class="sec"><h2>עבדו יחד</h2><div class="rows">${top.map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${c} הפקות משותפות</span></div>`).join("")}</div></section>`:""}
  ${topD.length?`<section class="sec"><h2>במאים שעבד איתם</h2><div class="rows">${topD.map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${c} הפקות</span></div>`).join("")}</div></section>`:""}
@@ -301,7 +302,7 @@ function browse(prm){
  const type=prm.get("type")||"",dec=prm.get("d")||"",ch=prm.get("ch")||"",only=prm.get("cr")==="1",sort=prm.get("sort")||"new",page=+(prm.get("pg")||1);
  const chans=[...new Set(P.flatMap(p=>p.channels.concat(p.platform&&!p.channels.length?[p.platform]:[])))].filter(Boolean).sort((a,b)=>a.localeCompare(b,"he"));
  let L=P.filter(p=>p.cr.length&&(!type||p.kind===type)&&(!ch||p.channels.includes(ch)||p.platform===ch)&&(!only||p.cr.length)&&(!dec||(p.y1&&String(Math.floor(p.y1/10)*10)===dec)));
- L.sort(sort==="abc"?(a,b)=>a.title.localeCompare(b.title,"he"):sort==="cr"?(a,b)=>b.cr.length-a.cr.length:(a,b)=>(b.y1||0)-(a.y1||0));
+ L.sort(sort==="abc"?(a,b)=>a.title.localeCompare(b.title,"he"):sort==="cr"?(a,b)=>b.cr.length-a.cr.length:byNew);
  const per=60,pages=Math.max(1,Math.ceil(L.length/per)),cur=Math.min(page,pages),shown=L.slice((cur-1)*per,cur*per);
  const opt=(v,l,sel)=>`<option value="${esc(v)}"${v===sel?" selected":""}>${esc(l)}</option>`;
  const decs=[...new Set(P.map(p=>p.y1&&Math.floor(p.y1/10)*10).filter(Boolean))].sort((a,b)=>b-a);
@@ -324,9 +325,9 @@ function bq(prm,ch){const o=Object.fromEntries(prm);Object.assign(o,ch);return "
 function search(qs){
  $("#q").value=qs;const q=tkey(qs);if(!q)return render('<h1>חיפוש</h1><p class="muted">הקלידו כותר, שם של אדם או דמות.</p>',"חיפוש");
  const yr=p=>p.y1||p.y2||0;
- const T=P.filter(p=>(p.cr.length||p.now)&&(tkey(p.title).includes(q)||tkey(p.orig).includes(q))).sort((a,b)=>yr(b)-yr(a)).slice(0,40);
+ const T=P.filter(p=>(p.cr.length||p.now)&&(tkey(p.title).includes(q)||tkey(p.orig).includes(q))).sort(byNew).slice(0,40);
  const N=[...people.keys()].filter(n=>tkey(n).includes(q)).slice(0,40);
- const C=[];for(const p of P){for(const c of p.cr){if(c[2]&&VOICE.includes(c[1])&&tkey(c[2]).includes(q)){C.push([p,c])}}}C.sort((a,b)=>yr(b[0])-yr(a[0]));C.length=Math.min(C.length,60);
+ const C=[];for(const p of P){for(const c of p.cr){if(c[2]&&VOICE.includes(c[1])&&tkey(c[2]).includes(q)){C.push([p,c])}}}C.sort((a,b)=>byNew(a[0],b[0]));C.length=Math.min(C.length,60);
  render(`<div class="stack"><h1>תוצאות עבור: <bdi>${esc(qs)}</bdi></h1><p class="muted" role="status">${T.length} כותרים, ${N.length} אנשים, ${C.length} דמויות</p>
  ${T.length?`<section class="sec"><h2>כותרים</h2><div class="rows">${T.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div></div>`).join("")}</div></section>`:""}
  ${N.length?`<section class="sec"><h2>אנשים</h2><div class="chips">${N.map(n=>`<a class="btn" href="${nl(n)}">${esc(n)}</a>`).join("")}</div></section>`:""}
