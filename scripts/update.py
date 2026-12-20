@@ -462,25 +462,35 @@ def tmdb_queries(p):
 def tmdb_find(p, tm):
     first = 'tv' if p.get('kind') in ('סדרה', 'תוכנית') else 'movie'
     kinds = [first, 'movie' if first == 'tv' else 'tv']
+    names = {tkey(x) for x in (p['title'], p.get('orig') or '') if x}
     for q in tmdb_queries(p):
         for kind in kinds:
             for year in ([p.get('y1'), None] if p.get('y1') else [None]):
                 args = {'query': q, 'language': 'he-IL', 'include_adult': 'false'}
                 if year:
-                    args['year' if kind == 'movie' else 'first_air_date_year'] = year
+                    args['primary_release_year' if kind == 'movie' else 'first_air_date_year'] = year
                 try:
                     res = tm('/search/' + kind, **args).get('results', [])
                 except Exception as e:
                     log('tmdb error', e); res = []
                 time.sleep(0.05)
-                # without a year, accept only a result within two years of ours
-                for r0 in res[:3]:
+                for r0 in res[:5]:
+                    if not r0.get('poster_path'):
+                        continue
                     d = (r0.get('release_date') or r0.get('first_air_date') or '')[:4]
-                    if r0.get('poster_path') and (year or not p.get('y1') or not d.isdigit() or abs(int(d) - p['y1']) <= 2):
-                        return r0['poster_path']
+                    # the year must fit (a dub can come out a few years after the original)
+                    if p.get('y1') and d.isdigit() and not (-1 <= p['y1'] - int(d) <= 6):
+                        continue
+                    if p.get('y1') and not d.isdigit():
+                        continue
+                    # and the name must really match, not just contain a word ("North" is not "North by Northwest")
+                    got = {tkey(r0.get(k) or '') for k in ('title', 'original_title', 'name', 'original_name')}
+                    if not (names & got):
+                        continue
+                    return r0['poster_path']
     return ''
 
-def add_tmdb_posters(prods, limit=1500):
+def add_tmdb_posters(prods, limit=2600):
     key = os.environ.get('TMDB_KEY', '').strip()
     if not key:
         log('tmdb: no TMDB_KEY, skipped'); return 0
@@ -498,10 +508,7 @@ def add_tmdb_posters(prods, limit=1500):
         if p.get('poster'):
             continue
         ck = f"{p['title']}|{p.get('y1') or ''}"
-        if cache.get(ck):
-            p['poster'] = 'https://image.tmdb.org/t/p/w342' + cache[ck]
-            continue
-        ck2 = ck + '|v2'  # a miss with the old narrow search gets one more try with the wider one
+        ck2 = ck + '|v3'  # a miss with the old narrow search gets one more try with the wider one
         if ck2 not in cache:
             if done >= limit:
                 continue
@@ -510,6 +517,8 @@ def add_tmdb_posters(prods, limit=1500):
                 save_cache('tmdb', cache)
         if cache[ck2]:
             p['poster'] = 'https://image.tmdb.org/t/p/w342' + cache[ck2]
+    for k in [k for k in cache if not k.endswith('|v3')]:
+        del cache[k]  # older, looser matches
     save_cache('tmdb', cache)
     log('tmdb: looked up', done)
     return done
