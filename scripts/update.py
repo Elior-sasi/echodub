@@ -1086,9 +1086,17 @@ def fold_rereleases(prods):
             base = re.sub(r'\s*\([^)]*\)\s*$', '', RERELEASE.sub('', p['title'])).strip(' -–:"״\'')
             cands = by.get(tkey(base), [])
             if cands:
-                orig = min(cands, key=lambda q: q.get('y1') or 9999)
-                if p.get('y1') and p.get('y1') != orig.get('y1'):
+                # the film it belongs to: the newest one up to this screening's year ("חתול תעלול הקרנה רגישה" 2026 is the 2026 film, not the 2004 one)
+                py = p.get('y1') or 9999
+                older = [q for q in cands if (q.get('y1') or 0) <= py + 1]
+                orig = max(older, key=lambda q: q.get('y1') or 0) if older else min(cands, key=lambda q: q.get('y1') or 9999)
+                if p.get('y1') and orig.get('y1') and p['y1'] - orig['y1'] > 1:
                     orig['rerelease'] = p['y1']
+                    if p.get('now'):  # on the cinema shelf it shows with this screening's date and the cinema's poster
+                        if p.get('premiere'):
+                            orig['now_premiere'] = p['premiere']
+                        if p.get('poster'):
+                            orig['now_poster'] = p['poster']
                 if not orig.get('poster') and p.get('poster'):
                     orig['poster'] = p['poster']
                 if p.get('now'):  # back in cinemas: the original shows on the "now in cinema" shelf

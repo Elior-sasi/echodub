@@ -41,7 +41,7 @@ function heroBg(p){return p.poster?`<div class="hero-bg" aria-hidden="true" styl
 // the parts a voice is best known for: their biggest productions, one poster each
 function knownFor(name,voice){const seen=new Set(),out=[];for(const x of [...voice].sort((a,b)=>b.p.cr.length-a.p.cr.length||byNew(a.p,b.p))){if(!x.p.poster||!x.r||seen.has(x.p.id))continue;seen.add(x.p.id);out.push(x);if(out.length>=10)break}
  if(out.length<3)return"";return `<section class="sec" aria-labelledby="kf"><h2 id="kf">דמויות בולטות</h2><ul class="kf">${out.map(x=>`<li><a href="${pl(x.p.id)}"><img src="${esc(x.p.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span class="kf-r">${esc(x.r.split("/")[0].trim())}</span><span class="kf-t">${esc(x.p.title)}</span></a></li>`).join("")}</ul></section>`}
-function cinema(){return P.filter(p=>p.now).sort((a,b)=>(b.premiere||"").localeCompare(a.premiere||""))}
+function cinema(){return P.filter(p=>p.now).sort((a,b)=>(b.now_premiere||b.premiere||"").localeCompare(a.now_premiere||a.premiere||""))}
 function byNew(a,b){return (b.y1||0)-(a.y1||0)||(b.premiere||"").localeCompare(a.premiere||"")}
 function guessStudio(p){
  // the studio a dubbing director worked at in the same years; only a suggestion for the admin form, never shown on the site
@@ -128,7 +128,7 @@ function home(){
  <p class="muted">מי דיבב את מי, בכל הסרטים והסדרות המדובבים לעברית.</p>
  <dl class="stats"><div><dt>כותרים</dt><dd>${withCr.toLocaleString("he")}</dd></div><div><dt>אנשים</dt><dd>${people.size.toLocaleString("he")}</dd></div></dl></section>
  ${cinema().length?`<section class="sec" aria-labelledby="cn"><h2 id="cn">עכשיו בקולנוע</h2>
- <div class="shelf">${cinema().map(p=>`<a class="cin" href="${pl(p.id)}">${p.poster?`<img src="${esc(p.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:`<span class="cin-ph" aria-hidden="true"></span>`}<span class="cin-t">${esc(p.title)}</span><span class="cin-s">${p.premiere?(p.premiere<=new Date().toISOString().slice(0,10)?"בקולנוע מ-":"בכורה ב-")+ltr(p.premiere.slice(8,10)+"."+p.premiere.slice(5,7)):""}${p.cr.length?"":(p.premiere?" · ":"")+"קרדיטים בקרוב"}</span></a>`).join("")}</div></section>`:""}
+ <div class="shelf">${cinema().map(p=>{const pr=p.now_premiere||p.premiere,ps=p.now_poster||p.poster;return `<a class="cin" href="${pl(p.id)}">${ps?`<img src="${esc(ps)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:`<span class="cin-ph" aria-hidden="true"></span>`}<span class="cin-t">${esc(p.title)}</span><span class="cin-s">${pr?(pr<=new Date().toISOString().slice(0,10)?"בקולנוע מ-":"בכורה ב-")+ltr(pr.slice(8,10)+"."+pr.slice(5,7)):""}${p.cr.length?"":(p.premiere?" · ":"")+"קרדיטים בקרוב"}</span></a>`}).join("")}</div></section>`:""}
  ${today()}
  <section class="sec" aria-labelledby="nh"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="nh">חדש בדיבוב</h2><a href="/new">לכל החדשים</a></div>
  <div class="rows">${nw.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span><span class="s cnt-m">${crN(p.cr.length)}</span></div></div><span class="tag cnt-d">${crN(p.cr.length)}</span></div>`).join("")}</div></section>
