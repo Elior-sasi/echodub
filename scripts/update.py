@@ -161,7 +161,7 @@ def parse_dubdb(title, w):
     prod = {'title': t0, 'orig': info.get('media', ''),
             'y1': int(years[0]) if years else None, 'y2': int(years[-1]) if len(years) > 1 else None,
             'studio': studio, 'platform': ', '.join(x for x in (info.get('channel', ''), info.get('service', '')) if x),
-            'kind': 'סדרה' if info.get('seasons') or info.get('episodes') else 'סרט', 'cr': [],
+            'kind': 'סדרה' if info.get('seasons') or info.get('episodes') or re.search(r'\{\{article/dubbing start[^}]*\|\s*(?:series|show|tv)\s*=', w) else 'סרט', 'cr': [],
             'img_file': re.sub(r'^(?:File|קובץ):', '', re.sub(r'</?gallery>', '', raw.get('image', '')).strip().split('\n')[0].split('|')[0]).strip()}
     crew_part = w.find('{{crew list/start}}')
     pending = None
@@ -462,7 +462,7 @@ def tmdb_queries(p):
 def tmdb_find(p, tm):
     first = 'tv' if p.get('kind') in ('סדרה', 'תוכנית') else 'movie'
     kinds = [first, 'movie' if first == 'tv' else 'tv']
-    names = {tkey(x) for x in (p['title'], p.get('orig') or '') if x}
+    names = {tkey(x) for x in [p['title'], p.get('orig') or ''] + tmdb_queries(p) if x}
     for q in tmdb_queries(p):
         for kind in kinds:
             for year in ([p.get('y1'), None] if p.get('y1') else [None]):
@@ -508,7 +508,7 @@ def add_tmdb_posters(prods, limit=2600):
         if p.get('poster'):
             continue
         ck = f"{p['title']}|{p.get('y1') or ''}"
-        ck2 = ck + '|v3'  # a miss with the old narrow search gets one more try with the wider one
+        ck2 = ck + '|v4'  # a miss with the old narrow search gets one more try with the wider one
         if ck2 not in cache:
             if done >= limit:
                 continue
@@ -517,7 +517,7 @@ def add_tmdb_posters(prods, limit=2600):
                 save_cache('tmdb', cache)
         if cache[ck2]:
             p['poster'] = 'https://image.tmdb.org/t/p/w342' + cache[ck2]
-    for k in [k for k in cache if not k.endswith('|v3')]:
+    for k in [k for k in cache if not k.endswith('|v4')]:
         del cache[k]  # older, looser matches
     save_cache('tmdb', cache)
     log('tmdb: looked up', done)
@@ -838,7 +838,7 @@ def clean_titles(prods):
         p['channels'] = allc
         p['platform'] = ', '.join(allc)
         o = (p.get('orig') or '').lower()
-        if p.get('kind') == 'סרט' and ('tv series' in o or (str(p.get('eps') or '').isdigit() and int(p['eps']) > 1) or (p.get('y2') and p.get('y1') and p['y2'] > p['y1'])):
+        if p.get('kind') == 'סרט' and ('tv series' in o or int((re.search(r'\d+', str(p.get('eps') or '')) or [0])[0] or 0) > 1 or (p.get('y2') and p.get('y1') and p['y2'] > p['y1'])):
             p['kind'] = 'סדרה'
         keep.append(p)
     prods[:] = keep
@@ -922,6 +922,7 @@ def main():
     clean_titles(base['prods'])
     merge_duplicate_titles(base['prods'])
     fold_rereleases(base['prods'])
+    merge_spellings(base['prods'])  # joined titles can bring the same person twice
     json.dump(compact(base), open(os.path.join(ROOT, 'public', 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     log(f'merged: +{ap_} titles, +{ac_} credits, total {len(base["prods"])} titles')
     open(os.path.join(ROOT, 'data', 'last-run.txt'), 'w', encoding='utf-8').write('\n'.join(LOG) + '\n')
