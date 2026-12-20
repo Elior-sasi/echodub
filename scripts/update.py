@@ -615,7 +615,7 @@ def clean_name(n):
     n = n.split(' / ')[0]
     words = n.split()
     heb = [w for w in words if re.search('[\u0590-\u05FF]', w)]
-    if heb and len(heb) < len(words) and all(re.fullmatch(r"[A-Za-z.'\-]+", w) for w in words if w not in heb):
+    if heb and len(heb) < len(words) and all(re.fullmatch(r"[A-Za-z.'\-]+", w) and re.search('[A-Za-z]', w) for w in words if w not in heb):
         n = ' '.join(heb)  # "Nofar Glick נופר גליק" -> the Hebrew part
     n = re.sub(r"\s+'\s*", "'", n) if re.search(r"[\u0590-\u05FF] ' ", n) else n  # "צ ' רנר"
     w = n.split()
