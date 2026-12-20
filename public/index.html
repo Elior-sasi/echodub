@@ -12,8 +12,10 @@ html{font-size:100%}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:Rubik,"Noto Sans Hebrew","Segoe UI",Arial,sans-serif;font-size:1.0625rem;line-height:1.5}
 a{color:var(--link)}a:hover{color:var(--linkh)}
 :focus-visible{outline:3px solid var(--or);outline-offset:2px;border-radius:6px}
-.skip{position:absolute;inset-inline-start:-999px;top:8px;background:var(--or);color:#000;padding:10px 14px;border-radius:8px;z-index:9}
-.skip:focus{inset-inline-start:8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html,body{overflow-x:clip}
+.skip{position:absolute;inset-inline-start:8px;transform:translateY(-200%);top:8px;background:var(--or);color:#000;padding:10px 14px;border-radius:8px;z-index:9}
+.skip:focus{transform:none}
 header.top{background:var(--sf);border-bottom:1px solid var(--ln)}
 @media(min-width:860px){header.top{position:sticky;top:0;z-index:5}.search{flex-basis:auto;flex:1 1 320px;padding:0}}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
@@ -297,9 +299,9 @@ async function fix(prm){const p=prm.has("p")?P[+prm.get("p")]:null, n=prm.get("n
  <label>כותר<input id="f-title" name="title" required value="${esc(p?p.title:"")}"></label>
  <label>שם האדם<input id="f-name" name="name" required value="${esc(n)}"></label>
  <label>תפקיד או דמות<input id="f-role" name="role"></label>
- <label>קישור למקור (לא חובה)<input id="f-url" name="url" type="url" inputmode="url" placeholder="https://"></label>
+ <label>קישור למקור (לא חובה)<input dir="ltr" id="f-url" name="url" type="url" inputmode="url" placeholder="https://"></label>
  <label>הערה<textarea id="f-note" name="note"></textarea></label>
- <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+ <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="vh">
  <button class="btn pri" type="submit">שליחה</button>
  <p id="fxs" role="status" class="muted"></p></form></div>`,"דיווח");
  $("#fx").addEventListener("submit",async e=>{e.preventDefault();const st=$("#fxs");const f=Object.fromEntries(new FormData(e.currentTarget));
