@@ -159,3 +159,7 @@ footer{border-top:1px solid var(--ln);padding:20px 0 40px;color:var(--mu);font-s
 .kf a:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:10px}
 .kf-r{font-weight:600;font-size:.92rem;margin-top:4px}
 .kf-t{font-size:.82rem;color:var(--mu)}
+
+.td-l{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.td-l li{line-height:1.35}
+.today{align-items:flex-start}
