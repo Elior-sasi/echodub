@@ -606,18 +606,81 @@ def merge_spellings(prods):
         out = [o for o in out if not (len(o) > 2 and not o[2] and any(x is not o and x[0] == o[0] and x[1] == o[1] and x[2] for x in out))]
         p['cr'] = out
 
+def clean_name(n):
+    n = re.sub(r'\[https?://\S+\s+([^\]]*)\]', r'\1', n)          # [url Label] -> Label
+    n = re.sub(r'\{\{[^}]*\}\}|\{\{|\}\}', '', n)
+    n = re.sub(r'\[?https?://\S+', ' ', n).replace('[', ' ').replace(']', ' ').replace('_', ' ')
+    n = re.sub(r'^\s*actor\s*=\s*', '', n)
+    n = re.sub(r'\s*\((?:19|20)\d\d(?:[-–](?:19|20)?\d\d)?\)\s*', ' ', n)  # "(2009)"
+    n = n.split(' / ')[0]
+    words = n.split()
+    heb = [w for w in words if re.search('[\u0590-\u05FF]', w)]
+    if heb and len(heb) < len(words) and all(re.fullmatch(r"[A-Za-z.'\-]+", w) for w in words if w not in heb):
+        n = ' '.join(heb)  # "Nofar Glick נופר גליק" -> the Hebrew part
+    n = re.sub(r"\s+'\s*", "'", n) if re.search(r"[\u0590-\u05FF] ' ", n) else n  # "צ ' רנר"
+    w = n.split()
+    if len(w) >= 3 and w[-1] in ('שח"ם', 'שחם'):
+        w = w[:-1]
+    if len(w) >= 4 and len(w) % 2 == 0 and sorted(w[:len(w)//2]) == sorted(w[len(w)//2:]):
+        w = w[:len(w)//2]  # "תמיר גינזבורג גינזבורג תמיר"
+    return ' '.join(w)
+
+JUNK = re.compile(r'retained|^file\s*=|^https?:', re.I)
+
+def split_people(prods):
+    # a "name" that is really two or three people written together: split it when every part is a known person
+    cnt = {}
+    for p in prods:
+        for r in p['cr']:
+            cnt[r[0]] = cnt.get(r[0], 0) + 1
+    known = {n for n, c in cnt.items() if c >= 2 and 2 <= len(n.split()) <= 3}
+    def seg(words):
+        if not words:
+            return []
+        for k in (3, 2):
+            if len(words) >= k and ' '.join(words[:k]) in known:
+                rest = seg(words[k:])
+                if rest is not None:
+                    return [' '.join(words[:k])] + rest
+        return None
+    def glued(n):
+        w = n.split()
+        for wi, word in enumerate(w):
+            for k in range(2, len(word) - 1):
+                a, b = ' '.join(w[:wi] + [word[:k]]), ' '.join([word[k:]] + w[wi + 1:])
+                if a in known and b in known:
+                    return [a, b]
+        return None
+    for p in prods:
+        out = []
+        for r in p['cr']:
+            parts = None
+            if r[0] not in known and cnt.get(r[0], 0) <= 2:
+                if len(r[0].split()) >= 4:
+                    parts = seg(r[0].split())
+                if not parts and len(r[0].split()) >= 3:
+                    parts = glued(r[0])
+            if parts and len(parts) > 1:
+                out += [[x] + list(r[1:]) for x in parts]
+            else:
+                out.append(r)
+        p['cr'] = out
+
 def fix_all(prods):
     for p in prods:
         out = []
         for r in p.get('cr', []):
             r = list(r)
-            r[0] = fix_punct(r[0], True)
+            r[0] = fix_punct(clean_name(r[0]), True)
+            if JUNK.search(r[0]):
+                continue
             if len(r) > 2 and r[2]:
                 r[2] = fix_punct(r[2], False)
             r[0] = re.sub(r'<!--|-->', '', r[0]).strip(' "')
             if re.search(r'[^\W\d_]', r[0]):
                 out.append(r)
         p['cr'] = out
+    split_people(prods)
     merge_spellings(prods)
 
 KINDS = ['cast', 'guest', 'director', 'producer', 'music', 'other']
