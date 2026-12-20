@@ -32,6 +32,30 @@ export default async function handler(req, res) {
     if (!r.ok) throw new Error(path + ' ' + r.status);
     return r.json();
   };
+  if (b.action === 'edit') {
+    // title details set by hand (broadcaster, year, kind, studio); they win over the sources and survive the nightly update
+    const key = String(b.key || '').slice(0, 300);
+    if (!key) return res.status(400).json({ error: 'key' });
+    let f = null;
+    if (b.fields) {
+      const y = v => (v === '' || v == null) ? null : (Number.isInteger(+v) && +v >= 1900 && +v <= 2100 ? +v : undefined);
+      f = { platform: String(b.fields.platform || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 200),
+            studio: String(b.fields.studio || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 120),
+            kind: ['סרט', 'סדרה', 'תוכנית', 'אחר'].includes(b.fields.kind) ? b.fields.kind : '',
+            y1: y(b.fields.y1), y2: y(b.fields.y2) };
+      if (f.y1 === undefined || f.y2 === undefined) return res.status(400).json({ error: 'year' });
+    }
+    try {
+      const cur = await gh('/contents/public/overrides.json?ref=main');
+      const all = cur ? JSON.parse(Buffer.from(cur.content, 'base64').toString('utf8') || '{}') : {};
+      if (f) all[key] = f; else delete all[key];
+      await gh('/contents/public/overrides.json', 'PUT', { message: `עריכת פרטי כותר: ${key.split('|')[0]}`, branch: 'main',
+        content: Buffer.from(JSON.stringify(all, null, 0)).toString('base64'), ...(cur ? { sha: cur.sha } : {}) });
+      return res.status(200).json({ ok: true });
+    } catch (e) {
+      return res.status(502).json({ error: String(e.message || e) });
+    }
+  }
   const name = String(b.name || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 120);
   if (!name) return res.status(400).json({ error: 'name' });
   const id = crypto.createHash('sha1').update(name).digest('hex').slice(0, 12);
