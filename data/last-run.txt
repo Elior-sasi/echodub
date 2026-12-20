@@ -13,9 +13,9 @@ movieland list error HTTP Error 403: Forbidden
 movieland: 0 titles with data
 wiki: articles 164
 wiki: 3 titles with data
-hotcinema: 18 titles with data
-tmdb: looked up 463
-posters: 2889
+hotcinema: 13 titles with data
+tmdb: looked up 2600
+posters: 2666
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: אנג'לינה בלרינה 2010 <- אנג'לינה בלרינה None
   joined: בוב הבנאי 2015 <- בוב הבנאי None
@@ -74,4 +74,4 @@ posters: 2889
   joined: הדרדסים None <- הדרדסים None
   joined: המומינים None <- המומינים None
 joined duplicate titles: 57
-merged: +362 titles, +17496 credits, total 3906 titles
+merged: +357 titles, +17496 credits, total 3906 titles
