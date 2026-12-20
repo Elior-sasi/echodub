@@ -16,7 +16,7 @@ wiki: 3 titles with data
 hotcinema: 13 titles with data
 tmdb: details filled for 292
 tmdb: streaming services added for 246
-tmdb: looked up 1081
+tmdb: looked up 19
 posters: 3048
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: אנג'לינה בלרינה 2010 <- אנג'לינה בלרינה None
@@ -59,4 +59,5 @@ posters: 3048
   joined: הדרדסים 1981 <- הדרדסים 1981
   joined: המומינים 1990 <- המומינים 1990
 joined duplicate titles: 40
-merged: +364 titles, +19591 credits, total 3930 titles
+more posters: looked up 300 in use 31
+merged: +364 titles, +19583 credits, total 3930 titles
