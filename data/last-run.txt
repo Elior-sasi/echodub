@@ -1,5 +1,5 @@
 dubdb: pages in category 1671
-dubdb: changed pages 1
+dubdb: changed pages 0
 dubdb: posters to resolve 0
 dubdb: 1491 titles with data
 edb: titles known 102 to check 0
