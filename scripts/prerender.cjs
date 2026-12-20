@@ -1,0 +1,117 @@
+// Runs on Vercel at deploy time: writes a ready-made page for every title and every person,
+// plus sitemap.xml, so search engines see real content at a real address (/p/..., /n/...).
+// The site's own script takes over as soon as a page opens.
+const fs = require('fs');
+const path = require('path');
+const { slugBase, nameSlug, buildSlugs } = require('../public/slug.js');
+
+const PUB = path.join(__dirname, '..', 'public');
+const SITE = (process.env.SITE_URL || 'https://echodub-mocha.vercel.app').replace(/\/$/, '');
+const KIND = { director: 'בימוי דיבוב', producer: 'הפקת דיבוב', music: 'מוזיקה ושירה', other: 'תפקידים נוספים', cast: 'מדבבים', guest: 'מדבבים אורחים' };
+const ORDER = ['director', 'producer', 'music', 'other', 'cast', 'guest'];
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const enc = s => encodeURIComponent(s);
+const cut = (s, n) => s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…';
+const yrs = p => p.y1 ? (p.y2 && p.y2 !== p.y1 ? `${p.y1}-${p.y2}` : String(p.y1)) : '';
+
+const D = JSON.parse(fs.readFileSync(path.join(PUB, 'data.json'), 'utf8'));
+let OV = {};
+try { OV = JSON.parse(fs.readFileSync(path.join(PUB, 'overrides.json'), 'utf8')); } catch (e) {}
+const N = D.names, K = D.kinds;
+for (const p of D.prods) {
+  p.cr = p.cr.map(c => [N[c[0]], K[c[1]], c[2] || '']);
+  const s = p.poster;
+  if (s) p.poster = s[0] === 't' ? 'https://image.tmdb.org/t/p/w342' + s.slice(1) : s[0] === 'w' ? 'https://static.wikia.nocookie.net/' + s.slice(1) : s;
+}
+buildSlugs(D.prods); // same addresses as the site, worked out before hand edits
+for (const p of D.prods) {
+  const o = OV[p.title + '|' + (p.y1 || '')];
+  if (!o) continue;
+  for (const k of ['platform', 'studio', 'y1', 'y2']) if (k in o) p[k] = o[k];
+  if (o.kind) p.kind = o.kind;
+}
+const shown = D.prods.filter(p => p.cr.length || p.now);
+const people = new Map();
+for (const p of shown) for (const c of p.cr) {
+  if (!people.has(c[0])) people.set(c[0], []);
+  people.get(c[0]).push({ p, k: c[1], r: c[2] });
+}
+const NSL = new Map(), used = new Set();
+for (const n of people.keys()) { const s = nameSlug(n); let k = s, i = 2; while (used.has(k)) k = s + '-' + i++; used.add(k); NSL.set(n, k); }
+const pl = p => '/p/' + enc(p.slug), nl = n => '/n/' + enc(NSL.get(n));
+
+const shell = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
+const LOADING = '<div class="wrap" id="view"><p class="muted" role="status">טוען את המאגר...</p></div>';
+if (!shell.includes(LOADING) || !shell.includes('<title>')) throw new Error('index.html changed; update prerender');
+
+function page(url, title, desc, body, img, type) {
+  const head = [
+    `<title>${esc(title)}</title>`,
+    `<meta name="description" content="${esc(desc)}">`,
+    `<link rel="canonical" href="${SITE}${url}">`,
+    `<meta property="og:type" content="${type || 'website'}">`,
+    `<meta property="og:site_name" content="אקודאב">`,
+    `<meta property="og:locale" content="he_IL">`,
+    `<meta property="og:title" content="${esc(title)}">`,
+    `<meta property="og:description" content="${esc(desc)}">`,
+    `<meta property="og:url" content="${SITE}${url}">`,
+    img ? `<meta property="og:image" content="${esc(img)}">` : '',
+  ].filter(Boolean).join('\n');
+  return shell.replace(/<meta name="description"[^>]*>\n?/, '').replace(/<title>[^<]*<\/title>/, head)
+    .replace(LOADING, `<div class="wrap" id="view">${body}</div>`);
+}
+function write(rel, html) {
+  const dir = path.join(PUB, rel);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), html);
+}
+
+// a page per title
+for (const p of shown) {
+  const y = yrs(p);
+  const voices = p.cr.filter(c => c[1] === 'cast' || c[1] === 'guest');
+  const dir = p.cr.filter(c => c[1] === 'director').map(c => c[0]);
+  const t = `${p.title}${y ? ` (${y})` : ''} - מדבבים וצוות הדיבוב | אקודאב`;
+  const lead = voices.slice(0, 6).map(c => c[2] ? `${c[0]} (${c[2]})` : c[0]).join(', ');
+  const desc = cut([
+    `${p.kind === 'סדרה' ? 'הסדרה' : p.kind === 'סרט' ? 'הסרט' : ''} ${p.title}${p.orig ? ` (${p.orig})` : ''}${y ? `, ${y}` : ''}: מי דיבב בעברית.`.trim(),
+    lead ? `מדבבים: ${lead}${voices.length > 6 ? ' ועוד' : ''}.` : '',
+    dir.length ? `בימוי דיבוב: ${dir.join(', ')}.` : '',
+    p.studio ? `אולפן: ${p.studio}.` : '',
+  ].filter(Boolean).join(' '), 160);
+  const facts = [
+    p.kind && p.kind !== 'אחר' ? p.kind : '', y, p.platform, p.studio ? 'אולפן ' + p.studio : '',
+  ].filter(Boolean).map(esc).join(' · ');
+  const secs = ORDER.map(k => {
+    const L = p.cr.filter(c => c[1] === k);
+    if (!L.length) return '';
+    return `<section class="sec"><h2>${KIND[k]}</h2><ul>${L.map(c => `<li><a href="${nl(c[0])}">${esc(c[0])}</a>${c[2] ? ` - ${esc(c[2])}` : ''}</li>`).join('')}</ul></section>`;
+  }).join('');
+  const body = `<div class="stack"><h1>${esc(p.title)}</h1>${p.orig ? `<p lang="en" dir="auto">${esc(p.orig)}</p>` : ''}${facts ? `<p>${facts}</p>` : ''}`
+    + (p.poster ? `<img src="${esc(p.poster)}" alt="כרזה: ${esc(p.title)}" width="171" referrerpolicy="no-referrer">` : '')
+    + (p.plot ? `<p>${esc(p.plot)}</p>` : '') + secs + '</div>';
+  write('p/' + p.slug, page(pl(p), t, desc, body, p.poster, p.kind === 'סרט' ? 'video.movie' : p.kind === 'סדרה' ? 'video.tv_show' : 'website'));
+}
+
+// a page per person
+for (const [n, L] of people) {
+  const byP = new Map();
+  for (const x of L) { if (!byP.has(x.p)) byP.set(x.p, []); byP.get(x.p).push(x); }
+  const list = [...byP].sort((a, b) => (b[0].y1 || 0) - (a[0].y1 || 0));
+  const roles = [...new Set(L.map(x => x.k === 'guest' ? 'cast' : x.k))].map(k => KIND[k]);
+  const t = `${n} - קרדיטי דיבוב | אקודאב`;
+  const top = list.slice(0, 6).map(([p, xs]) => { const ch = xs.find(x => (x.k === 'cast' || x.k === 'guest') && x.r); return ch ? `${p.title} (${ch.r})` : p.title; }).join(', ');
+  const desc = cut(`${n}: ${list.length === 1 ? 'הפקה אחת' : list.length + ' הפקות'} בדיבוב לעברית (${roles.join(', ')}). ${top}${list.length > 6 ? ' ועוד' : ''}.`, 160);
+  const body = `<div class="stack"><h1>${esc(n)}</h1><p>${esc(roles.join(' · '))}</p><section class="sec"><h2>הפקות</h2><ul>`
+    + list.map(([p, xs]) => `<li><a href="${pl(p)}">${esc(p.title)}</a>${p.y1 ? ` (${p.y1})` : ''} - ${xs.map(x => esc(x.r || KIND[x.k])).join(', ')}</li>`).join('')
+    + '</ul></section></div>';
+  write('n/' + NSL.get(n), page(nl(n), t, desc, body, null, 'profile'));
+}
+
+// sitemap
+const day = D.updated || new Date().toISOString().slice(0, 10);
+const urls = ['/', '/browse', '/new', '/directors'].concat(shown.map(pl), [...people.keys()].map(nl));
+fs.writeFileSync(path.join(PUB, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+  + urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${day}</lastmod></url>`).join('\n') + '\n</urlset>\n');
+console.log(`prerender: ${shown.length} titles, ${people.size} people, ${urls.length} urls`);

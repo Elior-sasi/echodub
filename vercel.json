@@ -1,6 +1,10 @@
 {
   "outputDirectory": "public",
-  "buildCommand": "",
+  "buildCommand": "node scripts/prerender.cjs",
   "framework": null,
-  "headers": [{ "source": "/data.json", "headers": [{ "key": "Cache-Control", "value": "public, max-age=600" }] }]
+  "rewrites": [{ "source": "/:path((?!api/).*)", "destination": "/index.html" }],
+  "headers": [
+    { "source": "/data.json", "headers": [{ "key": "Cache-Control", "value": "public, max-age=600" }] },
+    { "source": "/(app.js|app.css|slug.js)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] }
+  ]
 }
