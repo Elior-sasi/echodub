@@ -585,25 +585,8 @@ def add_tmdb_posters(prods, limit=2600):
         with urllib.request.urlopen(req, timeout=30) as r:
             return json.loads(r.read().decode())
     done = 0
-    for p in prods:
-        if p.get('poster'):
-            continue
-        ck = f"{p['title']}|{p.get('y1') or ''}"
-        ck2 = ck + '|v6'  # a miss with the old narrow search gets one more try with the wider one
-        if ck2 not in cache:
-            if done >= limit:
-                continue
-            cache[ck2] = tmdb_find(p, tm); done += 1
-            if done % 100 == 0:
-                save_cache('tmdb', cache)
-        if cache[ck2]:
-            v = cache[ck2]
-            p['poster'] = 'https://image.tmdb.org/t/p/w342' + v.replace('he:', '', 1)
-            if v.startswith('he:'):
-                p['poster_he'] = True
     # details that are missing (year, original title, film or series): fill them from TMDB when the name matches exactly.
     # This has its own budget, so a long poster backlog never starves it.
-    done = 0
     filled = 0
     for p in prods:
         if p.get('y1') and p.get('orig') and p.get('kind') in ('סרט', 'סדרה'):
@@ -623,6 +606,24 @@ def add_tmdb_posters(prods, limit=2600):
                 p['kind'] = m['kind']
             filled += 1
     log('tmdb: details filled for', filled)
+    # posters come after the details, so a title whose year TMDB just filled is searched with that year
+    done = 0
+    for p in prods:
+        if p.get('poster'):
+            continue
+        ck = f"{p['title']}|{p.get('y1') or ''}"
+        ck2 = ck + '|v6'  # a miss with the old narrow search gets one more try with the wider one
+        if ck2 not in cache:
+            if done >= limit:
+                continue
+            cache[ck2] = tmdb_find(p, tm); done += 1
+            if done % 100 == 0:
+                save_cache('tmdb', cache)
+        if cache[ck2]:
+            v = cache[ck2]
+            p['poster'] = 'https://image.tmdb.org/t/p/w342' + v.replace('he:', '', 1)
+            if v.startswith('he:'):
+                p['poster_he'] = True
     # where it streams in Israel right now (TMDB watch providers, region IL): Disney+, Netflix and so on
     PROV = {'netflix': 'נטפליקס', 'disney plus': 'Disney+', 'apple tv plus': 'Apple TV+', 'apple tv+': 'Apple TV+', 'amazon prime video': 'Amazon Prime Video',
             'hot': 'HOT', 'yes': 'yes', 'partner tv': 'Partner TV', 'cellcom tv': 'Cellcom TV', 'max': 'HBO Max', 'hbo max': 'HBO Max', 'sting tv': 'STING+'}
