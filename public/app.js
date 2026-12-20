@@ -279,11 +279,12 @@ function admin(prm){
  let pw="";try{pw=localStorage.getItem("ed-admin")||""}catch(e){}
  const call=async(body)=>{const r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":encodeURIComponent(pw)},body:JSON.stringify(body)});if(!r.ok)throw r.status;return r.json()};
  const login=()=>{render(`<div class="stack"><h1>ניהול האתר</h1><form id="adm-login" class="card stack" novalidate>
-  <label>סיסמה<input id="adm-pw" type="password" autocomplete="current-password" required></label>
+  <label for="adm-pw">סיסמה</label><div style="display:flex;gap:8px"><input id="adm-pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required style="flex:1"><button type="button" class="btn" id="adm-show" aria-pressed="false" aria-controls="adm-pw">הצגה</button></div>
   <button class="btn pri" type="submit">כניסה</button><p id="adm-ls" role="status" class="muted"></p></form></div>`,"ניהול");
+  $("#adm-show").addEventListener("click",e=>{const i=$("#adm-pw"),on=i.type==="password";i.type=on?"text":"password";e.currentTarget.textContent=on?"הסתרה":"הצגה";e.currentTarget.setAttribute("aria-pressed",String(on))});
   $("#adm-login").addEventListener("submit",async e=>{e.preventDefault();const st=$("#adm-ls");pw=$("#adm-pw").value;st.textContent="בודק...";
    try{await call({action:"check"});try{localStorage.setItem("ed-admin",pw)}catch(e){}panel()}
-   catch(c){st.textContent=c===401?"הסיסמה שגויה.":c===503?"עוד לא הוגדרה סיסמה לאתר ב-Vercel.":"הכניסה נכשלה. נסו שוב."}})};
+   catch(c){st.textContent=c===401?"הסיסמה שגויה.":c===503?"עוד לא הוגדרה סיסמה לאתר ב-Vercel.":typeof c==="number"?"השרת החזיר שגיאה "+c+". נסו שוב בעוד רגע.":"לא הצלחנו להגיע לשרת ("+(c&&c.message||c)+"). רעננו את הדף ונסו שוב."}})};
  const panel=async()=>{if(!D){render('<div class="stack"><h1>ניהול האתר</h1><p class="muted" role="status">טוען את רשימת המדבבים...</p></div>',"ניהול");await READY}const names=[...people.keys()].sort((a,b)=>a.localeCompare(b,"he"));const have=Object.keys(PH).sort((a,b)=>a.localeCompare(b,"he"));
   render(`<div class="stack"><h1>ניהול האתר</h1>
   <section class="card stack"><h2>הוספת תמונה</h2>
