@@ -16,6 +16,7 @@ wiki: articles 164
 wiki: 3 titles with data
 hotcinema: 13 titles with data
 english names given in hebrew: 1039
+english names matched to hebrew by sound: 61
 tmdb: details filled for 291
 tmdb: streaming services added for 247
 tmdb: looked up 0
@@ -69,7 +70,7 @@ posters: 3079
   joined: המומינים 1990 <- המומינים 1990
 joined duplicate titles: 47
 company names dropped from credits 192
-more posters: looked up 300 in use 153
+more posters: looked up 300 in use 242
 studio parts: archive crew credits placed 9
-trailers: known 130 matched 91
+trailers: known 137 matched 98
 merged: +384 titles, +22471 credits, total 3943 titles
