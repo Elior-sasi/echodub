@@ -48,7 +48,9 @@ function dy(p){const y=+(p.premiere||"").slice(0,4);return y&&y>=(p.y1||0)?y:p.y
 function byDub(a,b){return (dy(b)||0)-(dy(a)||0)||(b.premiere||"").localeCompare(a.premiere||"")}
 // credits added or taken off by hand in the admin page
 const crSame=(c,x)=>c[0]===x[0]&&c[1]===x[1]&&(c[2]||"")===(x[2]||"")&&(x.length<4||c[3]===x[3]);
-function applyCr(p,o){if(o.del)p.cr=p.cr.filter(c=>!o.del.some(x=>crSame(c,x)));if(o.add)for(const x of o.add){const n=MERGE[x[0]]||x[0];if(!p.cr.some(c=>crSame(c,[n,x[1],x[2],x[3]])))p.cr.push(x.length>3?[n,x[1],x[2]||"",x[3]]:[n,x[1],x[2]||""])}}
+function applyCr(p,o){if(o.del)p.cr=p.cr.filter(c=>!o.del.some(x=>crSame(c,x)));if(o.add)for(const x of o.add){const n=MERGE[x[0]]||x[0];if(!p.cr.some(c=>crSame(c,[n,x[1],x[2],x[3]])))p.cr.push(x.length>3?[n,x[1],x[2]||"",x[3]]:[n,x[1],x[2]||""])}
+ // a role added by hand for someone already listed without one ("עדי ארד" -> "עדי ארד · סבתא"): one line, with the role
+ p.cr=p.cr.filter(c=>c[2]||!p.cr.some(x=>x!==c&&x[0]===c[0]&&x[1]===c[1]&&x[2]&&(x[3]??null)===(c[3]??null)))}
 // "1950-08-24" -> "24.8.1950"; a year alone stays a year
 const fmtDate=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||"");return m?`${+m[3]}.${+m[2]}.${m[1]}`:(v||"")};
 const lifeOf=n=>LIFE.get(n)||[...LIFE.entries()].find(([k])=>MERGE[k]===n)?.[1]||null;
@@ -453,7 +455,7 @@ function admin(prm){
    if(!cur)return;if(!name){$("#ec-st").textContent="צריך לכתוב שם.";$("#ec-n").focus();return}
    const ps=!$("#ec-pl").hidden,part=ps?+$("#ec-p").value:null,credit={name:MERGE[name]||name,kind,role,...(ps?{part}:{})};
    if(cur.cr.some(c=>crSame(c,[credit.name,kind,role,...(ps?[part]:[])]))){$("#ec-st").textContent="הקרדיט הזה כבר קיים.";return}
-   ecSave("add",credit,()=>{cur.cr.push(ps?[credit.name,kind,role,part]:[credit.name,kind,role]);$("#ec-n").value="";$("#ec-r").value="";$("#ec-ns").innerHTML=""})});
+   ecSave("add",credit,()=>{cur.cr.push(ps?[credit.name,kind,role,part]:[credit.name,kind,role]);applyCr(cur,{});$("#ec-n").value="";$("#ec-r").value="";$("#ec-ns").innerHTML=""})});
   $("#ec-list").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;const c=cur.cr[+b.dataset.i];if(!c||!confirm("להסיר את "+c[0]+" מהכותר?"))return;
    ecSave("remove",{name:c[0],kind:c[1],role:c[2]||"",...(c[3]!=null&&c[3]!==""?{part:+c[3]}:{})},()=>{cur.cr=cur.cr.filter(x=>x!==c)})});
   // reports from the "missing credit" form: approve (adds the credit to the title) or reject; both close the report

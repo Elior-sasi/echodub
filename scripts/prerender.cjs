@@ -45,6 +45,7 @@ for (const p of D.prods) {
   const same = (c, x) => c[0] === x[0] && c[1] === x[1] && (c[2] || '') === (x[2] || '');
   if (o.del) p.cr = p.cr.filter(c => !o.del.some(x => same(c, x)));
   if (o.add) for (const x of o.add) if (!p.cr.some(c => same(c, x))) p.cr.push([x[0], x[1], x[2] || '']);
+  if (o.add) p.cr = p.cr.filter(c => c[2] || !p.cr.some(x => x !== c && x[0] === c[0] && x[1] === c[1] && x[2]));
 }
 const MERGE = OV._people || {};  // two names of one person, joined in the admin page
 for (const p of D.prods) for (const c of p.cr) if (MERGE[c[0]]) c[0] = MERGE[c[0]];
