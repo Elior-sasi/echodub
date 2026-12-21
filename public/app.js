@@ -52,6 +52,13 @@ function applyCr(p,o){if(o.del)p.cr=p.cr.filter(c=>!o.del.some(x=>crSame(c,x)));
 // "1950-08-24" -> "24.8.1950"; a year alone stays a year
 const fmtDate=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||"");return m?`${+m[3]}.${+m[2]}.${m[1]}`:(v||"")};
 const lifeOf=n=>LIFE.get(n)||[...LIFE.entries()].find(([k])=>MERGE[k]===n)?.[1]||null;
+// a living person's age when today is their birthday, else 0
+const bdayAge=n=>{const L=lifeOf(n);if(!L||!L[0]||L[0].length!==10||L[1])return 0;const d=new Date();
+ return L[0].slice(5)===String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")?d.getFullYear()-+L[0].slice(0,4):0};
+// confetti that falls once over the card (not shown at all with reduced motion)
+const confetti=()=>{const c=["#FF8A3D","#3B82F6","#F6D365","#5ED6A5","#E8A9D0"];let h="";for(let i=0;i<34;i++){const x=(i*37)%100,dl=(i%9)*.09,r=(i*53)%360,dur=1.6+(i%5)*.25,round=i%3===0;
+ h+=`<i style="left:${x}%;background:${c[i%5]};animation-delay:${dl}s;animation-duration:${dur}s;--r:${r}deg${round?";width:8px;height:8px;border-radius:50%":""}"></i>`}
+ return `<span class="confetti" aria-hidden="true">${h}</span>`};
 function byNew(a,b){return (b.y1||0)-(a.y1||0)||(b.premiere||"").localeCompare(a.premiere||"")}
 function guessStudio(p){
  // the studio a dubbing director worked at in the same years; only a suggestion for the admin form, never shown on the site
@@ -174,7 +181,7 @@ function prod(id){const p=P[id];if(!p)throw 0;
 }
 
 function person(name,prm){const L=people.get(name);if(!L)throw 0;
- const voice=L.filter(x=>VOICE.includes(x.k)), crew=L.filter(x=>CREW.includes(x.k));
+ const bd=bdayAge(name);const voice=L.filter(x=>VOICE.includes(x.k)), crew=L.filter(x=>CREW.includes(x.k));
  const prodsV=new Set(voice.map(x=>x.p));
  const chars=new Set();voice.forEach(x=>(x.r||"").split("/").map(s=>s.trim()).filter(s=>s&&s!=="דמויות שונות").forEach(s=>chars.add(x.p.id+"|"+s)));
  const ys=L.map(x=>dy(x.p)).filter(Boolean);const y1=Math.min(...ys),y2=Math.max(...L.map(x=>Math.max(x.p.y2||0,dy(x.p)||0)));
@@ -190,7 +197,7 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  const roleTags=[voice.length?"דיבוב":"",crew.some(x=>x.k==="director")?"בימוי דיבוב":"",crew.some(x=>x.k==="producer")?"הפקת דיבוב":"",crew.some(x=>x.k==="music")?"מוזיקה":""].filter(Boolean);
  render(`<div class="stack">
  <nav class="crumb" aria-label="מיקום"><a href="/browse">אנשים וכותרים</a></nav>
- <section class="card hero">${av(name,1)}<div style="flex:1;min-width:0"><div class="chips">${roleTags.map(t=>`<span class="chip role">${t}</span>`).join("")}</div><h1>${esc(name)}</h1>${shareBtn(name+" - קרדיטי דיבוב")}${(()=>{try{return localStorage.getItem("ed-admin")}catch(e){return null}})()?`<a class="btn" style="align-self:flex-start;margin-top:8px" href="/admin?photo=${encodeURIComponent(name)}">${PH[name]?"החלפת התמונה":"הוספת תמונה"}</a>`:""}
+ <section class="card hero${bd?" bday":""}">${bd?confetti():""}${av(name,1)}<div style="flex:1;min-width:0"><div class="chips">${roleTags.map(t=>`<span class="chip role">${t}</span>`).join("")}</div><h1>${esc(name)}</h1>${bd?`<p class="bd-tag"><span aria-hidden="true">🎂</span> יום הולדת ${ltr(bd)} היום</p>`:""}${shareBtn(name+" - קרדיטי דיבוב")}${(()=>{try{return localStorage.getItem("ed-admin")}catch(e){return null}})()?`<a class="btn" style="align-self:flex-start;margin-top:8px" href="/admin?photo=${encodeURIComponent(name)}">${PH[name]?"החלפת התמונה":"הוספת תמונה"}</a>`:""}
  <dl class="stats">${voice.length?`<div><dt>דיבוב</dt><dd>${prodsV.size} הפקות</dd></div><div><dt>דמויות</dt><dd>${ltr(chars.size)}</dd></div>`:""}${crew.length?`<div><dt>צוות</dt><dd>${new Set(crew.map(x=>x.p)).size} הפקות</dd></div>`:""}${isFinite(y1)?`<div><dt>שנים</dt><dd style="white-space:nowrap">${ltr(y1===y2?y1:y1+"-"+y2)}</dd></div>`:""}${(()=>{const L=lifeOf(name);return L&&L[0]?`<div><dt>תאריך לידה</dt><dd>${ltr(fmtDate(L[0]))}</dd></div>`+(L[1]?`<div><dt>תאריך פטירה</dt><dd>${ltr(fmtDate(L[1]))}</dd></div>`:""):""})()}</dl></div></section>
  ${knownFor(name,voice)}
  <div class="two"><div class="stack">
