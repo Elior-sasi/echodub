@@ -10,6 +10,7 @@ Sources (each optional; a failing source never breaks the others):
   seret     - Seret.co.il movie pages of dubbed versions
   wiki      - Hebrew Wikipedia articles with a "מדבבים" section
   hotcinema - Hot Cinema dubbed movie pages (title, year, premiere only)
+  cartoons  - cartoons.co.il (עולם המצוירים) series pages, "מדובבים" cards
 
 Run: python scripts/update.py [--only dubdb,edb] [--limit N]
 """
@@ -432,6 +433,49 @@ def israeli_posters(prods):
         p['poster'] = u; p['poster_he'] = True; n += 1
     log('israeli cinema posters: found', len(found), 'used', n)
 
+# ---------------------------------------------------------------- cartoons.co.il (עולם המצוירים)
+def src_cartoons(limit):
+    """Hebrew dub voice lists of (mostly older) cartoon series. Only the "מדובבים" cards: the "שחקנים" block
+    of Israeli live-action shows is not dubbing."""
+    cache = load_cache('cartoons')
+    try:
+        idx = html.unescape(get('https://www.cartoons.co.il/series', 'utf-8'))
+        slugs = sorted(set(re.findall(r'href="(?:https://www\.cartoons\.co\.il)?/series/([^"?#/]+)"', idx)))
+    except Exception as e:
+        log('cartoons list error', e); slugs = list(cache)
+    todo = [s for s in slugs if time.time() - cache.get(s, {}).get('at', 0) > 7 * 86400][: limit or 600]
+    log('cartoons: series', len(slugs), 'to read', len(todo))
+    for s in todo:
+        url = 'https://www.cartoons.co.il/series/' + s
+        try:
+            h = html.unescape(get(url, 'utf-8', delay=0.5))
+        except Exception as e:
+            log('cartoons error', s, e); continue
+        t = re.search(r'<h1[^>]*>(.*?)</h1>', h, re.S)
+        title = norm(re.sub(r'<.*?>', '', t.group(1))) if t else ''
+        voice = re.search(r'series-people-voice"(.*?)(?=<section class="media-block series-people|</main>|$)', h, re.S)
+        cr = []
+        for c in re.finditer(r'<article class="series-person-card">(.*?)</article>', voice.group(1) if voice else '', re.S):
+            n = re.search(r'series-person-name">\s*(?:<a[^>]*>)?(.*?)<', c.group(1), re.S)
+            ch = re.search(r'series-person-character">(.*?)</p>', c.group(1), re.S)
+            yr = re.search(r'series-person-years">(.*?)</p>', c.group(1), re.S)
+            name = norm(n.group(1)) if n else ''
+            if len(name.split()) < 2 or not re.search('[\u0590-\u05FF]', name):
+                continue  # a lone first name or a character's name in the name field
+            role = norm(re.sub(r'<.*?>', '', ch.group(1))) if ch else ''
+            if role and yr and norm(yr.group(1)):
+                role += ' (' + norm(re.sub(r'<.*?>', '', yr.group(1))) + ')'
+            cr.append([name, 'cast', role])
+        # the year the Hebrew dub came out, from the "בישראל" section, tells this dub from a newer one of the same name
+        il = re.search(r'<h2[^>]*>\s*בישראל\s*</h2>(.*?)</section>', h, re.S)
+        ys = [int(y) for y in re.findall(r'\b(19[5-9]\d|20[0-2]\d)\b', re.sub(r'<.*?>', ' ', il.group(1)))] if il else []
+        if not ys:  # else the years written on the cards ("1994")
+            ys = [int(y) for c in cr for y in re.findall(r'\((?:.*?\D)?(19[5-9]\d|20[0-2]\d)\)', c[2])]
+        prod = {'title': title, 'y1': min(ys) if ys else None, 'kind': 'סדרה', 'cr': cr, 'url': url} if title and cr else None
+        cache[s] = {'at': time.time(), 'prod': prod}
+        save_cache('cartoons', cache)
+    return [v['prod'] for v in cache.values() if v.get('prod')], 'המצוירים'
+
 # ---------------------------------------------------------------- movieland
 def src_movieland(limit):
     cache = load_cache('movieland')
@@ -754,7 +798,7 @@ def add_tmdb_posters(prods, limit=2600):
     log('tmdb: looked up', done)
     return done
 
-SOURCES = {'dubdb': src_dubdb, 'edb': src_edb, 'seret': src_seret, 'movieland': src_movieland, 'wiki': src_wiki, 'hotcinema': src_hotcinema}
+SOURCES = {'dubdb': src_dubdb, 'edb': src_edb, 'seret': src_seret, 'movieland': src_movieland, 'wiki': src_wiki, 'hotcinema': src_hotcinema, 'cartoons': src_cartoons}
 
 # ---------------------------------------------------------------- merge
 def merge(base, found):
@@ -1716,12 +1760,12 @@ def main():
             items = [v['prod'] for v in load_cache(name).values() if isinstance(v, dict) and v.get('prod')]
             if items:  # keep what was collected before (some sites are read from Elior's own computer)
                 log(f'{name}: using {len(items)} saved titles')
-                found.append(({'dubdb': 'המאגר הקהילתי', 'edb': 'אידיבי', 'seret': 'סרט', 'movieland': 'מובילנד', 'wiki': 'ויקיפדיה', 'hotcinema': 'הוט סינמה'}[name], items))
+                found.append(({'dubdb': 'המאגר הקהילתי', 'edb': 'אידיבי', 'seret': 'סרט', 'movieland': 'מובילנד', 'wiki': 'ויקיפדיה', 'hotcinema': 'הוט סינמה', 'cartoons': 'המצוירים'}[name], items))
     # sources were run with fresh caches; also include cached results of sources not run now
     for name in SOURCES:
         if name not in names:
             c = load_cache(name)
-            label = {'dubdb': 'המאגר הקהילתי', 'edb': 'אידיבי', 'seret': 'סרט', 'movieland': 'מובילנד', 'wiki': 'ויקיפדיה', 'hotcinema': 'הוט סינמה'}[name]
+            label = {'dubdb': 'המאגר הקהילתי', 'edb': 'אידיבי', 'seret': 'סרט', 'movieland': 'מובילנד', 'wiki': 'ויקיפדיה', 'hotcinema': 'הוט סינמה', 'cartoons': 'המצוירים'}[name]
             found.append((label, [v['prod'] for v in c.values() if v.get('prod')]))
     # movieland's "שחקנים" line names the original (English) cast even on dubbed films' pages, so its credits are not used
     for label, items in found:
