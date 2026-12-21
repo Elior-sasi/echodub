@@ -1,6 +1,6 @@
 dubdb: pages in category 1672
-dubdb: changed pages 1672
-dubdb: posters to resolve 1
+dubdb: changed pages 0
+dubdb: posters to resolve 0
 dubdb: english-hebrew name pairs 3560
 dubdb: 1635 titles with data
 edb: titles known 103 to check 0
@@ -16,15 +16,15 @@ movieland: 17 titles with data
 wiki: articles 164
 wiki: 3 titles with data
 hotcinema: 13 titles with data
-cartoons: series 479 to read 66
+cartoons: series 479 to read 0
 cartoons: 66 titles with data
 english names given in hebrew: 1039
 english names matched to hebrew by sound: 61
 tmdb: details filled for 293
-official names from the wiki + TMDB: 0
-tmdb: streaming services added for 247
+official names from the wiki + TMDB: 7
+tmdb: streaming services added for 248
 tmdb: looked up 2600
-posters: 2751
+posters: 2788
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: אג'י באג'י 2015 <- אג'י באג'י 2015
   joined: בוב הבנאי 1999 <- בוב הבנאי 1999
@@ -41,7 +41,7 @@ posters: 2751
   joined: הרפתקאות זיזי ווינקס! 2006 <- הרפתקאות זיזי וינקס 2007
   joined: הרפתקאות מקס האריה בממלכת הקסמים 2014 <- הרפתקאות מקס האריה בממלכת הקסמים 2014
   joined: הרפתקאות מקס והדינוזאורים 2013 <- הרפתקאות מקס והדינוזאורים 2013
-  joined: חברי טיגר ופו 2009 <- חבריי טיגר ופו 2009
+  joined: חבריי טיגר ופו 2009 <- חבריי טיגר ופו 2009
   joined: חקירות חיתיות 2022 <- חקירות חייתיות 2022
   joined: טום וג'רי 1990 <- טום וג'רי 1990
   joined: טיפ-טופ ודי-די 1990 <- טיפ טופ ודי די 1990
@@ -52,6 +52,7 @@ posters: 2751
   joined: לשחרר את ווילי 1995 <- לשחרר את ווילי 1995
   joined: מאשה והדוב 2014 <- מאשה והדב None
   joined: מועדון הספר הדב 2020 <- מועדון הספר הדוב None
+  joined: סאקורה לוכדת הקלפים 2004 <- סאקורה לוכדת הקלפים 2004
   joined: עלילות טדי דוב 1990 <- עלילות טדי דוב 1990
   joined: פפה 2007 <- פפה None
   joined: אצבעונית 1993 <- אצבעונית 1993
@@ -85,11 +86,11 @@ posters: 2751
   joined: דרגון בול Z 2002 <- דרגון בול Z None
   joined: הדרדסים 1981 <- הדרדסים 1981
   joined: המומינים 1990 <- המומינים 1990
-joined duplicate titles: 60
-company names dropped from credits 192
-israeli cinema posters: found 75 used 2
-more posters: looked up 72 in use 264
+joined duplicate titles: 61
+company names dropped from credits 193
+israeli cinema posters: found 76 used 2
+more posters: looked up 2 in use 269
 studio parts: archive crew credits placed 12
-trailers: known 182 matched 141
-birth dates for 936 people
-merged: +396 titles, +22704 credits, total 3942 titles
+trailers: known 184 matched 124
+birth dates for 958 people
+merged: +396 titles, +22704 credits, total 3941 titles
