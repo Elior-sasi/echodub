@@ -1,6 +1,8 @@
 name: בדיקת מקורות אנימה (בדיקה בלבד)
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      script: { default: probe_anime.py }
 permissions:
   contents: read
 jobs:
@@ -11,6 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: python -u scripts/probe_anime.py
+      - run: python -u scripts/${{ inputs.script }}
       - uses: actions/upload-artifact@v4
-        with: { name: probe-anime, path: probe-anime.json }
+        if: always()
+        with: { name: probe, path: probe-*.json, if-no-files-found: ignore }
