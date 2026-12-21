@@ -249,3 +249,11 @@ html{scroll-behavior:smooth}
 .chi.big{width:110px;height:150px;border-radius:16px}
 .ch-hero{display:flex;gap:16px;align-items:center}
 .tile.has-ch .av{width:40px;height:40px}
+/* birthday: chips, tag and text sit on an opaque background so the confetti never runs behind the words */
+.hero.bday .chip,.hero.bday .bd-tag,.hero.bday h1,.hero.bday p,.hero.bday button,.hero.bday .btn{background:var(--sf);box-shadow:0 0 0 4px var(--sf);border-radius:8px}
+.hero.bday .chip,.hero.bday .bd-tag{border-radius:999px}
+.hero.bday h1,.hero.bday p{width:fit-content;max-width:100%}
+/* jump buttons: one row that scrolls sideways instead of wrapping */
+.jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px;margin-inline:-2px;overscroll-behavior-x:contain}
+.jump::-webkit-scrollbar{display:none}
+.jump .chip{flex:none;white-space:nowrap}
