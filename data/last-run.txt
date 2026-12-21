@@ -1,5 +1,5 @@
 dubdb: pages in category 1671
-dubdb: changed pages 1671
+dubdb: changed pages 0
 dubdb: posters to resolve 0
 dubdb: english-hebrew name pairs 3558
 dubdb: 1634 titles with data
@@ -18,7 +18,7 @@ hotcinema: 13 titles with data
 english names given in hebrew: 1039
 tmdb: details filled for 291
 tmdb: streaming services added for 247
-tmdb: looked up 21
+tmdb: looked up 0
 posters: 3079
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: בוב הבנאי 1999 <- בוב הבנאי 1999
@@ -69,7 +69,7 @@ posters: 3079
   joined: המומינים 1990 <- המומינים 1990
 joined duplicate titles: 47
 company names dropped from credits 195
-more posters: looked up 300 in use 88
+more posters: looked up 300 in use 121
 studio parts: archive crew credits placed 8
-trailers: known 128 matched 90
+trailers: known 130 matched 91
 merged: +384 titles, +22471 credits, total 3943 titles
