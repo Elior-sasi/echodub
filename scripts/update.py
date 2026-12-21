@@ -146,7 +146,7 @@ def note_he(raw):
         return t
     return next((he for pat, he in NOTE_HE if re.search(pat, t, re.I)), '')
 
-DUBDB_PV = 5
+DUBDB_PV = 6
 NAME_HE = {}  # "eran mor" -> "ערן מור", from {{native name|Eran Mor|he|ערן מור}} on every page  # raise when the page parser changes, so every page is read again
 
 def parse_dubdb(title, w):
@@ -182,7 +182,15 @@ def parse_dubdb(title, w):
              if cast_at >= 0 and cast_at < m.start() < end_at]
     if len(heads) >= 2:
         prod['parts'] = [{'studio': m.group(1).strip(), 'eps': note_he('{{note|(' + m.group(2) + ')}}') if m.group(2) else ''} for m in heads]
-        prod['studio'] = ', '.join(dict.fromkeys(x['studio'] for x in prod['parts']))
+        plat = {re.sub(r'[^a-z0-9\u0590-\u05FF]', '', x.lower()) for x in re.split(r',\s*', prod.get('platform') or '') if x}
+        if all(re.sub(r'[^a-z0-9\u0590-\u05FF]', '', x['studio'].lower()) in plat for x in prod['parts']):
+            # the sections are two channels' versions ("KIDZ" / "Zoom Toon"), not two studios: the studio
+            # of each version is found later from its own credits
+            for x in prod['parts']:
+                x['channel'], x['studio'] = x['studio'], ''
+            prod['studio'] = studio or ''
+        else:
+            prod['studio'] = ', '.join(dict.fromkeys(x['studio'] for x in prod['parts']))
     else:
         heads = []
         more = [info.get(f'recording_studio{i}', '') for i in range(2, 6) if info.get(f'recording_studio{i}')]
@@ -1150,9 +1158,18 @@ def fix_studio(p):
         for y in x.split(', '):
             if y not in out:
                 out.append(y)
+    # a version named after its channel: its studio is the studio company credited inside it ("אולפני דאבידאב")
+    for i, part in enumerate(p.get('parts') or []):
+        if part.get('channel') and not part.get('studio'):
+            for r in p['cr']:
+                if pt(r) == i and r[1] in ('producer', 'other') and (r[0].startswith('אולפני') or re.search(r'\bstudios?\b', r[0], re.I)):
+                    part['studio'] = STUDIO_CANON.get(r[0]) or lower.get(r[0].lower()) or r[0]
+                    break
+        if part.get('studio') and part['studio'] not in out:
+            out.append(part['studio'])
     ch = {k(x) for x in (p.get('channels') or []) + [p.get('platform') or ''] if x}
     out = [x for x in out if k(x) not in ch] or out
-    if p.get('studio'):
+    if p.get('studio') or out:
         p['studio'] = ', '.join(out)
 
 def finish_titles(prods):
