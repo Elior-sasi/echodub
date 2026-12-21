@@ -1811,6 +1811,31 @@ def add_trailers(prods):
             if 'כתוביות' not in t and ('מדובב' in t or (cid in TR_DUB_ONLY and not re.search(r'שניות|מאחורי הקלעים|ראיון|קליפ', t))):
                 old = cache.get(vid, {})
                 cache[vid] = {'t': t, 'ch': chname, 'y': pub or old.get('y'), 'at': old.get('at') or time.time()}
+    # a channel's search page shows only its newest matches, so an older trailer of a film that is still
+    # coming (Shrek 5's teaser came out a year early) can be missed: look each recent film up by name, once a week
+    soon_y = datetime.datetime.utcnow().year - 1
+    have = {tkey(TR_NOISE.sub(' ', seg)) for v in cache.values() for seg in re.split(r'\s*[|–—]\s*|\s+-\s+', v['t'])}
+    looked = 0
+    for p in prods:
+        if p.get('kind') != 'סרט' or not (p['cr'] or p.get('now')) or (p.get('y1') or 0) < soon_y or tkey(p['title']) in have:
+            continue
+        qk = 'q|' + p['title']
+        if time.time() - cache.get(qk, {}).get('at', 0) < 7 * 86400:
+            continue
+        cache[qk] = {'t': '', 'ch': '', 'at': time.time(), 'q': 1}
+        for cid, chname in TRAILER_CHANNELS.items():
+            if cid in TR_DUB_ONLY and cid != 'UC2IAMxGcmYcN5SHbgFFz1uQ':
+                continue  # one Filmhouse channel is enough for a name search
+            try:
+                h = page(f'https://www.youtube.com/channel/{cid}/search?query=' + urllib.parse.quote(p['title'] + ' מדובב'))
+            except Exception:
+                continue
+            for vid, t in re.findall(r'"videoRenderer":\{"videoId":"([\w-]{11})".*?"title":\{"runs":\[\{"text":"(.*?)"\}', h):
+                t = json.loads('"' + t + '"')
+                if 'מדובב' in t and 'כתוביות' not in t and tkey(p['title']) in {tkey(TR_NOISE.sub(' ', x)) for x in re.split(r'\s*[|–—]\s*|\s+-\s+', t)}:
+                    cache.setdefault(vid, {'t': t, 'ch': chname, 'y': p.get('y1'), 'at': time.time()})
+        looked += 1
+    log('trailers: looked up by name', looked)
     save_cache('trailers', cache)
     by = {}
     for p in prods:
@@ -1819,6 +1844,8 @@ def add_trailers(prods):
     hits = 0
     # the last match wins, so a trailer that says "מדובב" goes last and beats one that doesn't
     for vid, v in sorted(cache.items(), key=lambda kv: ('מדובב' in kv[1]['t'], kv[1].get('at', 0))):
+        if v.get('q'):
+            continue
         segs = re.split(r'\s*[|–—]\s*|\s+-\s+', v['t'])
         if 'מדובב' not in v['t'] and sum(1 for x in segs if tkey(TR_NOISE.sub(' ', x))) > 1:
             continue  # without "מדובב" the name must be only the title and trailer words ("פלזמה" is a clip)
