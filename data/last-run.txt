@@ -16,12 +16,14 @@ movieland: 17 titles with data
 wiki: articles 164
 wiki: 3 titles with data
 hotcinema: 13 titles with data
+cartoons: series 479 to read 479
+cartoons: 66 titles with data
 english names given in hebrew: 1039
 english names matched to hebrew by sound: 61
-tmdb: details filled for 291
+tmdb: details filled for 293
 tmdb: streaming services added for 247
-tmdb: looked up 21
-posters: 3092
+tmdb: looked up 11
+posters: 3095
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: בוב הבנאי 1999 <- בוב הבנאי 1999
   joined: בית פוסטר לחברים דימיוניים 2006 <- בית פוסטר לחברים דמיוניים 2006
@@ -30,6 +32,7 @@ posters: 3092
   joined: הסרטים המצוירים של מיני 2012 <- הסרטים המצויירים של מיני 2012
   joined: הפוני הקטן שלי: סימנים של קסם 2022 <- הפוני הקטן שלי: סימנים של קסם 2022
   joined: הצעצועים העזובים 2002 <- הצעצועים העזובים 2002
+  joined: הקוסם מארץ עוץ 1988 <- הקוסם מארץ עוץ None
   joined: הרפתקאות בארץ לה לה לופסי 2012 <- הרפתקאות בארץ לה לה לופסי 2012
   joined: הרפתקאות זיזי ווינקס! 2006 <- הרפתקאות זיזי וינקס 2007
   joined: הרפתקאות מקס האריה בממלכת הקסמים 2014 <- הרפתקאות מקס האריה בממלכת הקסמים 2014
@@ -37,6 +40,7 @@ posters: 3092
   joined: חברי טיגר ופו 2009 <- חבריי טיגר ופו 2009
   joined: חקירות חיתיות 2022 <- חקירות חייתיות 2022
   joined: טום וג'רי 1990 <- טום וג'רי 1990
+  joined: כח המחץ 1988 <- כוח המחץ 1989
   joined: לשחרר את ווילי 1995 <- לשחרר את ווילי 1995
   joined: מאשה והדוב 2014 <- מאשה והדב None
   joined: מועדון הספר הדב 2020 <- מועדון הספר הדוב None
@@ -69,16 +73,19 @@ posters: 3092
   joined: דרגון בול Z 2002 <- דרגון בול Z None
   joined: הדרדסים 1981 <- הדרדסים 1981
   joined: המומינים 1990 <- המומינים 1990
-joined duplicate titles: 47
+joined duplicate titles: 49
 company names dropped from credits 192
 israeli cinema posters: found 75 used 2
-more posters: looked up 300 in use 513
+more posters: looked up 300 in use 565
 studio parts: archive crew credits placed 11
 trailers feed error Disney Israel HTTP Error 503: Service Unavailable
-trailers feed error Disney Channel Israel HTTP Error 503: Service Unavailable
 trailers feed error Disney Junior Israel HTTP Error 503: Service Unavailable
+trailers feed error Tulip Entertainment HTTP Error 503: Service Unavailable
+trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
+trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
 trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
 trailers feed error Red Cape HTTP Error 503: Service Unavailable
+trailers feed error סרטי נחשון HTTP Error 503: Service Unavailable
 trailers feed error Netflix Israel HTTP Error 503: Service Unavailable
-trailers: known 147 matched 108
-merged: +384 titles, +22471 credits, total 3943 titles
+trailers: known 148 matched 109
+merged: +395 titles, +22687 credits, total 3952 titles
