@@ -799,6 +799,18 @@ def merge_spellings(prods):
     for p in prods:
         for r in p['cr']:
             r[0] = joined[re.sub(r'[\s\-־–]+', '', r[0])]
+    # "הדר שחף" and "הדר שחף-מעיין": the same person before and after adding a surname; use the longer name
+    allnames = {r[0] for p in prods for r in p['cr']}
+    longer = {}
+    for n in allnames:
+        last = n.split()[-1] if n.split() else ''
+        if '-' in last:
+            base = n.rsplit('-', 1)[0]
+            if base in allnames and len(base.split()) >= 2:
+                longer[base] = n
+    for p in prods:
+        for r in p['cr']:
+            r[0] = longer.get(r[0], r[0])
     cnt = {}
     for p in prods:
         for r in p['cr']:
