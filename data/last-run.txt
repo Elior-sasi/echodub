@@ -1,5 +1,5 @@
 dubdb: pages in category 1672
-dubdb: changed pages 0
+dubdb: changed pages 1
 dubdb: posters to resolve 0
 dubdb: english-hebrew name pairs 3560
 dubdb: 1635 titles with data
@@ -21,27 +21,20 @@ cartoons: 66 titles with data
 english names given in hebrew: 1039
 english names matched to hebrew by sound: 61
 tmdb: details filled for 293
-poster suggestions for review: 68
+poster suggestions for review: 74
 official names from the wiki + TMDB: 7
-tmdb: streaming services added for 248
-tmdb: looked up 2600
-posters: 2751
+tmdb: streaming services added for 249
+tmdb: looked up 323
+posters: 2985
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: אג'י באג'י 2015 <- אג'י באג'י 2015
   joined: בוב הבנאי 1999 <- בוב הבנאי 1999
   joined: בית פוסטר לחברים דימיוניים 2006 <- בית פוסטר לחברים דמיוניים 2006
   joined: ברוכים הבאים לוויין 2015 <- ברוכים הבאים לוויין 2015
   joined: ג'וני טסט 2018 <- ג'וני טסט 2018
-  joined: הברווזון המכוער 1998 <- הברווזון המכוער 1998
   joined: המכשפים מווייברלי פלייס 2010 <- המכשפים מוויברלי פלייס 2010
   joined: הסרטים המצוירים של מיני 2012 <- הסרטים המצויירים של מיני 2012
-  joined: הפוני הקטן שלי: סימנים של קסם 2022 <- הפוני הקטן שלי: סימנים של קסם 2022
-  joined: הצעצועים העזובים 2002 <- הצעצועים העזובים 2002
   joined: הקוסם מארץ עוץ 1988 <- הקוסם מארץ עוץ None
-  joined: הרפתקאות בארץ לה לה לופסי 2012 <- הרפתקאות בארץ לה לה לופסי 2012
-  joined: הרפתקאות זיזי ווינקס! 2006 <- הרפתקאות זיזי וינקס 2007
-  joined: הרפתקאות מקס האריה בממלכת הקסמים 2014 <- הרפתקאות מקס האריה בממלכת הקסמים 2014
-  joined: הרפתקאות מקס והדינוזאורים 2013 <- הרפתקאות מקס והדינוזאורים 2013
   joined: חבריי טיגר ופו 2009 <- חבריי טיגר ופו 2009
   joined: חקירות חיתיות 2022 <- חקירות חייתיות 2022
   joined: טום וג'רי 1990 <- טום וג'רי 1990
@@ -50,16 +43,16 @@ posters: 2751
   joined: כח המחץ 1988 <- כוח המחץ 1989
   joined: לגו מלחמת הכוכבים: יומני יודה החדשים 2014 <- לגו מלחמת הכוכבים: יומני יודה החדשים 2017
   joined: לגו מלחמת הכוכבים: סיפורי דרואידים 2015 <- לגו מלחמת הכוכבים: סיפורי דרואידים 2015
-  joined: לשחרר את ווילי 1995 <- לשחרר את ווילי 1995
   joined: מאשה והדוב 2014 <- מאשה והדב None
-  joined: מועדון הספר הדב 2020 <- מועדון הספר הדוב None
   joined: סאקורה לוכדת הקלפים 2004 <- סאקורה לוכדת הקלפים 2004
   joined: עלילות טדי דוב 1990 <- עלילות טדי דוב 1990
   joined: פפה 2007 <- פפה None
+  joined: צבי הנינג'ה הסרט 2007 <- צבי הנינג'ה 2007
   joined: אצבעונית 1993 <- אצבעונית 1993
   joined: הגיבן מנוטרדאם 1996 <- הגיבן מנוטרדאם 1996
   joined: הגיבן מנוטרדאם 1996 <- הגיבן מנוטרדאם 1997
   joined: הג’ונגל של קואטי 2023 <- הג'ונגל של קואטי 2023
+  joined: הדרדסים 1981 <- הדרדסים 1981
   joined: היפהפייה הנרדמת 1995 <- היפהפייה הנרדמת 1995
   joined: המסע המופלא - הביתה 1993 <- המסע המופלא - הביתה 1993
   joined: הנסיך הקטן 2015 <- הנסיך הקטן 2015
@@ -67,6 +60,7 @@ posters: 2751
   joined: הקדרה השחורה 2014 <- הקדירה השחורה 2014
   joined: הקטר הקטן 1991 <- הקטר הקטן 1994
   joined: הרקולס 1997 <- הרקולס 1997
+  joined: חתול תעלול 2026 <- חתול תעלול: הסרט 2026
   joined: מולאן 1998 <- מולאן 1998
   joined: מכוניות 2 2011 <- 2 מכוניות 2011
   joined: סרט לגו באטמן 2017 <- סרט באטמן לגו 2017
@@ -84,14 +78,13 @@ posters: 2751
   joined: תעלול של מרוץ 2024 <- תעלול של מירוץ 2025
   joined: בילבי 1969 <- בילבי 1969
   joined: בילבי 1969 <- בילבי 1969
-  joined: דרגון בול Z 2002 <- דרגון בול Z None
-  joined: הדרדסים 1981 <- הדרדסים 1981
   joined: המומינים 1990 <- המומינים 1990
-joined duplicate titles: 61
+  joined: אנגרי בירדס - הסרט 3 2026 <- אנגרי בירדס 3 2026
+joined duplicate titles: 54
 company names dropped from credits 192
-israeli cinema posters: found 77 used 2
-more posters: looked up 0 in use 264
+israeli cinema posters: found 36 used 0
+more posters: looked up 4 in use 244
 studio parts: archive crew credits placed 12
-trailers: known 187 matched 126
+trailers: known 188 matched 126
 birth dates for 958 people
-merged: +396 titles, +22704 credits, total 3941 titles
+merged: +396 titles, +22704 credits, total 3948 titles
