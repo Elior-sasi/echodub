@@ -2260,6 +2260,38 @@ def apply_vod(prods):
                 L[0].setdefault('vod', []).append([name, v['d']]); n += 1
         log(name, 'matched', n, 'of', len(cache))
 
+def anim_check(prods):
+    """Titles marked 'אנימציה' (from Ishim) that TMDB doesn't list as animation - a list for review, nothing changed."""
+    key = os.environ.get('TMDB_KEY', '').strip()
+    if not key:
+        return
+    meta = load_cache('tmdb')
+    g = load_cache('tmdb_genres')
+    auth = {'Authorization': 'Bearer ' + key} if len(key) > 40 else {}
+    out = []
+    for p in prods:
+        if 'אנימציה' not in (p.get('genres') or []):
+            continue
+        m = meta.get(f"meta|{p['title']}|{p.get('y1') or ''}") or {}
+        if not m.get('id') or m.get('tk') not in ('movie', 'tv'):
+            continue
+        ck = f"{m['tk']}|{m['id']}"
+        if ck not in g:
+            q = {} if auth else {'api_key': key}
+            try:
+                req = urllib.request.Request(f"https://api.themoviedb.org/3/{m['tk']}/{m['id']}?" + urllib.parse.urlencode(q),
+                                             headers={'User-Agent': UA, 'Accept': 'application/json', **auth})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    g[ck] = [x['id'] for x in json.loads(r.read().decode()).get('genres', [])]
+                time.sleep(0.05)
+            except Exception as e:
+                log('anim check error', e); continue
+        if g[ck] and 16 not in g[ck]:
+            out.append({'title': p['title'], 'y1': p.get('y1'), 'orig': p.get('orig'), 'kind': p.get('kind'), 'tmdb': ck, 'genres': g[ck]})
+    save_cache('tmdb_genres', g)
+    json.dump(out, open(os.path.join(ROOT, 'data', 'anim-check.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    log('animation check: not animation on TMDB', len(out))
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--only', default='')
@@ -2302,6 +2334,10 @@ def main():
     log('english names given in hebrew:', tr)
     hebrew_by_sound(base['prods'])
     add_tmdb_posters(base['prods'])
+    try:
+        anim_check(base['prods'])
+    except Exception as e:
+        log('anim check FAILED', e)
     log('posters:', sum(1 for p in base['prods'] if p.get('poster')))
     base['updated'] = datetime.datetime.utcnow().strftime('%Y-%m-%d')
     os.makedirs(os.path.join(ROOT, 'public'), exist_ok=True)
