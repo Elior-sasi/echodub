@@ -1192,8 +1192,13 @@ STUDIO_CANON = {
     'אולפני דאבידאב': 'DubiDub Studios', 'אולפני דאבי דאב': 'DubiDub Studios', 'dubidub': 'DubiDub Studios',
     'DubiDub Studios / אולפני דאבי דאב': 'DubiDub Studios',
     'אולפני אלרום': 'Elrom Studios', 'Elrom': 'Elrom Studios', 'Elrom Studios / אולפני אלרוס': 'Elrom Studios', 'אלרום אולפני': 'Elrom Studios',
-    'Elrom / Perfect Voices': 'Elrom Perfect Voices', 'Elrom Studios / Elrom Perfect Voices': 'Elrom Perfect Voices',
-    'אולפני פרפקט וויסס': 'Perfect Voices',
+    # Elrom's dubbing arm was also called Perfect Voices - one studio (Elior, Dec 2026)
+    'Elrom / Perfect Voices': 'Elrom Studios', 'Elrom Studios / Elrom Perfect Voices': 'Elrom Studios',
+    'Elrom Perfect Voices': 'Elrom Studios', 'Perfect Voices': 'Elrom Studios', 'אולפני פרפקט וויסס': 'Elrom Studios',
+    # Elrom bought Ulpaneto in 1996, after Yoni Chen's death: "Elrom-Ulpaneto" is Elrom; Ulpaneto (1991-95) stays its own studio
+    'Elrom-Ulpaneto': 'Elrom Studios',
+    # the name the studio had before DubiDub (Elior, Dec 2026)
+    'Dub Studios': 'DubiDub Studios',
     'N.L.S Studios': 'N.L.S. Studios', 'NLS Studios': 'N.L.S. Studios',
     'N.L.S Recording Dubbing & Subtitles Studios Ltd.': 'N.L.S. Studios', 'N.L.S Dubbing & Subtitles Studios Ltd.': 'N.L.S. Studios',
     'V.S.I. Tel Aviv': 'VSI Tel Aviv', 'Raz Films': 'Raz Films Ltd.',
@@ -1202,7 +1207,7 @@ STUDIO_CANON = {
     'N.L.S. Studios/Ullman Media': 'N.L.S. Studios, Ullman Media',
     'תומיתות': 'Tomitoot Productions', 'Tomitoot Dubbing Studios': 'Tomitoot Productions',
     'Ulpaneto': 'Ulpaneto Ltd.', 'SC PRODUB ISRAEL': 'SC Produb', 'באולפני זזה': 'Zaza Studios',
-    'Elrom Studios - Perfect Voices': 'Elrom Perfect Voices', 'אן די גיי סטודיוס': 'NDG Studios', 'דאבידאב': 'DubiDub Studios',
+    'Elrom Studios - Perfect Voices': 'Elrom Studios', 'אן די גיי סטודיוס': 'NDG Studios', 'דאבידאב': 'DubiDub Studios',
     'Zinko Productions Inc.': 'Zinko Studios', 'אולפני תות': 'Tomitoot Productions', 'Tomitoot': 'Tomitoot Productions',
     'אולפני אלרוס': 'Elrom Studios', 'אולפני קולינור': 'Kolinor Studios',
 }
@@ -1223,6 +1228,8 @@ def fix_studio(p):
                 out.append(y)
     # a version named after its channel: its studio is the studio company credited inside it ("אולפני דאבידאב")
     for i, part in enumerate(p.get('parts') or []):
+        if part.get('studio'):
+            part['studio'] = STUDIO_CANON.get(part['studio']) or lower.get(part['studio'].lower()) or part['studio']
         if part.get('channel') and not part.get('studio'):
             for r in p['cr']:
                 if pt(r) == i and r[1] in ('producer', 'other') and (r[0].startswith('אולפני') or re.search(r'\bstudios?\b', r[0], re.I)):
