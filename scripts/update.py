@@ -147,7 +147,7 @@ def note_he(raw):
         return t
     return next((he for pat, he in NOTE_HE if re.search(pat, t, re.I)), '')
 
-DUBDB_PV = 7
+DUBDB_PV = 8
 NAME_HE = {}  # "eran mor" -> "ערן מור", from {{native name|Eran Mor|he|ערן מור}} on every page  # raise when the page parser changes, so every page is read again
 
 def parse_dubdb(title, w):
@@ -226,6 +226,9 @@ def parse_dubdb(title, w):
             kv = {p.split('=', 1)[0].strip(): p.split('=', 1)[1] for p in params[2:] if '=' in p}
             sec = section_before(w, pos)
             extra = ' (טריילר)' if 'trailer' in sec.lower() or 'טריילר' in sec else ''
+            if char and kv.get('file') and char not in prod.setdefault('char_files', {}):
+                # the wiki shows each character's picture next to the Hebrew name ("Donkey (Shrek).png" for "חמור")
+                prod['char_files'][char] = re.sub(r'^(?:File|קובץ):', '', kv['file'].strip().split('|')[0]).strip()
             actor = wt_clean(kv.get('actor', ''))
             if actor:
                 rs = int(re.sub(r'\D', '', kv.get('actor_rowspan', '1')) or 1)
@@ -2142,6 +2145,45 @@ def char_pictures(prods, limit=500):
                     got[k] = r[1]
         if got:
             out[f"{p['title']}|{p.get('y1') or ''}"] = got
+    # the dub wiki's own character pictures (western cartoons too): the picture beside each Hebrew character name
+    try:
+        dub = load_cache('dubdb')
+        cimg = load_cache('dubdb_charimg')
+        need = sorted({f for v in dub.values() for f in ((v.get('prod') or {}).get('char_files') or {}).values()} - set(cimg))
+        for i in range(0, len(need), 50):
+            q = {'action': 'query', 'prop': 'imageinfo', 'iiprop': 'url', 'iiurlwidth': '240', 'format': 'json',
+                 'titles': '|'.join('File:' + f for f in need[i:i + 50])}
+            try:
+                d = json.loads(get(DUBDB + '?' + urllib.parse.urlencode(q), 'utf-8', delay=0.5))
+            except Exception as e:
+                log('character pictures (wiki) error', e); break
+            norm_map = {n['to']: n['from'] for n in d['query'].get('normalized', [])}
+            for pg in d['query']['pages'].values():
+                ii = (pg.get('imageinfo') or [{}])[0]
+                cimg[norm_map.get(pg['title'], pg['title']).split(':', 1)[-1]] = ii.get('thumburl') or ii.get('url') or ''
+            save_cache('dubdb_charimg', cimg)
+        by_o, by_t = {}, {}
+        for p in prods:
+            by_o.setdefault((tkey(p.get('orig') or ''), p.get('y1')), p)
+            by_t.setdefault((tkey(p['title']), p.get('y1')), p)
+        n = 0
+        for v in dub.values():
+            pr = v.get('prod') or {}
+            cf = pr.get('char_files') or {}
+            if not cf:
+                continue
+            p = by_t.get((tkey(pr.get('title') or ''), pr.get('y1'))) or (pr.get('orig') and by_o.get((tkey(pr['orig']), pr.get('y1'))))
+            if not p:
+                continue
+            got = out.setdefault(f"{p['title']}|{p.get('y1') or ''}", {})
+            for ch, fn in cf.items():
+                u = cimg.get(fn)
+                k = tkey(re.sub(r'\s*\([^)]*\)', '', ch.split('/')[0]))
+                if u and k:
+                    got[k] = u; n += 1  # the wiki's own picture wins over a guessed one
+        log('character pictures from the dub wiki', n)
+    except Exception as e:
+        log('character pictures (wiki) FAILED', e)
     json.dump(out, open(os.path.join(ROOT, 'public', 'charauto.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     log('character pictures: asked', asked, 'titles with pictures', len(out), 'pictures', sum(len(v) for v in out.values()))
 
