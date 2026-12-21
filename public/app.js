@@ -183,7 +183,7 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  const roleTags=[voice.length?"דיבוב":"",crew.some(x=>x.k==="director")?"בימוי דיבוב":"",crew.some(x=>x.k==="producer")?"הפקת דיבוב":"",crew.some(x=>x.k==="music")?"מוזיקה":""].filter(Boolean);
  render(`<div class="stack">
  <nav class="crumb" aria-label="מיקום"><a href="/browse">אנשים וכותרים</a></nav>
- <section class="card hero">${av(name,1)}<div style="flex:1;min-width:0"><div class="chips">${roleTags.map((t,i)=>`<span class="chip${i?"":" on"}">${t}</span>`).join("")}</div><h1>${esc(name)}</h1>${shareBtn(name+" - קרדיטי דיבוב")}${(()=>{try{return localStorage.getItem("ed-admin")}catch(e){return null}})()?`<a class="btn" style="align-self:flex-start;margin-top:8px" href="/admin?photo=${encodeURIComponent(name)}">${PH[name]?"החלפת התמונה":"הוספת תמונה"}</a>`:""}
+ <section class="card hero">${av(name,1)}<div style="flex:1;min-width:0"><div class="chips">${roleTags.map(t=>`<span class="chip role">${t}</span>`).join("")}</div><h1>${esc(name)}</h1>${shareBtn(name+" - קרדיטי דיבוב")}${(()=>{try{return localStorage.getItem("ed-admin")}catch(e){return null}})()?`<a class="btn" style="align-self:flex-start;margin-top:8px" href="/admin?photo=${encodeURIComponent(name)}">${PH[name]?"החלפת התמונה":"הוספת תמונה"}</a>`:""}
  <dl class="stats">${voice.length?`<div><dt>דיבוב</dt><dd>${prodsV.size} הפקות</dd></div><div><dt>דמויות</dt><dd>${ltr(chars.size)}</dd></div>`:""}${crew.length?`<div><dt>צוות</dt><dd>${new Set(crew.map(x=>x.p)).size} הפקות</dd></div>`:""}${isFinite(y1)?`<div><dt>שנים</dt><dd style="white-space:nowrap">${ltr(y1===y2?y1:y1+"-"+y2)}</dd></div>`:""}</dl></div></section>
  ${knownFor(name,voice)}
  <div class="two"><div class="stack">
