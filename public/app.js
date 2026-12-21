@@ -1,6 +1,6 @@
 "use strict";
 // studio names saved by hand before two names of one studio were joined
-const STUDIO_SAME={"Perfect Voices":"Elrom Studios","Elrom Perfect Voices":"Elrom Studios","Elrom-Ulpaneto":"Elrom Studios","Dub Studios":"DubiDub Studios"};
+const STUDIO_SAME={"Perfect Voices":"Elrom Studios","Elrom Perfect Voices":"Elrom Studios","Elrom-Ulpaneto":"Elrom Studios"};
 const KIND={director:"בימוי דיבוב",producer:"הפקת דיבוב",music:"מוזיקה ושירה",other:"תפקידים נוספים",cast:"מדבבים",guest:"מדבבים אורחים"};
 const CREW=["director","producer","music","other"], VOICE=["cast","guest"], CREW_TOP=["director","producer","other"]; // songs come after the voices on a title page
 let D=null, P=null, people=new Map(), byBase=new Map(), studios=new Map();
@@ -306,7 +306,7 @@ function admin(prm){
    </div>
    <button class="btn pri" type="submit">העלאה לאתר</button><p id="ups" role="status" class="muted"></p></form></section>
   <section class="card stack"><h2>עריכת פרטי כותר</h2>
-  <label>כותר<input id="ed-q" list="ed-list" autocomplete="off" placeholder="התחילו להקליד שם"></label><datalist id="ed-list">${P.map(p=>`<option value="${esc(p.title+(p.y1?" · "+p.y1:"")+" #"+p.id)}">`).join("")}</datalist>
+  <label>כותר<input id="ed-q" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="התחילו להקליד שם" aria-controls="ed-sug"></label><div id="ed-sug" class="rows" role="list" aria-label="כותרים מתאימים"></div>
   <form id="ed" class="stack" hidden novalidate>
    <p id="ed-t" class="muted"></p>
    <label>גוף שידור (אפשר כמה, עם פסיק ביניהם)<input id="ed-pl"></label>
@@ -398,7 +398,12 @@ function admin(prm){
   $("#ed-pdel").addEventListener("click",async()=>{const st=$("#ed-pst");if(!cur)return;st.textContent="מסיר...";
    try{await call({action:"posterDelete",key:cur.okey});if(OV[cur.okey])delete OV[cur.okey].poster;showPoster();$("#ed-pdel").hidden=true;st.textContent="הכרזה שהועלתה הוסרה. אחרי העדכון הבא תוצג שוב הכרזה מהמקורות."}
    catch(c){if(c===401){login();return}st.textContent="ההסרה נכשלה. נסו שוב."}});
-  $("#ed-q").addEventListener("change",e=>{const v=e.target.value.trim(),m=/#(\d+)$/.exec(v);if(m)return pick(+m[1]);const hit=P.filter(p=>p.title===v);if(hit.length===1)pick(hit[0].id);else{$("#ed").hidden=true;cur=null}});
+  // titles that match what is typed, as a list to tap (title, year, kind, studio - so two titles of one name can be told apart)
+  const edSug=()=>{const q=tkey($("#ed-q").value),box=$("#ed-sug");if(cur&&$("#ed-q").value===cur.title){box.innerHTML="";return}if(q.length<2){box.innerHTML="";return}
+   const L=P.filter(p=>tkey(p.title).includes(q)).sort((a,b)=>tkey(b.title).startsWith(q)-tkey(a.title).startsWith(q)||b.cr.length-a.cr.length).slice(0,8);
+   box.innerHTML=L.length?L.map(p=>`<button type="button" class="row sug-row" role="listitem" data-id="${p.id}"><span class="l"><span class="t">${esc(p.title)}</span><span class="s">${[p.y1,p.kind,p.studio].filter(Boolean).map(esc).join(" · ")}</span></span></button>`).join(""):'<p class="muted">אין כותר כזה במאגר.</p>'};
+  $("#ed-q").addEventListener("input",()=>{if(cur&&$("#ed-q").value!==cur.title){$("#ed").hidden=true;cur=null}edSug()});
+  $("#ed-sug").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;pick(+b.dataset.id);$("#ed-q").value=cur?cur.title:"";$("#ed-sug").innerHTML="";$("#ed-t").focus&&$("#ed").scrollIntoView({block:"start"})});
   if(prm&&prm.get("edit"))pick(+prm.get("edit")),$("#ed-q").value=cur?cur.title:"";
   // merging two names of one person
   const allN=()=>[...new Set([...people.keys(),...Object.keys(MERGE)])].sort((a,b)=>a.localeCompare(b,"he"));

@@ -1197,8 +1197,7 @@ STUDIO_CANON = {
     'Elrom Perfect Voices': 'Elrom Studios', 'Perfect Voices': 'Elrom Studios', 'אולפני פרפקט וויסס': 'Elrom Studios',
     # Elrom bought Ulpaneto in 1996, after Yoni Chen's death: "Elrom-Ulpaneto" is Elrom; Ulpaneto (1991-95) stays its own studio
     'Elrom-Ulpaneto': 'Elrom Studios',
-    # the name the studio had before DubiDub (Elior, Dec 2026)
-    'Dub Studios': 'DubiDub Studios',
+    # "Dub Studios" (אולפני דאב, 1998-2001) is NOT DubiDub: its own name on the wiki, never on DubiDub's page
     'N.L.S Studios': 'N.L.S. Studios', 'NLS Studios': 'N.L.S. Studios',
     'N.L.S Recording Dubbing & Subtitles Studios Ltd.': 'N.L.S. Studios', 'N.L.S Dubbing & Subtitles Studios Ltd.': 'N.L.S. Studios',
     'V.S.I. Tel Aviv': 'VSI Tel Aviv', 'Raz Films': 'Raz Films Ltd.',

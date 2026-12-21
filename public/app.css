@@ -169,3 +169,8 @@ footer{border-top:1px solid var(--ln);padding:20px 0 40px;color:var(--mu);font-s
 
 /* the fields a person works in: all alike, a little stronger than a plain outline */
 .chip.role{background:#2A2C33;border-color:#4A4E58;color:var(--tx,#F3F4F6);font-weight:600}
+
+/* admin title picker: big tap rows */
+.sug-row{display:flex;width:100%;text-align:right;background:transparent;border:0;border-bottom:1px solid var(--ln,#2A2C33);color:inherit;font:inherit;padding:12px 4px;min-height:52px;cursor:pointer}
+.sug-row .l{display:flex;flex-direction:column;gap:2px}
+.sug-row:focus-visible{outline:2px solid var(--or);outline-offset:2px}
