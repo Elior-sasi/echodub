@@ -74,7 +74,7 @@ posters: 3095
   joined: הדרדסים 1981 <- הדרדסים 1981
   joined: המומינים 1990 <- המומינים 1990
 joined duplicate titles: 49
-company names dropped from credits 192
+company names dropped from credits 193
 israeli cinema posters: found 75 used 2
 more posters: looked up 300 in use 565
 studio parts: archive crew credits placed 11
@@ -87,5 +87,5 @@ trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
 trailers feed error Red Cape HTTP Error 503: Service Unavailable
 trailers feed error סרטי נחשון HTTP Error 503: Service Unavailable
 trailers feed error Netflix Israel HTTP Error 503: Service Unavailable
-trailers: known 148 matched 109
+trailers: known 147 matched 108
 merged: +395 titles, +22687 credits, total 3952 titles
