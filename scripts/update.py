@@ -2292,6 +2292,13 @@ def anim_check(prods):
     json.dump(out, open(os.path.join(ROOT, 'data', 'anim-check.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     log('animation check: not animation on TMDB', len(out))
 
+def one_episode(prods):
+    """'(פרקים 1)' reads '(פרק 1)' - a single episode is singular."""
+    for p in prods:
+        for c in p['cr']:
+            if len(c) > 2 and c[2]:
+                c[2] = re.sub(r'\(פרקים (\d+)\)', r'(פרק \1)', c[2])
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--only', default='')
@@ -2334,6 +2341,7 @@ def main():
     log('english names given in hebrew:', tr)
     hebrew_by_sound(base['prods'])
     add_tmdb_posters(base['prods'])
+    one_episode(base['prods'])
     try:
         anim_check(base['prods'])
     except Exception as e:
