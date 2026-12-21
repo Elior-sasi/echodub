@@ -8,7 +8,8 @@ edb: 22 titles with data
 seret list error https://www.seret.co.il/movies/movies.asp?type=premiere HTTP Error 403: Forbidden
 seret list error https://www.seret.co.il/movies/index.asp HTTP Error 403: Forbidden
 seret list error https://www.seret.co.il/ HTTP Error 403: Forbidden
-seret: ids 40 to check 0
+seret: ids 40 to check 1
+seret error 8658 HTTP Error 403: Forbidden
 seret: 1 titles with data
 movieland list error HTTP Error 403: Forbidden
 movieland: 17 titles with data
@@ -70,11 +71,14 @@ posters: 3092
   joined: המומינים 1990 <- המומינים 1990
 joined duplicate titles: 47
 company names dropped from credits 192
+israeli cinema posters: found 75 used 2
 more posters: looked up 300 in use 513
 studio parts: archive crew credits placed 11
+trailers feed error Disney Israel HTTP Error 503: Service Unavailable
+trailers feed error Disney Channel Israel HTTP Error 503: Service Unavailable
 trailers feed error Disney Junior Israel HTTP Error 503: Service Unavailable
-trailers feed error Tulip Entertainment HTTP Error 503: Service Unavailable
+trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
 trailers feed error Red Cape HTTP Error 503: Service Unavailable
 trailers feed error Netflix Israel HTTP Error 503: Service Unavailable
-trailers: known 139 matched 100
+trailers: known 147 matched 108
 merged: +384 titles, +22471 credits, total 3943 titles
