@@ -320,3 +320,5 @@ input:disabled{opacity:.5}
 .cr-r .muted{font-weight:400;font-size:.85rem}
 .cr-m:not(.by-ch)>.chi{width:52px;height:52px;border-radius:12px;flex:none}
 .cr-all{padding-inline-start:56px}
+/* person page year filter: one sideways-scrolling row; the chosen year is filled */
+.yrs .chip{cursor:pointer;min-height:40px}
