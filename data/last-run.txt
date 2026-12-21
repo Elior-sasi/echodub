@@ -24,7 +24,7 @@ tmdb: details filled for 293
 poster suggestions for review: 74
 official names from the wiki + TMDB: 7
 tmdb: streaming services added for 249
-tmdb: looked up 323
+tmdb: looked up 0
 posters: 2985
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: אג'י באג'י 2015 <- אג'י באג'י 2015
@@ -82,9 +82,10 @@ posters: 2985
   joined: אנגרי בירדס - הסרט 3 2026 <- אנגרי בירדס 3 2026
 joined duplicate titles: 54
 company names dropped from credits 192
-israeli cinema posters: found 36 used 0
-more posters: looked up 4 in use 244
+israeli cinema posters: found 186 used 8
+more posters: looked up 0 in use 239
 studio parts: archive crew credits placed 12
-trailers: known 188 matched 126
+trailers: looked up by name 85
+trailers: known 280 matched 133
 birth dates for 958 people
 merged: +396 titles, +22704 credits, total 3948 titles
