@@ -1386,7 +1386,8 @@ def merge_duplicate_titles(prods):
     """One dub listed twice under two spellings ("תעלול של מרוץ" / "תעלול של מירוץ", "מואנה 2" / "2 מואנה"): join them."""
     groups = {}
     for p in prods:
-        groups.setdefault(loose_key(p['title']), []).append(p)
+        # "אנגרי בירדס - הסרט 3" / "אנגרי בירדס 3": the word "הסרט" tells no film apart from itself
+        groups.setdefault(loose_key(re.sub(r'(?<!\S)הסרט(?!\S)', ' ', p['title'])), []).append(p)
     gone = set()
     joined = 0
     for g in groups.values():
@@ -1399,6 +1400,9 @@ def merge_duplicate_titles(prods):
             for b in g[i + 1:]:
                 if id(b) in gone:
                     continue
+                ka, kb = a.get('kind'), b.get('kind')
+                if ka and kb and ka != kb:
+                    continue  # "בלואי: הסרט" is not the series "בלואי"
                 ya, yb = a.get('y1'), b.get('y1')
                 oa, ob = tkey(a.get('orig') or ''), tkey(b.get('orig') or '')
                 # one source gives the film's own year (2020), another the year of the Hebrew dub (2022):

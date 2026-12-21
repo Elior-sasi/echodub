@@ -51,6 +51,8 @@ function knownFor(name,voice){const out=[],seen=new Set(),bad=/דמויות שו
  const order=[...ok].sort((a,b)=>sc.get(ch(b))-sc.get(ch(a))||pos(a)-pos(b)||b.p.cr.length-a.p.cr.length||byNew(a.p,b.p));
  for(const pass of [1,2])for(const x of order){if(out.length>=10)break;if(seen.has(x.p.id)||(pass===1&&out.some(o=>ch(o)===ch(x))))continue;seen.add(x.p.id);out.push(x)}
  if(out.length<3)return"";return `<section class="sec" aria-labelledby="kf"><h2 id="kf">דמויות בולטות</h2><ul class="kf">${out.map(x=>`<li><a href="${pl(x.p.id)}"><img src="${esc(x.p.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span class="kf-r">${esc(x.r.split("/")[0].trim())}</span><span class="kf-t">${esc(x.p.title)}</span></a></li>`).join("")}</ul></section>`}
+function isOut(p){const t=new Date().toISOString().slice(0,10);return p.premiere?p.premiere>t:(p.y1||0)>+t.slice(0,4)}
+function soon(){return P.filter(p=>!p.now&&isOut(p)).sort((a,b)=>(a.premiere||"9999").localeCompare(b.premiere||"9999"))}
 function cinema(){return P.filter(p=>p.now).sort((a,b)=>(b.now_premiere||b.premiere||"").localeCompare(a.now_premiere||a.premiere||""))}
 // the year it was dubbed into Hebrew, when known (a 2020 show dubbed in 2022 counts as 2022)
 function dy(p){const y=+(p.premiere||"").slice(0,4);return y&&y>=(p.y1||0)?y:p.y1}
@@ -166,6 +168,8 @@ function home(){
  <dl class="stats"><div><dt>כותרים</dt><dd>${withCr.toLocaleString("he")}</dd></div><div><dt>אנשים</dt><dd>${people.size.toLocaleString("he")}</dd></div></dl></section>
  ${cinema().length?`<section class="sec" aria-labelledby="cn"><h2 id="cn">עכשיו בקולנוע</h2>
  <div class="shelf">${cinema().map(p=>{const pr=p.now_premiere||p.premiere,ps=p.now_poster||p.poster;return `<a class="cin" href="${pl(p.id)}">${ps?`<img src="${esc(ps)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:`<span class="cin-ph" aria-hidden="true"></span>`}<span class="cin-t">${esc(p.title)}</span><span class="cin-s">${pr?(pr<=new Date().toISOString().slice(0,10)?"בקולנוע מ-":"בכורה ב-")+ltr(pr.slice(8,10)+"."+pr.slice(5,7)):""}${p.cr.length?"":(p.premiere?" · ":"")+"קרדיטים בקרוב"}</span></a>`}).join("")}</div></section>`:""}
+ ${soon().length?`<section class="sec" aria-labelledby="sn"><h2 id="sn">בקרוב בדיבוב</h2>
+ <div class="shelf">${soon().map(p=>{const pr=p.premiere;return `<a class="cin" href="${pl(p.id)}">${p.poster?`<img src="${esc(p.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:`<span class="cin-ph" aria-hidden="true"></span>`}<span class="cin-t">${esc(p.title)}</span><span class="cin-s">${pr?"יוצא ב-"+ltr(pr.slice(8,10)+"."+pr.slice(5,7)+(pr.slice(0,4)!==new Date().toISOString().slice(0,4)?"."+pr.slice(2,4):"")):p.y1?"יוצא ב-"+p.y1:""}${p.trailer?" · יש טריילר":""}</span></a>`}).join("")}</div></section>`:""}
  ${today()}
  <section class="sec" aria-labelledby="nh"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="nh">חדש בדיבוב</h2><a href="/new">לכל החדשים</a></div>
  <div class="rows">${nw.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span><span class="s cnt-m">${crN(p.cr.length)}</span></div></div><span class="tag cnt-d">${crN(p.cr.length)}</span></div>`).join("")}</div></section>
@@ -188,7 +192,7 @@ function prod(id){const p=P[id];if(!p)throw 0;
  const hasCrew=CREW.some(k=>p.cr.some(c=>c[1]===k));
  render(`<div class="stack">
  <nav class="crumb" aria-label="מיקום"><a href="/browse?type=${encodeURIComponent(p.kind)}">${p.kind==="סרט"?"סרטים":p.kind==="סדרה"?"סדרות":"כותרים"}</a>${p.y1?" › "+p.y1:""}</nav>
- <section class="card hero has-bg">${heroBg(p)}${pst(p)}<div style="flex:1;min-width:0"><div class="chips"><span class="chip on">${esc(p.kind==="אחר"?"כותר":p.kind)}</span>${p.variant&&!/^(?:דיבוב עברי|דיבוב לעברית|סדרה|סרט|(?:19|20)\d\d)$/.test(p.variant)?`<span class="chip">גרסה: ${esc(p.variant)}</span>`:""}${p.ongoing?'<span class="chip">ממשיך</span>':""}</div>
+ <section class="card hero has-bg">${heroBg(p)}${pst(p)}<div style="flex:1;min-width:0"><div class="chips"><span class="chip on">${esc(p.kind==="אחר"?"כותר":p.kind)}</span>${isOut(p)?`<span class="chip">טרם יצא</span>`:""}${p.variant&&!/^(?:דיבוב עברי|דיבוב לעברית|סדרה|סרט|(?:19|20)\d\d)$/.test(p.variant)?`<span class="chip">גרסה: ${esc(p.variant)}</span>`:""}${p.ongoing?'<span class="chip">ממשיך</span>':""}</div>
  <h1>${esc(p.title)}</h1>${p.orig?`<p class="muted orig" style="margin:0"><bdi dir="auto">${esc(p.orig)}</bdi></p>`:""}${(p.aka||[]).length?`<p class="muted" style="margin:0">נקרא גם: ${p.aka.map(esc).join(", ")}</p>`:""}${shareBtn(p.title+(p.y1?" ("+p.y1+")":"")+" - מי דיבב בעברית")}
  <dl class="stats">${yrs(p)?`<div><dt>${p.y2&&p.y2!==p.y1?"שנים":"שנה"}</dt><dd>${ltr(yrs(p))}</dd></div>`:""}${p.rerelease?`<div><dt>הקרנה מחודשת</dt><dd>${ltr(p.rerelease)}</dd></div>`:""}${p.platform?`<div${p.platform.length>18?' class="wide"':""}><dt>${p.kind==="סרט"?"הקרנה וצפייה":"גוף שידור"}</dt><dd>${p.platform.split(", ").map(x=>`<bdi dir="auto">${esc(x)}</bdi>`).join(", ")}</dd></div>`:""}${p.studio?`<div${p.studio.length>10?' class="wide"':""}><dt>${p.studio.includes(", ")?"אולפנים":"אולפן"}</dt><dd>${p.studio.split(", ").map(x=>`<a href="/s/${encodeURIComponent(x)}">${esc(x)}</a>`).join(", ")}</dd></div>`:""}${p.eps?`<div><dt>פרקים</dt><dd>${esc(p.eps)}</dd></div>`:""}</dl>
  ${p.plot?`<p style="margin:12px 0 0">${esc(p.plot)}</p>`:""}</div></section>
@@ -210,8 +214,8 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  const yf=prm.get("y")||"";
  const byYear=new Set(voice.map(x=>xdy(x,L))).size<=8;const decade=y=>y?(byYear||y>=2023?String(y):y>=2010?"2010-2022":"לפני 2010"):"ללא שנה";
  const groups=new Map();
- for(const x of voice.sort((a,b)=>(xdy(b,L)||0)-(xdy(a,L)||0)||byDub(a.p,b.p))){const g=decade(xdy(x,L));if(yf&&g!==yf)continue;if(!groups.has(g))groups.set(g,[]);groups.get(g).push(x)}
- const allG=[...new Set(voice.sort((a,b)=>(xdy(b,L)||0)-(xdy(a,L)||0)||byDub(a.p,b.p)).map(x=>decade(xdy(x,L))))];
+ for(const x of voice.sort((a,b)=>(xdy(b,L)||0)-(xdy(a,L)||0)||byDub(a.p,b.p))){const g=out(x)?"טרם יצאו":decade(xdy(x,L));if(yf&&g!==yf)continue;if(!groups.has(g))groups.set(g,[]);groups.get(g).push(x)}
+ const allG=[...new Set(voice.sort((a,b)=>(xdy(b,L)||0)-(xdy(a,L)||0)||byDub(a.p,b.p)).map(x=>out(x)?"טרם יצאו":decade(xdy(x,L))))];
  const co=new Map();for(const x of voice){for(const c of x.p.cr){if(c[0]!==name&&VOICE.includes(c[1]))co.set(c[0],(co.get(c[0])||0)+1)}}
  const top=[...co].sort((a,b)=>b[1]-a[1]).slice(0,8).filter(t=>t[1]>1);
  const dirs=new Map();for(const x of voice){for(const c of x.p.cr){if(c[1]==="director"&&c[0]!==name)dirs.set(c[0],(dirs.get(c[0])||0)+1)}}
