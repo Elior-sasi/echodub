@@ -81,11 +81,12 @@ posters: 2985
   joined: המומינים 1990 <- המומינים 1990
   joined: אנגרי בירדס - הסרט 3 2026 <- אנגרי בירדס 3 2026
 joined duplicate titles: 54
-company names dropped from credits 192
+company names dropped from credits 193
 israeli cinema posters: found 186 used 8
 more posters: looked up 0 in use 239
 studio parts: archive crew credits placed 12
-trailers: looked up by name 85
-trailers: known 280 matched 133
+trailers: looked up by name 0
+trailers: known 281 matched 134
+character pictures: asked 188 titles with pictures 115 pictures 645
 birth dates for 958 people
 merged: +396 titles, +22704 credits, total 3948 titles
