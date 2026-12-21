@@ -1333,5 +1333,22 @@
  },
  "סיפורי נרניה - המסע בדורך השחר|2010": {
   "studio": "Videofilm International"
+ },
+ "הדלתונים|2011": {
+  "studio": "DubiDub Studios",
+  "del": [
+   [
+    "רועי גבע",
+    "director",
+    ""
+   ]
+  ],
+  "add": [
+   [
+    "תומר שביט",
+    "director",
+    ""
+   ]
+  ]
  }
 }
