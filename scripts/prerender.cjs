@@ -76,7 +76,7 @@ for (const n of people.keys()) { const s = nameSlug(n); let k = s, i = 2; while 
 const pl = p => '/p/' + enc(p.slug), nl = n => '/n/' + enc(NSL.get(n));
 
 const shell = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
-const LOADING = '<div class="wrap" id="view"><p class="muted" role="status">טוען את המאגר...</p></div>';
+const LOADING = '<div class="wrap" id="view"><div class="skel" role="status"><span class="sr">טוען את המאגר...</span><div class="sk-card" aria-hidden="true"><div class="sk sk-p"></div><div class="sk-col"><div class="sk sk-t"></div><div class="sk sk-l"></div><div class="sk sk-l2"></div></div></div><div class="sk sk-row" aria-hidden="true"></div><div class="sk sk-row" aria-hidden="true"></div><div class="sk sk-row s2" aria-hidden="true"></div></div></div>';
 if (!shell.includes(LOADING) || !shell.includes('<title>')) throw new Error('index.html changed; update prerender');
 
 function page(url, title, desc, body, img, type) {

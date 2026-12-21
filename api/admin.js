@@ -184,6 +184,32 @@ export default async function handler(req, res) {
       return res.status(502).json({ error: String(e.message || e) });
     }
   }
+  if (b.action === 'logo' || b.action === 'logoDelete') {
+    // a dubbing studio's logo, uploaded by hand (PNG, so a transparent background stays transparent)
+    const studio = String(b.studio || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 120);
+    if (!studio) return res.status(400).json({ error: 'studio' });
+    const lid = crypto.createHash('sha1').update(studio).digest('hex').slice(0, 12);
+    const lfile = `public/logos/${lid}.png`;
+    try {
+      const curImg = await gh('/contents/' + lfile + '?ref=main');
+      if (b.action === 'logo') {
+        const m = /^data:image\/png;base64,([A-Za-z0-9+/=]+)$/.exec(String(b.image || ''));
+        const bytes = m ? Buffer.from(m[1], 'base64') : null;
+        if (!bytes || bytes.length < 200 || bytes.length > 900000 || bytes[0] !== 0x89 || bytes[1] !== 0x50) return res.status(400).json({ error: 'image' });
+        await gh('/contents/' + lfile, 'PUT', { message: `לוגו: ${studio}`, branch: 'main', content: bytes.toString('base64'), ...(curImg ? { sha: curImg.sha } : {}) });
+      } else if (curImg) {
+        await gh('/contents/' + lfile, 'DELETE', { message: `הסרת לוגו: ${studio}`, branch: 'main', sha: curImg.sha });
+      }
+      const idx = await gh('/contents/public/logos.json?ref=main');
+      const list = idx ? JSON.parse(Buffer.from(idx.content, 'base64').toString('utf8') || '{}') : {};
+      if (b.action === 'logo') list[studio] = `logos/${lid}.png?v=${Date.now().toString(36)}`; else delete list[studio];
+      await gh('/contents/public/logos.json', 'PUT', { message: 'עדכון רשימת הלוגואים', branch: 'main',
+        content: Buffer.from(JSON.stringify(list, null, 0)).toString('base64'), ...(idx ? { sha: idx.sha } : {}) });
+      return res.status(200).json({ ok: true, logo: list[studio] || null });
+    } catch (e) {
+      return res.status(502).json({ error: String(e.message || e) });
+    }
+  }
   if (b.action === 'poster' || b.action === 'posterDelete') {
     // a title's poster, uploaded by hand; it wins over every source
     const key = String(b.key || '').slice(0, 300);
