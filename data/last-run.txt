@@ -3,7 +3,7 @@ dubdb: changed pages 0
 dubdb: posters to resolve 0
 dubdb: english-hebrew name pairs 3558
 dubdb: 1634 titles with data
-edb: titles known 103 to check 1
+edb: titles known 103 to check 0
 edb: 22 titles with data
 seret list error https://www.seret.co.il/movies/movies.asp?type=premiere HTTP Error 403: Forbidden
 seret list error https://www.seret.co.il/movies/index.asp HTTP Error 403: Forbidden
@@ -19,8 +19,8 @@ english names given in hebrew: 1039
 english names matched to hebrew by sound: 61
 tmdb: details filled for 291
 tmdb: streaming services added for 247
-tmdb: looked up 0
-posters: 3079
+tmdb: looked up 21
+posters: 3092
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: בוב הבנאי 1999 <- בוב הבנאי 1999
   joined: בית פוסטר לחברים דימיוניים 2006 <- בית פוסטר לחברים דמיוניים 2006
@@ -70,7 +70,11 @@ posters: 3079
   joined: המומינים 1990 <- המומינים 1990
 joined duplicate titles: 47
 company names dropped from credits 192
-more posters: looked up 300 in use 386
+more posters: looked up 300 in use 513
 studio parts: archive crew credits placed 11
-trailers: known 137 matched 98
+trailers feed error Disney Junior Israel HTTP Error 503: Service Unavailable
+trailers feed error Tulip Entertainment HTTP Error 503: Service Unavailable
+trailers feed error Red Cape HTTP Error 503: Service Unavailable
+trailers feed error Netflix Israel HTTP Error 503: Service Unavailable
+trailers: known 139 matched 100
 merged: +384 titles, +22471 credits, total 3943 titles
