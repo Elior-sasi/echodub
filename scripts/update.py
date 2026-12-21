@@ -1250,9 +1250,11 @@ def merge_duplicate_titles(prods):
                 if id(b) in gone:
                     continue
                 ya, yb = a.get('y1'), b.get('y1')
-                if ya and yb and abs(ya - yb) > 1:
-                    continue
                 oa, ob = tkey(a.get('orig') or ''), tkey(b.get('orig') or '')
+                # one source gives the film's own year (2020), another the year of the Hebrew dub (2022):
+                # with the very same original title, a few years apart is still one dub
+                if ya and yb and abs(ya - yb) > (3 if oa and oa == ob else 1):
+                    continue
                 if oa and ob and oa != ob and not (oa in ob or ob in oa):
                     continue  # different originals (Spider-Woman is not Spider-Man)
                 na = {c[0] for c in a['cr'] if c[1] in ('cast', 'guest')}
@@ -1276,6 +1278,8 @@ def merge_duplicate_titles(prods):
                     a['title'] = b['title']  # "2 מואנה" is a reversed "מואנה 2"
                 elif not a['cr'] and b['cr']:
                     a['title'] = b['title']
+                if a.get('variant') == 'דיבוב עברי':
+                    a['variant'] = ''  # every dub here is Hebrew; it tells nothing apart
                 log('  joined:', a['title'], a.get('y1'), '<-', b['title'], b.get('y1'))
                 gone.add(id(b)); joined += 1
     prods[:] = [p for p in prods if id(p) not in gone]
