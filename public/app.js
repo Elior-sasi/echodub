@@ -372,6 +372,12 @@ function admin(prm){
   <p class="muted" style="margin:0">כותר אחד בכל פעם, עם מה שהבמאי ביים סביב אותה שנה ובאיזה אולפן. מה שתאשרו יופיע באתר.</p>
   <div role="group" aria-label="איזה הצעות להציג" class="chips"><button type="button" class="chip" id="sg-t1" aria-pressed="true">לאישור</button><button type="button" class="chip" id="sg-t2" aria-pressed="false">אושרו</button></div>
   <div id="sg" aria-live="polite"></div><p id="sg-st" role="status" class="muted"></p></section>
+  <section class="card stack" aria-labelledby="bl-h"><h2 id="bl-h">הוספה מרשימה</h2>
+   <p class="muted" style="margin:0">שורה לכל קרדיט, בפורמט: כותר | שם מקורי | שנה | ערוץ | אולפן | שם | תפקיד או דמות | קישור. שדה ריק משאירים ריק בין הקווים.</p>
+   <label>הרשימה<textarea id="bl-in" rows="6" dir="rtl" style="width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--ln2);background:var(--bg);color:var(--tx)"></textarea></label>
+   <div class="chips"><button class="btn" type="button" id="bl-chk">בדיקה</button></div>
+   <div id="bl-res" class="stack"></div>
+   <div class="chips"><button class="btn pri" type="button" id="bl-go" hidden>הוספת המסומנים</button></div><p id="bl-st" role="status" class="muted"></p></section>
   <section class="card stack" aria-labelledby="rp-h"><h2 id="rp-h">דיווחים מהאתר</h2>
    <p class="muted" style="margin:0">קרדיטים חסרים שגולשים שלחו. "הוספה" מוסיפה את הקרדיט לכותר וסוגרת את הדיווח, ו"דחייה" רק סוגרת.</p>
    <div id="rp-list" class="stack"><p class="muted">טוען...</p></div><p id="rp-st" role="status" class="muted"></p></section>
@@ -492,6 +498,38 @@ function admin(prm){
     await call({action:"reportDone",n:r.n,ok:!!ok});RP.splice(idx,1);rpDraw();st.textContent=ok?`נוסף: ${r.name} ב${r.title}. באתר זה יופיע תוך דקה-שתיים.`:"הדיווח נדחה ונסגר."}
    catch(c){if(c===401){login();return}st.textContent="הפעולה נכשלה. נסו שוב."}});
   rpLoad();
+  // a pasted list (Muse's weekly report): each line checked against the site before anything is saved
+  let BL=[];const nkey=s=>String(s||"").replace(/[\s\-־'"׳״`]/g,"");
+  const lev=(x,y)=>{if(Math.abs(x.length-y.length)>1)return 9;const d=[...Array(y.length+1).keys()];for(let i=1;i<=x.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=y.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(x[i-1]===y[j-1]?0:1));p=t}}return d[y.length]};
+  const blKind=r=>/^(בימוי|במאי|במאית)/.test(r)?"director":/^(הפקה|מפיק|מפיקה)/.test(r)?"producer":/(שירה|שיר|מוזיקה|מוסיקה|זמר)/.test(r)?"music":/(תרגום|תמלול|הקלטה|מיקס|עריכ|טכנאי)/.test(r)?"other":"cast";
+  const BKN={cast:"מדבב/ת",director:"בימוי",producer:"הפקה",music:"מוזיקה ושירה",other:"צוות"};
+  const blCheck=()=>{const names=[...people.keys()];BL=[];
+    for(const line of $("#bl-in").value.split("\n")){if(!line.includes("|"))continue;const f=line.split("|").map(x=>x.trim());
+      const [t,orig,yr,,,nm,role]=f;if(!t||!nm)continue;const y=parseInt(yr)||0;
+      let c=P.filter(p=>tkey(p.title)===tkey(t)||(p.aka||[]).some(x=>tkey(x)===tkey(t)));if(!c.length&&orig)c=P.filter(p=>tkey(p.orig).split(/\W/)[0]&&tkey(p.orig)===tkey(orig));
+      if(c.length>1&&y)c.sort((a,b)=>Math.abs((a.y1||0)-y)-Math.abs((b.y1||0)-y));const p=c[0]||null;
+      const kind=blKind(role||""),r=kind==="cast"||kind==="other"?(role||""):"";let name=MERGE[nm]||nm,sug="";
+      if(!people.has(name)){const k=nkey(name);sug=names.find(n=>nkey(n)===k)||names.find(n=>Math.abs(n.length-name.length)<=1&&lev(n,name)===1)||""}
+      const dup=p&&p.cr.some(c=>crSame(c,[name,kind,r])),other=p&&!dup?p.cr.find(c=>c[0]===name&&c[1]===kind&&(c[2]||"")!==r):null;
+      BL.push({t,y,p,name,kind,role:r,sug,dup,other,on:!!p&&!dup&&!sug})}
+    blDraw()};
+  const blDraw=()=>{const box=$("#bl-res");if(!BL.length){box.innerHTML='<p class="muted">לא נמצאו שורות בפורמט.</p>';$("#bl-go").hidden=true;return}
+    box.innerHTML=BL.map((x,i)=>`<div class="sg-card stack" style="gap:6px"><label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" data-bl="${i}" ${x.on?"checked":""} ${x.p&&!x.dup?"":"disabled"} style="width:24px;height:24px;flex:none">
+      <span><strong>${esc(x.name)}</strong> · ${esc(BKN[x.kind])}${x.role?" · "+esc(x.role):""}<br><span class="muted">${x.p?esc(x.p.title)+(x.p.y1?" ("+x.p.y1+")":""):esc(x.t)}</span></span></label>
+      ${!x.p?'<p class="muted" style="margin:0">הכותר לא נמצא באתר. אפשר להוסיף אותו רק אחרי שהוא ייכנס מהמקורות.</p>':""}
+      ${x.dup?'<p class="muted" style="margin:0">כבר מופיע באתר.</p>':""}
+      ${x.other?`<p class="muted" style="margin:0">כבר מופיע עם תפקיד אחר: ${esc(x.other[2]||"בלי תפקיד")}</p>`:""}
+      ${x.sug?`<p style="margin:0">השם לא נמצא באתר. אולי <button type="button" class="chip" data-sug="${i}">${esc(x.sug)}</button>? <button type="button" class="chip" data-keep="${i}">להשאיר "${esc(x.name)}"</button></p>`:""}</div>`).join("");
+    $("#bl-go").hidden=!BL.some(x=>x.on);$("#bl-st").textContent=`${BL.filter(x=>x.on).length} מסומנים מתוך ${BL.length}.`};
+  $("#bl-chk").addEventListener("click",blCheck);
+  $("#bl-res").addEventListener("click",e=>{const s=e.target.closest("[data-sug]"),k=e.target.closest("[data-keep]");if(!s&&!k)return;const x=BL[+(s||k).dataset.sug||+(s||k).dataset.keep||0];
+    const i=+(s?s.dataset.sug:k.dataset.keep),y=BL[i];if(s)y.name=y.sug;y.sug="";y.dup=y.p&&y.p.cr.some(c=>crSame(c,[y.name,y.kind,y.role]));y.on=!!y.p&&!y.dup;blDraw()});
+  $("#bl-res").addEventListener("change",e=>{const c=e.target.closest("[data-bl]");if(!c)return;BL[+c.dataset.bl].on=c.checked;$("#bl-go").hidden=!BL.some(x=>x.on);$("#bl-st").textContent=`${BL.filter(x=>x.on).length} מסומנים מתוך ${BL.length}.`});
+  $("#bl-go").addEventListener("click",async()=>{const L=BL.filter(x=>x.on&&x.p&&!x.sug),st=$("#bl-st");if(!L.length)return;st.textContent="מוסיף...";
+    try{const r=await call({action:"creditMany",items:L.map(x=>({key:x.p.okey,credit:{name:x.name,kind:x.kind,role:x.role}}))});
+      for(const x of L)if(!x.p.cr.some(c=>crSame(c,[x.name,x.kind,x.role])))x.p.cr.push([x.name,x.kind,x.role]);
+      st.textContent=`נוספו ${L.length} קרדיטים. באתר הם יופיעו תוך כמה דקות.`;$("#bl-in").value="";BL=[];$("#bl-res").innerHTML="";$("#bl-go").hidden=true}
+    catch(c){if(c===401){login();return}st.textContent="ההוספה נכשלה. נסו שוב."}});
   // several photos at once: each framed on the face automatically, then a name for each and one upload
   const faceLoad=async()=>{if(!FD){const v=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs");
     const fs=await v.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");

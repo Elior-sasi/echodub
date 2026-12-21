@@ -155,6 +155,32 @@ export default async function handler(req, res) {
       return res.status(502).json({ error: String(e.message || e) });
     }
   }
+  if (b.action === 'creditMany') {
+    // a pasted list of credits (from a weekly report), all added in one save
+    const KINDS = ['cast', 'guest', 'director', 'producer', 'music', 'other'];
+    const t = (v, n) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+    const items = (Array.isArray(b.items) ? b.items.slice(0, 300) : []).map(x => {
+      const c = (x && x.credit) || {};
+      return { key: t(x && x.key, 300), row: [t(c.name, 80), KINDS.includes(c.kind) ? c.kind : '', t(c.role, 200)] };
+    }).filter(x => x.key && x.row[0] && x.row[1]);
+    if (!items.length) return res.status(400).json({ error: 'items' });
+    try {
+      const cur = await gh('/contents/public/overrides.json?ref=main');
+      const all = cur ? JSON.parse(Buffer.from(cur.content, 'base64').toString('utf8') || '{}') : {};
+      let n = 0;
+      for (const { key, row } of items) {
+        const same = x => x[0] === row[0] && x[1] === row[1] && (x[2] || '') === row[2] && (x[3] ?? null) === null;
+        const o = all[key] = all[key] || {};
+        o.del = (o.del || []).filter(x => !same(x)); if (!o.del.length) delete o.del;
+        if (!(o.add || []).some(same)) { (o.add = o.add || []).push(row); n++; }
+      }
+      await gh('/contents/public/overrides.json', 'PUT', { message: 'הוספת ' + n + ' קרדיטים מרשימה', branch: 'main',
+        content: Buffer.from(JSON.stringify(all, null, 0)).toString('base64'), ...(cur ? { sha: cur.sha } : {}) });
+      return res.status(200).json({ ok: true, n });
+    } catch (e) {
+      return res.status(502).json({ error: String(e.message || e) });
+    }
+  }
   if (b.action === 'poster' || b.action === 'posterDelete') {
     // a title's poster, uploaded by hand; it wins over every source
     const key = String(b.key || '').slice(0, 300);
