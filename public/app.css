@@ -313,3 +313,10 @@ input:disabled{opacity:.5}
 /* the character side gets more room than the voice name, so two-word names fit on one line */
 .cr-m{grid-template-columns:44px minmax(0,.85fr) minmax(0,1.25fr) auto}
 .cr-c span{font-weight:600}
+/* voice rows (by voice): name, then the main character on its own full-width line; the character's picture on the far side */
+.cr-m:not(.by-ch){display:flex;align-items:center;gap:12px}
+.cr-m:not(.by-ch) .cr-t{flex:1;min-width:0}
+.cr-r{font-weight:600;color:var(--tx);font-size:.95rem}
+.cr-r .muted{font-weight:400;font-size:.85rem}
+.cr-m:not(.by-ch)>.chi{width:52px;height:52px;border-radius:12px;flex:none}
+.cr-all{padding-inline-start:56px}
