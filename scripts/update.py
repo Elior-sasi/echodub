@@ -496,6 +496,11 @@ def person_dates(prods):
     """Birth (and death) dates for people with a public page: Wikidata (Israeli actors, voice actors, singers...)
     and the person pages of cartoons.co.il. A name that two Wikidata people share is left out."""
     names = {c[0] for p in prods for c in p['cr']}
+    # "דון לני-גבאי" in one source is "דון לני גבאי" on the site: names are matched without spaces and hyphens
+    nk = lambda n: re.sub(r'[\s\-־–\'"׳״]', '', n or '')
+    site = {}
+    for n in names:
+        site.setdefault(nk(n), n)
     life = {}
     cache = load_cache('lifedates')
     # Wikidata, once a week
@@ -523,7 +528,8 @@ def person_dates(prods):
         except Exception as e:
             log('wikidata dates error', e)
     for n, v in (cache.get('wd') or {}).items():
-        if n in names:
+        n = site.get(nk(n))
+        if n:
             life[n] = v
     # cartoons.co.il person pages ("נולד ב-24 באוגוסט 1950"), read once each
     pids = {}
@@ -542,13 +548,15 @@ def person_dates(prods):
             except Exception as e:
                 log('cartoons person error', i, e); continue
         b, d = cp[i]
+        n = site.get(nk(n), n)
         if b and n in names and (n not in life or len(life[n][0]) < len(b)):
             life[n] = [b, d or (life.get(n) or ['', ''])[1]]
     # Ishim's calendar pages (read once by scripts/ishim_dates.py): its names are the site's own, so they come first
     ish = load_cache('ishim_dates')
-    for n, b in (ish.get('born') or {}).items():
-        if n in names:
-            life[n] = [b, (ish.get('died') or {}).get(n, '') or (life.get(n) or ['', ''])[1]]
+    for n0, b in (ish.get('born') or {}).items():
+        n = site.get(nk(n0))
+        if n:
+            life[n] = [b, (ish.get('died') or {}).get(n0, '') or (life.get(n) or ['', ''])[1]]
     save_cache('lifedates', cache)
     log('birth dates for', len(life), 'people')
     return life
