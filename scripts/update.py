@@ -1115,6 +1115,46 @@ def clean_titles(prods):
     prods[:] = keep
     finish_titles(prods)
 
+# one studio written many ways (Hebrew, short form, a "Ltd.") gets one name, so it has one studio page
+STUDIO_CANON = {
+    'וידאופילם אינטרנשיונל': 'Videofilm International',
+    'אולפני דאבידאב': 'DubiDub Studios', 'אולפני דאבי דאב': 'DubiDub Studios', 'dubidub': 'DubiDub Studios',
+    'DubiDub Studios / אולפני דאבי דאב': 'DubiDub Studios',
+    'אולפני אלרום': 'Elrom Studios', 'Elrom': 'Elrom Studios', 'Elrom Studios / אולפני אלרוס': 'Elrom Studios', 'אלרום אולפני': 'Elrom Studios',
+    'Elrom / Perfect Voices': 'Elrom Perfect Voices', 'Elrom Studios / Elrom Perfect Voices': 'Elrom Perfect Voices',
+    'אולפני פרפקט וויסס': 'Perfect Voices',
+    'N.L.S Studios': 'N.L.S. Studios', 'NLS Studios': 'N.L.S. Studios',
+    'N.L.S Recording Dubbing & Subtitles Studios Ltd.': 'N.L.S. Studios', 'N.L.S Dubbing & Subtitles Studios Ltd.': 'N.L.S. Studios',
+    'V.S.I. Tel Aviv': 'VSI Tel Aviv', 'Raz Films': 'Raz Films Ltd.',
+    'Ullman Media Ltd.': 'Ullman Media', 'Ullman Media Inc.': 'Ullman Media', 'אולמן מדיה בע"מ': 'Ullman Media',
+    'Ullman Media/VSI Tel Aviv': 'Ullman Media, VSI Tel Aviv', 'Ullman Media / VSI Tel Aviv': 'Ullman Media, VSI Tel Aviv',
+    'N.L.S. Studios/Ullman Media': 'N.L.S. Studios, Ullman Media',
+    'תומיתות': 'Tomitoot Productions', 'Tomitoot Dubbing Studios': 'Tomitoot Productions',
+    'Ulpaneto': 'Ulpaneto Ltd.', 'SC PRODUB ISRAEL': 'SC Produb', 'באולפני זזה': 'Zaza Studios',
+    'Elrom Studios - Perfect Voices': 'Elrom Perfect Voices', 'אן די גיי סטודיוס': 'NDG Studios', 'דאבידאב': 'DubiDub Studios',
+    'Zinko Productions Inc.': 'Zinko Studios', 'אולפני תות': 'Tomitoot Productions', 'Tomitoot': 'Tomitoot Productions',
+    'אולפני אלרוס': 'Elrom Studios', 'אולפני קולינור': 'Kolinor Studios',
+}
+
+def fix_studio(p):
+    """Same names for one studio, and no broadcaster (KidZ) listed among the studios."""
+    def k(x):
+        return re.sub(r'[^a-z0-9\u0590-\u05FF]', '', x.lower())
+    lower = {kk.lower(): v for kk, v in STUDIO_CANON.items()}
+    out = []
+    raw = re.sub(r'<!--|-->', '', p.get('studio') or '')
+    for x in [x.strip(' ?') for x in re.split(r',\s*|\s*/\s*', raw) if x.strip(' ?')]:
+        if re.match(r'n\.?l\.?s\b', x, re.I):
+            x = 'N.L.S. Studios'
+        x = STUDIO_CANON.get(x) or lower.get(x.lower()) or x
+        for y in x.split(', '):
+            if y not in out:
+                out.append(y)
+    ch = {k(x) for x in (p.get('channels') or []) + [p.get('platform') or ''] if x}
+    out = [x for x in out if k(x) not in ch] or out
+    if p.get('studio'):
+        p['studio'] = ', '.join(out)
+
 def finish_titles(prods):
     """Checks that need the merged details, so they run again after titles are joined."""
     studios = {}
@@ -1122,6 +1162,7 @@ def finish_titles(prods):
         if p.get('studio'):
             studios.setdefault(re.sub(r'[^a-z0-9]', '', p['studio'].lower()), p['studio'])
     for p in prods:
+        fix_studio(p)
         # "Harry Potter (TV series)" -> "Harry Potter": the wiki's way of telling pages apart, not part of the name
         if p.get('orig'):
             p['orig'] = re.sub(r'\s*\((?:(?:19|20)\d\d\s+)?(?:tv series|tv show|series|film|movie|animated series|miniseries)\)\s*$', '', p['orig'], flags=re.I)
