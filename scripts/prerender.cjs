@@ -134,7 +134,7 @@ for (const [n, L] of people) {
   for (const x of L) { if (!byP.has(x.p)) byP.set(x.p, []); byP.get(x.p).push(x); }
   const list = [...byP].sort((a, b) => (b[0].y1 || 0) - (a[0].y1 || 0));
   const roles = [...new Set(L.map(x => x.k === 'guest' ? 'cast' : x.k))].map(k => KIND[k]);
-  const t = `${n} - קרדיטי דיבוב | אקודאב`;
+  const t = `${n} - קרדיטים בדיבוב | אקודאב`;
   const top = list.slice(0, 6).map(([p, xs]) => { const ch = xs.find(x => (x.k === 'cast' || x.k === 'guest') && x.r); return ch ? `${p.title} (${ch.r})` : p.title; }).join(', ');
   const desc = cut(`${n}: ${list.length === 1 ? 'הפקה אחת' : list.length + ' הפקות'} בדיבוב לעברית (${roles.join(', ')}). ${top}${list.length > 6 ? ' ועוד' : ''}.`, 160);
   const body = `<div class="stack"><h1>${esc(n)}</h1><p>${esc(roles.join(' · '))}</p><section class="sec"><h2>הפקות</h2><ul>`
