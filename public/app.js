@@ -169,7 +169,7 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  const chars=new Set();voice.forEach(x=>(x.r||"").split("/").map(s=>s.trim()).filter(s=>s&&s!=="דמויות שונות").forEach(s=>chars.add(x.p.id+"|"+s)));
  const ys=L.map(x=>x.p.y1).filter(Boolean);const y1=Math.min(...ys),y2=Math.max(...L.map(x=>Math.max(x.p.y2||0,x.p.y1||0)));
  const yf=prm.get("y")||"";
- const decade=y=>y?(y>=2023?String(y):y>=2010?"2010-2022":"לפני 2010"):"ללא שנה";
+ const byYear=new Set(voice.map(x=>x.p.y1)).size<=8;const decade=y=>y?(byYear||y>=2023?String(y):y>=2010?"2010-2022":"לפני 2010"):"ללא שנה";
  const groups=new Map();
  for(const x of voice.sort((a,b)=>byNew(a.p,b.p))){const g=decade(x.p.y1);if(yf&&g!==yf)continue;if(!groups.has(g))groups.set(g,[]);groups.get(g).push(x)}
  const allG=[...new Set(voice.sort((a,b)=>byNew(a.p,b.p)).map(x=>decade(x.p.y1)))];
@@ -186,7 +186,7 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  <div class="two"><div class="stack">
  ${voice.length?`<div role="group" aria-label="סינון לפי שנה" class="chips"><button type="button" class="chip" aria-pressed="${!yf}" onclick="go('${nl(name)}')">הכול</button>${allG.map(g=>`<button type="button" class="chip" aria-pressed="${yf===g}" onclick="go('${nl(name)}?y=${encodeURIComponent(g)}')">${esc(g)}</button>`).join("")}</div>
  ${[...groups].map(([g,xs])=>`<section class="sec"><h2>${esc(g)} <span class="muted" style="font-size:.95rem;font-weight:400">(${xs.length})</span></h2><div class="rows">${xs.map(x=>`<div class="row"><div class="rowl">${pst(x.p,1)}<div class="l"><span class="t">${prodLink(x.p)} ${x.p.ongoing?'<span class="tag">ממשיך</span>':""} ${x.k==="guest"?'<span class="tag">תפקיד אורח</span>':""}</span><span class="s">${x.r?esc(x.r):"תפקיד לא צוין"}</span></div></div></div>`).join("")}</div></section>`).join("")}`:""}
- ${crew.length?`<section class="sec"><h2>בצוות הדיבוב</h2><div class="rows">${crew.sort((a,b)=>byNew(a.p,b.p)).map(x=>`<div class="row"><div class="l"><span class="t">${prodLink(x.p)}</span><span class="s">${KIND[x.k]}${x.r&&x.k!=="director"?" · "+esc(x.r):""}${x.p.y1?" · "+x.p.y1:""}</span></div></div>`).join("")}</div></section>`:""}
+ ${crew.length?`<section class="sec"><h2>בצוות הדיבוב</h2><div class="rows">${crew.sort((a,b)=>byNew(a.p,b.p)).map(x=>`<div class="row"><div class="l"><span class="t">${prodLink(x.p)}</span><span class="s">${x.k==="other"&&x.r?esc(x.r):KIND[x.k]+(x.r&&x.k!=="director"?" · "+esc(x.r):"")}${x.p.y1?" · "+x.p.y1:""}</span></div></div>`).join("")}</div></section>`:""}
  </div><aside class="stack" aria-label="קשרים">
  ${top.length?`<section class="sec"><h2>עבדו יחד</h2><div class="rows">${top.map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${c} הפקות משותפות</span></div>`).join("")}</div></section>`:""}
  ${topD.length?`<section class="sec"><h2>במאים שעבד איתם</h2><div class="rows">${topD.map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${c} הפקות</span></div>`).join("")}</div></section>`:""}
