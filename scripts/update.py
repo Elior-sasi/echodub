@@ -1502,9 +1502,9 @@ def finish_titles(prods):
     for p in prods:
         fix_studio(p)
         fix_platform(p)
-        # Ami Bachar owns Videofilm: every title of his that names a studio names Videofilm (188 of 188, Dec 2026)
+        # Videofilm's producers: Ami Bachar (owner, 188 of 188 titles with a studio) and Tomer Kaufman (210 of 212, Dec 2026)
         if not p.get('studio') and not any(x.get('studio') for x in p.get('parts') or []) \
-                and any(c[0] == 'אמי בכר' and c[1] == 'producer' for c in p['cr']):
+                and any(c[0] in ('אמי בכר', 'תומר קאופמן') and c[1] == 'producer' for c in p['cr']):
             p['studio'] = 'Videofilm International'
         # "Harry Potter (TV series)" -> "Harry Potter": the wiki's way of telling pages apart, not part of the name
         if p.get('orig'):
