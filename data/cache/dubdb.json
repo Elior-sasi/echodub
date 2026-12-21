@@ -192481,7 +192481,7 @@
 }
 },
 "מלכודת הזמן": {
-"rev": 2501435,
+"rev": 2616318,
 "pv": 8,
 "prod": {
 "title": "מלכודת הזמן",
@@ -192514,7 +192514,10 @@
 "char_files": {
 "ג'ו": "Joe Arthur (Time Warp Trio).png",
 "סם": "Sam Kikin (Time Warp Trio).png",
-"פרד": "Fred (Time Warp Trio).png"
+"פרד": "Fred (Time Warp Trio).png",
+"ג'ואנה": "Jodie Arthur (Time Warp Trio).png",
+"סמנתה": "Samantha Kikin (Time Warp Trio).png",
+"פרדי": "Freddi (Time Warp Trio).png"
 },
 "url": "https://dubdb.fandom.com/wiki/%D7%9E%D7%9C%D7%9B%D7%95%D7%93%D7%AA_%D7%94%D7%96%D7%9E%D7%9F"
 }
