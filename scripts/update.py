@@ -793,6 +793,69 @@ def pt(r):
     """Which studio's part of a two-studio dub a credit belongs to (None when the title has one)."""
     return r[4] if len(r) > 4 else None
 
+# ---- an English-letter name ("Ravit Dor") that sounds like a Hebrew name already in the database ("רוית דור") ----
+import difflib
+HE={'ב':'B','ג':'G','ד':'D','ז':'Z','ח':'H','ט':'T','כ':'K','ך':'K','ל':'L','מ':'M','ם':'M','נ':'N','ן':'N','ס':'S','פ':'P','ף':'P','צ':'C','ץ':'C','ק':'K','ר':'R','ש':'S','ת':'T','ו':'','א':'','ה':'','ע':'','י':''}
+def _he_sk(n):
+    n=n.replace("ג'",'J').replace("צ'",'Q').replace("ז'",'J').replace("ו'",'B')
+    # ו is a consonant (v) when doubled, first in a word, or before a vowel letter; ה is h except at a word's end
+    n=re.sub('וו','B',n); n=re.sub(r'(^|\s)ו',r'\1B',n); n=re.sub('ו(?=[יאהע])','B',n)
+    n=re.sub(r'ה(?![\u0590-\u05FF])','',n); n=n.replace('ה','h')
+    return ' '.join(''.join(HE.get(ch,ch if ch in 'JQB' else 'H' if ch=='h' else '') for ch in w) for w in n.split())
+def _en_sk(n):
+    n=n.lower()
+    n=re.sub(r"[^a-z ]","",n.replace('ä','a').replace('é','e'))
+    for a,b in [('sch','S'),('sh','S'),('tch','Q'),('ch','H'),('kh','H'),('tz','C'),('ts','C'),('ph','P'),('th','T'),('ck','K'),('j','J'),('w','B'),('v','B'),('f','P'),('q','K'),('x','KS')]:
+        n=n.replace(a,b)
+    out=[]
+    for w in n.split():
+        s=''
+        for i,ch in enumerate(w):
+            if ch in 'aeiouy' or (ch=='h' and i==len(w)-1): continue
+            m={'b':'B','g':'G','d':'D','z':'Z','t':'T','k':'K','c':'K','l':'L','m':'M','n':'N','s':'S','p':'P','r':'R','h':'H'}.get(ch,ch if ch.isupper() else '')
+            if i and w[i-1]==ch: continue
+            s+=m
+        out.append(s)
+    return ' '.join(out)
+def _best(en, pool):
+    e=_en_sk(en); ew=e.split()
+    sc=[]
+    for h,hs in pool:
+        hw=hs.split()
+        if len(hw)!=len(ew): continue
+        if any(a and b and a[0]!=b[0] for a,b in zip(ew,hw)): continue
+        rs=[difflib.SequenceMatcher(None,a,b).ratio() if (a or b) else 1 for a,b in zip(ew,hw)]
+        sc.append((sum(rs)/len(rs),min(rs),h,rs[-1]))
+    sc.sort(reverse=True)
+    return sc[:3]
+
+def sound_match(en,pool,cnt,skel):
+    if len(en.split())<2: return None
+    b=_best(en,pool)
+    if not b or b[0][0]<0.9 or b[0][1]<0.85 or b[0][3]<0.9: return None
+    top=[x for x in b if x[0]>b[0][0]-0.05]
+    # two spellings of one Hebrew name (מעין / מעיין) tie: take the commoner one
+    if len({skel[x[2]] for x in top})>1: return None
+    return max(top,key=lambda x:cnt[x[2]])[2]
+
+def hebrew_by_sound(prods):
+    cnt = {}
+    for p in prods:
+        for c in p['cr']:
+            cnt[c[0]] = cnt.get(c[0], 0) + 1
+    pool = [(n, _he_sk(n)) for n in cnt if re.search('[\u0590-\u05FF]', n)]
+    skel = dict(pool)
+    to = {}
+    for n in cnt:
+        if not re.search('[\u0590-\u05FF]', n):
+            h = sound_match(n, pool, cnt, skel)
+            if h:
+                to[n] = h
+    for p in prods:
+        for c in p['cr']:
+            c[0] = to.get(c[0], c[0])
+    log('english names matched to hebrew by sound:', len(to))
+
 # names one letter apart that belong to different people (checked by hand), so the typo rule leaves them alone
 NOT_SAME = {frozenset(x) for x in [('עדי מנור', 'עדי מור'), ('נועה מאור', 'נועה מנור'), ('ליאור חסון', 'ליאור חקון')]}
 
@@ -1589,6 +1652,7 @@ def main():
             if not re.search('[\u0590-\u05FF]', c[0]) and c[0].lower() in NAME_HE:
                 c[0] = NAME_HE[c[0].lower()]; tr += 1
     log('english names given in hebrew:', tr)
+    hebrew_by_sound(base['prods'])
     add_tmdb_posters(base['prods'])
     log('posters:', sum(1 for p in base['prods'] if p.get('poster')))
     base['updated'] = datetime.datetime.utcnow().strftime('%Y-%m-%d')
