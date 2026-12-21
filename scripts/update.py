@@ -1432,6 +1432,20 @@ def assign_parts(prods):
 
 CREW_KINDS = ('director', 'producer', 'music', 'other')
 
+def he_role(role):
+    """"הירו אמנקאווה Hiro Amanokawa" -> "הירו אמנקאווה": a character's English name next to the Hebrew one is noise.
+    Capital-letter codes that are the name itself (XLR8, GPS, MRI) and song titles stay."""
+    if not role or not re.search('[\u0590-\u05FF]', role) or not re.search('[a-z]', role):
+        return role
+    segs = []
+    for seg in role.split(' / '):
+        if re.search('[\u0590-\u05FF]', seg) and not seg.strip().startswith('השיר'):
+            seg = re.sub(r"(?<![\w\u0590-\u05FF])[A-Za-z\u00C0-\u024F][A-Za-z\u00C0-\u024F'\.\-]*[a-z\u00DF-\u024F][A-Za-z\u00C0-\u024F'\.\-]*(?![\w\u0590-\u05FF])", '', seg)
+            seg = re.sub(r'\(\s*\)', '', re.sub(r'\s{2,}', ' ', seg)).strip()
+        if seg:
+            segs.append(seg)
+    return ' / '.join(segs)
+
 def compact(base):
     """Smaller file for phones: each name stored once, credits as [name#, kind#, role], no source lists (not shown)."""
     names = sorted({r[0] for p in base['prods'] for r in p['cr']})
@@ -1440,6 +1454,9 @@ def compact(base):
     kx = {k: i for i, k in enumerate(kinds)}
     prods = []
     for p in base['prods']:
+        for r in p['cr']:
+            if len(r) > 2 and r[2]:
+                r[2] = he_role(r[2])
         q = {k: v for k, v in p.items() if k not in ('src', 'cr') and v not in (None, '', [], False)}
         q.pop('poster_he', None)
         if q.get('poster', '').startswith(TMDB_IMG):
