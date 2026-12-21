@@ -18,5 +18,6 @@ for o, ts in rows:
 print('distinct days', len(days))
 for (mo, d), (o, ts) in list(sorted(days.items()))[:2]:
     h = get(f'https://web.archive.org/web/{ts}id_/{o}')
-    i = h.find('נולדו')
-    print('== day', d, mo, o); print(h[i - 200:i + 3000])
+    i = h.find('נולדו', h.find('<body'))
+    print('== day', d, mo, o); print(h[i:i + 4000])
+    print('years like (19xx) count', len(re.findall(r'(?:19|20)\d\d', h[i:])), 'links', re.findall(r'href="([a-z]+\.php)\?', h[i:])[:10])
