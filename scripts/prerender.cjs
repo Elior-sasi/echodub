@@ -137,7 +137,7 @@ for (const [n, L] of people) {
   const body = `<div class="stack"><h1>${esc(n)}</h1><p>${esc(roles.join(' · '))}</p><section class="sec"><h2>הפקות</h2><ul>`
     + list.map(([p, xs]) => `<li><a href="${pl(p)}">${esc(p.title)}</a>${p.y1 ? ` (${p.y1})` : ''} - ${xs.map(x => esc(x.r || KIND[x.k])).join(', ')}</li>`).join('')
     + '</ul></section></div>';
-  write('n/' + NSL.get(n), page(nl(n), t, desc, body, PHOTOS[n] ? SITE + '/' + PHOTOS[n].replace(/^\//, '') : null, 'profile'));  // the voice actor's own photo in link previews
+  write('n/' + NSL.get(n), page(nl(n), t, desc, body, PHOTOS[n] ? 'https://raw.githubusercontent.com/Elior-sasi/echodub/main/public/' + PHOTOS[n].replace(/^\//, '') : null, 'profile'));  // the voice actor's own photo in link previews
 }
 
 // sitemap
