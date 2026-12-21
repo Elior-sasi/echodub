@@ -1730,8 +1730,13 @@ def drop_part_doubles(prods):
             out.append(r)
         p['cr'] = [r for _, r in sorted(enumerate(out), key=lambda t: (first.get(t[1][0], t[0]), t[0]))]
     print('studio-less doubles dropped', n)
-    # one voice with three characters in one version is one line ("סון גוקו / גוקו בלאק / וג'יטו"), not three
+    # one voice with three characters in one version is one line ("סון גוקו / גוקו בלאק / וג'יטו"), not three;
+    # and a voice listed both as main cast and as a guest for the same title is main cast once
     for p in prods:
+        main = {(r[0], pt(r)) for r in p['cr'] if r[1] == 'cast'}
+        for r in p['cr']:
+            if r[1] == 'guest' and (r[0], pt(r)) in main:
+                r[1] = 'cast'
         seen, out = {}, []
         for r in p['cr']:
             if r[1] in ('cast', 'guest') and len(r) > 2:
