@@ -1946,6 +1946,7 @@ def compact(base):
                     r[2] = re.sub(r'(מיקס|סאונד)\s*(?:5\.1|7\.1|סטריאו|stereo)\b', r'\1', r[2])  # "מיקס 5.1" is a mix all the same
                     r[2] = re.sub(r'^טכנאית?\s+מיקס$', 'מיקס', r[2])
                     r[2] = re.sub(r'^(?:טכנאית?\s+)?(הקלטה ומיקס|הקלטה)$', r'טכנאי/ת \1', r[2])  # one gender-neutral name for the recording job
+                    r[2] = re.sub(r'^טכנאית?(?=\s)', 'טכנאי/ת', r[2])  # "טכנאי סאונד" for a woman too: one neutral name for every technician job
         q = {k: v for k, v in p.items() if k not in ('src', 'cr') and v not in (None, '', [], False)}
         if q.get('orig'):
             q['orig'] = re.sub(r'\s*\((?:19|20)\d\d\)\s*$', '', q['orig'])  # the year was only there to tell two shows apart
