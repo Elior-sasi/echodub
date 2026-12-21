@@ -410,6 +410,23 @@ def israeli_posters(prods):
                 nxt = re.search(r'<h[1-4][^>]*>(.*?)</h[1-4]>', h[m.end():m.end() + 900], re.S)
                 title = text(nxt.group(1)) if nxt else ''
             add(title, m.group(1))
+    # Filmhouse (distributor of family films): its film list shows each film's Hebrew poster;
+    # a catalogue of older films too, so the year can't tell films apart - see below
+    try:
+        names = {}
+        for typ in ('movies-cpt', 'movies-now-cpt'):
+            for x in json.loads(get(f'https://www.filmhouse.co.il/wp-json/wp/v2/{typ}?per_page=100', 'utf-8')):
+                names[x['slug']] = html.unescape(x['title']['rendered']).split('|')[0].strip()
+        for path in ('movies-cpt/', 'movies-now-cpt/'):
+            h = get('https://www.filmhouse.co.il/' + path, 'utf-8')
+            cur = None
+            for slug, img in re.findall(r'href="https://www\.filmhouse\.co\.il/movies-(?:now-)?cpt/([^/"]+)/"|(https?://www\.filmhouse\.co\.il/wp-content/uploads/[^"\' )]+\.(?:jpe?g|png|webp))', h):
+                if slug:
+                    cur = slug
+                elif cur in names and not re.search(r'mainLogo|favicon|Big\.png|hp_pic|banner', img, re.I):
+                    add(names.pop(cur), urllib.parse.quote(img, safe=':/'), -1)
+    except Exception as e:
+        log('filmhouse posters error', e)
     # seret / movieland pages read on Elior's computer
     for name in ('seret', 'movieland'):
         for v in load_cache(name).values():
@@ -423,6 +440,16 @@ def israeli_posters(prods):
         if not hit:
             continue
         u, yr = hit
+        if yr == -1:  # Filmhouse's catalogue has no years: only a name no other film here has
+            if sum(1 for q in prods if q.get('kind') == 'סרט' and k(q['title']) == k(p['title'])) > 1:
+                continue
+            yr = None
+            if True:
+                cur = p.get('poster') or ''
+                hebrew = p.get('poster_he') or 'hotcinema' in cur or 'edb.co.il' in cur or 'Hebrew' in cur or 'wikipedia' in cur
+                if not (cur and hebrew):
+                    p['poster'] = u; p['poster_he'] = True; n += 1
+                continue
         # a cinema's list is this year's films: an older film of the same name ("חתול תעלול" 2004) is not it
         if (yr is None and (p.get('y1') or 0) < now_y - 2) or (yr and p.get('y1') and abs(yr - p['y1']) > 1):
             continue
