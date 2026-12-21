@@ -1,5 +1,5 @@
 dubdb: pages in category 1672
-dubdb: changed pages 1672
+dubdb: changed pages 0
 dubdb: posters to resolve 0
 dubdb: english-hebrew name pairs 3560
 dubdb: 1635 titles with data
@@ -86,8 +86,12 @@ israeli cinema posters: found 186 used 8
 more posters: looked up 0 in use 239
 studio parts: archive crew credits placed 12
 trailers: looked up by name 0
-trailers: known 286 matched 136
-yes: matched 58 of 62
+trailers: known 287 matched 135
+freetv error HTTP Error 403: Forbidden
+freetv error HTTP Error 403: Forbidden
+freetv: dubbed titles 63
+yes matched 58 of 62
+FREE TV matched 57 of 63
 character pictures (wiki) error HTTP Error 400: Bad Request
 character pictures from the dub wiki 15203
 character pictures: asked 0 titles with pictures 1373 pictures 15744
