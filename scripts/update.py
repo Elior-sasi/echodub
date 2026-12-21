@@ -818,6 +818,53 @@ def merge_spellings(prods):
     for p in prods:
         for r in p['cr']:
             r[0] = same.get(r[0], r[0])
+    # "הילה מערבי" and "הילה מערבי אלמוג": one surname added with a space - the same person, newest name shown
+    allnames = {r[0] for p in prods for r in p['cr']}
+    for n in allnames:
+        w = n.split()
+        if len(w) >= 3:
+            base = ' '.join(w[:-1])
+            if base in allnames and not same.get(base) and not same.get(n):
+                keep = n if newest.get(n, 0) >= newest.get(base, 0) else base
+                same[base] = same[n] = keep
+    for p in prods:
+        for r in p['cr']:
+            r[0] = same.get(r[0], r[0])
+    # "רונה ברקמן" once, "רונה בקרמן" 430 times: a one-letter slip (or two swapped letters) in a rare spelling
+    # of a well-known name is a typo, so it joins the common name
+    cnt = {}
+    for p in prods:
+        for r in p['cr']:
+            cnt[r[0]] = cnt.get(r[0], 0) + 1
+    def near(a, b):
+        if abs(len(a) - len(b)) > 1 or a == b:
+            return False
+        # a different first letter of a word (ערן צור / ערן מור) or a letter more at a word's end (גל לוי / גל לוין)
+        # is usually another person, so only slips inside a word count
+        def inner(t, i, end_ok):
+            return i > 0 and t[i-1] != ' ' and (end_ok or (i + 1 < len(t) and t[i+1] != ' '))
+        if len(a) == len(b):
+            d = [i for i in range(len(a)) if a[i] != b[i]]
+            if len(d) == 1:
+                return inner(a, d[0], True)
+            return len(d) == 2 and d[1] == d[0] + 1 and a[d[0]] == b[d[1]] and a[d[1]] == b[d[0]] and inner(a, d[0], False)
+        s, l = (a, b) if len(a) < len(b) else (b, a)
+        return any(l[:i] + l[i+1:] == s and inner(l, i, False) for i in range(len(l)))
+    byfirst = {}
+    for n, c in cnt.items():
+        if len(n.split()) >= 2 and re.search('[\u0590-\u05FF]', n):
+            byfirst.setdefault(n.split()[0], []).append(n)
+    typo = {}
+    for names in byfirst.values():
+        for a in names:
+            if cnt[a] > 3:
+                continue
+            big = [b for b in names if cnt[b] >= 10 and cnt[b] >= 8 * cnt[a] and len(b.split()) == len(a.split()) and near(a, b)]
+            if len(big) == 1:
+                typo[a] = big[0]
+    for p in prods:
+        for r in p['cr']:
+            r[0] = typo.get(r[0], r[0])
     cnt = {}
     for p in prods:
         for r in p['cr']:
@@ -875,6 +922,12 @@ def clean_name(n):
     n = re.sub(r'^\s*actor\s*=\s*', '', n)
     n = re.sub(r'\s*\((?:19|20)\d\d(?:[-–](?:19|20)?\d\d)?\)\s*', ' ', n)  # "(2009)"
     n = n.split(' / ')[0]
+    n = n.replace('\u2019', "'").replace('\u05f3', "'")
+    n = re.sub(r'\s*\?+\s*$', '', n)                                  # "לורן סביר?"
+    n = re.sub(r'\s+בית הפקה.*$', '', n)                              # "קובי אשל בית הפקה לדיבוב"
+    m = re.match(r'^((?:[\u0590-\u05FF][\u0590-\u05FF\'"\-]*\s+){1,4}?[\u0590-\u05FF][\u0590-\u05FF\'"\-]*)\s+[A-Za-z].*[a-z]{3}.*\s.*$', n)
+    if m and len(m.group(1).split()) >= 2:
+        n = m.group(1)                                                # "טליה ברקאי not sure which episode..."
     words = n.split()
     heb = [w for w in words if re.search('[\u0590-\u05FF]', w)]
     if heb and len(heb) < len(words) and all(re.fullmatch(r"[A-Za-z.'\-]+", w) and re.search('[A-Za-z]', w) for w in words if w not in heb):
@@ -1314,6 +1367,35 @@ def drop_companies(prods):
         p['cr'] = keep
     log('company names dropped from credits', n)
 
+def drop_part_doubles(prods):
+    """A two-studio show can hold each voice twice: once from a list that names no studio ("סון גוקו / גוקו בלאק")
+    and once per role under each studio's part. The roles already shown under a part are dropped from the
+    studio-less line; whatever it says that the parts don't is kept."""
+    def key(x):
+        return re.sub(r'\s*\([^)]*\)\s*', ' ', x).replace('הזקן', 'הקשיש').strip()
+    n = 0
+    for p in prods:
+        if not p.get('parts'):
+            continue
+        inpart = {}
+        for r in p['cr']:
+            if pt(r) is not None and len(r) > 2:
+                for x in (r[2] or '').split(' / '):
+                    inpart.setdefault((r[0], r[1]), set()).add(key(x))
+        out = []
+        for r in p['cr']:
+            have = inpart.get((r[0], r[1]))
+            if pt(r) is None and have is not None:
+                left = [x for x in (r[2] or '').split(' / ') if x.strip() and key(x) not in have]
+                if not left or left == ['דמויות שונות']:
+                    n += 1
+                    continue
+                if len(r) > 2 and r[2]:
+                    r[2] = ' / '.join(left)
+            out.append(r)
+        p['cr'] = out
+    print('studio-less doubles dropped', n)
+
 def assign_parts(prods):
     """In a show dubbed by two studios, a crew credit from the archive that names no studio goes to the part of
     the studio that person almost always works with (a dub director usually works at one studio)."""
@@ -1420,6 +1502,7 @@ def main():
     drop_companies(base['prods'])
     more_posters(base['prods'])
     assign_parts(base['prods'])
+    drop_part_doubles(base['prods'])
     try:
         add_trailers(base['prods'])
     except Exception as e:
