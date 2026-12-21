@@ -113,9 +113,10 @@ function suggest(){const inp=$("#q"),box=$("#sug");if(!inp||!box||!P)return;let 
  const open=()=>{const qs=inp.value.trim(),q=tkey(qs);if(q.length<2){close();$("#sug-st").textContent="";return}
   const T=P.filter(p=>(p.cr.length||p.now)&&(tkey(p.title).includes(q)||tkey(p.orig).includes(q)||(p.aka||[]).some(x=>tkey(x).includes(q)))).sort((a,b)=>(tkey(b.title).startsWith(q)-tkey(a.title).startsWith(q))||byNew(a,b)).slice(0,5).map(p=>({u:pl(p.id),t:p.title,s:[p.kind!=="אחר"?p.kind:"",p.y1||""].filter(Boolean).join(" · "),img:p.poster,k:"כותר"}));
   const N=[...people.keys()].filter(n=>tkey(n).includes(q)).sort((a,b)=>tkey(b).startsWith(q)-tkey(a).startsWith(q)).slice(0,3).map(n=>({u:nl(n),t:n,s:crN(people.get(n).length),k:"אדם"}));
-  const C=[];for(const p of P){if(C.length>=2)break;for(const c of p.cr)if(c[2]&&VOICE.includes(c[1])&&tkey(c[2]).startsWith(q)){C.push({u:pl(p.id),t:c[2],s:c[0]+" · "+p.title,k:"דמות"});break}}
-  items=[...T,...N,...C,{u:"/search?q="+encodeURIComponent(qs),t:"כל התוצאות עבור "+qs,s:"",k:"חיפוש"}];
-  box.innerHTML=items.map((x,i)=>`<li role="option" id="sug-${i}" aria-selected="false" data-u="${esc(x.u)}"><span class="sg-k">${x.k}</span><span class="sg-l"><span class="sg-t"><bdi dir="auto">${esc(x.t)}</bdi></span>${x.s?`<span class="sg-s"><bdi dir="auto">${esc(x.s)}</bdi></span>`:""}</span></li>`).join("");
+  const S=[...studios.keys()].filter(st=>tkey(st).includes(q)).sort((a,b)=>studios.get(b).length-studios.get(a).length).slice(0,2).map(st=>({u:"/s/"+encodeURIComponent(st),t:st,s:studios.get(st).length+" כותרים",k:"אולפן"}));
+  const C=[];for(const p of P){if(C.length>=2)break;for(const c of p.cr)if(c[2]&&VOICE.includes(c[1])&&tkey(c[2]).startsWith(q)){C.push({u:pl(p.id),t:c[2],s:c[0]+" · "+p.title,k:"דמות",ci:chImg(p,c[2])||chImgKey(chKeyOf(c[2]))});break}}
+  items=[...S.filter(x=>tkey(x.t).startsWith(q)),...T,...N,...S.filter(x=>!tkey(x.t).startsWith(q)),...C,{u:"/search?q="+encodeURIComponent(qs),t:"כל התוצאות עבור "+qs,s:"",k:"חיפוש"}];
+  box.innerHTML=items.map((x,i)=>`<li role="option" id="sug-${i}" aria-selected="false" data-u="${esc(x.u)}">${x.k==="כותר"?(x.img?`<img class="sg-i sg-p" src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'sg-i sg-p sg-ph'}))">`:`<span class="sg-i sg-p sg-ph" aria-hidden="true"></span>`):x.k==="אדם"?`<span class="sg-i" aria-hidden="true">${av(x.t)}</span>`:x.k==="אולפן"?(LOGO[x.t]?`<span class="sg-i sg-lg" aria-hidden="true"><img src="${esc(LOGO[x.t])}" alt=""></span>`:`<span class="sg-i" aria-hidden="true">🎙</span>`):x.k==="דמות"?(x.ci?`<img class="sg-i sg-c" src="${esc(x.ci)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="sg-i sg-c sg-ph" aria-hidden="true"></span>`):`<span class="sg-i sg-q" aria-hidden="true">⌕</span>`}<span class="vh">${x.k}: </span><span class="sg-l"><span class="sg-t"><bdi dir="auto">${esc(x.t)}</bdi></span>${x.s?`<span class="sg-s"><bdi dir="auto">${esc(x.s)}</bdi></span>`:""}</span></li>`).join("");
   box.hidden=false;inp.setAttribute("aria-expanded","true");act=-1;$("#sug-st").textContent=(items.length-1)?(items.length-1)+" הצעות. חיצים למעלה ולמטה לבחירה.":"אין הצעות"};
  inp.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(open,120)});
  inp.addEventListener("keydown",e=>{if(box.hidden){if(e.key==="ArrowDown"&&inp.value.trim()){open();e.preventDefault()}return}
@@ -213,6 +214,8 @@ const logo=(st,big)=>LOGO[st]?`<span class="logo${big?" big":""}"><img src="${es
 /* character pictures: one uploaded by hand (any title) wins over the automatic one for that title */
 const chKeyOf=r=>tkey(chName(String(r||"").split("/")[0]));
 function chImg(p,r){const k=chKeyOf(r);if(!k)return"";if(CHM[k])return CHM[k];const t=CHA[p.title+"|"+(p.y1||"")];return t&&t[k]||""}
+/* any picture of this character, from whichever title has one */
+function chImgKey(k){if(!k)return"";if(CHM[k])return CHM[k];for(const t of Object.values(CHA))if(t[k])return t[k];return""}
 function chImgAny(nm,L){const k=tkey(nm);if(CHM[k])return CHM[k];for(const x of L){const t=CHA[x.p.title+"|"+(x.p.y1||"")];if(t&&t[k])return t[k]}return""}
 const chPic=(u,cls)=>u?`<img class="${cls}" src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
 const chl=nm=>"/ch/"+encodeURIComponent(nm);
@@ -324,7 +327,7 @@ function compare(base){const vs=(byBase.get(tkey(base))||[]).slice().sort((a,b)=
  <tbody>${rows.map(([k,cols])=>`<tr><th scope="row">${esc(k)}</th>${cols.map(ns=>`<td>${ns.length?ns.map(n=>`<a href="${nl(n)}">${esc(n)}</a>`).join("<br>"):'<span class="muted">-</span>'}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`,"השוואה - "+base)
 }
 
-function studio(s){const L=studios.get(s);if(!L)throw 0;
+function studio(s){const L0=studios.get(s);if(!L0)throw 0;/* newest first */const L=[...L0].sort((a,b)=>Math.max(b.y2||0,b.y1||0)-Math.max(a.y2||0,a.y1||0)||(b.y1||0)-(a.y1||0)||a.title.localeCompare(b.title,"he"));
  const ppl=new Map();L.forEach(p=>p.cr.forEach(c=>{if(VOICE.includes(c[1]))ppl.set(c[0],(ppl.get(c[0])||0)+1)}));
  render(`<div class="stack"><section class="card st-hero">${logo(s,1)}<div><h1>${esc(s)}</h1><p class="muted" style="margin:0">אולפן דיבוב · ${L.length} הפקות במאגר</p></div></section>
  <section class="sec"><h2>הפקות</h2><div class="rows">${L.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div></div>`).join("")}</div></section>
