@@ -197,7 +197,7 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  const bd=bdayAge(name);const voice=L.filter(x=>VOICE.includes(x.k)), crew=L.filter(x=>CREW.includes(x.k));
  const prodsV=new Set(voice.map(x=>x.p));
  const chars=new Set();voice.forEach(x=>(x.r||"").split("/").map(s=>s.trim()).filter(s=>s&&s!=="דמויות שונות").forEach(s=>chars.add(x.p.id+"|"+s)));
- const ys=L.map(x=>xdy(x,L)).filter(Boolean);const y1=Math.min(...ys),y2=Math.max(...L.map(x=>Math.max(xdy(x,L)||0)));
+ const today=new Date().toISOString().slice(0,10),out=x=>(x.p.premiere&&x.p.premiere>today)||(xdy(x,L)||0)>+today.slice(0,4);/* a title not out yet doesn't stretch the years */const ys=L.filter(x=>!out(x)).map(x=>xdy(x,L)).filter(Boolean);const y1=Math.min(...ys),y2=Math.max(...ys);
  const yf=prm.get("y")||"";
  const byYear=new Set(voice.map(x=>xdy(x,L))).size<=8;const decade=y=>y?(byYear||y>=2023?String(y):y>=2010?"2010-2022":"לפני 2010"):"ללא שנה";
  const groups=new Map();
