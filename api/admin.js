@@ -25,6 +25,7 @@ export default async function handler(req, res) {
     return res.status(401).json({ error: 'password' });
   }
   if (b.action === 'check') return res.status(200).json({ ok: true });
+
   const token = process.env.GH_TOKEN;
   if (!token) return res.status(503).json({ error: 'no github token' });
   const gh = async (path, method = 'GET', body) => {
@@ -36,7 +37,28 @@ export default async function handler(req, res) {
     if (!r.ok) throw new Error(path + ' ' + r.status);
     return r.json();
   };
-  if (b.action === 'edit' || b.action === 'editMany') {
+  if (b.action === 'merge' || b.action === 'unmerge') {
+    // two names that are one person (a changed surname): every credit of "from" shows under "to"
+    const t = v => String(v || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 120);
+    const from = t(b.from), to = t(b.to);
+    if (!from || (b.action === 'merge' && (!to || to === from))) return res.status(400).json({ error: 'names' });
+    try {
+      const cur = await gh('/contents/public/overrides.json?ref=main');
+      const all = cur ? JSON.parse(Buffer.from(cur.content, 'base64').toString('utf8') || '{}') : {};
+      const m = all._people || {};
+      if (b.action === 'merge') {
+        for (const k of Object.keys(m)) if (m[k] === from) m[k] = to;  // names already joined into "from" follow it
+        delete m[to];
+        m[from] = to;
+      } else delete m[from];
+      all._people = m;
+      await gh('/contents/public/overrides.json', 'PUT', { message: (b.action === 'merge' ? 'איחוד: ' + from + ' -> ' + to : 'ביטול איחוד: ' + from), branch: 'main',
+        content: Buffer.from(JSON.stringify(all, null, 0)).toString('base64'), ...(cur ? { sha: cur.sha } : {}) });
+      return res.status(200).json({ ok: true, people: m });
+    } catch (e) {
+      return res.status(502).json({ error: String(e.message || e) });
+    }
+  }  if (b.action === 'edit' || b.action === 'editMany') {
     // title details set by hand (broadcaster, year, kind, studio); they win over the sources and survive the nightly update.
     // Only the fields sent are set, so a studio approved alone leaves the rest to the sources.
     const clean = fields => {

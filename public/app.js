@@ -81,13 +81,13 @@ function prodSub(p){return [p.kind!=="אחר"?p.kind:"",yrs(p)?ltr(yrs(p)):"",p.
 
 // admin changes (photos, posters, edits) are read straight from the repository, so they show without waiting for a new deploy
 const RAW="https://raw.githubusercontent.com/Elior-sasi/echodub/main/public/";
-let PH={},OV={};
+let PH={},OV={},MERGE={};
 let readyRes;const READY=new Promise(r=>readyRes=r);const onAdmin=()=>location.pathname.startsWith("/admin");
 async function init(){
  if(location.hash.startsWith("#/"))history.replaceState(null,"",location.hash.slice(1)); // old links with # keep working
  if(onAdmin())admin(); // the admin page doesn't wait for the whole database
  fetch(RAW+"photos.json?t="+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{PH=j||{};for(const k in PH)if(!/^(https?:|data:)/.test(PH[k]))PH[k]=RAW+PH[k].replace(/^\//,"");if(Object.keys(PH).length&&!onAdmin()&&D)route()}).catch(()=>{});
- try{const ovP=fetch(RAW+"overrides.json?t="+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({}));D=await (await fetch("/data.json")).json();if(D.v===2){const N=D.names,K=D.kinds;for(const p of D.prods){p.cr=p.cr.map(c=>c.length>3?[N[c[0]],K[c[1]],c[2]||"",c[3]]:[N[c[0]],K[c[1]],c[2]||""]);const s=p.poster;if(s)p.poster=s[0]==="t"?"https://image.tmdb.org/t/p/w342"+s.slice(1):s[0]==="w"?"https://static.wikia.nocookie.net/"+s.slice(1):s;for(const k of["title","base","variant","orig","plot","len","type","kind","studio","platform"])if(p[k]==null)p[k]="";for(const k of["genres","channels"])if(!p[k])p[k]=[];if(p.id==null)p.id=D.prods.indexOf(p)}D.src=[]}SLUG=buildSlugs(D.prods);OV=await ovP;for(const p of D.prods){p.okey=p.title+"|"+(p.y1||"");const o=OV[p.okey];if(!o)continue;if("platform" in o){p.platform=o.platform||"";p.channels=o.platform?o.platform.split(/\s*,\s*/):[]}if("studio" in o)p.studio=o.studio||"";if(o.kind)p.kind=o.kind;if("y1" in o)p.y1=o.y1;if("y2" in o)p.y2=o.y2;if(o.poster)p.poster=RAW+o.poster.replace(/^\//,"");if(o.trailer)p.trailer={id:o.trailer,ch:""};p.edited=true}}catch(e){$("#view").innerHTML='<p role="alert">לא הצלחנו לטעון את המאגר. נסו לרענן את הדף.</p>';return}
+ try{const ovP=fetch(RAW+"overrides.json?t="+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({}));D=await (await fetch("/data.json")).json();if(D.v===2){const N=D.names,K=D.kinds;for(const p of D.prods){p.cr=p.cr.map(c=>c.length>3?[N[c[0]],K[c[1]],c[2]||"",c[3]]:[N[c[0]],K[c[1]],c[2]||""]);const s=p.poster;if(s)p.poster=s[0]==="t"?"https://image.tmdb.org/t/p/w342"+s.slice(1):s[0]==="w"?"https://static.wikia.nocookie.net/"+s.slice(1):s;for(const k of["title","base","variant","orig","plot","len","type","kind","studio","platform"])if(p[k]==null)p[k]="";for(const k of["genres","channels"])if(!p[k])p[k]=[];if(p.id==null)p.id=D.prods.indexOf(p)}D.src=[]}SLUG=buildSlugs(D.prods);OV=await ovP;MERGE=OV._people||{};for(const p of D.prods)for(const c of p.cr)if(MERGE[c[0]])c[0]=MERGE[c[0]];for(const p of D.prods){p.okey=p.title+"|"+(p.y1||"");const o=OV[p.okey];if(!o)continue;if("platform" in o){p.platform=o.platform||"";p.channels=o.platform?o.platform.split(/\s*,\s*/):[]}if("studio" in o)p.studio=o.studio||"";if(o.kind)p.kind=o.kind;if("y1" in o)p.y1=o.y1;if("y2" in o)p.y2=o.y2;if(o.poster)p.poster=RAW+o.poster.replace(/^\//,"");if(o.trailer)p.trailer={id:o.trailer,ch:""};p.edited=true}}catch(e){$("#view").innerHTML='<p role="alert">לא הצלחנו לטעון את המאגר. נסו לרענן את הדף.</p>';return}
  P=D.prods;if(D.updated){const u=D.updated.split("-");$("#upd").textContent="עודכן לאחרונה: "+u[2]+"."+u[1]+"."+u[0]}
  for(const p of P){
   const k=tkey(p.base);if(!byBase.has(k))byBase.set(k,[]);byBase.get(k).push(p);
@@ -107,7 +107,7 @@ function route(){
  try{
  if(!seg.length)return home();
  if(seg[0]==="p"){let p=SLUG.get(seg[1]);if(!p&&/^\d+$/.test(seg[1])&&P[+seg[1]]){p=P[+seg[1]];history.replaceState(null,"","/p/"+encodeURIComponent(p.slug)+location.search)}if(!p)throw 0;return prod(p.id)}
- if(seg[0]==="n"){const s=seg.slice(1).join("/");return person(NBY.get(s)||s,prm)}
+ if(seg[0]==="n"){const s=seg.slice(1).join("/");let n=NBY.get(s)||s;if(!people.has(n)){const old=Object.keys(MERGE).find(k=>nameSlug(k)===s||k===s);if(old){n=MERGE[old];history.replaceState(null,"",nl(n)+location.search)}}return person(n,prm)}
  if(seg[0]==="c")return compare(seg.slice(1).join("/"));
  if(seg[0]==="s")return studio(seg.slice(1).join("/"));
  if(seg[0]==="search")return search(prm.get("q")||"");
@@ -287,7 +287,7 @@ function admin(prm){
   $("#adm-login").addEventListener("submit",async e=>{e.preventDefault();const st=$("#adm-ls");pw=$("#adm-pw").value;st.textContent="בודק...";
    try{await call({action:"check"});try{localStorage.setItem("ed-admin",pw)}catch(e){}panel()}
    catch(c){st.textContent=c===401?"הסיסמה שגויה.":c===503?"עוד לא הוגדרה סיסמה לאתר ב-Vercel.":typeof c==="number"?"השרת החזיר שגיאה "+c+". נסו שוב בעוד רגע.":"לא הצלחנו להגיע לשרת ("+(c&&c.message||c)+"). רעננו את הדף ונסו שוב."}})};
- const panel=async()=>{if(!D){render('<div class="stack"><h1>ניהול האתר</h1><p class="muted" role="status">טוען את רשימת המדבבים...</p></div>',"ניהול");await READY}const names=[...people.keys()].sort((a,b)=>a.localeCompare(b,"he"));const have=Object.keys(PH).sort((a,b)=>a.localeCompare(b,"he"));
+ const panel=async()=>{if(!P||!people.size){render('<div class="stack"><h1>ניהול האתר</h1><p class="muted" role="status">טוען את רשימת המדבבים...</p></div>',"ניהול");await READY}const names=[...people.keys()].sort((a,b)=>a.localeCompare(b,"he"));const have=Object.keys(PH).sort((a,b)=>a.localeCompare(b,"he"));
   render(`<div class="stack"><h1>ניהול האתר</h1>
   <section class="card stack"><h2>הוספת תמונה</h2>
   <form id="up" class="stack" novalidate>
@@ -316,11 +316,18 @@ function admin(prm){
     <p id="ed-pst" role="status" class="muted"></p></fieldset>
    <div class="chips"><button class="btn pri" type="submit">שמירה</button><button class="btn" type="button" id="ed-undo">החזרה למה שבמקורות</button></div>
    <p id="eds" role="status" class="muted"></p></form></section>
+  <section class="card stack" aria-labelledby="mg-h"><h2 id="mg-h">איחוד אנשים</h2>
+  <p class="muted">שני שמות של אותו אדם, למשל אחרי שינוי שם משפחה. כל הקרדיטים יופיעו בדף אחד.</p>
+  <label>שם ראשון<input id="mg-a" autocomplete="off"></label><div id="mg-as" class="chips" aria-label="שמות מתאימים"></div>
+  <label>שם שני<input id="mg-b" autocomplete="off"></label><div id="mg-bs" class="chips" aria-label="שמות מתאימים"></div>
+  <fieldset id="mg-pick" class="stack" hidden style="border:1px solid var(--ln2);border-radius:12px;padding:12px"><legend>איזה שם יוצג באתר?</legend><div id="mg-opts" class="stack"></div></fieldset>
+  <div class="chips"><button class="btn pri" type="button" id="mg-go">איחוד</button></div><p id="mg-st" role="status" class="muted"></p>
+  <div id="mg-list"></div></section>
   <section class="card stack" aria-labelledby="sg-h"><h2 id="sg-h">הצעות אולפן</h2>
   <p class="muted">כותרים בלי אולפן, עם האולפן שבו עבד במאי הדיבוב באותן שנים. מה שתאשרו יופיע באתר.</p>
   <div id="sg"></div></section>
   <section class="card stack"><h2>תמונות באתר (${have.length})</h2>
-  ${have.length?`<div class="rows">${have.map(n=>`<div class="row"><div class="rowl">${av(n)}<div class="l"><a class="t" href="${nl(n)}">${esc(n)}</a></div></div><button class="btn" data-del="${esc(n)}">הסרה<span class="vh"> של התמונה של ${esc(n)}</span></button></div>`).join("")}</div>`:'<p class="muted">עוד אין תמונות.</p>'}
+  ${have.length?`<div class="rows">${have.map(n=>`<div class="row"><div class="rowl">${av(n)}<div class="l"><a class="t" href="${nl(n)}">${esc(n)}</a></div></div><button class="btn icon-del" data-del="${esc(n)}" aria-label="הסרת התמונה של ${esc(n)}" title="הסרה"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button></div>`).join("")}</div>`:'<p class="muted">עוד אין תמונות.</p>'}
   <p id="dls" role="status" class="muted"></p></section>
   <p class="muted">תמונה חדשה מופיעה באתר תוך דקה-שתיים.</p>
   <button class="btn" id="out">יציאה</button></div>`,"ניהול");
@@ -388,6 +395,25 @@ function admin(prm){
    catch(c){if(c===401){login();return}st.textContent="ההסרה נכשלה. נסו שוב."}});
   $("#ed-q").addEventListener("change",e=>{const v=e.target.value.trim(),m=/#(\d+)$/.exec(v);if(m)return pick(+m[1]);const hit=P.filter(p=>p.title===v);if(hit.length===1)pick(hit[0].id);else{$("#ed").hidden=true;cur=null}});
   if(prm&&prm.get("edit"))pick(+prm.get("edit")),$("#ed-q").value=cur?cur.title:"";
+  // merging two names of one person
+  const allN=()=>[...new Set([...people.keys(),...Object.keys(MERGE)])].sort((a,b)=>a.localeCompare(b,"he"));
+  const hookSug=(inp,box,done)=>{const run=()=>{const q=tkey(inp.value),L0=allN();if(q.length<2||L0.includes(inp.value)){box.innerHTML="";done();return}
+    const L=L0.filter(n=>tkey(n).includes(q)).sort((a,b)=>tkey(b).startsWith(q)-tkey(a).startsWith(q)).slice(0,6);
+    box.innerHTML=L.map(n=>`<button type="button" class="chip" data-n="${esc(n)}">${esc(n)}</button>`).join("")||'<span class="muted">אין שם כזה במאגר.</span>';done()};
+   inp.addEventListener("input",run);box.addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b)return;inp.value=b.dataset.n;box.innerHTML="";done()})};
+  const mgOpts=()=>{const a=$("#mg-a").value.trim(),b=$("#mg-b").value.trim(),ok=a&&b&&a!==b;$("#mg-pick").hidden=!ok;if(!ok)return;
+   const cnt=n=>(people.get(MERGE[n]||n)||[]).length,ny=n=>Math.max(0,...(people.get(n)||[]).map(x=>x.p.y2||x.p.y1||0));const def=ny(b)>ny(a)?b:a;
+   $("#mg-opts").innerHTML=[a,b].map(n=>`<label class="ck"><input type="radio" name="mg-to" value="${esc(n)}" ${n===def?"checked":""}><span>${esc(n)} <span class="muted">(${crN(cnt(n))}${ny(n)?", אחרון ב-"+ny(n):""})</span></span></label>`).join("")};
+  hookSug($("#mg-a"),$("#mg-as"),mgOpts);hookSug($("#mg-b"),$("#mg-bs"),mgOpts);
+  const mgList=()=>{const L=Object.entries(MERGE);$("#mg-list").innerHTML=L.length?`<h3 style="margin:8px 0 4px;font-size:1rem">איחודים קיימים</h3><div class="rows">${L.map(([f,t])=>`<div class="row"><div class="l"><span class="t">${esc(f)} ← מוצג כ: ${esc(t)}</span></div><button class="btn" type="button" data-unmg="${esc(f)}">ביטול<span class="sr"> האיחוד של ${esc(f)}</span></button></div>`).join("")}</div>`:""};
+  mgList();
+  $("#mg-go").addEventListener("click",async()=>{const st=$("#mg-st"),a=$("#mg-a").value.trim(),b=$("#mg-b").value.trim(),to=($("input[name=mg-to]:checked")||{}).value;
+   if(!a||!b||a===b||!to){st.textContent="בחרו שני שמות שונים, ואיזה מהם יוצג.";return}const from=to===a?b:a;st.textContent="שומר...";
+   try{const r=await call({action:"merge",from,to});MERGE=r.people||MERGE;st.textContent=`אוחד: מעכשיו הקרדיטים של "${from}" מופיעים בדף של "${to}". באתר זה יופיע תוך כמה דקות.`;$("#mg-a").value=$("#mg-b").value="";$("#mg-pick").hidden=true;mgList()}
+   catch(c){if(c===401){login();return}st.textContent="השמירה נכשלה. נסו שוב."}});
+  $("#mg-list").addEventListener("click",async e=>{const b=e.target.closest("[data-unmg]");if(!b)return;const st=$("#mg-st"),f=b.dataset.unmg;st.textContent="מבטל...";
+   try{const r=await call({action:"unmerge",from:f});MERGE=r.people||{};st.textContent=`האיחוד של "${f}" בוטל. אחרי רענון הדף השמות יופיעו בנפרד.`;mgList()}
+   catch(c){if(c===401){login();return}st.textContent="הביטול נכשל. נסו שוב."}});
   // the name field: a few letters are enough - matching people show as buttons to tap
   const un=$("#up-name"),us=$("#up-sug"),sug=()=>{const q=tkey(un.value);if(q.length<2||names.includes(un.value)){us.innerHTML="";return}
    const L=names.filter(n=>tkey(n).includes(q)).sort((a,b)=>tkey(b).startsWith(q)-tkey(a).startsWith(q)).slice(0,6);

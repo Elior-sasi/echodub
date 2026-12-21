@@ -868,6 +868,7 @@ def merge_spellings(prods):
         p['cr'] = out
 
 def clean_name(n):
+    n = re.sub('[\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]', '', n)  # invisible direction marks make one name look like two
     n = re.sub(r'\[https?://\S+\s+([^\]]*)\]', r'\1', n)          # [url Label] -> Label
     n = re.sub(r'\{\{[^}]*\}\}|\{\{|\}\}', '', n)
     n = re.sub(r'\[?https?://\S+', ' ', n).replace('[', ' ').replace(']', ' ').replace('_', ' ')

@@ -32,6 +32,8 @@ for (const p of D.prods) {
   if (o.poster) p.poster = SITE + o.poster;
   if (o.kind) p.kind = o.kind;
 }
+const MERGE = OV._people || {};  // two names of one person, joined in the admin page
+for (const p of D.prods) for (const c of p.cr) if (MERGE[c[0]]) c[0] = MERGE[c[0]];
 const shown = D.prods.filter(p => p.cr.length || p.now);
 const people = new Map();
 for (const p of shown) for (const c of p.cr) {
