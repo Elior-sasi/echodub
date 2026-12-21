@@ -1,5 +1,5 @@
 dubdb: pages in category 1672
-dubdb: changed pages 1
+dubdb: changed pages 0
 dubdb: posters to resolve 0
 dubdb: english-hebrew name pairs 3560
 dubdb: 1635 titles with data
@@ -25,6 +25,7 @@ poster suggestions for review: 74
 official names from the wiki + TMDB: 7
 tmdb: streaming services added for 249
 tmdb: looked up 0
+animation check: not animation on TMDB 11
 posters: 2985
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: אג'י באג'י 2015 <- אג'י באג'י 2015
@@ -81,19 +82,17 @@ posters: 2985
   joined: המומינים 1990 <- המומינים 1990
   joined: אנגרי בירדס - הסרט 3 2026 <- אנגרי בירדס 3 2026
 joined duplicate titles: 54
-company names dropped from credits 193
-israeli cinema posters: found 147 used 8
+company names dropped from credits 192
+israeli cinema posters: found 186 used 8
 more posters: looked up 0 in use 239
 studio parts: archive crew credits placed 12
 trailers: looked up by name 0
-trailers: known 287 matched 135
+trailers: known 298 matched 135
+freetv error HTTP Error 403: Forbidden
+freetv error HTTP Error 403: Forbidden
 freetv: dubbed titles 63
 yes matched 58 of 62
 FREE TV matched 57 of 63
-character pictures (wiki) batch error, one by one HTTP Error 400: Bad Request
-character pictures (wiki) batch error, one by one HTTP Error 400: Bad Request
-character pictures (wiki) batch error, one by one HTTP Error 400: Bad Request
-character pictures (wiki) batch error, one by one HTTP Error 400: Bad Request
 character pictures from the dub wiki 16056
 character pictures: asked 0 titles with pictures 1373 pictures 16457
 birth dates for 958 people

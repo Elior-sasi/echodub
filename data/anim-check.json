@@ -1,0 +1,129 @@
+[
+{
+"title": "אחיות",
+"y1": 2023,
+"orig": "Les Sisters",
+"kind": "סדרה",
+"tmdb": "tv|223572",
+"genres": [
+18,
+35
+]
+},
+{
+"title": "גיבורים",
+"y1": 2016,
+"orig": "～Heroes: Legend of the Battle Disks / ヒーローズ ～バトルディスク伝説",
+"kind": "סדרה",
+"tmdb": "tv|78193",
+"genres": [
+99
+]
+},
+{
+"title": "המחליפים",
+"y1": 2009,
+"orig": "Surrogates",
+"kind": "סדרה",
+"tmdb": "movie|19959",
+"genres": [
+878,
+28,
+53
+]
+},
+{
+"title": "מכתבים מפליקס",
+"y1": 2002,
+"orig": "Briefe von Felix",
+"kind": "סדרה",
+"tmdb": "tv|87516",
+"genres": [
+10762
+]
+},
+{
+"title": "משפחה אחת",
+"y1": 2019,
+"orig": "The Fox-Badger Family",
+"kind": "סדרה",
+"tmdb": "tv|87093",
+"genres": [
+35
+]
+},
+{
+"title": "סיידי ספארקס",
+"y1": 2019,
+"orig": "Sadie Sparks",
+"kind": "סדרה",
+"tmdb": "tv|112360",
+"genres": [
+35,
+10762
+]
+},
+{
+"title": "עלובי החיים",
+"y1": 1998,
+"orig": "Les Misérables",
+"kind": "סדרה",
+"tmdb": "movie|4415",
+"genres": [
+80,
+18,
+36,
+10749
+]
+},
+{
+"title": "צוות לעניין",
+"y1": 2010,
+"orig": "The A-Team",
+"kind": "סדרה",
+"tmdb": "movie|34544",
+"genres": [
+28,
+35,
+80
+]
+},
+{
+"title": "ציידי הצללים",
+"y1": 2016,
+"orig": "The Shadownsters",
+"kind": "סדרה",
+"tmdb": "tv|63210",
+"genres": [
+10759,
+18,
+10765
+]
+},
+{
+"title": "אי המטמון",
+"y1": 1990,
+"orig": "Treasure Island",
+"kind": "סרט",
+"tmdb": "movie|26612",
+"genres": [
+12,
+10751,
+10770
+]
+},
+{
+"title": "כוח ג'י",
+"y1": 2009,
+"orig": "G-Force",
+"kind": "סרט",
+"tmdb": "movie|19585",
+"genres": [
+10751,
+14,
+28,
+12,
+35
+]
+}
+]
