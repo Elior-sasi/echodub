@@ -17510,6 +17510,15 @@
 "at": 1797808234.6491048,
 "p": []
 },
+"meta|אווטאר אנג: כשף האוויר האחרון|": {
+"y1": 2026,
+"orig": "Avatar Aang: The Last Airbender",
+"kind": "סרט",
+"pop": 29.3546,
+"id": 980431,
+"tk": "movie"
+},
+"meta|בייבי מקדונלד - יום בחווה|": {},
 "בייבי שארק - המופע הגדול!|2021|v6": "/oUlPgVUVfwcSnlnYrV6rIicWNOo.jpg",
 "בית הבובות של גבי|2021|v6": "/lyLvpLsC2WzBFZm2cIEn3VgKwEf.jpg",
 "בלייז ומכוניות הענק|2014|v6": "/5DzjYIdgoePjMlmS7RCyUYWhpIK.jpg",
@@ -17619,5 +17628,58 @@
 "משפחה במסכה|2022|v6": "he:/shBnHFvDwrSqU5el8gjcQ17Erwu.jpg",
 "נערת הדרקון|2020|v6": "/2c6tGKaJnaWfg1cSNNf9wBK2UnI.jpg",
 "ריקי הקרנף בממלכת הג'ונגל|2024|v6": "he:/8sg6GThf6PvCElgz2sYFj1yYViI.jpg",
-"שומרת הדרקונים|2024|v6": "he:/nLJ0qMMJd5wuqlArKwF29ozsFDH.jpg"
+"שומרת הדרקונים|2024|v6": "he:/nLJ0qMMJd5wuqlArKwF29ozsFDH.jpg",
+"אליחדק וחבריו|1989|v6": "/mvkqjBPQucUxhMPoQzsCdKnbFc.jpg",
+"ארמון החיות|2015|v6": "/iIoL0hl16l4xGlrFsrI1nD20Qmq.jpg",
+"ברבי דרים בסטיז|2025|v6": "/73xj5sPPtTP5aACGkqm8wDgHlKa.jpg",
+"ג'ק ריאן על-פי טום קלנסי|2022|v6": "he:/nX2stywmlQVrvcgdt5SY0C4M7Bz.jpg",
+"עולם הווינקס|2017|v6": "he:/z6ebQvq0Sm96N4oKasqN2yknuyD.jpg",
+"פוקמון: מעשיות ארקיאוס|2022|v6": "he:/zPvwO84reI3EzXZxCezpLYFTQuv.jpg",
+"meta|ריצ'ר|2022": {
+"y1": 2022,
+"orig": "Reacher",
+"kind": "סדרה",
+"pop": 120.2567,
+"id": 108978,
+"tk": "tv"
+},
+"watch|tv|108978": {
+"at": 1797811826.772735,
+"p": [
+"Amazon Prime Video"
+]
+},
+"meta|אג'י באג'י|2015": {},
+"meta|אווטאר אנג: כשף האוויר האחרון|2026": {
+"y1": 2026,
+"orig": "Avatar Aang: The Last Airbender",
+"kind": "סרט",
+"pop": 29.3546,
+"id": 980431,
+"tk": "movie"
+},
+"watch|movie|980431": {
+"at": 1797811827.3812206,
+"p": []
+},
+"meta|ארמון החיות|2015": {},
+"meta|בזיל הבלש הגדו|2023": {},
+"meta|ברבי דרים בסטיז|2025": {},
+"meta|ג'ק ריאן על-פי טום קלנסי|2022": {},
+"meta|הפוני הקטן שלי בנות אקווסטריה: חברות שנשכחה|2018": {
+"y1": 2018,
+"orig": "My Little Pony: Equestria Girls - Forgotten Friendship",
+"kind": "סרט",
+"pop": 2.4282,
+"id": 505832,
+"tk": "movie"
+},
+"watch|movie|505832": {
+"at": 1797811828.7931597,
+"p": []
+},
+"meta|הקדירה השחורה|2014": {},
+"meta|לגו נקסו עונה|2016": {},
+"meta|עולם הווינקס|2017": {},
+"meta|פוקמון: מעשיות ארקיאוס|2022": {}
 }
