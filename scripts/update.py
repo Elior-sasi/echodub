@@ -544,10 +544,11 @@ def person_dates(prods):
         b, d = cp[i]
         if b and n in names and (n not in life or len(life[n][0]) < len(b)):
             life[n] = [b, d or (life.get(n) or ['', ''])[1]]
-    # the Ishim archive (read once, see ishim_dates)
-    for n, v in (cache.get('ishim') or {}).items():
-        if n in names and v[0] and (n not in life or len(life[n][0]) < len(v[0])):
-            life[n] = v
+    # Ishim's calendar pages (read once by scripts/ishim_dates.py): its names are the site's own, so they come first
+    ish = load_cache('ishim_dates')
+    for n, b in (ish.get('born') or {}).items():
+        if n in names:
+            life[n] = [b, (ish.get('died') or {}).get(n, '') or (life.get(n) or ['', ''])[1]]
     save_cache('lifedates', cache)
     log('birth dates for', len(life), 'people')
     return life
