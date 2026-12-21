@@ -190,11 +190,10 @@ footer{border-top:1px solid var(--ln);padding:20px 0 40px;color:var(--mu);font-s
 .bd-tag{display:inline-flex;align-self:flex-start;width:fit-content;align-items:center;gap:6px;margin:8px 0 0;padding:5px 12px;border:1.5px solid var(--or);color:var(--or);border-radius:999px;font-weight:700}
 .confetti{position:absolute;inset:0;pointer-events:none;z-index:0}
 .hero.bday>*:not(.confetti){position:relative;z-index:1}
-.confetti i{position:absolute;top:-16px;width:7px;height:12px;border-radius:2px;opacity:0;animation-name:conf-fall;animation-timing-function:ease-in;animation-fill-mode:forwards}
-/* it falls once, then stays scattered along the top of the card all day */
-@keyframes conf-fall{0%{opacity:1;transform:translateY(0) rotate(var(--r))}100%{opacity:1;transform:translateY(var(--y)) rotate(calc(var(--r) + 300deg))}}
-/* reduced motion: no falling, the confetti is simply there */
-@media (prefers-reduced-motion:reduce){.confetti i{animation:none;opacity:1;transform:translateY(var(--y)) rotate(var(--r))}}
+.confetti i{position:absolute;width:7px;height:12px;border-radius:2px;opacity:.25;transform:rotate(var(--r));animation-name:conf-in;animation-timing-function:ease-out;animation-fill-mode:backwards}
+/* the whole card is lightly sprinkled: each piece drops a little into its place and stays, faint, under the text */
+@keyframes conf-in{from{opacity:0;transform:translateY(-36px) rotate(calc(var(--r) - 160deg))}to{opacity:.25;transform:translateY(0) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.confetti i{animation:none}}
 
 /* admin: one studio suggestion at a time */
 .sg-card{display:flex;flex-direction:column;gap:12px}
