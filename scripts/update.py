@@ -1511,6 +1511,21 @@ def finish_titles(prods):
         for n in {c[0] for c in p['cr'] if c[1] in ('producer', 'director')}:
             tot[n] += 1
             seen.setdefault(n, Counter()).update(st)
+    # each director's / producer's titles by year, for the nearby-years check below
+    work = {}
+    for p in prods:
+        st = [x.strip() for x in (p.get('studio') or '').split(',') if x.strip()]
+        if st and p.get('y1'):
+            for n in {c[0] for c in p['cr'] if c[1] in ('producer', 'director')}:
+                work.setdefault(n, []).append((p['y1'], st))
+    def near_studio(n, y):
+        near = [st for yy, st in work.get(n, []) if abs(yy - y) <= 2]
+        if len(near) < 3:
+            return None
+        top, k = Counter(x for st in near for x in set(st)).most_common(1)[0]
+        if k / len(near) < 0.75 or any(top not in st for yy, st in work[n] if abs(yy - y) <= 1):
+            return None
+        return top
     crew_home = {}
     for n, c in seen.items():
         s0, k = c.most_common(1)[0]
@@ -1528,6 +1543,16 @@ def finish_titles(prods):
                 and (p.get('y1') or 0) >= 2016 and "ערוץ ג'וניור" in (p.get('channels') or []):
             other = {crew_home[c[0]] for c in p['cr'] if c[1] in ('producer', 'director') and c[0] in crew_home}
             p['studio'] = 'NDG Studios' if not other or 'NDG Studios' in other else (other.pop() if len(other) == 1 else '')
+        no_studio = not p.get('studio') and not any(x.get('studio') for x in p.get('parts') or [])
+        # Roei Geva directed for NDG until he moved to DubiDub in 2021 (Elior, Dec 2026)
+        if no_studio and 2016 <= (p.get('y1') or 0) <= 2020 and any(c[0] == 'רועי גבע' and c[1] in ('producer', 'director') for c in p['cr']):
+            p['studio'] = 'NDG Studios'; no_studio = False
+        # otherwise: the studio the director/producer worked with in the same years (+-2, at least 3 titles, 75%,
+        # and every title within a year agrees); all the crew must point to the same one
+        if no_studio and p.get('y1') and p['cr']:
+            g = {near_studio(c[0], p['y1']) for c in p['cr'] if c[1] in ('producer', 'director')} - {None}
+            if len(g) == 1:
+                p['studio'] = g.pop()
         # "Harry Potter (TV series)" -> "Harry Potter": the wiki's way of telling pages apart, not part of the name
         if p.get('orig'):
             p['orig'] = re.sub(r'\s*\((?:(?:19|20)\d\d\s+)?(?:tv series|tv show|series|film|movie|animated series|miniseries)\)\s*$', '', p['orig'], flags=re.I)
