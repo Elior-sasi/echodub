@@ -216,10 +216,12 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  <div class="two"><div class="stack">
  ${voice.length?`<div role="group" aria-label="סינון לפי שנה" class="chips"><button type="button" class="chip" aria-pressed="${!yf}" onclick="go('${nl(name)}')">הכול</button>${allG.map(g=>`<button type="button" class="chip" aria-pressed="${yf===g}" onclick="go('${nl(name)}?y=${encodeURIComponent(g)}')">${esc(g)}</button>`).join("")}</div>
  ${[...groups].map(([g,xs])=>`<section class="sec"><h2>${esc(g)} <span class="muted" style="font-size:.95rem;font-weight:400">(${xs.length})</span></h2><div class="rows">${xs.map(x=>`<div class="row"><div class="rowl">${pst(x.p,1)}<div class="l"><span class="t">${prodLink(x.p)} ${x.p.ongoing?'<span class="tag">ממשיך</span>':""} ${x.k==="guest"?'<span class="tag">תפקיד אורח</span>':""}</span><span class="s">${x.r?esc(x.r):"תפקיד לא צוין"}</span></div></div></div>`).join("")}</div></section>`).join("")}`:""}
- ${crew.length?`<section class="sec"><h2>בצוות הדיבוב</h2><div class="rows">${(()=>{const g=new Map();for(const x of crew.sort((a,b)=>byDub(a.p,b.p))){if(!g.has(x.p))g.set(x.p,[]);
- const lab=x.k==="other"&&x.r?x.r:KIND[x.k]+(x.r&&x.k!=="director"?" · "+x.r:"");if(!g.get(x.p).includes(lab))g.get(x.p).push(lab)}
- // one line per title, all of the person's jobs on it together ("בימוי דיבוב, הקלטה")
- return [...g].map(([p,labs])=>`<div class="row"><div class="l"><span class="t">${prodLink(p)}</span><span class="s">${esc(labs.join(", "))}${dy(p)?" · "+dy(p):""}</span></div></div>`).join("")})()}</div></section>`:""}
+ ${(()=>{/* one line per title, all of the person's jobs on it together ("בימוי דיבוב, הקלטה"); songs get their own section */
+ const block=(h,L,lab)=>{if(!L.length)return"";const g=new Map();for(const x of L.sort((a,b)=>byDub(a.p,b.p))){if(!g.has(x.p))g.set(x.p,[]);const l=lab(x);if(l&&!g.get(x.p).includes(l))g.get(x.p).push(l)}
+  return `<section class="sec"><h2>${h}</h2><div class="rows">${[...g].map(([p,labs])=>`<div class="row"><div class="l"><span class="t">${prodLink(p)}</span><span class="s">${esc(labs.join(", "))}${labs.length&&dy(p)?" · ":""}${dy(p)||""}</span></div></div>`).join("")}</div></section>`};
+ const song=crew.filter(x=>x.k==="music"),work=crew.filter(x=>x.k!=="music");
+ return block("בצוות הדיבוב",work,x=>x.k==="other"&&x.r?x.r:KIND[x.k]+(x.r&&x.k!=="director"?" · "+x.r:""))
+  +block("מוזיקה ושירה",song,x=>(x.r||"").replace(/\s*\((?:ביצוע|שירה)\)\s*/g," ").trim()||"שירה")})()}
  </div><aside class="stack" aria-label="קשרים">
  ${top.length?`<section class="sec"><h2>עבדו יחד</h2><div class="rows">${top.map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${c} הפקות משותפות</span></div>`).join("")}</div></section>`:""}
  ${topD.length?`<section class="sec"><h2>בבימוי של</h2><div class="rows">${topD.map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${c} הפקות</span></div>`).join("")}</div></section>`:""}
