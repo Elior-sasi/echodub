@@ -42,6 +42,9 @@ function heroBg(p){return p.poster?`<div class="hero-bg" aria-hidden="true" styl
 function knownFor(name,voice){const seen=new Set(),out=[];for(const x of [...voice].sort((a,b)=>b.p.cr.length-a.p.cr.length||byNew(a.p,b.p))){if(!x.p.poster||!x.r||seen.has(x.p.id))continue;seen.add(x.p.id);out.push(x);if(out.length>=10)break}
  if(out.length<3)return"";return `<section class="sec" aria-labelledby="kf"><h2 id="kf">דמויות בולטות</h2><ul class="kf">${out.map(x=>`<li><a href="${pl(x.p.id)}"><img src="${esc(x.p.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span class="kf-r">${esc(x.r.split("/")[0].trim())}</span><span class="kf-t">${esc(x.p.title)}</span></a></li>`).join("")}</ul></section>`}
 function cinema(){return P.filter(p=>p.now).sort((a,b)=>(b.now_premiere||b.premiere||"").localeCompare(a.now_premiere||a.premiere||""))}
+// the year it was dubbed into Hebrew, when known (a 2020 show dubbed in 2022 counts as 2022)
+function dy(p){const y=+(p.premiere||"").slice(0,4);return y&&y>=(p.y1||0)?y:p.y1}
+function byDub(a,b){return (dy(b)||0)-(dy(a)||0)||(b.premiere||"").localeCompare(a.premiere||"")}
 function byNew(a,b){return (b.y1||0)-(a.y1||0)||(b.premiere||"").localeCompare(a.premiere||"")}
 function guessStudio(p){
  // the studio a dubbing director worked at in the same years; only a suggestion for the admin form, never shown on the site
@@ -167,12 +170,12 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  const voice=L.filter(x=>VOICE.includes(x.k)), crew=L.filter(x=>CREW.includes(x.k));
  const prodsV=new Set(voice.map(x=>x.p));
  const chars=new Set();voice.forEach(x=>(x.r||"").split("/").map(s=>s.trim()).filter(s=>s&&s!=="דמויות שונות").forEach(s=>chars.add(x.p.id+"|"+s)));
- const ys=L.map(x=>x.p.y1).filter(Boolean);const y1=Math.min(...ys),y2=Math.max(...L.map(x=>Math.max(x.p.y2||0,x.p.y1||0)));
+ const ys=L.map(x=>dy(x.p)).filter(Boolean);const y1=Math.min(...ys),y2=Math.max(...L.map(x=>Math.max(x.p.y2||0,dy(x.p)||0)));
  const yf=prm.get("y")||"";
- const byYear=new Set(voice.map(x=>x.p.y1)).size<=8;const decade=y=>y?(byYear||y>=2023?String(y):y>=2010?"2010-2022":"לפני 2010"):"ללא שנה";
+ const byYear=new Set(voice.map(x=>dy(x.p))).size<=8;const decade=y=>y?(byYear||y>=2023?String(y):y>=2010?"2010-2022":"לפני 2010"):"ללא שנה";
  const groups=new Map();
- for(const x of voice.sort((a,b)=>byNew(a.p,b.p))){const g=decade(x.p.y1);if(yf&&g!==yf)continue;if(!groups.has(g))groups.set(g,[]);groups.get(g).push(x)}
- const allG=[...new Set(voice.sort((a,b)=>byNew(a.p,b.p)).map(x=>decade(x.p.y1)))];
+ for(const x of voice.sort((a,b)=>byDub(a.p,b.p))){const g=decade(dy(x.p));if(yf&&g!==yf)continue;if(!groups.has(g))groups.set(g,[]);groups.get(g).push(x)}
+ const allG=[...new Set(voice.sort((a,b)=>byDub(a.p,b.p)).map(x=>decade(dy(x.p))))];
  const co=new Map();for(const x of voice){for(const c of x.p.cr){if(c[0]!==name&&VOICE.includes(c[1]))co.set(c[0],(co.get(c[0])||0)+1)}}
  const top=[...co].sort((a,b)=>b[1]-a[1]).slice(0,8).filter(t=>t[1]>1);
  const dirs=new Map();for(const x of voice){for(const c of x.p.cr){if(c[1]==="director"&&c[0]!==name)dirs.set(c[0],(dirs.get(c[0])||0)+1)}}
@@ -186,7 +189,7 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  <div class="two"><div class="stack">
  ${voice.length?`<div role="group" aria-label="סינון לפי שנה" class="chips"><button type="button" class="chip" aria-pressed="${!yf}" onclick="go('${nl(name)}')">הכול</button>${allG.map(g=>`<button type="button" class="chip" aria-pressed="${yf===g}" onclick="go('${nl(name)}?y=${encodeURIComponent(g)}')">${esc(g)}</button>`).join("")}</div>
  ${[...groups].map(([g,xs])=>`<section class="sec"><h2>${esc(g)} <span class="muted" style="font-size:.95rem;font-weight:400">(${xs.length})</span></h2><div class="rows">${xs.map(x=>`<div class="row"><div class="rowl">${pst(x.p,1)}<div class="l"><span class="t">${prodLink(x.p)} ${x.p.ongoing?'<span class="tag">ממשיך</span>':""} ${x.k==="guest"?'<span class="tag">תפקיד אורח</span>':""}</span><span class="s">${x.r?esc(x.r):"תפקיד לא צוין"}</span></div></div></div>`).join("")}</div></section>`).join("")}`:""}
- ${crew.length?`<section class="sec"><h2>בצוות הדיבוב</h2><div class="rows">${crew.sort((a,b)=>byNew(a.p,b.p)).map(x=>`<div class="row"><div class="l"><span class="t">${prodLink(x.p)}</span><span class="s">${x.k==="other"&&x.r?esc(x.r):KIND[x.k]+(x.r&&x.k!=="director"?" · "+esc(x.r):"")}${x.p.y1?" · "+x.p.y1:""}</span></div></div>`).join("")}</div></section>`:""}
+ ${crew.length?`<section class="sec"><h2>בצוות הדיבוב</h2><div class="rows">${crew.sort((a,b)=>byDub(a.p,b.p)).map(x=>`<div class="row"><div class="l"><span class="t">${prodLink(x.p)}</span><span class="s">${x.k==="other"&&x.r?esc(x.r):KIND[x.k]+(x.r&&x.k!=="director"?" · "+esc(x.r):"")}${dy(x.p)?" · "+dy(x.p):""}</span></div></div>`).join("")}</div></section>`:""}
  </div><aside class="stack" aria-label="קשרים">
  ${top.length?`<section class="sec"><h2>עבדו יחד</h2><div class="rows">${top.map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${c} הפקות משותפות</span></div>`).join("")}</div></section>`:""}
  ${topD.length?`<section class="sec"><h2>במאים שעבד איתם</h2><div class="rows">${topD.map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${c} הפקות</span></div>`).join("")}</div></section>`:""}
