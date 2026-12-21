@@ -1506,6 +1506,10 @@ def finish_titles(prods):
         if not p.get('studio') and not any(x.get('studio') for x in p.get('parts') or []) \
                 and any(c[0] in ('אמי בכר', 'תומר קאופמן') and c[1] == 'producer' for c in p['cr']):
             p['studio'] = 'Videofilm International'
+        # Junior channel series from 2016 on are NDG's (20 of the 21 with a studio, Dec 2026)
+        if not p.get('studio') and not any(x.get('studio') for x in p.get('parts') or []) and p.get('kind') == 'סדרה' \
+                and (p.get('y1') or 0) >= 2016 and "ערוץ ג'וניור" in (p.get('channels') or []):
+            p['studio'] = 'NDG Studios'
         # "Harry Potter (TV series)" -> "Harry Potter": the wiki's way of telling pages apart, not part of the name
         if p.get('orig'):
             p['orig'] = re.sub(r'\s*\((?:(?:19|20)\d\d\s+)?(?:tv series|tv show|series|film|movie|animated series|miniseries)\)\s*$', '', p['orig'], flags=re.I)
