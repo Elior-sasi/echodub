@@ -1279,7 +1279,12 @@ CHANNEL = {'netflix': 'נטפליקס', 'hop!': 'הופ!', 'arutz hayeladim': '�
            'disney jr.': "דיסני ג'וניור", 'disney junior': "דיסני ג'וניור", 'זום': 'ZOOM', 'zoom': 'ZOOM',
            'yes vod': 'yes VOD', 'yesvod': 'yes VOD', 'logi': 'לוגי', 'channel 2': 'ערוץ 2', 'nick jr.': "ניק ג'וניור",
            'israeli educational television': 'חינוכית', 'junior': "ערוץ ג'וניור", 'bigi': 'BIGI', 'amazon prime': 'Amazon Prime Video',
-           'amazon prime video': 'Amazon Prime Video', 'disney+ (hotstar x)': 'Disney+', 'israeli television': 'ערוץ 1', 'קולנוע בישראל': 'קולנוע', 'israeli cinemas': 'קולנוע', 'cinema': 'קולנוע', 'theatrical': 'קולנוע'}
+           'amazon prime video': 'Amazon Prime Video', 'disney+ (hotstar x)': 'Disney+', 'israeli television': 'ערוץ 1', 'קולנוע בישראל': 'קולנוע', 'israeli cinemas': 'קולנוע', 'cinema': 'קולנוע', 'theatrical': 'קולנוע',
+           # left in English by the wiki: Channel 6 was the Israeli kids' channel
+           'channel 6': 'ערוץ הילדים', 'channel 1': 'ערוץ 1', 'channel 10': 'ערוץ 10', 'experimental channel 2': 'ערוץ 2 הניסיוני',
+           'kan educational': 'כאן חינוכית', 'educational 23': 'חינוכית 23', 'jetix': "ג'טיקס", 'nick jr. (israel)': "ניק ג'וניור",
+           "ג'וניור": "ערוץ ג'וניור", 'hop! israeli childhood': 'הופ! ילדות ישראלית', 'hot vod': 'HOT VOD', 'free tv': 'FreeTV',
+           'disney+ (global)': 'Disney+', 'kan box': 'כאן BOX', 'fox kids': 'פוקס קידס'}
 
 def norm_channel(t):
     t = re.sub(r'<!--.*$|-->', '', t).replace('׳', "'").strip(' -')
@@ -1416,6 +1421,14 @@ STUDIO_CANON = {
     'אולפני אלרוס': 'Elrom Studios', 'אולפני קולינור': 'Kolinor Studios',
 }
 
+def fix_platform(p):
+    # also catches channel names that only show up after titles are joined, and the channel of each dub version
+    chans = list(dict.fromkeys(c for c in (norm_channel(x) for x in (p.get('channels') or []) + re.split(r'\s*,\s*', p.get('platform') or '')) if c))
+    p['channels'] = chans; p['platform'] = ', '.join(chans)
+    for part in p.get('parts') or []:
+        if part.get('channel'):
+            part['channel'] = norm_channel(part['channel'])
+
 def fix_studio(p):
     """Same names for one studio, and no broadcaster (KidZ) listed among the studios."""
     def k(x):
@@ -1454,6 +1467,7 @@ def finish_titles(prods):
             studios.setdefault(re.sub(r'[^a-z0-9]', '', p['studio'].lower()), p['studio'])
     for p in prods:
         fix_studio(p)
+        fix_platform(p)
         # "Harry Potter (TV series)" -> "Harry Potter": the wiki's way of telling pages apart, not part of the name
         if p.get('orig'):
             p['orig'] = re.sub(r'\s*\((?:(?:19|20)\d\d\s+)?(?:tv series|tv show|series|film|movie|animated series|miniseries)\)\s*$', '', p['orig'], flags=re.I)
