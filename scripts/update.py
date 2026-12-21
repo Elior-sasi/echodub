@@ -1501,15 +1501,33 @@ def finish_titles(prods):
             studios.setdefault(re.sub(r'[^a-z0-9]', '', p['studio'].lower()), p['studio'])
     for p in prods:
         fix_studio(p)
+    # the studio a director or producer works with almost always (>=75% of at least 5 titles that name a studio)
+    from collections import Counter
+    seen, tot = {}, Counter()
+    for p in prods:
+        st = [x.strip() for x in (p.get('studio') or '').split(',') if x.strip()]
+        if not st:
+            continue
+        for n in {c[0] for c in p['cr'] if c[1] in ('producer', 'director')}:
+            tot[n] += 1
+            seen.setdefault(n, Counter()).update(st)
+    crew_home = {}
+    for n, c in seen.items():
+        s0, k = c.most_common(1)[0]
+        if tot[n] >= 5 and k / tot[n] >= 0.75:
+            crew_home[n] = s0
+    for p in prods:
         fix_platform(p)
         # Videofilm's producers: Ami Bachar (owner, 188 of 188 titles with a studio) and Tomer Kaufman (210 of 212, Dec 2026)
         if not p.get('studio') and not any(x.get('studio') for x in p.get('parts') or []) \
                 and any(c[0] in ('אמי בכר', 'תומר קאופמן') and c[1] == 'producer' for c in p['cr']):
             p['studio'] = 'Videofilm International'
-        # Junior channel series from 2016 on are NDG's (20 of the 21 with a studio, Dec 2026)
+        # Junior channel series from 2016 on are NDG's (20 of the 21 with a studio, Dec 2026) - unless the crew
+        # works almost only with another studio (Yael Aluf -> Videofilm, Maayan Schneider-Moshe -> Elrom)
         if not p.get('studio') and not any(x.get('studio') for x in p.get('parts') or []) and p.get('kind') == 'סדרה' \
                 and (p.get('y1') or 0) >= 2016 and "ערוץ ג'וניור" in (p.get('channels') or []):
-            p['studio'] = 'NDG Studios'
+            other = {crew_home[c[0]] for c in p['cr'] if c[1] in ('producer', 'director') and c[0] in crew_home}
+            p['studio'] = 'NDG Studios' if not other or 'NDG Studios' in other else (other.pop() if len(other) == 1 else '')
         # "Harry Potter (TV series)" -> "Harry Potter": the wiki's way of telling pages apart, not part of the name
         if p.get('orig'):
             p['orig'] = re.sub(r'\s*\((?:(?:19|20)\d\d\s+)?(?:tv series|tv show|series|film|movie|animated series|miniseries)\)\s*$', '', p['orig'], flags=re.I)
