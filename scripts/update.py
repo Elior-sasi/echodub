@@ -1606,6 +1606,8 @@ def compact(base):
         for r in p['cr']:
             if len(r) > 2 and r[2]:
                 r[2] = he_role(r[2])
+                if r[1] not in ('cast', 'guest'):
+                    r[2] = re.sub(r'\s+לעברית(?=$|\s*/)', '', r[2])  # "תמלול לעברית" -> "תמלול": every dub here is into Hebrew
         q = {k: v for k, v in p.items() if k not in ('src', 'cr') and v not in (None, '', [], False)}
         q.pop('poster_he', None)
         if q.get('poster', '').startswith(TMDB_IMG):

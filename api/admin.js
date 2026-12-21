@@ -88,7 +88,8 @@ export default async function handler(req, res) {
       const cur = await gh('/contents/public/overrides.json?ref=main');
       const all = cur ? JSON.parse(Buffer.from(cur.content, 'base64').toString('utf8') || '{}') : {};
       for (const [key, f, replace] of ready) {
-        const keepPoster = all[key] && all[key].poster ? { poster: all[key].poster } : null; // the poster has its own button
+        // the poster and hand-added/removed credits have their own buttons, so a details save keeps them
+        const keepPoster = all[key] && (all[key].poster || all[key].add || all[key].del) ? Object.fromEntries(['poster', 'add', 'del'].filter(k => all[key][k]).map(k => [k, all[key][k]])) : null;
         if (f === false) { if (keepPoster) all[key] = keepPoster; else delete all[key]; }
         else all[key] = replace ? Object.assign(f, keepPoster || {}) : Object.assign(all[key] || {}, f);
       }
@@ -96,6 +97,35 @@ export default async function handler(req, res) {
       await gh('/contents/public/overrides.json', 'PUT', { message: `עריכת פרטי כותר: ${what}`, branch: 'main',
         content: Buffer.from(JSON.stringify(all, null, 0)).toString('base64'), ...(cur ? { sha: cur.sha } : {}) });
       return res.status(200).json({ ok: true, n: ready.length });
+    } catch (e) {
+      return res.status(502).json({ error: String(e.message || e) });
+    }
+  }
+  if (b.action === 'credit') {
+    // one credit added to a title by hand, or one credit taken off it (a hand-added one is simply dropped;
+    // one from the sources is remembered as hidden). Survives the nightly update.
+    const KINDS = ['cast', 'guest', 'director', 'producer', 'music', 'other'];
+    const t = (v, n) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+    const key = t(b.key, 300), c = b.credit || {};
+    const name = t(c.name, 80), kind = KINDS.includes(c.kind) ? c.kind : '', role = t(c.role, 200);
+    const part = Number.isInteger(c.part) && c.part >= 0 && c.part < 10 ? c.part : null;
+    if (!key || !name || !kind || !['add', 'remove'].includes(b.op)) return res.status(400).json({ error: 'credit' });
+    const row = part === null ? [name, kind, role] : [name, kind, role, part];
+    const same = x => x[0] === name && x[1] === kind && (x[2] || '') === role && (x[3] ?? null) === part;
+    try {
+      const cur = await gh('/contents/public/overrides.json?ref=main');
+      const all = cur ? JSON.parse(Buffer.from(cur.content, 'base64').toString('utf8') || '{}') : {};
+      const o = all[key] = all[key] || {};
+      if (b.op === 'add') {
+        o.del = (o.del || []).filter(x => !same(x));
+        if (!(o.add || []).some(same)) (o.add = o.add || []).push(row);
+      } else if ((o.add || []).some(same)) o.add = o.add.filter(x => !same(x));
+      else if (!(o.del || []).some(same)) (o.del = o.del || []).push(row);
+      for (const k of ['add', 'del']) if (o[k] && !o[k].length) delete o[k];
+      if (!Object.keys(o).length) delete all[key];
+      await gh('/contents/public/overrides.json', 'PUT', { message: (b.op === 'add' ? 'הוספת קרדיט: ' : 'הסרת קרדיט: ') + name + ' - ' + key.split('|')[0], branch: 'main',
+        content: Buffer.from(JSON.stringify(all, null, 0)).toString('base64'), ...(cur ? { sha: cur.sha } : {}) });
+      return res.status(200).json({ ok: true });
     } catch (e) {
       return res.status(502).json({ error: String(e.message || e) });
     }

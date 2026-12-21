@@ -41,6 +41,10 @@ for (const p of D.prods) {
   for (const k of ['platform', 'studio', 'y1', 'y2']) if (k in o) p[k] = o[k];
   if (o.poster) p.poster = SITE + o.poster;
   if (o.kind) p.kind = o.kind;
+  // credits added or taken off by hand in the admin page (same rule as the site)
+  const same = (c, x) => c[0] === x[0] && c[1] === x[1] && (c[2] || '') === (x[2] || '');
+  if (o.del) p.cr = p.cr.filter(c => !o.del.some(x => same(c, x)));
+  if (o.add) for (const x of o.add) if (!p.cr.some(c => same(c, x))) p.cr.push([x[0], x[1], x[2] || '']);
 }
 const MERGE = OV._people || {};  // two names of one person, joined in the admin page
 for (const p of D.prods) for (const c of p.cr) if (MERGE[c[0]]) c[0] = MERGE[c[0]];

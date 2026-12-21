@@ -47,6 +47,9 @@ function cinema(){return P.filter(p=>p.now).sort((a,b)=>(b.now_premiere||b.premi
 // the year it was dubbed into Hebrew, when known (a 2020 show dubbed in 2022 counts as 2022)
 function dy(p){const y=+(p.premiere||"").slice(0,4);return y&&y>=(p.y1||0)?y:p.y1}
 function byDub(a,b){return (dy(b)||0)-(dy(a)||0)||(b.premiere||"").localeCompare(a.premiere||"")}
+// credits added or taken off by hand in the admin page
+const crSame=(c,x)=>c[0]===x[0]&&c[1]===x[1]&&(c[2]||"")===(x[2]||"")&&(x.length<4||c[3]===x[3]);
+function applyCr(p,o){if(o.del)p.cr=p.cr.filter(c=>!o.del.some(x=>crSame(c,x)));if(o.add)for(const x of o.add){const n=MERGE[x[0]]||x[0];if(!p.cr.some(c=>crSame(c,[n,x[1],x[2],x[3]])))p.cr.push(x.length>3?[n,x[1],x[2]||"",x[3]]:[n,x[1],x[2]||""])}}
 function byNew(a,b){return (b.y1||0)-(a.y1||0)||(b.premiere||"").localeCompare(a.premiere||"")}
 function guessStudio(p){
  // the studio a dubbing director worked at in the same years; only a suggestion for the admin form, never shown on the site
@@ -92,7 +95,7 @@ async function init(){
  if(location.hash.startsWith("#/"))history.replaceState(null,"",location.hash.slice(1)); // old links with # keep working
  if(onAdmin())admin(new URLSearchParams(location.search)); // the admin page doesn't wait for the whole database
  fetch(RAW+"photos.json?t="+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{PH=j||{};for(const k in PH)if(!/^(https?:|data:)/.test(PH[k]))PH[k]=RAW+PH[k].replace(/^\//,"");if(Object.keys(PH).length&&!onAdmin()&&D)route()}).catch(()=>{});
- try{const ovP=fetch(RAW+"overrides.json?t="+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({}));D=await (await fetch("/data.json")).json();if(D.v===2){const N=D.names,K=D.kinds;for(const p of D.prods){p.cr=p.cr.map(c=>c.length>3?[N[c[0]],K[c[1]],c[2]||"",c[3]]:[N[c[0]],K[c[1]],c[2]||""]);const s=p.poster;if(s)p.poster=s[0]==="t"?"https://image.tmdb.org/t/p/w342"+s.slice(1):s[0]==="w"?"https://static.wikia.nocookie.net/"+s.slice(1):s;for(const k of["title","base","variant","orig","plot","len","type","kind","studio","platform"])if(p[k]==null)p[k]="";for(const k of["genres","channels"])if(!p[k])p[k]=[];if(p.id==null)p.id=D.prods.indexOf(p)}D.src=[]}SLUG=buildSlugs(D.prods);OV=await ovP;MERGE=OV._people||{};for(const p of D.prods)for(const c of p.cr)if(MERGE[c[0]])c[0]=MERGE[c[0]];for(const p of D.prods)p.okey=p.title+"|"+(p.y1||"");{const have=new Set(D.prods.map(p=>p.okey));for(const k of Object.keys(OV)){if(k[0]==="_"||have.has(k))continue;const [t,y]=k.split("|"),c=D.prods.filter(p=>p.title===t),m=c.length===1?c:c.filter(p=>String(p.premiere||"").slice(0,4)===y);if(m.length===1&&!OV[m[0].okey])OV[m[0].okey]=OV[k]}}/* an edit saved before the title's year changed (a dub year found later) still finds its title */for(const p of D.prods){const o=OV[p.okey];if(!o)continue;if("platform" in o){p.platform=o.platform||"";p.channels=o.platform?o.platform.split(/\s*,\s*/):[]}if("studio" in o)p.studio=(o.studio||"").split(/\s*,\s*/).map(x=>STUDIO_SAME[x]||x).filter((x,i,l)=>x&&l.indexOf(x)===i).join(", ");if(o.kind)p.kind=o.kind;if("y1" in o)p.y1=o.y1;if("y2" in o)p.y2=o.y2;if(o.poster)p.poster=RAW+o.poster.replace(/^\//,"");if(o.trailer)p.trailer={id:o.trailer,ch:""};p.edited=true}}catch(e){$("#view").innerHTML='<p role="alert">לא הצלחנו לטעון את המאגר. נסו לרענן את הדף.</p>';return}
+ try{const ovP=fetch(RAW+"overrides.json?t="+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({}));D=await (await fetch("/data.json")).json();if(D.v===2){const N=D.names,K=D.kinds;for(const p of D.prods){p.cr=p.cr.map(c=>c.length>3?[N[c[0]],K[c[1]],c[2]||"",c[3]]:[N[c[0]],K[c[1]],c[2]||""]);const s=p.poster;if(s)p.poster=s[0]==="t"?"https://image.tmdb.org/t/p/w342"+s.slice(1):s[0]==="w"?"https://static.wikia.nocookie.net/"+s.slice(1):s;for(const k of["title","base","variant","orig","plot","len","type","kind","studio","platform"])if(p[k]==null)p[k]="";for(const k of["genres","channels"])if(!p[k])p[k]=[];if(p.id==null)p.id=D.prods.indexOf(p)}D.src=[]}SLUG=buildSlugs(D.prods);OV=await ovP;MERGE=OV._people||{};for(const p of D.prods)for(const c of p.cr)if(MERGE[c[0]])c[0]=MERGE[c[0]];for(const p of D.prods)p.okey=p.title+"|"+(p.y1||"");{const have=new Set(D.prods.map(p=>p.okey));for(const k of Object.keys(OV)){if(k[0]==="_"||have.has(k))continue;const [t,y]=k.split("|"),c=D.prods.filter(p=>p.title===t),m=c.length===1?c:c.filter(p=>String(p.premiere||"").slice(0,4)===y);if(m.length===1&&!OV[m[0].okey])OV[m[0].okey]=OV[k]}}/* an edit saved before the title's year changed (a dub year found later) still finds its title */for(const p of D.prods){const o=OV[p.okey];if(!o)continue;if("platform" in o){p.platform=o.platform||"";p.channels=o.platform?o.platform.split(/\s*,\s*/):[]}if("studio" in o)p.studio=(o.studio||"").split(/\s*,\s*/).map(x=>STUDIO_SAME[x]||x).filter((x,i,l)=>x&&l.indexOf(x)===i).join(", ");if(o.kind)p.kind=o.kind;if("y1" in o)p.y1=o.y1;if("y2" in o)p.y2=o.y2;if(o.poster)p.poster=RAW+o.poster.replace(/^\//,"");if(o.trailer)p.trailer={id:o.trailer,ch:""};applyCr(p,o);if(Object.keys(o).some(k=>k!=="add"&&k!=="del"))p.edited=true}}catch(e){$("#view").innerHTML='<p role="alert">לא הצלחנו לטעון את המאגר. נסו לרענן את הדף.</p>';return}
  P=D.prods;if(D.updated){const u=D.updated.split("-");$("#upd").textContent="עודכן לאחרונה: "+u[2]+"."+u[1]+"."+u[0]}
  for(const p of P){
   const k=tkey(p.base);if(!byBase.has(k))byBase.set(k,[]);byBase.get(k).push(p);
@@ -320,7 +323,16 @@ function admin(prm){
     <div class="chips"><button class="btn" type="button" id="ed-pdel" hidden>הסרת הכרזה שהועלתה</button></div>
     <p id="ed-pst" role="status" class="muted"></p></fieldset>
    <div class="chips"><button class="btn pri" type="submit">שמירה</button><button class="btn" type="button" id="ed-undo">החזרה למה שבמקורות</button></div>
-   <p id="eds" role="status" class="muted"></p></form></section>
+   <p id="eds" role="status" class="muted"></p></form>
+  <section id="ec" class="stack" hidden aria-labelledby="ec-h"><h3 id="ec-h" style="margin:8px 0 0">קרדיטים בכותר</h3>
+   <p class="muted" style="margin:0">הוספה והסרה נשמרות מיד, בלי כפתור שמירה.</p>
+   <fieldset class="stack" style="border:1px solid var(--ln2);border-radius:12px;padding:12px"><legend>הוספת קרדיט</legend>
+    <label>שם<input id="ec-n" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="התחילו להקליד שם"></label><div id="ec-ns" class="chips" aria-label="שמות מתאימים"></div>
+    <label>תפקיד<select id="ec-k"><option value="cast">מדבב</option><option value="guest">מדבב אורח</option><option value="director">בימוי דיבוב</option><option value="producer">הפקת דיבוב</option><option value="music">מוזיקה ושירה</option><option value="other">תפקיד נוסף (תרגום, מיקס...)</option></select></label>
+    <label id="ec-rl">דמות<input id="ec-r" placeholder="למשל: גוקו"></label>
+    <label id="ec-pl" hidden>גרסה<select id="ec-p"></select></label>
+    <button class="btn pri" type="button" id="ec-add">הוספה</button><p id="ec-st" role="status" class="muted"></p></fieldset>
+   <div id="ec-list" class="rows"></div></section></section>
   <section class="card stack" aria-labelledby="mg-h"><h2 id="mg-h">איחוד אנשים</h2>
   <p class="muted">שני שמות של אותו אדם, למשל אחרי שינוי שם משפחה. כל הקרדיטים יופיעו בדף אחד.</p>
   <label>שם ראשון<input id="mg-a" autocomplete="off"></label><div id="mg-as" class="chips" aria-label="שמות מתאימים"></div>
@@ -385,7 +397,7 @@ function admin(prm){
    if(!confirm("להסיר את התמונה של "+n+"?"))return;st.textContent="מסיר...";
    try{await call({action:"delete",name:n});delete PH[n];panel();$("#dls").textContent="התמונה של "+n+" הוסרה."}
    catch(c){if(c===401){login();return}st.textContent="ההסרה נכשלה. נסו שוב."}}));
-  let cur=null;const pick=id=>{cur=P[id];if(!cur)return;$("#ed").hidden=false;$("#ed-t").textContent=cur.title+(cur.edited?" · נערך ידנית":"");
+  let cur=null;const pick=id=>{cur=P[id];if(!cur)return;$("#ed").hidden=false;$("#ec").hidden=false;ecList();ecParts();$("#ed-t").textContent=cur.title+(cur.edited?" · נערך ידנית":"");
    $("#ed-pl").value=cur.platform||"";$("#ed-tr").value=cur.trailer?"https://youtu.be/"+(cur.trailer.id||cur.trailer):"";$("#ed-y1").value=cur.y1||"";$("#ed-y2").value=cur.y2||"";$("#ed-k").value=["סרט","סדרה","תוכנית","אחר"].includes(cur.kind)?cur.kind:"אחר";$("#ed-st").value=cur.studio||"";$("#eds").textContent="";showPoster();const g=cur.studio?null:guessStudio(cur);$("#ed-sth").textContent=g?`הצעה לפי במאי הדיבוב ${g.dir}: ${g.studio} (${g.n} מתוך ${g.of} ההפקות בבימוי זה באותן שנים). בדקו לפני שמירה.`:"";if(g)$("#ed-st").value=g.studio};
   const showPoster=()=>{const im=$("#ed-pimg"),own=!!(OV[cur.okey]&&OV[cur.okey].poster);$("#ed-pst").textContent="";$("#ed-pfile").value="";
    if(cur.poster){im.src=cur.poster;im.style.display="";$("#ed-pnone").hidden=true}else{im.removeAttribute("src");im.style.display="none";$("#ed-pnone").hidden=false}$("#ed-pdel").hidden=!own};
@@ -411,6 +423,23 @@ function admin(prm){
     const L=L0.filter(n=>tkey(n).includes(q)).sort((a,b)=>tkey(b).startsWith(q)-tkey(a).startsWith(q)).slice(0,6);
     box.innerHTML=L.map(n=>`<button type="button" class="chip" data-n="${esc(n)}">${esc(n)}</button>`).join("")||'<span class="muted">אין שם כזה במאגר.</span>';done()};
    inp.addEventListener("input",run);box.addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b)return;inp.value=b.dataset.n;box.innerHTML="";done()})};
+  // credits of the picked title: list with a trash button each, and a form to add one
+  const KN={cast:"מדבב",guest:"מדבב אורח",director:"בימוי דיבוב",producer:"הפקת דיבוב",music:"מוזיקה ושירה",other:"תפקיד נוסף"};
+  const ecParts=()=>{const ps=cur&&cur.parts&&cur.parts.length>1?cur.parts:null;$("#ec-pl").hidden=!ps;$("#ec-p").innerHTML=ps?ps.map((x,i)=>`<option value="${i}">${esc([x.channel,x.studio].filter(Boolean).join(" · "))}</option>`).join(""):""};
+  const ecList=()=>{const L=cur.cr;$("#ec-list").innerHTML=L.length?L.map((c,i)=>`<div class="row"><div class="l"><span class="t">${esc(c[0])}</span><span class="s">${esc(KN[c[1]]||c[1])}${c[2]?" · "+esc(c[2]):""}</span></div><button type="button" class="icon-del" data-i="${i}" aria-label="הסרת ${esc(c[0])} (${esc(KN[c[1]]||c[1])}${c[2]?" - "+esc(c[2]):""})"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button></div>`).join(""):'<p class="muted">אין עדיין קרדיטים לכותר הזה.</p>'};
+  $("#ec-k").addEventListener("change",()=>{const v=$("#ec-k").value;$("#ec-rl").firstChild.textContent=v==="cast"||v==="guest"?"דמות":"פירוט (לא חובה)";$("#ec-r").placeholder=v==="cast"||v==="guest"?"למשל: גוקו":v==="other"?"למשל: תרגום":""});
+  hookSug($("#ec-n"),$("#ec-ns"),()=>{});
+  const ecSave=async(op,credit,done)=>{const st=$("#ec-st");st.textContent=op==="add"?"מוסיף...":"מסיר...";
+   try{await call({action:"credit",op,key:cur.okey,credit});done();ecList();people.clear();for(const p of P)for(const c of p.cr){if(!people.has(c[0]))people.set(c[0],[]);people.get(c[0]).push({p,k:c[1],r:c[2],part:c[3]})}
+    st.textContent=(op==="add"?"נוסף: ":"הוסר: ")+credit.name+". באתר זה יופיע תוך דקה-שתיים."}
+   catch(c){if(c===401){login();return}st.textContent=op==="add"?"ההוספה נכשלה. נסו שוב.":"ההסרה נכשלה. נסו שוב."}};
+  $("#ec-add").addEventListener("click",()=>{const name=$("#ec-n").value.trim().replace(/\s+/g," "),kind=$("#ec-k").value,role=$("#ec-r").value.trim();
+   if(!cur)return;if(!name){$("#ec-st").textContent="צריך לכתוב שם.";$("#ec-n").focus();return}
+   const ps=!$("#ec-pl").hidden,part=ps?+$("#ec-p").value:null,credit={name:MERGE[name]||name,kind,role,...(ps?{part}:{})};
+   if(cur.cr.some(c=>crSame(c,[credit.name,kind,role,...(ps?[part]:[])]))){$("#ec-st").textContent="הקרדיט הזה כבר קיים.";return}
+   ecSave("add",credit,()=>{cur.cr.push(ps?[credit.name,kind,role,part]:[credit.name,kind,role]);$("#ec-n").value="";$("#ec-r").value="";$("#ec-ns").innerHTML=""})});
+  $("#ec-list").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;const c=cur.cr[+b.dataset.i];if(!c||!confirm("להסיר את "+c[0]+" מהכותר?"))return;
+   ecSave("remove",{name:c[0],kind:c[1],role:c[2]||"",...(c[3]!=null&&c[3]!==""?{part:+c[3]}:{})},()=>{cur.cr=cur.cr.filter(x=>x!==c)})});
   const mgOpts=()=>{const a=$("#mg-a").value.trim(),b=$("#mg-b").value.trim(),ok=a&&b&&a!==b;$("#mg-pick").hidden=!ok;if(!ok)return;
    const cnt=n=>(people.get(MERGE[n]||n)||[]).length,ny=n=>Math.max(0,...(people.get(n)||[]).map(x=>x.p.y2||x.p.y1||0));const def=ny(b)>ny(a)?b:a;
    $("#mg-opts").innerHTML=[a,b].map(n=>`<label class="ck"><input type="radio" name="mg-to" value="${esc(n)}" ${n===def?"checked":""}><span>${esc(n)} <span class="muted">(${crN(cnt(n))}${ny(n)?", אחרון ב-"+ny(n):""})</span></span></label>`).join("")};
