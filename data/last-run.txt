@@ -1,5 +1,5 @@
 dubdb: pages in category 1671
-dubdb: changed pages 2
+dubdb: changed pages 1671
 dubdb: posters to resolve 0
 dubdb: english-hebrew name pairs 3558
 dubdb: 1634 titles with data
@@ -70,6 +70,6 @@ posters: 3079
 joined duplicate titles: 47
 company names dropped from credits 192
 more posters: looked up 300 in use 153
-studio parts: archive crew credits placed 8
-trailers: known 137 matched 98
+studio parts: archive crew credits placed 9
+trailers: known 130 matched 91
 merged: +384 titles, +22471 credits, total 3943 titles
