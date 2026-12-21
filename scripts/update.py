@@ -751,8 +751,8 @@ def tmdb_find(p, tm):
                         continue
                     # and the name must really match, not just contain a word ("North" is not "North by Northwest")
                     got = {tkey(r0.get(k) or '') for k in ('title', 'original_title', 'name', 'original_name')}
-                    if not year and not (names & got):
-                        continue  # without a year filter the name must match exactly ("North" is not "North by Northwest")
+                    if not (names & got):
+                        continue  # the name must match exactly, with or without a year ("Dodo" is not "Doozie's Doghouse")
                     he = hebrew_poster(tm, kind, r0)
                     return ('he:' + he) if he else r0['poster_path']
     return ''
@@ -830,7 +830,7 @@ def add_tmdb_posters(prods, limit=2600):
         if p.get('poster'):
             continue
         ck = f"{p['title']}|{p.get('y1') or ''}"
-        ck2 = ck + ('|v7' if re.search(r'\((?:19|20)\d\d\)\s*$', p.get('orig') or '') else '|v6')  # v7: searched by the show's own year
+        ck2 = ck + ('|v9' if re.search(r'\((?:19|20)\d\d\)\s*$', p.get('orig') or '') else '|v8')  # v8/v9: the name must match even with a year; v9 searched by the show's own year
         if ck2 not in cache:
             if done >= limit:
                 continue
@@ -877,7 +877,7 @@ def add_tmdb_posters(prods, limit=2600):
             if chans != (p.get('channels') or []):
                 p['channels'] = chans; pv += 1
     log('tmdb: streaming services added for', pv)
-    for k in [k for k in cache if not (k.endswith('|v6') or k.endswith('|v7') or k.startswith('meta|') or k.startswith('watch|'))]:
+    for k in [k for k in cache if not (k.endswith('|v8') or k.endswith('|v9') or k.startswith('meta|') or k.startswith('watch|'))]:
         del cache[k]  # older, looser matches
     save_cache('tmdb', cache)
     log('tmdb: looked up', done)
