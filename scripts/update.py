@@ -2191,6 +2191,13 @@ def char_pictures(prods, limit=500):
                 k = tkey(re.sub(r'\s*\([^)]*\)', '', ch.split('/')[0]))
                 if u and k:
                     got[k] = u; n += 1  # the wiki's own picture wins over a guessed one
+        # pictures picked by hand (Muse, Drive): public/charpick.json, same shape, always win
+        try:
+            pk = json.load(open(os.path.join(ROOT, 'public', 'charpick.json'), encoding='utf-8'))
+            for t, v in pk.items():
+                out.setdefault(t, {}).update({k: 'https://raw.githubusercontent.com/Elior-sasi/echodub/main/public/' + u for k, u in v.items()})
+        except Exception as e:
+            log('charpick', e)
         log('character pictures from the dub wiki', n)
     except Exception as e:
         log('character pictures (wiki) FAILED', e)
