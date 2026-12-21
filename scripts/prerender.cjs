@@ -25,6 +25,16 @@ for (const p of D.prods) {
   if (s) p.poster = s[0] === 't' ? 'https://image.tmdb.org/t/p/w342' + s.slice(1) : s[0] === 'w' ? 'https://static.wikia.nocookie.net/' + s.slice(1) : s;
 }
 buildSlugs(D.prods); // same addresses as the site, worked out before hand edits
+{ // an edit saved before the title's year changed still finds its title (same rule as the site)
+  const have = new Set(D.prods.map(p => p.title + '|' + (p.y1 || '')));
+  for (const k of Object.keys(OV)) {
+    if (k[0] === '_' || have.has(k)) continue;
+    const [t, y] = k.split('|'), c = D.prods.filter(p => p.title === t);
+    const m = c.length === 1 ? c : c.filter(p => String(p.premiere || '').slice(0, 4) === y);
+    const key = m.length === 1 ? m[0].title + '|' + (m[0].y1 || '') : null;
+    if (key && !OV[key]) OV[key] = OV[k];
+  }
+}
 for (const p of D.prods) {
   const o = OV[p.title + '|' + (p.y1 || '')];
   if (!o) continue;
