@@ -307,3 +307,9 @@ input:disabled{opacity:.5}
 .st-tx{flex:1;min-width:0;text-align:start}
 .st-tx h1{margin:0;font-size:clamp(1.3rem,6vw,1.9rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st-tx p{margin:4px 0 0;white-space:nowrap}
+/* one studio with a logo: the logo sits big on the far side of the box, the name keeps the full line */
+.stats .st1{position:relative;padding-inline-end:84px;min-height:76px}
+.stats .st1 .st-l .logo{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);width:60px;height:60px;padding:5px;border-radius:12px}
+/* the character side gets more room than the voice name, so two-word names fit on one line */
+.cr-m{grid-template-columns:44px minmax(0,.85fr) minmax(0,1.25fr) auto}
+.cr-c span{font-weight:600}
