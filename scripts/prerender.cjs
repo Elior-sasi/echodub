@@ -42,6 +42,7 @@ for (const p of D.prods) {
   for (const k of ['platform', 'studio', 'y1', 'y2', 'ongoing', 'genres']) if (k in o) p[k] = o[k];
   if (o.tposter) p.poster = 'https://image.tmdb.org/t/p/w342' + o.tposter;  // approved in the poster review queue
   if (o.poster) p.poster = SITE + o.poster;
+  else if (o.noposter) p.poster = '';  // a wrong poster taken off by hand
   if (o.kind) p.kind = o.kind;
   // credits added or taken off by hand in the admin page (same rule as the site)
   const same = (c, x) => c[0] === x[0] && c[1] === x[1] && (c[2] || '') === (x[2] || '');
