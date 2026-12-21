@@ -1438,6 +1438,11 @@ def drop_part_doubles(prods):
     for p in prods:
         if not p.get('parts'):
             continue
+        # the list that names no studio is in the wiki's order of importance (the hero first); the per-studio
+        # lists follow it, so after the doubles go every voice keeps the place it had in that first list
+        first = {}
+        for i, r in enumerate(p['cr']):
+            first.setdefault(r[0], i)
         inpart = {}
         for r in p['cr']:
             if pt(r) is not None and len(r) > 2:
@@ -1454,8 +1459,25 @@ def drop_part_doubles(prods):
                 if len(r) > 2 and r[2]:
                     r[2] = ' / '.join(left)
             out.append(r)
-        p['cr'] = out
+        p['cr'] = [r for _, r in sorted(enumerate(out), key=lambda t: (first.get(t[1][0], t[0]), t[0]))]
     print('studio-less doubles dropped', n)
+    # one voice with three characters in one version is one line ("סון גוקו / גוקו בלאק / וג'יטו"), not three
+    for p in prods:
+        seen, out = {}, []
+        for r in p['cr']:
+            if r[1] in ('cast', 'guest') and len(r) > 2:
+                k = (r[0], r[1], pt(r))
+                if k in seen:
+                    o = seen[k]
+                    have = [x.strip() for x in (o[2] or '').split(' / ') if x.strip()]
+                    for x in (r[2] or '').split(' / '):
+                        if x.strip() and x.strip() not in have:
+                            have.append(x.strip())
+                    o[2] = ' / '.join(have)
+                    continue
+                seen[k] = r
+            out.append(r)
+        p['cr'] = out
 
 def assign_parts(prods):
     """In a show dubbed by two studios, a crew credit from the archive that names no studio goes to the part of
