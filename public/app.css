@@ -187,3 +187,11 @@ footer{border-top:1px solid var(--ln);padding:20px 0 40px;color:var(--mu);font-s
 .confetti i{position:absolute;top:-16px;width:7px;height:12px;border-radius:2px;opacity:0;animation-name:conf-fall;animation-timing-function:ease-in;animation-fill-mode:forwards}
 @keyframes conf-fall{0%{opacity:1;transform:translateY(0) rotate(var(--r))}85%{opacity:1}100%{opacity:0;transform:translateY(260px) rotate(calc(var(--r) + 300deg))}}
 @media (prefers-reduced-motion:reduce){.confetti{display:none}}
+
+/* admin: one studio suggestion at a time */
+.sg-card{display:flex;flex-direction:column;gap:12px}
+.sg-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--tx2)}
+.sg-q{font-size:1.15rem;font-weight:700;margin:0}
+.ev{background:var(--bg,#0B0B0D);border-radius:12px;padding:12px;font-size:.95rem}
+.ev ul{margin:6px 0 0;padding-inline-start:18px;line-height:1.7}.ev p{margin:6px 0 0}
+.sg-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sg-b .btn{min-height:48px}

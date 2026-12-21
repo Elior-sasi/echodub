@@ -356,8 +356,9 @@ function admin(prm){
   <div class="chips"><button class="btn pri" type="button" id="mg-go">איחוד</button></div><p id="mg-st" role="status" class="muted"></p>
   <div id="mg-list"></div></section>
   <section class="card stack" aria-labelledby="sg-h"><h2 id="sg-h">הצעות אולפן</h2>
-  <p class="muted">כותרים בלי אולפן, עם האולפן שבו עבד במאי הדיבוב באותן שנים. מה שתאשרו יופיע באתר.</p>
-  <div id="sg"></div></section>
+  <p class="muted" style="margin:0">כותר אחד בכל פעם, עם מה שהבמאי ביים סביב אותה שנה ובאיזה אולפן. מה שתאשרו יופיע באתר.</p>
+  <div role="group" aria-label="איזה הצעות להציג" class="chips"><button type="button" class="chip" id="sg-t1" aria-pressed="true">לאישור</button><button type="button" class="chip" id="sg-t2" aria-pressed="false">אושרו</button></div>
+  <div id="sg" aria-live="polite"></div><p id="sg-st" role="status" class="muted"></p></section>
   <section class="card stack" aria-labelledby="rp-h"><h2 id="rp-h">דיווחים מהאתר</h2>
    <p class="muted" style="margin:0">קרדיטים חסרים שגולשים שלחו. "הוספה" מוסיפה את הקרדיט לכותר וסוגרת את הדיווח, ו"דחייה" רק סוגרת.</p>
    <div id="rp-list" class="stack"><p class="muted">טוען...</p></div><p id="rp-st" role="status" class="muted"></p></section>
@@ -504,17 +505,35 @@ function admin(prm){
    catch(c){if(c===401){login();return}st.textContent=c===400?"שנה צריכה להיות מספר בין 1900 ל-2100.":"השמירה נכשלה. נסו שוב."}};
   $("#ed").addEventListener("submit",e=>{e.preventDefault();saveEd({platform:$("#ed-pl").value,y1:$("#ed-y1").value.trim(),y2:$("#ed-y2").value.trim(),kind:$("#ed-k").value,studio:$("#ed-st").value,trailer:ytId($("#ed-tr").value)})});
   $("#ed-undo").addEventListener("click",()=>saveEd(null));
+  // studio suggestions, one title at a time with the evidence; "אושרו" goes back over studios already set by hand
+  let skip=new Set();try{skip=new Set(JSON.parse(localStorage.getItem("sg-skip")||"[]"))}catch(e){}
   const SG=P.filter(p=>p.cr.length&&!p.studio).map(p=>({p,g:guessStudio(p)})).filter(x=>x.g).sort((a,b)=>byNew(a.p,b.p));
-  let sgPage=0;const sgDraw=()=>{const box=$("#sg"),per=30,L=SG.filter(x=>!x.done),pages=Math.max(1,Math.ceil(L.length/per));sgPage=Math.min(sgPage,pages-1);const shown=L.slice(sgPage*per,(sgPage+1)*per);
-   box.innerHTML=L.length?`<p class="muted" role="status" id="sg-s">${L.length} הצעות · עמוד ${sgPage+1} מתוך ${pages}</p>
-   <div class="rows">${shown.map(x=>`<div class="row"><label class="ck" style="flex:1;min-width:0"><input type="checkbox" data-sg="${x.p.id}" checked><span class="l"><span class="t">${esc(x.p.title)}${x.p.y1?" · "+x.p.y1:""}</span><span class="s"><bdi dir="auto">${esc(x.g.studio)}</bdi> · לפי ${esc(x.g.dir)} (${x.g.n}/${x.g.of})</span></span></label><button class="btn" type="button" data-one="${x.p.id}">אישור<span class="vh"> ${esc(x.g.studio)} ל${esc(x.p.title)}</span></button></div>`).join("")}</div>
-   <div class="chips"><button class="btn pri" type="button" id="sg-ok">אישור המסומנים בעמוד</button>${pages>1?`<button class="btn" type="button" id="sg-prev" ${sgPage?"":"disabled"}>הקודם</button><button class="btn" type="button" id="sg-next" ${sgPage<pages-1?"":"disabled"}>הבא</button>`:""}</div>`:'<p class="muted">אין הצעות כרגע.</p>';
-   const send=async ids=>{const st=$("#sg-s");const xs=SG.filter(x=>ids.includes(x.p.id));if(!xs.length)return;st.textContent="שומר...";
-    try{await call({action:"editMany",items:xs.map(x=>({key:x.p.okey,fields:{studio:x.g.studio}}))});xs.forEach(x=>{x.done=true;x.p.studio=x.g.studio;x.p.edited=true});sgDraw();$("#sg-s")&&($("#sg-s").textContent=`נשמר אולפן ל-${xs.length} כותרים. באתר זה יופיע תוך דקה-שתיים. `+$("#sg-s").textContent)}
+  const DONE=()=>P.filter(p=>OV[p.okey]&&OV[p.okey].studio&&p.cr.some(c=>c[1]==="director")).sort((a,b)=>byNew(a,b));
+  let sgTab=1,sgI=0;
+  const evidence=p=>{const dirs=[...new Set(p.cr.filter(c=>c[1]==="director").map(c=>c[0]))];return dirs.map(d=>{
+    const L=(people.get(d)||[]).filter(x=>x.k==="director"&&x.p!==p&&x.p.y1&&p.y1&&Math.abs(x.p.y1-p.y1)<=2).sort((a,b)=>(a.p.y1-b.p.y1)).slice(0,12);
+    return `<div class="ev"><b>מה ${esc(d)} ביים סביב ${p.y1||""}:</b>${L.length?`<ul>${L.map(x=>{const st=x.part!=null&&x.p.parts?(x.p.parts[x.part]||{}).studio:x.p.studio;return `<li>${x.p.y1} · ${esc(x.p.title)} · <bdi dir="auto">${esc(st||"אולפן לא ידוע")}</bdi></li>`}).join("")}</ul>`:"<p>אין בימויים אחרים בשנים האלה.</p>"}</div>`}).join("")};
+  const studiosNear=p=>{const s=new Set();for(const c of p.cr)if(c[1]==="director")for(const x of people.get(c[0])||[]){const st=x.p.studio;if(x.k==="director"&&st&&!st.includes(", ")&&x.p.y1&&p.y1&&Math.abs(x.p.y1-p.y1)<=2)s.add(st)}return [...s]};
+  const sgDraw=()=>{const box=$("#sg");$("#sg-t1").setAttribute("aria-pressed",sgTab===1);$("#sg-t2").setAttribute("aria-pressed",sgTab===2);
+   const L=sgTab===1?SG.filter(x=>!x.done&&!skip.has(x.p.okey)):DONE().map(p=>({p,g:{studio:OV[p.okey].studio}}));
+   if(!L.length){box.innerHTML=`<p class="muted">${sgTab===1?"אין הצעות כרגע.":"עוד לא אושרו אולפנים."}</p>`;return}
+   sgI=Math.max(0,Math.min(sgI,L.length-1));const x=L[sgI],p=x.p,cur=x.g.studio,others=studiosNear(p).filter(s=>s!==cur);
+   box.innerHTML=`<article class="sg-card" aria-labelledby="sg-tt"><div class="sg-nav"><span>${sgTab===1?"הצעה":"אושר"} ${sgI+1} מתוך ${L.length}</span><span class="chips"><button type="button" class="btn" id="sg-prev" ${sgI?"":"disabled"}>הקודם</button><button type="button" class="btn" id="sg-next" ${sgI<L.length-1?"":"disabled"}>הבא</button></span></div>
+    <div class="rowl">${pst(p,1)}<div class="l"><h3 id="sg-tt" style="margin:0"><a href="${pl(p.id)}">${esc(p.title)}</a></h3><span class="s">${[p.kind,p.y1].filter(Boolean).join(" · ")}</span></div></div>
+    <p class="sg-q">${sgTab===1?"האולפן המוצע":"האולפן שאושר"}: <bdi dir="auto">${esc(cur)}</bdi></p>${evidence(p)}
+    <div class="sg-b">${sgTab===1?`<button type="button" class="btn pri" data-set="${esc(cur)}">${esc(cur)}</button>`:`<button type="button" class="btn pri" id="sg-keep">נכון, הבא</button>`}
+    ${others.map(o=>`<button type="button" class="btn" data-set="${esc(o)}">${esc(o)}</button>`).join("")}
+    <button type="button" class="btn" id="sg-other">אולפן אחר...</button>${sgTab===1?`<button type="button" class="btn" id="sg-skip">לא יודע</button>`:`<button type="button" class="btn" data-set="">בלי אולפן</button>`}</div></article>`;
+   const st=$("#sg-st"),save=async studio=>{st.textContent="שומר...";
+    try{await call({action:"editMany",items:[{key:p.okey,fields:{studio}}]});OV[p.okey]=Object.assign(OV[p.okey]||{},{studio});if(!studio)delete OV[p.okey].studio;p.studio=studio;p.edited=true;if(sgTab===1)x.done=true;else sgI++;
+     st.textContent=studio?`נשמר: ${studio} ל${p.title}. באתר זה יופיע תוך דקה-שתיים.`:`האולפן של ${p.title} הוסר.`;sgDraw();$("#sg-tt")&&$("#sg-tt").focus()}
     catch(c){if(c===401){login();return}st.textContent="השמירה נכשלה. נסו שוב."}};
-   box.querySelectorAll("[data-one]").forEach(b=>b.addEventListener("click",()=>send([+b.dataset.one])));
-   const ok=$("#sg-ok");if(ok)ok.addEventListener("click",()=>send([...box.querySelectorAll("[data-sg]:checked")].map(c=>+c.dataset.sg)));
-   const pv=$("#sg-prev"),nx=$("#sg-next");if(pv)pv.addEventListener("click",()=>{sgPage--;sgDraw();$("#sg-h").scrollIntoView()});if(nx)nx.addEventListener("click",()=>{sgPage++;sgDraw();$("#sg-h").scrollIntoView()})};
+   box.querySelectorAll("[data-set]").forEach(b=>b.addEventListener("click",()=>save(b.dataset.set)));
+   $("#sg-other").addEventListener("click",()=>{const v=prompt("איזה אולפן?",cur);if(v&&v.trim())save(v.trim())});
+   const sk=$("#sg-skip");if(sk)sk.addEventListener("click",()=>{skip.add(p.okey);try{localStorage.setItem("sg-skip",JSON.stringify([...skip]))}catch(e){}st.textContent="דילגתי. ההצעה לא תוצג שוב במכשיר הזה.";sgDraw()});
+   const kp=$("#sg-keep");if(kp)kp.addEventListener("click",()=>{sgI++;sgDraw()});
+   $("#sg-prev").addEventListener("click",()=>{sgI--;sgDraw()});$("#sg-next").addEventListener("click",()=>{sgI++;sgDraw()})};
+  $("#sg-t1").addEventListener("click",()=>{sgTab=1;sgI=0;sgDraw()});$("#sg-t2").addEventListener("click",()=>{sgTab=2;sgI=0;sgDraw()});
   sgDraw();
   $("#out").addEventListener("click",()=>{try{localStorage.removeItem("ed-admin")}catch(e){}pw="";login()})};
  if(pw)call({action:"check"}).then(panel,login);else login();
