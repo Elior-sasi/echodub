@@ -785,6 +785,9 @@ def pt(r):
     """Which studio's part of a two-studio dub a credit belongs to (None when the title has one)."""
     return r[4] if len(r) > 4 else None
 
+# names one letter apart that belong to different people (checked by hand), so the typo rule leaves them alone
+NOT_SAME = {frozenset(x) for x in [('עדי מנור', 'עדי מור'), ('נועה מאור', 'נועה מנור'), ('ליאור חסון', 'ליאור חקון')]}
+
 def merge_spellings(prods):
     cnt = {}
     for p in prods:
@@ -860,7 +863,7 @@ def merge_spellings(prods):
             if cnt[a] > 3:
                 continue
             big = [b for b in names if cnt[b] >= 10 and cnt[b] >= 8 * cnt[a] and len(b.split()) == len(a.split()) and near(a, b)]
-            if len(big) == 1:
+            if len(big) == 1 and frozenset((a, big[0])) not in NOT_SAME:
                 typo[a] = big[0]
     for p in prods:
         for r in p['cr']:
