@@ -48,7 +48,7 @@ function dy(p){const y=+(p.premiere||"").slice(0,4);return y&&y>=(p.y1||0)?y:p.y
 function byDub(a,b){return (dy(b)||0)-(dy(a)||0)||(b.premiere||"").localeCompare(a.premiere||"")}
 // credits added or taken off by hand in the admin page
 const crSame=(c,x)=>c[0]===x[0]&&c[1]===x[1]&&(c[2]||"")===(x[2]||"")&&(x.length<4||c[3]===x[3]);
-function applyCr(p,o){if(o.del)p.cr=p.cr.filter(c=>!o.del.some(x=>crSame(c,x)));if(o.add)for(const x of o.add){const n=MERGE[x[0]]||x[0];if(p.cr.some(c=>crSame(c,[n,x[1],x[2],x[3]])))continue;
+function applyCr(p,o){if(o.del){/* a line taken off and added back with another role (a season added) keeps its place */const keep=new Set();if(o.add)p.cr.forEach((c,i)=>{if(o.del.some(x=>crSame(c,x))){const r=o.add.find(x=>(MERGE[x[0]]||x[0])===c[0]&&x[1]===c[1]&&!keep.has(x));if(r){keep.add(r);p.cr[i]=r.length>3?[c[0],c[1],r[2]||"",r[3]]:[c[0],c[1],r[2]||""]}}});p.cr=p.cr.filter(c=>!o.del.some(x=>crSame(c,x)))}if(o.add)for(const x of o.add){const n=MERGE[x[0]]||x[0];if(p.cr.some(c=>crSame(c,[n,x[1],x[2],x[3]])))continue;
   // the same person already listed without a role keeps their place in the list and gets the role
   const bare=x[2]&&p.cr.find(c=>c[0]===n&&c[1]===x[1]&&!c[2]&&(x.length<4||(c[3]??null)===(x[3]??null)));if(bare){bare[2]=x[2];continue}
   p.cr.push(x.length>3?[n,x[1],x[2]||"",x[3]]:[n,x[1],x[2]||""])}

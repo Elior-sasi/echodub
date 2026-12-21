@@ -43,7 +43,15 @@ for (const p of D.prods) {
   if (o.kind) p.kind = o.kind;
   // credits added or taken off by hand in the admin page (same rule as the site)
   const same = (c, x) => c[0] === x[0] && c[1] === x[1] && (c[2] || '') === (x[2] || '');
-  if (o.del) p.cr = p.cr.filter(c => !o.del.some(x => same(c, x)));
+  if (o.del) {
+    const used = new Set();  // a line taken off and added back with another role (a season added) keeps its place
+    if (o.add) p.cr.forEach((c, i) => {
+      if (!o.del.some(x => same(c, x))) return;
+      const r = o.add.find(x => x[0] === c[0] && x[1] === c[1] && !used.has(x));
+      if (r) { used.add(r); p.cr[i] = [c[0], c[1], r[2] || '']; }
+    });
+    p.cr = p.cr.filter(c => !o.del.some(x => same(c, x)));
+  }
   if (o.add) for (const x of o.add) {
     if (p.cr.some(c => same(c, x))) continue;
     const bare = x[2] && p.cr.find(c => c[0] === x[0] && c[1] === x[1] && !c[2]);  // keeps its place, gets the role
