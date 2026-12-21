@@ -2149,18 +2149,28 @@ def char_pictures(prods, limit=500):
     try:
         dub = load_cache('dubdb')
         cimg = load_cache('dubdb_charimg')
-        need = sorted({f for v in dub.values() for f in ((v.get('prod') or {}).get('char_files') or {}).values()} - set(cimg))
+        allf = {f for v in dub.values() for f in ((v.get('prod') or {}).get('char_files') or {}).values()}
+        # new files, plus once a week the ones the wiki didn't have yet (someone may have uploaded them since)
+        need = sorted(f for f in allf if f not in cimg or (not cimg[f] and datetime.date.today().weekday() == 6))
         for i in range(0, len(need), 50):
             q = {'action': 'query', 'prop': 'imageinfo', 'iiprop': 'url', 'iiurlwidth': '240', 'format': 'json',
                  'titles': '|'.join('File:' + f for f in need[i:i + 50])}
+            # a batch the wiki turns down (one odd file name is enough) is asked again one file at a time
             try:
-                d = json.loads(get(DUBDB + '?' + urllib.parse.urlencode(q), 'utf-8', delay=0.5))
+                ds = [json.loads(get(DUBDB + '?' + urllib.parse.urlencode(q), 'utf-8', delay=0.5))]
             except Exception as e:
-                log('character pictures (wiki) error', e); break
-            norm_map = {n['to']: n['from'] for n in d['query'].get('normalized', [])}
-            for pg in d['query']['pages'].values():
-                ii = (pg.get('imageinfo') or [{}])[0]
-                cimg[norm_map.get(pg['title'], pg['title']).split(':', 1)[-1]] = ii.get('thumburl') or ii.get('url') or ''
+                log('character pictures (wiki) batch error, one by one', e)
+                ds = []
+                for fn in need[i:i + 50]:
+                    try:
+                        ds.append(json.loads(get(DUBDB + '?' + urllib.parse.urlencode(dict(q, titles='File:' + fn)), 'utf-8', delay=0.3)))
+                    except Exception:
+                        cimg[fn] = ''
+            for d in ds:
+                norm_map = {n['to']: n['from'] for n in d['query'].get('normalized', [])}
+                for pg in d['query']['pages'].values():
+                    ii = (pg.get('imageinfo') or [{}])[0]
+                    cimg[norm_map.get(pg['title'], pg['title']).split(':', 1)[-1]] = ii.get('thumburl') or ii.get('url') or ''
             save_cache('dubdb_charimg', cimg)
         by_o, by_t = {}, {}
         for p in prods:
