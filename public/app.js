@@ -352,6 +352,9 @@ function admin(prm){
   <section class="card stack" aria-labelledby="sg-h"><h2 id="sg-h">הצעות אולפן</h2>
   <p class="muted">כותרים בלי אולפן, עם האולפן שבו עבד במאי הדיבוב באותן שנים. מה שתאשרו יופיע באתר.</p>
   <div id="sg"></div></section>
+  <section class="card stack" aria-labelledby="rp-h"><h2 id="rp-h">דיווחים מהאתר</h2>
+   <p class="muted" style="margin:0">קרדיטים חסרים שגולשים שלחו. "הוספה" מוסיפה את הקרדיט לכותר וסוגרת את הדיווח, ו"דחייה" רק סוגרת.</p>
+   <div id="rp-list" class="stack"><p class="muted">טוען...</p></div><p id="rp-st" role="status" class="muted"></p></section>
   <section class="card stack"><h2>תמונות באתר (${have.length})</h2>
   ${have.length?`<div class="rows">${have.map(n=>`<div class="row"><div class="rowl">${av(n)}<div class="l"><a class="t" href="${nl(n)}">${esc(n)}</a></div></div><button class="btn icon-del" data-del="${esc(n)}" aria-label="הסרת התמונה של ${esc(n)}" title="הסרה"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button></div>`).join("")}</div>`:'<p class="muted">עוד אין תמונות.</p>'}
   <p id="dls" role="status" class="muted"></p></section>
@@ -449,6 +452,26 @@ function admin(prm){
    ecSave("add",credit,()=>{cur.cr.push(ps?[credit.name,kind,role,part]:[credit.name,kind,role]);$("#ec-n").value="";$("#ec-r").value="";$("#ec-ns").innerHTML=""})});
   $("#ec-list").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;const c=cur.cr[+b.dataset.i];if(!c||!confirm("להסיר את "+c[0]+" מהכותר?"))return;
    ecSave("remove",{name:c[0],kind:c[1],role:c[2]||"",...(c[3]!=null&&c[3]!==""?{part:+c[3]}:{})},()=>{cur.cr=cur.cr.filter(x=>x!==c)})});
+  // reports from the "missing credit" form: approve (adds the credit to the title) or reject; both close the report
+  let RP=[];
+  const rpDraw=()=>{const box=$("#rp-list");if(!RP.length){box.innerHTML='<p class="muted">אין דיווחים פתוחים.</p>';return}
+   box.innerHTML=RP.map((r,i)=>{const p=(r.prod!==""&&P[+r.prod]&&P[+r.prod].title===r.title?P[+r.prod]:null)||P.find(x=>x.title===r.title);
+    return `<article class="row" style="flex-direction:column;align-items:stretch;gap:8px" aria-labelledby="rp-${i}"><h3 id="rp-${i}" style="margin:0;font-size:1.05rem">${esc(r.name)} ב${esc(r.title)}</h3>
+    <p class="muted" style="margin:0">${p?"נמצא באתר: "+esc(p.title)+(p.y1?" · "+p.y1:""):"הכותר לא נמצא באתר בשם הזה"}${r.note?"<br>הערה: "+esc(r.note):""}${r.url?`<br><a href="${esc(r.url)}" target="_blank" rel="noopener" dir="ltr">${esc(r.url)}</a>`:""}</p>
+    ${p?`<div class="chips" style="gap:8px"><label style="flex:1">תפקיד<select data-k="${i}"><option value="cast">דיבוב</option><option value="guest">דיבוב אורח</option><option value="director">בימוי דיבוב</option><option value="producer">הפקת דיבוב</option><option value="music">מוזיקה ושירה</option><option value="other">תפקיד נוסף</option></select></label>
+    <label style="flex:2">דמות או פירוט<input data-r="${i}" value="${esc(r.role)}"></label></div>`:""}
+    <div class="chips"><button type="button" class="btn pri" data-ok="${i}" ${p?"":"disabled"}>הוספה</button><button type="button" class="btn" data-no="${i}">דחייה</button></div></article>`}).join("")};
+  const rpLoad=async()=>{try{const j=await call({action:"reports"});RP=j.reports||[];rpDraw()}catch(c){if(c===401){login();return}$("#rp-list").innerHTML='<p class="muted">לא הצלחנו לטעון את הדיווחים.</p>'}};
+  $("#rp-list").addEventListener("click",async e=>{const ok=e.target.closest("[data-ok]"),no=e.target.closest("[data-no]");if(!ok&&!no)return;
+   const i=+(ok||no).dataset.ok||+(ok||no).dataset.no||0,idx=ok?+ok.dataset.ok:+no.dataset.no,r=RP[idx],st=$("#rp-st");
+   try{if(ok){const p=(r.prod!==""&&P[+r.prod]&&P[+r.prod].title===r.title?P[+r.prod]:null)||P.find(x=>x.title===r.title);
+     const kind=$(`[data-k="${idx}"]`).value,role=$(`[data-r="${idx}"]`).value.trim(),name=MERGE[r.name]||r.name;
+     st.textContent="מוסיף...";await call({action:"credit",op:"add",key:p.okey,credit:{name,kind,role}});
+     if(!p.cr.some(c=>crSame(c,[name,kind,role])))p.cr.push([name,kind,role])}
+    else st.textContent="סוגר...";
+    await call({action:"reportDone",n:r.n,ok:!!ok});RP.splice(idx,1);rpDraw();st.textContent=ok?`נוסף: ${r.name} ב${r.title}. באתר זה יופיע תוך דקה-שתיים.`:"הדיווח נדחה ונסגר."}
+   catch(c){if(c===401){login();return}st.textContent="הפעולה נכשלה. נסו שוב."}});
+  rpLoad();
   const mgOpts=()=>{const a=$("#mg-a").value.trim(),b=$("#mg-b").value.trim(),ok=a&&b&&a!==b;$("#mg-pick").hidden=!ok;if(!ok)return;
    const cnt=n=>(people.get(MERGE[n]||n)||[]).length,ny=n=>Math.max(0,...(people.get(n)||[]).map(x=>x.p.y2||x.p.y1||0));const def=ny(b)>ny(a)?b:a;
    $("#mg-opts").innerHTML=[a,b].map(n=>`<label class="ck"><input type="radio" name="mg-to" value="${esc(n)}" ${n===def?"checked":""}><span>${esc(n)} <span class="muted">(${crN(cnt(n))}${ny(n)?", אחרון ב-"+ny(n):""})</span></span></label>`).join("")};

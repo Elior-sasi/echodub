@@ -37,6 +37,31 @@ export default async function handler(req, res) {
     if (!r.ok) throw new Error(path + ' ' + r.status);
     return r.json();
   };
+  if (b.action === 'reports') {
+    // open "missing credit" reports sent from the site (GitHub issues labelled דיווח)
+    try {
+      const L = await gh('/issues?state=open&labels=' + encodeURIComponent('דיווח') + '&per_page=50') || [];
+      const field = (t, k) => ((t || '').match(new RegExp('\\*\\*' + k + ':\\*\\*\\s*(.*)')) || [])[1] || '';
+      return res.status(200).json({ ok: true, reports: L.filter(i => !i.pull_request).map(i => ({
+        n: i.number, at: i.created_at, title: field(i.body, 'כותר'), name: field(i.body, 'שם'),
+        role: field(i.body, 'תפקיד או דמות').replace(/^-$/, ''), url: field(i.body, 'מקור').replace(/^-$/, ''),
+        note: field(i.body, 'הערה').replace(/^-$/, ''), prod: field(i.body, 'מזהה באתר') })) });
+    } catch (e) {
+      return res.status(502).json({ error: String(e.message || e) });
+    }
+  }
+  if (b.action === 'reportDone') {
+    // a report handled in the admin page: closed, with a word on what was done
+    const n = Number(b.n);
+    if (!Number.isInteger(n) || n < 1) return res.status(400).json({ error: 'n' });
+    try {
+      await gh(`/issues/${n}/comments`, 'POST', { body: b.ok ? 'נוסף לאתר מדף הניהול.' : 'נדחה בדף הניהול.' });
+      await gh(`/issues/${n}`, 'PATCH', { state: 'closed', state_reason: b.ok ? 'completed' : 'not_planned' });
+      return res.status(200).json({ ok: true });
+    } catch (e) {
+      return res.status(502).json({ error: String(e.message || e) });
+    }
+  }
   if (b.action === 'merge' || b.action === 'unmerge') {
     // two names that are one person (a changed surname): every credit of "from" shows under "to"
     const t = v => String(v || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 120);
