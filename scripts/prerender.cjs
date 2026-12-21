@@ -145,7 +145,7 @@ for (const [n, L] of people) {
 
 // sitemap
 const day = D.updated || new Date().toISOString().slice(0, 10);
-const urls = ['/', '/browse', '/new', '/directors'].concat(shown.map(pl), [...people.keys()].map(nl));
+const urls = ['/', '/browse', '/new', '/voices', '/directors'].concat(shown.map(pl), [...people.keys()].map(nl));
 fs.writeFileSync(path.join(PUB, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${day}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 console.log(`prerender: ${shown.length} titles, ${people.size} people, ${urls.length} urls`);

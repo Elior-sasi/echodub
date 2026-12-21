@@ -207,3 +207,5 @@ footer{border-top:1px solid var(--ln);padding:20px 0 40px;color:var(--mu);font-s
 
 /* donation card in the footer */
 .give{display:flex;align-items:center;gap:14px;min-height:56px;padding:12px 16px;margin:0 0 16px;border:1px solid var(--ln2);border-radius:14px;text-decoration:none;color:var(--tx);background:linear-gradient(90deg,rgba(255,140,60,.12),rgba(80,130,255,.12))}.give svg{flex:none;color:#ff9a4d}.give strong{font-size:1.05rem}.give-s{color:var(--mu);font-size:.9rem}.give:hover strong{color:var(--linkh)}.give:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+
+a.chip{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}

@@ -150,7 +150,7 @@ function route(){
  if(seg[0]==="search")return search(prm.get("q")||"");
  if(seg[0]==="browse")return browse(prm);
  if(seg[0]==="new")return newest();
- if(seg[0]==="directors")return directors();
+ if(seg[0]==="voices")return voices(prm);if(seg[0]==="directors")return directors();
  if(seg[0]==="fix")return fix(prm);
  if(seg[0]==="admin")return admin(prm);
  }catch(e){console.error(e)}
@@ -218,7 +218,7 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  const topD=[...dirs].sort((a,b)=>b[1]-a[1]).slice(0,4).filter(t=>t[1]>1);
  const roleTags=[voice.length?"דיבוב":"",crew.some(x=>x.k==="director")?"בימוי דיבוב":"",crew.some(x=>x.k==="producer")?"הפקת דיבוב":"",crew.some(x=>x.k==="music")?"מוזיקה":""].filter(Boolean);
  render(`<div class="stack">
- ${voice.length?"":`<nav class="crumb" aria-label="מיקום"><a href="/directors">צוות</a></nav>`}
+ <nav class="crumb" aria-label="מיקום">${voice.length?`<a href="/voices">מדבבים</a>`:`<a href="/directors">צוות</a>`}</nav>
  <section class="card hero${bd?" bday":""}">${bd?confetti():""}${av(name,1)}<div style="flex:1;min-width:0"><div class="chips">${roleTags.map(t=>`<span class="chip role">${t}</span>`).join("")}</div><h1>${esc(name)}</h1>${bd?`<p class="bd-tag"><span aria-hidden="true">🎂</span> יום הולדת ${ltr(bd)} היום</p>`:""}${shareBtn(name+" - קרדיטים בדיבוב")}${(()=>{try{return localStorage.getItem("ed-admin")}catch(e){return null}})()?`<a class="btn" style="align-self:flex-start;margin-top:8px" href="/admin?photo=${encodeURIComponent(name)}">${PH[name]?"החלפת התמונה":"הוספת תמונה"}</a>`:""}
  <dl class="stats">${(()=>{const L=lifeOf(name);if(!L||!L[0])return"";/* age in years between two ISO dates */const age=(b,e)=>{const B=new Date(b),E=e?new Date(e):new Date();let n=E.getFullYear()-B.getFullYear();if(E.getMonth()<B.getMonth()||(E.getMonth()===B.getMonth()&&E.getDate()<B.getDate()))n--;return n};const full=/^\d{4}-\d\d-\d\d$/.test(L[0]);return `<div class="wide top"><dt>תאריך לידה</dt><dd>${ltr(fmtDate(L[0]))}${!L[1]&&full?` <span class="muted">(${age(L[0])})</span>`:""}</dd></div>`+(L[1]?`<div class="wide top"><dt>תאריך פטירה</dt><dd>${ltr(fmtDate(L[1]))}${full&&/^\d{4}-\d\d-\d\d$/.test(L[1])?` <span class="muted">(בגיל ${age(L[0],L[1])})</span>`:""}</dd></div>`:"")})()}${voice.length?`<div><dt>דיבוב</dt><dd>${prodsV.size} הפקות</dd></div><div><dt>דמויות</dt><dd>${ltr(chars.size)}</dd></div>`:""}${crew.length?`<div><dt>צוות</dt><dd>${new Set(crew.map(x=>x.p)).size} הפקות</dd></div>`:""}${isFinite(y1)?`<div><dt>שנים</dt><dd style="white-space:nowrap">${ltr(y1===y2?y1:y1+"-"+y2)}</dd></div>`:""}</dl></div></section>
  ${knownFor(name,voice)}
@@ -667,3 +667,21 @@ function admin(prm){
  window.addEventListener("popstate",close);
 })();
 init();
+
+// every voice: the busiest first, or all of them by letter; the search box filters the cards as you type
+function voices(prm){const az=prm.get("v")==="az",cnt=new Map();
+ for(const [n,L] of people){const s=new Set(L.filter(x=>VOICE.includes(x.k)).map(x=>x.p));if(s.size)cnt.set(n,s.size)}
+ const L=[...cnt],card=([n,c])=>`<a class="tile av-on" href="${nl(n)}" data-n="${esc(n)}">${av(n)}<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="nm">${esc(n)}</span><span class="rl">${c} הפקות</span></div></a>`;
+ let body;
+ if(!az)body=`<div class="grid" id="vl">${L.sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"he")).slice(0,60).map(card).join("")}</div><p class="muted">60 הפעילים ביותר. את כולם אפשר לראות <a href="/voices?v=az">לפי א'-ב'</a>, או לחפש לפי שם.</p>`;
+ else{const g=new Map();for(const x of L.sort((a,b)=>a[0].localeCompare(b[0],"he"))){const k=/[\u05d0-\u05ea]/.test(x[0][0])?x[0][0]:"#";if(!g.has(k))g.set(k,[]);g.get(k).push(x)}
+  body=`<nav class="chips" aria-label="קפיצה לאות">${[...g.keys()].map(k=>`<a class="chip" href="#l-${k==="#"?"x":k}">${k}</a>`).join("")}</nav><div id="vl">${[...g].map(([k,xs])=>`<section class="sec" id="l-${k==="#"?"x":k}"><h2>${k}</h2><div class="grid">${xs.map(card).join("")}</div></section>`).join("")}</div>`}
+ render(`<div class="stack"><h1>מדבבים <span class="muted" style="font-size:1rem;font-weight:400">(${L.length.toLocaleString("he")})</span></h1>
+ <label><span class="vh">חיפוש מדבב לפי שם</span><input type="search" id="vq" placeholder="חיפוש לפי שם" autocomplete="off"></label>
+ <div role="group" aria-label="סדר הרשימה" class="chips"><button type="button" class="chip" aria-pressed="${!az}" onclick="go('/voices')">הכי פעילים</button><button type="button" class="chip" aria-pressed="${az}" onclick="go('/voices?v=az')">לפי א'-ב'</button></div>
+ ${body}<p id="vq-st" class="sr" role="status"></p></div>`,"מדבבים");
+ const q=$("#vq");q.addEventListener("input",()=>{const k=tkey(q.value);
+  if(k&&!az){const box=$("#vl");box.innerHTML=L.filter(([n])=>tkey(n).includes(k)).sort((a,b)=>b[1]-a[1]).slice(0,60).map(card).join("")}
+  else if(!k&&!az){$("#vl").innerHTML=L.sort((a,b)=>b[1]-a[1]).slice(0,60).map(card).join("")}
+  else document.querySelectorAll("#vl [data-n]").forEach(e=>e.hidden=!!k&&!tkey(e.dataset.n).includes(k));
+  const n=az?document.querySelectorAll("#vl [data-n]:not([hidden])").length:$("#vl").children.length;$("#vq-st").textContent=k?`${n} תוצאות`:""})}
