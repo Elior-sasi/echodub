@@ -1,4 +1,7 @@
 [hidden]{display:none!important}
+/* Rubik, hosted with the site (variable weight 300-900): the same letters on every phone and computer */
+@font-face{font-family:Rubik;font-style:normal;font-weight:300 900;font-display:swap;src:url(/fonts/rubik-hebrew.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Rubik;font-style:normal;font-weight:300 900;font-display:swap;src:url(/fonts/rubik-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--bg:#0B0B0D;--sf:#16171B;--sf2:#1D1F24;--ln:#2A2C33;--ln2:#3A3D46;--tx:#F3F4F6;--tx2:#D1D5DB;--mu:#C4C8D0;--or:#FF8A3D;--bl:#3B82F6;--link:#7AB4FF;--linkh:#B3D4FF}
 *{box-sizing:border-box}
 html{font-size:100%}
