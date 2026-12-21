@@ -37,7 +37,7 @@ function today(){
  return `<section class="card today" aria-labelledby="td"><div style="min-width:0;flex:1"><p class="today-k">יום הולדת היום · ${d.getDate()}.${d.getMonth()+1}</p><h2 id="td" class="sr">ימי הולדת היום</h2>
  <ul class="td-l bd">${L.map(([n,a])=>`<li>${av(n,0)}<span><a href="${nl(n)}">${esc(n)}</a><span class="muted"> · יום הולדת ${ltr(a)}</span></span></li>`).join("")}</ul></div></section>`}
 function trailerBlock(p){if(!p.trailer)return"";const id=String(p.trailer.id||p.trailer).replace(/[^\w-]/g,"").slice(0,11);if(id.length!==11)return"";
- return `<section class="sec" aria-labelledby="tr-h"><h2 id="tr-h">טריילר מדובב</h2><div class="trailer" id="tr-box"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&hl=he" title="טריילר מדובב: ${esc(p.title)}${p.trailer.ch?" - מהערוץ של "+esc(p.trailer.ch):""}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></section>`}
+ return `<section class="sec" aria-labelledby="tr-h"><h2 id="tr-h">טריילר</h2><div class="trailer" id="tr-box"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&hl=he" title="טריילר: ${esc(p.title)}${p.trailer.ch?" - מהערוץ של "+esc(p.trailer.ch):""}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></section>`}
 // the poster's colours behind the title's header
 function ytId(u){u=String(u||"").trim();const m=/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/.exec(u)||/^([\w-]{11})$/.exec(u);return m?m[1]:""}
 function heroBg(p){return p.poster?`<div class="hero-bg" aria-hidden="true" style="background-image:url('${esc(p.poster).replace(/'/g,"%27")}')"></div>`:""}
@@ -440,7 +440,7 @@ function admin(prm){
    <div class="chips" style="gap:12px"><label style="flex:1">שנה<input id="ed-y1" inputmode="numeric" maxlength="4"></label><label style="flex:1">עד שנה (לסדרה)<input id="ed-y2" inputmode="numeric" maxlength="4"></label></div>
    <label class="chk"><input type="checkbox" id="ed-on"> עדיין נמשכת (בלי שנת סיום)</label>
    <label>סוג<select id="ed-k"><option>סרט</option><option>סדרה</option><option>תוכנית</option><option>אחר</option></select></label>
-   <label>טריילר מדובב (קישור יוטיוב, מערוץ רשמי)<input id="ed-tr" inputmode="url" dir="ltr" placeholder="https://youtu.be/..."></label>
+   <label>טריילר (קישור יוטיוב, מערוץ רשמי)<input id="ed-tr" inputmode="url" dir="ltr" placeholder="https://youtu.be/..."></label>
    <label>אולפן<input id="ed-st" aria-describedby="ed-sth"></label><p id="ed-sth" class="muted" style="margin:-4px 0 0"></p>
    <fieldset class="stack" style="border:1px solid var(--ln2);border-radius:12px;padding:12px"><legend>כרזה</legend>
     <div class="rowl"><img id="ed-pimg" alt="הכרזה הנוכחית" width="90" style="border-radius:8px;display:none"><p id="ed-pnone" class="muted" style="margin:0">אין כרזה.</p></div>
