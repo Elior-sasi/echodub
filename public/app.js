@@ -328,7 +328,7 @@ function admin(prm){
    <p class="muted" style="margin:0">הוספה והסרה נשמרות מיד, בלי כפתור שמירה.</p>
    <fieldset class="stack" style="border:1px solid var(--ln2);border-radius:12px;padding:12px"><legend>הוספת קרדיט</legend>
     <label>שם<input id="ec-n" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="התחילו להקליד שם"></label><div id="ec-ns" class="chips" aria-label="שמות מתאימים"></div>
-    <label>תפקיד<select id="ec-k"><option value="cast">מדבב</option><option value="guest">מדבב אורח</option><option value="director">בימוי דיבוב</option><option value="producer">הפקת דיבוב</option><option value="music">מוזיקה ושירה</option><option value="other">תפקיד נוסף (תרגום, מיקס...)</option></select></label>
+    <label>תפקיד<select id="ec-k"><option value="cast">דיבוב</option><option value="guest">דיבוב אורח</option><option value="director">בימוי דיבוב</option><option value="producer">הפקת דיבוב</option><option value="music">מוזיקה ושירה</option><option value="other">תפקיד נוסף (תרגום, מיקס...)</option></select></label>
     <label id="ec-rl">דמות<input id="ec-r" placeholder="למשל: גוקו"></label>
     <label id="ec-pl" hidden>גרסה<select id="ec-p"></select></label>
     <button class="btn pri" type="button" id="ec-add">הוספה</button><p id="ec-st" role="status" class="muted"></p></fieldset>
@@ -424,9 +424,9 @@ function admin(prm){
     box.innerHTML=L.map(n=>`<button type="button" class="chip" data-n="${esc(n)}">${esc(n)}</button>`).join("")||'<span class="muted">אין שם כזה במאגר.</span>';done()};
    inp.addEventListener("input",run);box.addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b)return;inp.value=b.dataset.n;box.innerHTML="";done()})};
   // credits of the picked title: list with a trash button each, and a form to add one
-  const KN={cast:"מדבב",guest:"מדבב אורח",director:"בימוי דיבוב",producer:"הפקת דיבוב",music:"מוזיקה ושירה",other:"תפקיד נוסף"};
+  const KN={cast:"דיבוב",guest:"דיבוב אורח",director:"בימוי דיבוב",producer:"הפקת דיבוב",music:"מוזיקה ושירה",other:"תפקיד נוסף"};
   const ecParts=()=>{const ps=cur&&cur.parts&&cur.parts.length>1?cur.parts:null;$("#ec-pl").hidden=!ps;$("#ec-p").innerHTML=ps?ps.map((x,i)=>`<option value="${i}">${esc([x.channel,x.studio].filter(Boolean).join(" · "))}</option>`).join(""):""};
-  const ecList=()=>{const L=cur.cr;$("#ec-list").innerHTML=L.length?L.map((c,i)=>`<div class="row"><div class="l"><span class="t">${esc(c[0])}</span><span class="s">${esc(KN[c[1]]||c[1])}${c[2]?" · "+esc(c[2]):""}</span></div><button type="button" class="icon-del" data-i="${i}" aria-label="הסרת ${esc(c[0])} (${esc(KN[c[1]]||c[1])}${c[2]?" - "+esc(c[2]):""})"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button></div>`).join(""):'<p class="muted">אין עדיין קרדיטים לכותר הזה.</p>'};
+  const ecList=()=>{const L=cur.cr;$("#ec-list").innerHTML=L.length?L.map((c,i)=>`<div class="row"><div class="l"><span class="t">${esc(c[0])}</span><span class="s">${esc(KN[c[1]]||c[1])}${c[2]?" · "+esc(c[2]):""}</span></div><button type="button" class="btn icon-del" data-i="${i}" aria-label="הסרת ${esc(c[0])} (${esc(KN[c[1]]||c[1])}${c[2]?" - "+esc(c[2]):""})"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button></div>`).join(""):'<p class="muted">אין עדיין קרדיטים לכותר הזה.</p>'};
   $("#ec-k").addEventListener("change",()=>{const v=$("#ec-k").value;$("#ec-rl").firstChild.textContent=v==="cast"||v==="guest"?"דמות":"פירוט (לא חובה)";$("#ec-r").placeholder=v==="cast"||v==="guest"?"למשל: גוקו":v==="other"?"למשל: תרגום":""});
   hookSug($("#ec-n"),$("#ec-ns"),()=>{});
   const ecSave=async(op,credit,done)=>{const st=$("#ec-st");st.textContent=op==="add"?"מוסיף...":"מסיר...";
