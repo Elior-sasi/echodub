@@ -1,6 +1,7 @@
 dubdb: pages in category 1671
 dubdb: changed pages 1671
 dubdb: posters to resolve 0
+dubdb: english-hebrew name pairs 3439
 dubdb: 1547 titles with data
 edb: titles known 102 to check 0
 edb: 22 titles with data
@@ -14,9 +15,10 @@ movieland: 17 titles with data
 wiki: articles 164
 wiki: 3 titles with data
 hotcinema: 13 titles with data
+english names given in hebrew: 1032
 tmdb: details filled for 292
 tmdb: streaming services added for 246
-tmdb: looked up 0
+tmdb: looked up 110
 posters: 3048
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: אנג'לינה בלרינה 2010 <- אנג'לינה בלרינה None
@@ -35,6 +37,7 @@ posters: 3048
   joined: טום וג'רי 1990 <- טום וג'רי 1990
   joined: לשחרר את ווילי 1995 <- לשחרר את ווילי 1995
   joined: מאשה והדוב 2014 <- מאשה והדב None
+  joined: מועדון הספר הדב 2020 <- מועדון הספר הדוב None
   joined: פפה 2007 <- פפה None
   joined: אצבעונית 1993 <- אצבעונית 1993
   joined: הג’ונגל של קואטי 2023 <- הג'ונגל של קואטי 2023
@@ -43,6 +46,7 @@ posters: 3048
   joined: הנסיך הקטן 2015 <- הנסיך הקטן 2015
   joined: הנסיכה סופיה הראשונה - היה היתה נסיכה 2013 <- הנסיכה סופיה הראשונה: היה הייתה נסיכה 2013
   joined: מולאן 1998 <- מולאן 1998
+  joined: מכוניות 2 2011 <- 2 מכוניות 2011
   joined: סרט לגו באטמן 2017 <- סרט באטמן לגו 2017
   joined: עידן הקרח: הרפתקאות באק וויילד 2022 <- עידן הקרח: הרפתקאות באק ויילד 2022
   joined: פו הדב 2011 <- פו הדוב 2011
@@ -58,8 +62,9 @@ posters: 3048
   joined: דרגון בול Z 2002 <- דרגון בול Z None
   joined: הדרדסים 1981 <- הדרדסים 1981
   joined: המומינים 1990 <- המומינים 1990
-joined duplicate titles: 40
-more posters: looked up 300 in use 31
+joined duplicate titles: 42
+company names dropped from credits 195
+more posters: looked up 300 in use 66
 studio parts: archive crew credits placed 9
-trailers: known 125 matched 88
-merged: +364 titles, +19936 credits, total 3930 titles
+trailers: known 127 matched 90
+merged: +364 titles, +19936 credits, total 3928 titles
