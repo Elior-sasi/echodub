@@ -147,7 +147,7 @@ def note_he(raw):
         return t
     return next((he for pat, he in NOTE_HE if re.search(pat, t, re.I)), '')
 
-DUBDB_PV = 6
+DUBDB_PV = 7
 NAME_HE = {}  # "eran mor" -> "ערן מור", from {{native name|Eran Mor|he|ערן מור}} on every page  # raise when the page parser changes, so every page is read again
 
 def parse_dubdb(title, w):
@@ -174,7 +174,7 @@ def parse_dubdb(title, w):
             'y1': int(years[0]) if years else None, 'y2': int(years[-1]) if len(years) > 1 else None,
             'studio': studio, 'platform': ', '.join(x for x in (info.get('channel', ''), info.get('service', '')) if x),
             'kind': 'סדרה' if info.get('seasons') or info.get('episodes') or re.search(r'\{\{article/dubbing start[^}]*\|\s*(?:series|show|tv)\s*=', w) else 'סרט', 'cr': [],
-            'premiere': premiere,
+            'premiere': premiere, 'title_other': wt_clean(info.get('title_other', '')),
             'img_file': re.sub(r'^(?:File|קובץ):', '', re.sub(r'</?gallery>', '', raw.get('image', '')).strip().split('\n')[0].split('|')[0]).strip()}
     # one show dubbed by two studios, each with its own section, cast and crew ("===[[NDG Studios]] <small>(ep. 89, 105-131)</small>===")
     cast_at = w.find('==Cast==')
@@ -789,6 +789,39 @@ def tmdb_meta(p, tm):
                 break
     return best or {}
 
+def official_names(prods, tm, cache):
+    """The wiki's other name becomes the main one when TMDB's Hebrew name is the same
+    ("שכחו את מיקי בבית" -> "מיקי - שכחו אותי בבית": the poster, TMDB and the wiki's other name agree).
+    The old name stays as another name, for search and for old links."""
+    n = 0
+    for p in prods:
+        alts = [x.strip() for x in re.split(r'\s*(?:/|,|<br\s*/?>)\s*', p.get('title_other') or '') if x.strip()]
+        alts = [x for x in alts if re.search(r'[\u0590-\u05FF]', x) and tkey(x) != tkey(p['title'])]
+        if not alts or not p.get('orig'):
+            continue
+        ck = f"name|{p['title']}|{p.get('y1') or ''}|{'/'.join(alts)}"
+        if ck not in cache:
+            he = []
+            orig = re.sub(r'\s*\((?:19|20)\d\d\)\s*$', '', p['orig'])
+            for kind in ('movie', 'tv'):
+                try:
+                    res = tm('/search/' + kind, query=orig, language='he-IL', include_adult='false').get('results', [])
+                except Exception:
+                    res = []
+                time.sleep(0.05)
+                for r0 in res[:8]:
+                    if tkey(r0.get('original_title') or r0.get('original_name') or '') != tkey(orig):
+                        continue
+                    d = (r0.get('release_date') or r0.get('first_air_date') or '')[:4]
+                    if p.get('y1') and d.isdigit() and not (-1 <= p['y1'] - int(d) <= 6):
+                        continue
+                    he.append(r0.get('title') or r0.get('name') or '')
+            cache[ck] = next((a for a in alts if any(tkey(a) == tkey(h) for h in he)), '')
+        if cache[ck]:
+            p['aka'] = list(dict.fromkeys([p['title']] + (p.get('aka') or [])))
+            p['title'] = cache[ck]; n += 1
+    log('official names from the wiki + TMDB:', n)
+
 def add_tmdb_posters(prods, limit=2600):
     key = os.environ.get('TMDB_KEY', '').strip()
     if not key:
@@ -842,6 +875,7 @@ def add_tmdb_posters(prods, limit=2600):
             p['poster'] = 'https://image.tmdb.org/t/p/w342' + v.replace('he:', '', 1)
             if v.startswith('he:'):
                 p['poster_he'] = True
+    official_names(prods, tm, cache)
     # where it streams in Israel right now (TMDB watch providers, region IL): Disney+, Netflix and so on
     PROV = {'netflix': 'נטפליקס', 'disney plus': 'Disney+', 'apple tv plus': 'Apple TV+', 'apple tv+': 'Apple TV+', 'amazon prime video': 'Amazon Prime Video',
             'hot': 'HOT', 'yes': 'yes', 'partner tv': 'Partner TV', 'cellcom tv': 'Cellcom TV', 'max': 'HBO Max', 'hbo max': 'HBO Max', 'sting tv': 'STING+'}
@@ -877,7 +911,7 @@ def add_tmdb_posters(prods, limit=2600):
             if chans != (p.get('channels') or []):
                 p['channels'] = chans; pv += 1
     log('tmdb: streaming services added for', pv)
-    for k in [k for k in cache if not (k.endswith('|v8') or k.endswith('|v9') or k.startswith('meta|') or k.startswith('watch|'))]:
+    for k in [k for k in cache if not (k.endswith('|v8') or k.endswith('|v9') or k.startswith('meta|') or k.startswith('watch|') or k.startswith('name|'))]:
         del cache[k]  # older, looser matches
     save_cache('tmdb', cache)
     log('tmdb: looked up', done)
@@ -1841,7 +1875,7 @@ def compact(base):
         q = {k: v for k, v in p.items() if k not in ('src', 'cr') and v not in (None, '', [], False)}
         if q.get('orig'):
             q['orig'] = re.sub(r'\s*\((?:19|20)\d\d\)\s*$', '', q['orig'])  # the year was only there to tell two shows apart
-        q.pop('poster_he', None)
+        q.pop('poster_he', None); q.pop('title_other', None)
         if q.get('poster', '').startswith(TMDB_IMG):
             q['poster'] = 't' + q['poster'][len(TMDB_IMG):]
         elif q.get('poster', '').startswith(WIKIA_IMG):
