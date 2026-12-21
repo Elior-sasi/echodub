@@ -40,6 +40,7 @@ for (const p of D.prods) {
   const o = OV[p.title + '|' + (p.y1 || '')];
   if (!o) continue;
   for (const k of ['platform', 'studio', 'y1', 'y2']) if (k in o) p[k] = o[k];
+  if (o.tposter) p.poster = 'https://image.tmdb.org/t/p/w342' + o.tposter;  // approved in the poster review queue
   if (o.poster) p.poster = SITE + o.poster;
   if (o.kind) p.kind = o.kind;
   // credits added or taken off by hand in the admin page (same rule as the site)

@@ -94,6 +94,9 @@ export default async function handler(req, res) {
       if ('studio' in fields) f.studio = t(fields.studio, 120);
       if ('trailer' in fields) f.trailer = /^[\w-]{11}$/.test(String(fields.trailer || '')) ? fields.trailer : '';
       if ('kind' in fields) f.kind = ['סרט', 'סדרה', 'תוכנית', 'אחר'].includes(fields.kind) ? fields.kind : '';
+      // a TMDB poster approved from the review queue, or a suggestion turned down
+      if ('tposter' in fields) f.tposter = /^\/[\w-]+\.(?:jpg|png)$/.test(String(fields.tposter || '')) ? fields.tposter : '';
+      if ('pcno' in fields) f.pcno = fields.pcno ? true : undefined;
       if ('y1' in fields) f.y1 = y(fields.y1);
       if ('y2' in fields) f.y2 = y(fields.y2);
       if (('y1' in f && f.y1 === undefined) || ('y2' in f && f.y2 === undefined)) return null;
@@ -114,7 +117,7 @@ export default async function handler(req, res) {
       const all = cur ? JSON.parse(Buffer.from(cur.content, 'base64').toString('utf8') || '{}') : {};
       for (const [key, f, replace] of ready) {
         // the poster and hand-added/removed credits have their own buttons, so a details save keeps them
-        const keepPoster = all[key] && (all[key].poster || all[key].add || all[key].del) ? Object.fromEntries(['poster', 'add', 'del'].filter(k => all[key][k]).map(k => [k, all[key][k]])) : null;
+        const keepPoster = all[key] && (all[key].poster || all[key].add || all[key].del || all[key].tposter || all[key].pcno) ? Object.fromEntries(['poster', 'add', 'del', 'tposter', 'pcno'].filter(k => all[key][k]).map(k => [k, all[key][k]])) : null;
         if (f === false) { if (keepPoster) all[key] = keepPoster; else delete all[key]; }
         else all[key] = replace ? Object.assign(f, keepPoster || {}) : Object.assign(all[key] || {}, f);
       }

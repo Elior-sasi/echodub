@@ -722,7 +722,10 @@ def tmdb_queries(p):
                     qs.append(q)
     return qs[:5]
 
+TMDB_CAND = {}  # the closest TMDB title that wasn't sure enough, for the poster review queue
+
 def tmdb_find(p, tm):
+    TMDB_CAND.clear()
     first = 'tv' if p.get('kind') in ('סדרה', 'תוכנית') else 'movie'
     kinds = [first, 'movie' if first == 'tv' else 'tv']
     names = {tkey(x) for x in [p['title'], p.get('orig') or ''] + tmdb_queries(p) if x}
@@ -753,8 +756,11 @@ def tmdb_find(p, tm):
                     got = {tkey(r0.get(k) or '') for k in ('title', 'original_title', 'name', 'original_name')}
                     # the name must match exactly ("Dodo" is not "Doozie's Doghouse"); with the year and the right kind
                     # (series for a series) one name may hold the other ("Doraemon" / "Doraemon (2005)")
-                    near = year and kind == first and any(len(a) >= 4 and len(b) >= 4 and (a in b or b in a) for a in names for b in got if a and b)
-                    if not (names & got) and not near:
+                    if not (names & got):
+                        # not sure enough to use alone: kept as a suggestion for Elior to approve in the admin page
+                        if year and kind == first and not TMDB_CAND:
+                            TMDB_CAND.update({'p': r0['poster_path'], 'n': r0.get('name') or r0.get('title') or '',
+                                              'o': r0.get('original_name') or r0.get('original_title') or '', 'y': d})
                         continue
                     he = hebrew_poster(tm, kind, r0)
                     return ('he:' + he) if he else r0['poster_path']
@@ -866,11 +872,13 @@ def add_tmdb_posters(prods, limit=2600):
         if p.get('poster'):
             continue
         ck = f"{p['title']}|{p.get('y1') or ''}"
-        ck2 = ck + ('|v11' if re.search(r'\((?:19|20)\d\d\)\s*$', p.get('orig') or '') else '|v10')  # v8/v9: the name must match even with a year; v9 searched by the show's own year
+        ck2 = ck + ('|v13' if re.search(r'\((?:19|20)\d\d\)\s*$', p.get('orig') or '') else '|v12')  # v8/v9: the name must match even with a year; v9 searched by the show's own year
         if ck2 not in cache:
             if done >= limit:
                 continue
             cache[ck2] = tmdb_find(p, tm); done += 1
+            if not cache[ck2] and TMDB_CAND:
+                cache['cand|' + ck2] = dict(TMDB_CAND)
             if done % 100 == 0:
                 save_cache('tmdb', cache)
         if cache[ck2]:
@@ -878,6 +886,17 @@ def add_tmdb_posters(prods, limit=2600):
             p['poster'] = 'https://image.tmdb.org/t/p/w342' + v.replace('he:', '', 1)
             if v.startswith('he:'):
                 p['poster_he'] = True
+    # posters for the review queue: titles still without one, with TMDB's closest match
+    cands = {}
+    for p in prods:
+        if p.get('poster') or not p['cr']:
+            continue
+        ck = f"{p['title']}|{p.get('y1') or ''}"
+        c = cache.get('cand|' + ck + ('|v13' if re.search(r'\((?:19|20)\d\d\)\s*$', p.get('orig') or '') else '|v12'))
+        if c:
+            cands[ck] = c
+    json.dump(cands, open(os.path.join(ROOT, 'public', 'poster-cands.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    log('poster suggestions for review:', len(cands))
     official_names(prods, tm, cache)
     # where it streams in Israel right now (TMDB watch providers, region IL): Disney+, Netflix and so on
     PROV = {'netflix': 'נטפליקס', 'disney plus': 'Disney+', 'apple tv plus': 'Apple TV+', 'apple tv+': 'Apple TV+', 'amazon prime video': 'Amazon Prime Video',
@@ -914,7 +933,7 @@ def add_tmdb_posters(prods, limit=2600):
             if chans != (p.get('channels') or []):
                 p['channels'] = chans; pv += 1
     log('tmdb: streaming services added for', pv)
-    for k in [k for k in cache if not (k.endswith('|v10') or k.endswith('|v11') or k.startswith('meta|') or k.startswith('watch|') or k.startswith('name|'))]:
+    for k in [k for k in cache if not (k.endswith('|v12') or k.endswith('|v13') or k.startswith('cand|') or k.startswith('meta|') or k.startswith('watch|') or k.startswith('name|'))]:
         del cache[k]  # older, looser matches
     save_cache('tmdb', cache)
     log('tmdb: looked up', done)
