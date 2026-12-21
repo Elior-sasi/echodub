@@ -1085,6 +1085,12 @@ def finish_titles(prods):
                 if not p.get('studio'):
                     p['studio'] = full
                 p['variant'] = p.get('variant') or 'דיבוב ' + m.group(2)
+        # a second Hebrew dub (variant) keeps the original show's year; its own premiere is the dub's year
+        pr = re.match(r'(19|20)\d\d', str(p.get('premiere') or ''))
+        if p.get('variant') and pr and p.get('y1') and int(pr.group(0)) > p['y1'] + 3:
+            p['y1'] = int(pr.group(0))
+            if p.get('y2') and p['y2'] < p['y1']:
+                p['y2'] = None
         lo = (p.get('orig') or '').lower()
         eps = int((re.search(r'\d+', str(p.get('eps') or '')) or [0])[0] or 0)
         if p.get('kind') == 'סרט' and ('tv series' in lo or eps > 1 or (p.get('y2') and p.get('y1') and p['y2'] > p['y1'])):
