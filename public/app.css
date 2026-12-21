@@ -94,7 +94,7 @@ nav.tabs{display:none}
  nav.main{display:none}
  .bar{padding:10px 0 12px;gap:10px}
  .search label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
- nav.tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;inset-inline:0;z-index:6;background:var(--sf);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ nav.tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;inset-inline:0;z-index:6;background:var(--sf);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
  nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;color:var(--mu);text-decoration:none;font-size:.8rem;border-radius:12px}
  nav.tabs a[aria-current=page]{color:var(--or)}
  nav.tabs svg{width:26px;height:26px}
