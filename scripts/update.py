@@ -371,6 +371,67 @@ def src_edb(limit):
         save_cache('edb', cache)
     return [v['prod'] for v in cache.values() if v.get('prod')], 'אידיבי'
 
+# ---------------------------------------------------------------- israeli cinema posters
+def israeli_posters(prods):
+    """Hebrew posters from Israeli cinema chains (Yes Planet, Cinema City, Lev) and from the seret/movieland pages.
+    They replace a poster that is not Hebrew (a foreign TMDB or wiki poster) and fill titles with none."""
+    def k(t):
+        return tkey(re.sub(r'\s*[-–(]*\s*מדובב(?:\s+לעברית)?\s*\)?\s*$|\s*[-–]\s*גרסה מדובבת.*$', '', t or ''))
+    def tall(u):
+        m = re.search(r'w_(\d+),h_(\d+)|-(\d+)x(\d+)\.(?:jpe?g|png|webp)', u)
+        if not m:
+            return True
+        w, h = [int(x) for x in m.groups() if x]
+        return h > w
+    found = {}
+    def add(title, url, year=None):
+        if title and url and tall(url) and k(title):
+            found.setdefault(k(title), (url, year))
+    # Yes Planet: one JSON list of every film, dubbed versions marked
+    try:
+        until = (datetime.datetime.utcnow() + datetime.timedelta(days=400)).strftime('%Y-%m-%d')
+        js = json.loads(get(f'https://www.planetcinema.co.il/il/data-api-service/v1/quickbook/10100/films/until/{until}?attr=&lang=he_IL', 'utf-8'))
+        for f in (js.get('body') or {}).get('films', []):
+            add(f.get('name'), f.get('posterLink'))
+    except Exception as e:
+        log('planet posters error', e)
+    # Cinema City and Lev: home pages, each poster with the title next to it
+    for url, img in [('https://www.cinema-city.co.il/', r'https://(?:www\.cinema-city\.co\.il/_media|static\.wixstatic\.com/media)/[^"\'\s]+'),
+                     ('https://www.lev.co.il/', r'https://www\.lev\.co\.il/wp-content/uploads/[^"\'\s]+\.(?:jpe?g|png|webp)')]:
+        try:
+            h = html.unescape(get(url, 'utf-8'))
+        except Exception as e:
+            log('cinema posters error', url, e); continue
+        for m in re.finditer(r'<img[^>]+src=["\'](' + img + r')["\'][^>]*>', h):
+            alt = re.search(r'alt=["\']([^"\']{2,80})["\']', m.group(0))
+            title = alt.group(1) if alt and re.search('[\u0590-\u05FF]', alt.group(1)) else ''
+            if not title:  # the card's heading, close after the picture
+                nxt = re.search(r'<h[1-4][^>]*>(.*?)</h[1-4]>', h[m.end():m.end() + 900], re.S)
+                title = text(nxt.group(1)) if nxt else ''
+            add(title, m.group(1))
+    # seret / movieland pages read on Elior's computer
+    for name in ('seret', 'movieland'):
+        for v in load_cache(name).values():
+            pr = v.get('prod') or {}
+            add(pr.get('title'), pr.get('poster_il'), pr.get('y1') or 0)
+    n, now_y = 0, datetime.datetime.utcnow().year
+    for p in prods:
+        if p.get('kind') not in ('סרט', None, ''):
+            continue
+        hit = found.get(k(p['title']))
+        if not hit:
+            continue
+        u, yr = hit
+        # a cinema's list is this year's films: an older film of the same name ("חתול תעלול" 2004) is not it
+        if (yr is None and (p.get('y1') or 0) < now_y - 2) or (yr and p.get('y1') and abs(yr - p['y1']) > 1):
+            continue
+        cur = p.get('poster') or ''
+        hebrew = p.get('poster_he') or 'hotcinema' in cur or 'edb.co.il' in cur or 'Hebrew' in cur or 'wikipedia' in cur
+        if cur and hebrew:
+            continue
+        p['poster'] = u; p['poster_he'] = True; n += 1
+    log('israeli cinema posters: found', len(found), 'used', n)
+
 # ---------------------------------------------------------------- movieland
 def src_movieland(limit):
     cache = load_cache('movieland')
@@ -379,7 +440,7 @@ def src_movieland(limit):
     except Exception as e:
         log('movieland list error', e); ids = set()
     for mid in sorted(ids)[: limit or 150]:
-        if mid in cache and time.time() - cache[mid].get('at', 0) < 6 * 86400:
+        if mid in cache and time.time() - cache[mid].get('at', 0) < 6 * 86400 and not (cache[mid].get('prod') and cache[mid].get('pv') != 2):
             continue
         try:
             h = html.unescape(get(f'https://movieland.co.il/movie/{mid}', 'utf-8'))
@@ -395,7 +456,11 @@ def src_movieland(limit):
             cr = [[n.strip(), 'cast', ''] for n in (names.group(1).split(',') if names else []) if n.strip() and 'יעודכן' not in n]
             prod = {'title': norm(re.sub(r'\(מדובב\)', '', title)), 'y1': int(prem.group(3)) if prem else None, 'kind': 'סרט',
                     'cr': cr, 'url': f'https://movieland.co.il/movie/{mid}', 'premiere': f'{prem.group(3)}-{prem.group(2)}-{prem.group(1)}' if prem else ''}
-        cache[mid] = {'at': time.time(), 'prod': prod}
+            # the page's tall poster (the wide images are stills)
+            for m in re.finditer(r'(/cache/w_(\d+),h_(\d+),mode_crop/[^"\'\s)]+)', h):
+                if int(m.group(3)) > int(m.group(2)):
+                    prod['poster_il'] = 'https://movieland.co.il' + urllib.parse.quote(m.group(1), safe='/,_.-%'); break
+        cache[mid] = {'at': time.time(), 'prod': prod, 'pv': 2}
         save_cache('movieland', cache)
     return [v['prod'] for v in cache.values() if v.get('prod')], 'מובילנד'
 
@@ -408,7 +473,8 @@ def src_seret(limit):
             ids |= set(re.findall(r's_movies\.asp\?mid=(\d+)', get(u), re.I))
         except Exception as e:
             log('seret list error', u, e)
-    todo = [i for i in sorted(ids, key=int, reverse=True) if time.time() - cache.get(i, {}).get('at', 0) > 6 * 86400][: limit or 80]
+    todo = [i for i in sorted(ids, key=int, reverse=True) if time.time() - cache.get(i, {}).get('at', 0) > 6 * 86400
+            or (cache[i].get('prod') and cache[i].get('pv') != 2)][: limit or 80]  # pv 2: with the poster
     log('seret: ids', len(ids), 'to check', len(todo))
     for mid in todo:
         try:
@@ -430,9 +496,11 @@ def src_seret(limit):
                 cr += [[n.strip(), 'director', ''] for n in dd.group(1).split(',') if n.strip()]
             if tr:
                 cr += [[n.strip(), 'other', 'תרגום'] for n in tr.group(1).split(',') if n.strip()]
+            og = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\'](https?://[^"\']+)', h)
+            poster = og.group(1) if og and '/images/movies/' in og.group(1) else ''  # not the site logo
             prod = {'title': norm(t.group(1)) if t else mid, 'y1': int(yr.group(1)) if yr else None, 'kind': 'סרט', 'cr': cr,
-                    'url': f'https://www.seret.co.il/movies/s_movies.asp?mid={mid}'}
-        cache[mid] = {'at': time.time(), 'prod': prod}
+                    'url': f'https://www.seret.co.il/movies/s_movies.asp?mid={mid}', 'poster_il': poster}
+        cache[mid] = {'at': time.time(), 'prod': prod, 'pv': 2}
         save_cache('seret', cache)
     return [v['prod'] for v in cache.values() if v.get('prod')], 'סרט'
 
@@ -1681,6 +1749,10 @@ def main():
     finish_titles(base['prods'])
     merge_spellings(base['prods'])  # joined titles can bring the same person twice
     drop_companies(base['prods'])
+    try:
+        israeli_posters(base['prods'])
+    except Exception as e:
+        log('israeli posters failed', e)
     more_posters(base['prods'])
     assign_parts(base['prods'])
     drop_part_doubles(base['prods'])
