@@ -1276,7 +1276,10 @@ def finish_titles(prods):
                 p['y2'] = None
         lo = (p.get('orig') or '').lower()
         eps = int((re.search(r'\d+', str(p.get('eps') or '')) or [0])[0] or 0)
-        if p.get('kind') == 'סרט' and ('tv series' in lo or eps > 1 or (p.get('y2') and p.get('y1') and p['y2'] > p['y1'])):
+        film = 'סרט' in (p.get('type') or '') and 'סדר' not in (p.get('type') or '')
+        if film and p.get('y2'):
+            p['y2'] = None  # a film has one year; a second one is its screenings running into the next year
+        if p.get('kind') == 'סרט' and ('tv series' in lo or eps > 1 or (not film and p.get('y2') and p.get('y1') and p['y2'] > p['y1'])):
             p['kind'] = 'סדרה'
 
 RERELEASE = re.compile(r'\s*[-–:]?\s*(?:חגיגות\s*\d+\s*שנ(?:ה|ים)|\d+\s*שנה\s*ל\S+|הקרנה\s+מחודשת|הקרנה\s+רגישה|הקרנה\s+חוזרת|גרסה\s+מחודשת|מהדורה\s+מיוחדת|גרסת\s+הבמאי|בתלת[\s-]?מימד|3D|IMAX)\s*!?$')
