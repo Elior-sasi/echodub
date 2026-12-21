@@ -1813,7 +1813,7 @@ def add_trailers(prods):
             break
     log('trailers: known', len(cache), 'matched', hits)
 
-COMPANY = re.compile(r"\b(?:inc|ltd|llc|corp|gmbh|co)\b\.?|\bstudios?\b|\binternational\b|\bentertainment\b|\bproductions?\b|\bpictures\b|\bfilms?\b|\bmedia\b|\brecords\b|\bdistribution\b|\bcompany\b|\bloops\b|\banimation\b"
+COMPANY = re.compile(r"^דרגון בול ישראל$|\b(?:inc|ltd|llc|corp|gmbh|co)\b\.?|\bstudios?\b|\binternational\b|\bentertainment\b|\bproductions?\b|\bpictures\b|\bfilms?\b|\bmedia\b|\brecords\b|\bdistribution\b|\bcompany\b|\bloops\b|\banimation\b"
                      r"|בע\"מ|בע״מ|^אולפני\b|\sאולפני\s|\bהפקות\b|^ערוץ\b|^סרטי\s", re.I)
 
 def drop_companies(prods):
