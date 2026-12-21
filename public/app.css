@@ -248,7 +248,6 @@ html{scroll-behavior:smooth}
 .chi{width:56px;height:56px;border-radius:12px;object-fit:cover;object-position:top;flex:none;background:#1b1e24}
 .chi.big{width:110px;height:150px;border-radius:16px}
 .ch-hero{display:flex;gap:16px;align-items:center}
-.tile.has-ch .av{width:40px;height:40px}
 /* birthday: chips, tag and text sit on an opaque background so the confetti never runs behind the words */
 .hero.bday .chip,.hero.bday .bd-tag,.hero.bday h1,.hero.bday p,.hero.bday button,.hero.bday .btn{background:var(--sf);box-shadow:0 0 0 4px var(--sf);border-radius:8px}
 .hero.bday .chip,.hero.bday .bd-tag{border-radius:999px}
@@ -265,3 +264,33 @@ html{scroll-behavior:smooth}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
 .chk input{width:22px;height:22px;accent-color:var(--or);flex:none}
 input:disabled{opacity:.5}
+/* voices on a title page: rows (voice right, main character left), "by character" view, search, show all */
+.seg{display:flex;gap:4px;background:var(--sf2);border-radius:12px;padding:4px;margin:0 0 10px}
+.seg button{flex:1;min-height:44px;border:0;border-radius:9px;background:none;color:var(--tx2);font:inherit;font-size:1rem;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--tx);color:#0B0B0D;font-weight:700}
+.cl-q{display:block;width:100%;box-sizing:border-box;min-height:48px;margin:0 0 10px;padding:10px 14px;background:var(--bg);color:var(--tx);border:1px solid var(--ln2);border-radius:12px;font:inherit;font-size:1rem}
+.cl{list-style:none;margin:0;padding:0 12px;background:var(--sf);border:1px solid var(--ln);border-radius:14px}
+.cl .cr{border-bottom:1px solid var(--ln)}
+.cl .cr:last-of-type,.cl .cr:has(~ .cr[hidden]):not(:has(~ .cr:not([hidden]))){border-bottom:0}
+.cr-m{display:flex;align-items:center;gap:10px;padding:10px 0;min-height:52px}
+.cr-m .av,.cr .chi{width:44px;height:44px;flex:none}
+.cr .chi{border-radius:10px}
+.chi.ph{display:block;background:var(--sf2)}
+.cr-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cr-t .rl{font-size:.88rem;color:var(--mu)}
+.cr-c{display:flex;flex-direction:row-reverse;align-items:center;gap:8px;max-width:38%;min-width:0;text-align:left}
+.cr-c span{font-weight:700;color:var(--tx);overflow-wrap:anywhere}
+.cr-cn{font-weight:700;color:var(--tx)}
+.cr-v{display:flex;flex-direction:row-reverse;align-items:center;gap:8px;max-width:50%;text-align:left}
+.cr-x{flex:none;width:44px;height:44px;border:0;background:none;color:var(--mu);font-size:1.3rem;cursor:pointer;border-radius:10px}
+.cr.open .cr-x span{display:inline-block;transform:rotate(180deg)}
+.cr-all{margin:0;padding:0 54px 12px 0;color:var(--tx2);line-height:1.7}
+.cl-all{display:block;width:100%;min-height:48px;margin-top:10px;font-size:1rem;cursor:pointer;background:none;color:var(--tx)}
+.cl-none{margin:4px 0 10px}
+/* rows as a grid: picture | name (half) | the other side (half) | fold button */
+.cr-m{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:10px}
+.cr-c,.cr-v{max-width:none;min-width:0}
+.cr-c span,.cr-v .nm,.cr-cn{overflow-wrap:normal;word-break:normal;min-width:0}
+.cr-v{justify-content:flex-start}
+.cr-m.by-ch{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr)}
+.cr-m.by-ch .cr-v .av{width:36px;height:36px}

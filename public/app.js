@@ -229,8 +229,34 @@ function character(raw){const e=CH.get(tkey(raw));if(!e)throw 0;const nm=e.name,
  <section class="sec"><h2>מי דיבב את ${esc(nm)}</h2><div class="rows">${vs.map(([n,L])=>{const tc=new Set(L.map(x=>x.p)).size;return `<div class="row"><div class="rowl">${av(n)}<div class="l"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s">${[tc===1?"כותר אחד":tc+" כותרים",span(L),topSt(L)].filter(Boolean).join(" · ")}</span></div></div></div>`}).join("")}</div></section>
  <section class="sec"><h2>לאורך השנים</h2><div class="rows">${tl.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${[dy(p)?ltr(String(dy(p))):"",e.L.filter(x=>x.p===p).map(x=>esc(x.n)).join(", ")].filter(Boolean).join(" · ")}</span></div></div></div>`).join("")}</div></section></div>`,nm)}
 function crewBlock(p,kinds){return kinds.map(k=>{const L=p.cr.filter(c=>c[1]===k);if(!L.length)return"";
- if(VOICE.includes(k))return `<section class="sec" id="k-${k}"><h2>${KIND[k]} <span class="muted" style="font-size:.95rem;font-weight:400">(${L.length})</span></h2><div class="grid">${L.map(c=>(()=>{const ci=chImg(p,c[2]);return ci?`<div class="tile av-on st has-ch">${chPic(ci,"chi")}<div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1"><a class="nm" href="${nl(c[0])}">${esc(c[0])}</a><span class="rl">${roleLinks(c[2])}</span></div>${av(c[0])}</div>`:`<div class="tile av-on st">${av(c[0])}<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><a class="nm" href="${nl(c[0])}">${esc(c[0])}</a><span class="rl">${roleLinks(c[2])}</span></div></div>`})()).join("")}</div></section>`;
+ if(VOICE.includes(k))return castSec(p,k,L);
  return `<section class="sec" id="k-${k}"><h2>${KIND[k]}</h2><div class="rows">${L.map(c=>`<div class="row"><div class="l">${NOT_PERSON.has(c[0])?`<span class="t">${esc(c[0])}</span>`:`<a class="t" href="${nl(c[0])}">${esc(c[0])}</a>`}${c[2]?`<span class="s">${esc(c[2])}</span>`:""}</div></div>`).join("")}</div></section>`}).join("")}
+/* voices on a title page: one row per voice (voice on the right, main character on the left, the rest folds open),
+   or one row per character; a search box and "show all" once the list is long */
+const CAST_N=8;
+function castSec(p,k,L){
+ const splitR=r=>String(r||"").split(/\s*\/\s*/).filter(Boolean);
+ const big=L.length>=CAST_N,id="k-"+k;
+ const actorRow=(c,i)=>{const R=splitR(c[2]),ci=chImg(p,R[0]||""),many=R.length>1;
+  return `<li class="cr${i>=CAST_N?" xtra":""}"${i>=CAST_N?" hidden":""} data-q="${esc((c[0]+" "+R.join(" ")).toLowerCase())}"><div class="cr-m">${av(c[0])}<div class="cr-t"><a class="nm" href="${nl(c[0])}">${esc(c[0])}</a>${many?`<span class="rl">${R.length} דמויות</span>`:""}</div>${R.length?`<div class="cr-c">${ci?chPic(ci,"chi"):""}<span>${roleLinks(R[0])}</span></div>`:"<span></span>"}${many?`<button type="button" class="cr-x" aria-expanded="false" aria-label="כל הדמויות של ${esc(c[0])}"><span aria-hidden="true">⌄</span></button>`:""}</div>${many?`<p class="cr-all" hidden>${R.map(r=>roleLinks(r)).join(" · ")}</p>`:""}</li>`};
+ /* main characters first: every voice's first role, then the second ones, and so on */
+ const chars=[],RR=L.map(c=>splitR(c[2]));for(let j=0;RR.some(R=>R.length>j);j++)L.forEach((c,i)=>{if(RR[i][j])chars.push([RR[i][j],c[0]])});
+ const charRow=([r,n],i)=>{const ci=chImg(p,r);return `<li class="cr${i>=CAST_N?" xtra":""}"${i>=CAST_N?" hidden":""} data-q="${esc((r+" "+n).toLowerCase())}"><div class="cr-m by-ch"><span class="cr-p">${ci?chPic(ci,"chi"):`<span class="chi ph" aria-hidden="true"></span>`}</span><div class="cr-t"><span class="cr-cn">${roleLinks(r)}</span></div><div class="cr-v"><a class="nm" href="${nl(n)}">${esc(n)}</a>${av(n)}</div></div></li>`};
+ const list=(rows,mode,n,word)=>`<ul class="cl" data-mode="${mode}"${mode==="ch"?" hidden":""}>${rows.join("")}</ul>${n>CAST_N?`<button type="button" class="chip cl-all" data-mode="${mode}"${mode==="ch"?" hidden":""}>הצגת כל ${n} ${word}</button>`:""}`;
+ return `<section class="sec cast" id="${id}"><h2>${KIND[k]} <span class="muted" style="font-size:.95rem;font-weight:400">(${L.length})</span></h2>
+ ${big?`<div class="seg" role="group" aria-label="סידור הרשימה"><button type="button" data-cm="v" aria-pressed="true">לפי מדבב</button><button type="button" data-cm="ch" aria-pressed="false">לפי דמות</button></div>
+ <input type="search" class="cl-q" placeholder="חיפוש מדבב או דמות" aria-label="חיפוש מדבב או דמות ב${esc(KIND[k])}" autocomplete="off"><p class="cl-none muted" hidden>לא נמצא</p>`:""}
+ ${list(L.map(actorRow),"v",L.length,"המדבבים")}${big?list(chars.map(charRow),"ch",chars.length,"הדמויות"):""}</section>`}
+function castUpd(sec){const m=sec.querySelector(".seg [aria-pressed=true]")?.dataset.cm||"v",q=(sec.querySelector(".cl-q")?.value||"").trim().toLowerCase();let hits=0;
+ for(const ul of sec.querySelectorAll(".cl")){const on=ul.dataset.mode===m;ul.hidden=!on;const open=ul.dataset.open==="1";
+  for(const li of ul.children){const ok=q?li.dataset.q.includes(q):(open||!li.classList.contains("xtra"));li.hidden=!ok;if(on&&ok)hits++}}
+ for(const b of sec.querySelectorAll(".cl-all")){const ul=sec.querySelector(`.cl[data-mode="${b.dataset.mode}"]`);b.hidden=b.dataset.mode!==m||!!q||ul.dataset.open==="1"}
+ const no=sec.querySelector(".cl-none");if(no)no.hidden=hits>0}
+document.addEventListener("click",e=>{const t=e.target.closest(".cast .seg button,.cl-all,.cr-x");if(!t)return;const sec=t.closest(".cast");
+ if(t.classList.contains("cr-x")){const li=t.closest("li"),p=li.querySelector(".cr-all"),o=t.getAttribute("aria-expanded")!=="true";t.setAttribute("aria-expanded",o);p.hidden=!o;li.classList.toggle("open",o);return}
+ if(t.dataset.cm){for(const b of t.parentElement.children)b.setAttribute("aria-pressed",b===t)}else{sec.querySelector(`.cl[data-mode="${t.dataset.mode}"]`).dataset.open="1"}
+ castUpd(sec);if(t.classList.contains("cl-all"))sec.querySelector(`.cl[data-mode="${t.dataset.mode}"] li:nth-child(${CAST_N+1}) a`)?.focus()});
+document.addEventListener("input",e=>{if(e.target.classList.contains("cl-q"))castUpd(e.target.closest(".cast"))});
 function jumpNav(p,vers,hasCrew){if(partsBlock(p))return"";const has=k=>p.cr.some(c=>c[1]===k),crew=hasCrew?CREW_TOP.find(has):null;
  const J=[p.trailer?["tr-h","טריילר"]:null,vers?["k-vers","גרסאות"]:null,crew?["k-"+crew,"צוות הדיבוב"]:null,VOICE.find(has)?["k-"+VOICE.find(has),"מדבבים"]:null,hasCrew&&has("music")?["k-music","מוזיקה ושירה"]:null].filter(Boolean);
  return J.length<2?"":`<nav class="chips jump" aria-label="קפיצה לחלק בדף">${J.map(([id,t])=>`<button type="button" class="chip" data-jump="${id}">${t}</button>`).join("")}</nav>`}
