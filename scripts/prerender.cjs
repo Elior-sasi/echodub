@@ -126,7 +126,7 @@ for (const p of shown) {
   const secs = ORDER.map(k => {
     const L = p.cr.filter(c => c[1] === k);
     if (!L.length) return '';
-    return `<section class="sec"><h2>${KIND[k]}</h2><ul>${L.map(c => `<li>${NOT_PERSON.has(c[0]) ? esc(c[0]) : `<a href="${nl(c[0])}">${esc(c[0])}</a>`}${c[2] ? ` - ${esc(c[2])}` : ''}</li>`).join('')}</ul></section>`;
+    return `<section class="sec"><h2>${k === 'guest' && p.kind !== 'סדרה' ? 'קולות נוספים' : KIND[k]}</h2><ul>${L.map(c => `<li>${NOT_PERSON.has(c[0]) ? esc(c[0]) : `<a href="${nl(c[0])}">${esc(c[0])}</a>`}${c[2] ? ` - ${esc(c[2])}` : ''}</li>`).join('')}</ul></section>`;
   }).join('');
   const body = `<div class="stack"><h1>${esc(p.title)}</h1>${p.orig ? `<p lang="en" dir="auto">${esc(p.orig)}</p>` : ''}${facts ? `<p>${facts}</p>` : ''}`
     + (p.poster ? `<img src="${esc(p.poster)}" alt="כרזה: ${esc(p.title)}" width="171" referrerpolicy="no-referrer">` : '')

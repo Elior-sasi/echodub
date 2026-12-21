@@ -237,7 +237,7 @@ function crewBlock(p,kinds){return kinds.map(k=>{const L=p.cr.filter(c=>c[1]===k
 /* voices on a title page: one row per voice (voice on the right, main character on the left, the rest folds open),
    or one row per character; a search box and "show all" once the list is long */
 const CAST_N=8;
-function castSec(p,k,L){
+function castSec(p,k,L){const KL=k==="guest"&&p.kind!=="סדרה"?"קולות נוספים":KIND[k];
  const splitR=r=>String(r||"").split(/\s*\/\s*/).filter(Boolean);
  const big=L.length>=CAST_N,id="k-"+k;
  const actorRow=(c,i)=>{const R=splitR(c[2]),ci=chImg(p,R[0]||""),many=R.length>1;
@@ -246,9 +246,9 @@ function castSec(p,k,L){
  const chars=[],RR=L.map(c=>splitR(c[2]));for(let j=0;RR.some(R=>R.length>j);j++)L.forEach((c,i)=>{if(RR[i][j])chars.push([RR[i][j],c[0]])});
  const charRow=([r,n],i)=>{const ci=chImg(p,r);return `<li class="cr${i>=CAST_N?" xtra":""}"${i>=CAST_N?" hidden":""} data-q="${esc((r+" "+n).toLowerCase())}"><div class="cr-m by-ch"><span class="cr-p">${ci?chPic(ci,"chi"):`<span class="chi ph" aria-hidden="true"></span>`}</span><div class="cr-t"><span class="cr-cn">${roleLinks(r)}</span></div><div class="cr-v"><a class="nm" href="${nl(n)}">${esc(n)}</a>${av(n)}</div></div></li>`};
  const list=(rows,mode,n,word)=>`<ul class="cl" data-mode="${mode}"${mode==="ch"?" hidden":""}>${rows.join("")}</ul>${n>CAST_N?`<button type="button" class="chip cl-all" data-mode="${mode}"${mode==="ch"?" hidden":""}>הצגת כל ${n} ${word}</button>`:""}`;
- return `<section class="sec cast" id="${id}"><h2>${KIND[k]} <span class="muted" style="font-size:.95rem;font-weight:400">(${L.length})</span></h2>
+ return `<section class="sec cast" id="${id}"><h2>${KL} <span class="muted" style="font-size:.95rem;font-weight:400">(${L.length})</span></h2>
  ${big?`<div class="seg" role="group" aria-label="סידור הרשימה"><button type="button" data-cm="v" aria-pressed="true">לפי מדבב</button><button type="button" data-cm="ch" aria-pressed="false">לפי דמות</button></div>
- <input type="search" class="cl-q" placeholder="חיפוש מדבב או דמות" aria-label="חיפוש מדבב או דמות ב${esc(KIND[k])}" autocomplete="off"><p class="cl-none muted" hidden>לא נמצא</p>`:""}
+ <input type="search" class="cl-q" placeholder="חיפוש מדבב או דמות" aria-label="חיפוש מדבב או דמות ב${esc(KL)}" autocomplete="off"><p class="cl-none muted" hidden>לא נמצא</p>`:""}
  ${list(L.map(actorRow),"v",L.length,"המדבבים")}${big?list(chars.map(charRow),"ch",chars.length,"הדמויות"):""}</section>`}
 function castUpd(sec){const m=sec.querySelector(".seg [aria-pressed=true]")?.dataset.cm||"v",q=(sec.querySelector(".cl-q")?.value||"").trim().toLowerCase();let hits=0;
  for(const ul of sec.querySelectorAll(".cl")){const on=ul.dataset.mode===m;ul.hidden=!on;const open=ul.dataset.open==="1";
@@ -305,7 +305,7 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  ${knownFor(name,voice)}
  <div class="two"><div class="stack">
  ${voice.length?`<div role="group" aria-label="סינון לפי שנה" class="chips"><button type="button" class="chip" aria-pressed="${!yf}" onclick="go('${nl(name)}')">הכול</button>${allG.map(g=>`<button type="button" class="chip" aria-pressed="${yf===g}" onclick="go('${nl(name)}?y=${encodeURIComponent(g)}')">${esc(g)}</button>`).join("")}</div>
- ${[...groups].map(([g,xs])=>`<section class="sec"><h2>${esc(g)} <span class="muted" style="font-size:.95rem;font-weight:400">(${xs.length})</span></h2><div class="rows">${xs.map(x=>`<div class="row"><div class="rowl">${pst(x.p,1)}<div class="l"><span class="t">${prodLink(x.p)} ${x.p.ongoing?'<span class="tag">ממשיך</span>':""} ${x.k==="guest"?'<span class="tag">תפקיד אורח</span>':""}</span><span class="s">${x.r?roleLinks(x.r):"תפקיד לא צוין"}</span></div></div></div>`).join("")}</div></section>`).join("")}`:""}
+ ${[...groups].map(([g,xs])=>`<section class="sec"><h2>${esc(g)} <span class="muted" style="font-size:.95rem;font-weight:400">(${xs.length})</span></h2><div class="rows">${xs.map(x=>`<div class="row"><div class="rowl">${pst(x.p,1)}<div class="l"><span class="t">${prodLink(x.p)} ${x.p.ongoing?'<span class="tag">ממשיך</span>':""} ${x.k==="guest"?(x.p.kind==="סדרה"?'<span class="tag">תפקיד אורח</span>':'<span class="tag">קול נוסף</span>'):""}</span><span class="s">${x.r?roleLinks(x.r):"תפקיד לא צוין"}</span></div></div></div>`).join("")}</div></section>`).join("")}`:""}
  ${(()=>{/* one line per title, all of the person's jobs on it together ("בימוי דיבוב, הקלטה"); songs get their own section */
  const block=(h,L,lab)=>{if(!L.length)return"";const g=new Map();for(const x of L.sort((a,b)=>byDub(a.p,b.p))){if(!g.has(x.p))g.set(x.p,[]);const l=lab(x);if(l&&!g.get(x.p).includes(l))g.get(x.p).push(l)}
   return `<section class="sec"><h2>${h}</h2><div class="rows">${[...g].map(([p,labs])=>`<div class="row"><div class="l"><span class="t">${prodLink(p)}</span><span class="s">${esc(labs.join(", "))}${labs.length&&dy(p)?" · ":""}${dy(p)||""}</span></div></div>`).join("")}</div></section>`};
