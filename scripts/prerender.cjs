@@ -59,6 +59,7 @@ for (const p of shown) for (const c of p.cr) {
   if (!people.has(c[0])) people.set(c[0], []);
   people.get(c[0]).push({ p, k: c[1], r: c[2] });
 }
+let PHOTOS = {}; try { PHOTOS = JSON.parse(fs.readFileSync(path.join(PUB, 'photos.json'), 'utf8')); } catch (e) {}  // photos Elior uploaded in the admin page
 const NSL = new Map(), used = new Set();
 for (const n of people.keys()) { const s = nameSlug(n); let k = s, i = 2; while (used.has(k)) k = s + '-' + i++; used.add(k); NSL.set(n, k); }
 const pl = p => '/p/' + enc(p.slug), nl = n => '/n/' + enc(NSL.get(n));
@@ -128,7 +129,7 @@ for (const [n, L] of people) {
   const body = `<div class="stack"><h1>${esc(n)}</h1><p>${esc(roles.join(' · '))}</p><section class="sec"><h2>הפקות</h2><ul>`
     + list.map(([p, xs]) => `<li><a href="${pl(p)}">${esc(p.title)}</a>${p.y1 ? ` (${p.y1})` : ''} - ${xs.map(x => esc(x.r || KIND[x.k])).join(', ')}</li>`).join('')
     + '</ul></section></div>';
-  write('n/' + NSL.get(n), page(nl(n), t, desc, body, null, 'profile'));
+  write('n/' + NSL.get(n), page(nl(n), t, desc, body, PHOTOS[n] ? SITE + '/' + PHOTOS[n].replace(/^\//, '') : null, 'profile'));  // the voice actor's own photo in link previews
 }
 
 // sitemap
