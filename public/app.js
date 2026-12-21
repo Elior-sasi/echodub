@@ -79,7 +79,7 @@ const bdayAge=n=>{const L=lifeOf(n);if(!L||!L[0]||L[0].length!==10||L[1])return 
  return L[0].slice(5)===String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")?d.getFullYear()-+L[0].slice(0,4):0};
 // confetti that falls once over the card (not shown at all with reduced motion)
 const confetti=()=>{const c=["#FF8A3D","#3B82F6","#F6D365","#5ED6A5","#E8A9D0"];let h="";for(let i=0;i<34;i++){const x=(i*37)%100,dl=(i%9)*.09,r=(i*53)%360,dur=1.6+(i%5)*.25,round=i%3===0;
- h+=`<i style="left:${x}%;background:${c[i%5]};animation-delay:${dl}s;animation-duration:${dur}s;--r:${r}deg${round?";width:8px;height:8px;border-radius:50%":""}"></i>`}
+ h+=`<i style="left:${x}%;background:${c[i%5]};animation-delay:${dl}s;animation-duration:${dur}s;--r:${r}deg;--y:${24+(i*13)%60}px${round?";width:8px;height:8px;border-radius:50%":""}"></i>`}
  return `<span class="confetti" aria-hidden="true">${h}</span>`};
 function byNew(a,b){return (b.y1||0)-(a.y1||0)||(b.premiere||"").localeCompare(a.premiere||"")}
 function guessStudio(p){
