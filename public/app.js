@@ -53,7 +53,7 @@ function knownFor(name,voice){const out=[],seen=new Set(),bad=/דמויות שו
  for(const x of ok){const i=pos(x),w=(x.k==="cast"?1:.3)*(i<=1?5:i<=4?.8:.2);sc.set(ch(x),(sc.get(ch(x))||0)+w)}
  const order=[...ok].sort((a,b)=>sc.get(ch(b))-sc.get(ch(a))||pos(a)-pos(b)||b.p.cr.length-a.p.cr.length||byNew(a.p,b.p));
  for(const pass of [1,2])for(const x of order){if(out.length>=10)break;if(seen.has(x.p.id)||(pass===1&&out.some(o=>ch(o)===ch(x))))continue;seen.add(x.p.id);out.push(x)}
- if(out.length<3)return"";return `<section class="sec" aria-labelledby="kf"><h2 id="kf">דמויות בולטות</h2><ul class="kf">${out.map(x=>`<li><a href="${pl(x.p.id)}"><img src="${esc(chImg(x.p,x.r)||x.p.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span class="kf-r">${esc(x.r.split("/")[0].trim())}</span><span class="kf-t">${esc(x.p.title)}</span></a></li>`).join("")}</ul></section>`}
+ if(out.length<3)return"";return `<section class="sec" aria-labelledby="kf"><h2 id="kf">דמויות בולטות</h2><ul class="kf">${out.map(x=>`<li><a href="${pl(x.p.id)}"><img src="${esc(chImg(x.p,x.r)||chImgKey(chKeyOf(x.r))||x.p.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span class="kf-r">${esc(x.r.split("/")[0].trim())}</span><span class="kf-t">${esc(x.p.title)}</span></a></li>`).join("")}</ul></section>`}
 function isOut(p){const t=new Date().toISOString().slice(0,10),pr=p.now_premiere||p.premiere;return pr?pr>t:(p.y1||0)>+t.slice(0,4)}
 function soon(){return P.filter(p=>isOut(p)).sort((a,b)=>(a.premiere||"9999").localeCompare(b.premiere||"9999"))}
 /* the newest of the streaming arrivals (yes, FREE TV) in the last month: [service, date] */
