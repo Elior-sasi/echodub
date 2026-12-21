@@ -97,6 +97,7 @@ export default async function handler(req, res) {
       // a TMDB poster approved from the review queue, or a suggestion turned down
       if ('tposter' in fields) f.tposter = /^\/[\w-]+\.(?:jpg|png)$/.test(String(fields.tposter || '')) ? fields.tposter : '';
       if ('pcno' in fields) f.pcno = fields.pcno ? true : undefined;
+      if ('ongoing' in fields) f.ongoing = fields.ongoing ? true : undefined;  // a series still running ("2008-")
       if ('y1' in fields) f.y1 = y(fields.y1);
       if ('y2' in fields) f.y2 = y(fields.y2);
       if (('y1' in f && f.y1 === undefined) || ('y2' in f && f.y2 === undefined)) return null;

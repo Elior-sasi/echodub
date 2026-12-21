@@ -407,6 +407,7 @@ function admin(prm){
    <p id="ed-t" class="muted"></p>
    <label>גוף שידור (אפשר כמה, עם פסיק ביניהם)<input id="ed-pl"></label>
    <div class="chips" style="gap:12px"><label style="flex:1">שנה<input id="ed-y1" inputmode="numeric" maxlength="4"></label><label style="flex:1">עד שנה (לסדרה)<input id="ed-y2" inputmode="numeric" maxlength="4"></label></div>
+   <label class="chk"><input type="checkbox" id="ed-on"> עדיין נמשכת (בלי שנת סיום)</label>
    <label>סוג<select id="ed-k"><option>סרט</option><option>סדרה</option><option>תוכנית</option><option>אחר</option></select></label>
    <label>טריילר מדובב (קישור יוטיוב, מערוץ רשמי)<input id="ed-tr" inputmode="url" dir="ltr" placeholder="https://youtu.be/..."></label>
    <label>אולפן<input id="ed-st" aria-describedby="ed-sth"></label><p id="ed-sth" class="muted" style="margin:-4px 0 0"></p>
@@ -516,7 +517,7 @@ function admin(prm){
    try{await call({action:"delete",name:n});delete PH[n];panel();$("#dls").textContent="התמונה של "+n+" הוסרה."}
    catch(c){if(c===401){login();return}st.textContent="ההסרה נכשלה. נסו שוב."}}));
   let cur=null;const pick=id=>{cur=P[id];if(!cur)return;$("#ed").hidden=false;$("#ec").hidden=false;ecList();ecParts();$("#ed-t").textContent=cur.title+(cur.edited?" · נערך ידנית":"");
-   $("#ed-pl").value=cur.platform||"";$("#ed-tr").value=cur.trailer?"https://youtu.be/"+(cur.trailer.id||cur.trailer):"";$("#ed-y1").value=cur.y1||"";$("#ed-y2").value=cur.y2||"";$("#ed-k").value=["סרט","סדרה","תוכנית","אחר"].includes(cur.kind)?cur.kind:"אחר";$("#ed-st").value=cur.studio||"";$("#eds").textContent="";showPoster();const g=cur.studio?null:guessStudio(cur);$("#ed-sth").textContent=g?`הצעה לפי במאי הדיבוב ${g.dir}: ${g.studio} (${g.n} מתוך ${g.of} ההפקות בבימוי זה, שנתיים לפני ואחרי). בדקו לפני שמירה.`:"";if(g)$("#ed-st").value=g.studio};
+   $("#ed-pl").value=cur.platform||"";$("#ed-tr").value=cur.trailer?"https://youtu.be/"+(cur.trailer.id||cur.trailer):"";$("#ed-y1").value=cur.y1||"";$("#ed-y2").value=cur.ongoing?"":cur.y2||"";$("#ed-on").checked=!!cur.ongoing;$("#ed-y2").disabled=!!cur.ongoing;$("#ed-k").value=["סרט","סדרה","תוכנית","אחר"].includes(cur.kind)?cur.kind:"אחר";$("#ed-st").value=cur.studio||"";$("#eds").textContent="";showPoster();const g=cur.studio?null:guessStudio(cur);$("#ed-sth").textContent=g?`הצעה לפי במאי הדיבוב ${g.dir}: ${g.studio} (${g.n} מתוך ${g.of} ההפקות בבימוי זה, שנתיים לפני ואחרי). בדקו לפני שמירה.`:"";if(g)$("#ed-st").value=g.studio};
   const showPoster=()=>{const im=$("#ed-pimg"),own=!!(OV[cur.okey]&&OV[cur.okey].poster);$("#ed-pst").textContent="";$("#ed-pfile").value="";
    if(cur.poster){im.src=cur.poster;im.style.display="";$("#ed-pnone").hidden=true}else{im.removeAttribute("src");im.style.display="none";$("#ed-pnone").hidden=false}$("#ed-pdel").hidden=!own};
   $("#ed-pfile").addEventListener("change",async e=>{const f=e.target.files[0],st=$("#ed-pst");if(!f||!cur)return;st.textContent="מכין את התמונה...";
@@ -706,10 +707,11 @@ function admin(prm){
   if(prm&&prm.get("photo")){un.value=prm.get("photo");$("#up").scrollIntoView({block:"start"})}
   const saveEd=async fields=>{const st=$("#eds");if(!cur)return;st.textContent="שומר...";
    try{await call({action:"edit",key:cur.okey,fields});const o=fields;
-    if(o){cur.platform=o.platform;cur.channels=o.platform?o.platform.split(/\s*,\s*/):[];cur.studio=o.studio;cur.kind=o.kind;cur.y1=o.y1?+o.y1:null;cur.y2=o.y2?+o.y2:null;cur.edited=true;st.textContent="נשמר. באתר זה יופיע תוך דקה-שתיים."}
+    if(o){cur.platform=o.platform;cur.channels=o.platform?o.platform.split(/\s*,\s*/):[];cur.studio=o.studio;cur.kind=o.kind;cur.y1=o.y1?+o.y1:null;cur.y2=o.y2?+o.y2:null;cur.ongoing=!!o.ongoing;cur.edited=true;st.textContent="נשמר. באתר זה יופיע תוך דקה-שתיים."}
     else{st.textContent="השינויים בוטלו. אחרי רענון יוצגו שוב הפרטים מהמקורות."}}
    catch(c){if(c===401){login();return}st.textContent=c===400?"שנה צריכה להיות מספר בין 1900 ל-2100.":"השמירה נכשלה. נסו שוב."}};
-  $("#ed").addEventListener("submit",e=>{e.preventDefault();saveEd({platform:$("#ed-pl").value,y1:$("#ed-y1").value.trim(),y2:$("#ed-y2").value.trim(),kind:$("#ed-k").value,studio:$("#ed-st").value,trailer:ytId($("#ed-tr").value)})});
+  $("#ed-on").addEventListener("change",e=>{$("#ed-y2").disabled=e.target.checked;if(e.target.checked)$("#ed-y2").value=""});
+  $("#ed").addEventListener("submit",e=>{e.preventDefault();saveEd({platform:$("#ed-pl").value,y1:$("#ed-y1").value.trim(),y2:$("#ed-on").checked?"":$("#ed-y2").value.trim(),ongoing:$("#ed-on").checked,kind:$("#ed-k").value,studio:$("#ed-st").value,trailer:ytId($("#ed-tr").value)})});
   $("#ed-undo").addEventListener("click",()=>saveEd(null));
   // studio suggestions, one title at a time with the evidence; "אושרו" goes back over studios already set by hand
   let skip=new Set();try{skip=new Set(JSON.parse(localStorage.getItem("sg-skip")||"[]"))}catch(e){}
