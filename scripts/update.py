@@ -2208,22 +2208,47 @@ def yes_vod():
     log('yes: dubbed titles', len(cache), 'new', len(cache) - n0)
     return cache
 
-def apply_yes(prods):
-    """Mark the titles that yes offers dubbed, with the day it added them (for "עכשיו בדיבוב")."""
-    cache = load_cache('yes')
+def freetv_vod():
+    """FREE TV's dubbed films ("קינג - מדובב"), with the day each went up; its site answers servers abroad too."""
+    cache = load_cache('freetv')
+    for kind in ('VOD', 'SERIAL'):
+        first = 0
+        while first < 1000:
+            try:
+                d = json.loads(get(f'https://web.freetv.tv/api/products/vods/search/{kind}?keyword=' + urllib.parse.quote('מדובב')
+                                   + f'&firstResult={first}&maxResults=100&platform=BROWSER', 'utf-8', delay=0.5))
+            except Exception as e:
+                log('freetv error', e); break
+            items = d.get('items') or []
+            for x in items:
+                t = re.sub(r'\s*[-–]\s*מדובב(?:ת|ים)?\s*$|\s*\(מדובב\)\s*$', '', x.get('title') or '').strip()
+                when = (x.get('since') or x.get('createdAt') or '')[:10]
+                if t and when:
+                    cache[t] = {'d': cache.get(t, {}).get('d') or when, 'k': 'סדרה' if kind == 'SERIAL' else 'סרט', 'y': x.get('year')}
+            first += 100
+            if len(items) < 100:
+                break
+    save_cache('freetv', cache)
+    log('freetv: dubbed titles', len(cache))
+
+def apply_vod(prods):
+    """Mark the titles that yes and FREE TV offer dubbed, with the day each added them (for "עכשיו בדיבוב")."""
     by = {}
     for p in prods:
         by.setdefault(tkey(p['title']), []).append(p)
-    n = 0
-    for t, v in cache.items():
-        ym = re.search(r'\s*\(((?:19|20)\d\d)\)$', t)
-        L = [p for p in by.get(tkey(t[:ym.start()] if ym else t), []) if p['cr']]
-        L = [p for p in L if not v.get('k') or p.get('kind') == v['k']] or L
-        if ym and len(L) > 1:
-            L = [p for p in L if abs((p.get('y1') or 0) - int(ym.group(1))) <= 2] or L
-        if len(L) == 1:
-            L[0]['yes'] = v['d']; n += 1
-    log('yes: matched', n, 'of', len(cache))
+    for src, name in (('yes', 'yes'), ('freetv', 'FREE TV')):
+        cache = load_cache(src)
+        n = 0
+        for t, v in cache.items():
+            ym = re.search(r'\s*\(((?:19|20)\d\d)\)$', t)
+            L = [p for p in by.get(tkey(t[:ym.start()] if ym else t), []) if p['cr']]
+            L = [p for p in L if not v.get('k') or p.get('kind') == v['k']] or L
+            yr = int(ym.group(1)) if ym else v.get('y')
+            if yr and len(L) > 1:
+                L = [p for p in L if abs((p.get('y1') or 0) - int(yr)) <= 3] or L
+            if len(L) == 1:
+                L[0].setdefault('vod', []).append([name, v['d']]); n += 1
+        log(name, 'matched', n, 'of', len(cache))
 
 def main():
     ap = argparse.ArgumentParser()
@@ -2289,9 +2314,13 @@ def main():
     except Exception as e:
         log('trailers FAILED', e)
     try:
-        apply_yes(base['prods'])
+        freetv_vod()
     except Exception as e:
-        log('yes FAILED', e)
+        log('freetv FAILED', e)
+    try:
+        apply_vod(base['prods'])
+    except Exception as e:
+        log('vod FAILED', e)
     try:
         char_pictures(base['prods'])
     except Exception as e:
