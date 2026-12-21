@@ -1501,6 +1501,10 @@ def finish_titles(prods):
             studios.setdefault(re.sub(r'[^a-z0-9]', '', p['studio'].lower()), p['studio'])
     for p in prods:
         fix_studio(p)
+        # a film's Hebrew premiere is its dub year ("קנדיס נגד היקום": 2020 abroad, dubbed and shown here in 2022)
+        pm = (p.get('premiere') or '')[:4]
+        if 'סרט' in (p.get('kind') or '') and pm.isdigit() and p.get('y1') and int(pm) > p['y1']:
+            p['y1'] = int(pm)
         # a version label that tells nothing the page doesn't already show: "דיבוב עברי", "סרט", "1997"
         if re.fullmatch(r'דיבוב עברי|דיבוב לעברית|סדרה|סרט|(?:19|20)\d\d', (p.get('variant') or '').strip()):
             p['variant'] = ''
