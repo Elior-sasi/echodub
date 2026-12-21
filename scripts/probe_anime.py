@@ -22,13 +22,13 @@ def he_name(en):
     return u.sound_match(en, pool, cnt, skel)
 res = {'mal': [], 'ann': []}
 # ---- MyAnimeList through Jikan: anime -> characters -> voice actors in Hebrew
-for p in anime[:220]:
+for p in anime[:120]:
     q = re.sub(r'\s*\((?:19|20)\d\d\)\s*$', '', p.get('orig') or p['title'])
     try:
-        js = json.loads(get('https://api.jikan.moe/v4/anime?' + urllib.parse.urlencode({'q': q, 'limit': 3}))); time.sleep(1.2)
+        js = json.loads(get('https://api.jikan.moe/v4/anime?' + urllib.parse.urlencode({'q': q, 'limit': 3}))); time.sleep(0.6)
         hit = next((a for a in js.get('data', []) if q in [a.get('title_japanese'), a.get('title'), a.get('title_english')]), None) or (js.get('data') or [None])[0]
         if not hit: continue
-        ch = json.loads(get(f"https://api.jikan.moe/v4/anime/{hit['mal_id']}/characters")); time.sleep(1.2)
+        ch = json.loads(get(f"https://api.jikan.moe/v4/anime/{hit['mal_id']}/characters")); time.sleep(0.6)
     except Exception as e:
         print('jikan error', p['title'], e); continue
     have = {N[c[0]] for c in p['cr']}
@@ -39,7 +39,7 @@ for p in anime[:220]:
                 h = he_name(en)
                 res['mal'].append({'title': p['title'], 'en': en, 'he': h, 'char': c['character']['name'], 'new': (h or en) not in have})
 # ---- Anime News Network: search by title, Hebrew cast
-for p in anime[:220]:
+for p in anime[:120]:
     q = re.sub(r'\s*\((?:19|20)\d\d\)\s*$', '', p.get('orig') or p['title'])
     try:
         x = get('https://cdn.animenewsnetwork.com/encyclopedia/nodelay.api.xml?' + urllib.parse.urlencode({'title': '~' + q})); time.sleep(1.1)
