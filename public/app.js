@@ -1,6 +1,6 @@
 "use strict";
 const KIND={director:"בימוי דיבוב",producer:"הפקת דיבוב",music:"מוזיקה ושירה",other:"תפקידים נוספים",cast:"מדבבים",guest:"מדבבים אורחים"};
-const CREW=["director","producer","music","other"], VOICE=["cast","guest"];
+const CREW=["director","producer","music","other"], VOICE=["cast","guest"], CREW_TOP=["director","producer","other"]; // songs come after the voices on a title page
 let D=null, P=null, people=new Map(), byBase=new Map(), studios=new Map();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -141,7 +141,7 @@ function home(){
 
 // one show dubbed by two studios: each studio's episodes with its own crew and voices
 function partsBlock(p){if(!p.parts||p.parts.length<2)return"";const sub=f=>({...p,cr:p.cr.filter(f)}),h3=x=>x.replace(/<h2/g,"<h3").replace(/<\/h2>/g,"</h3>");
- const one=(q,title,i)=>`<section class="card stack part" aria-labelledby="part-${i}"><h2 id="part-${i}">${title}</h2>${h3(crewBlock(q,CREW)+crewBlock(q,VOICE))}</section>`;
+ const one=(q,title,i)=>`<section class="card stack part" aria-labelledby="part-${i}"><h2 id="part-${i}">${title}</h2>${h3(crewBlock(q,CREW_TOP)+crewBlock(q,VOICE)+crewBlock(q,["music"]))}</section>`;
  const rest=sub(c=>c[3]==null);
  return p.parts.map((x,i)=>one(sub(c=>c[3]===i),`${x.channel?`גרסת ${esc(x.channel)}${x.studio?` <span class="muted" style="font-weight:400;font-size:.95rem">· </span>`:""}`:""}${x.studio?`<a href="/s/${encodeURIComponent(x.studio)}">${esc(x.studio)}</a>`:""}${x.eps?` <span class="muted" style="font-weight:400;font-size:.95rem">· ${esc(x.eps)}</span>`:""}`,i)).join("")+(rest.cr.length?one(rest,"קרדיטים נוספים","x"):"")}
 function crewBlock(p,kinds){return kinds.map(k=>{const L=p.cr.filter(c=>c[1]===k);if(!L.length)return"";
@@ -159,7 +159,7 @@ function prod(id){const p=P[id];if(!p)throw 0;
  ${trailerBlock(p)}
  ${vers.length?`<section class="sec"><h2>גרסאות דיבוב נוספות</h2><div class="rows">${vers.map(v=>`<div class="row"><div class="l"><span class="t">${prodLink(v)}</span><span class="s">${[v.variant&&v.variant!==v.kind&&!/^\d{4}/.test(v.variant)?esc(v.variant):"",prodSub(v)].filter(Boolean).join(" · ")}</span></div></div>`).join("")}</div><a class="btn" href="/c/${encodeURIComponent(p.base)}">השוואה בין הגרסאות</a></section>`:""}
  ${alike.length?`<section class="sec"><h2>כותרים נוספים באותו שם</h2><div class="rows">${alike.map(v=>`<div class="row"><div class="l"><span class="t">${prodLink(v)}</span><span class="s">${prodSub(v)}</span></div></div>`).join("")}</div></section>`:""}
- ${partsBlock(p)||((hasCrew?crewBlock(p,CREW):"")+crewBlock(p,VOICE))}
+ ${partsBlock(p)||((hasCrew?crewBlock(p,CREW_TOP):"")+crewBlock(p,VOICE)+(hasCrew?crewBlock(p,["music"]):""))}
  ${!p.cr.length?`<p class="note">עדיין אין קרדיטים לכותר הזה.</p>`:""}
  ${(()=>{try{return localStorage.getItem("ed-admin")}catch(e){return null}})()?`<a class="btn" href="/admin?edit=${p.id}">עריכת פרטי הכותר</a>`:""}
  <section class="card"><h2>חסר קרדיט או שיש טעות?</h2><p class="muted">ספרו לנו מה חסר, ואם אפשר צרפו קישור למקור.</p><a class="btn pri" href="/fix?p=${p.id}">דיווח על קרדיט חסר</a></section>
