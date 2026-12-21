@@ -2298,6 +2298,13 @@ def one_episode(prods):
         for c in p['cr']:
             if len(c) > 2 and c[2]:
                 c[2] = re.sub(r'\(פרקים (\d+)\)', r'(פרק \1)', c[2])
+                c[2] = re.sub(r'\s*/\s*/\s*', ' / ', c[2])
+        seen, keep = set(), []
+        for c in p['cr']:  # the same credit twice (two sources, same words) is kept once
+            k = (c[0], c[1], c[2] if len(c) > 2 else '')
+            if k not in seen:
+                seen.add(k); keep.append(c)
+        p['cr'] = keep
 
 def main():
     ap = argparse.ArgumentParser()
