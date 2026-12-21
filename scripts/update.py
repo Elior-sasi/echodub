@@ -1727,7 +1727,9 @@ TRAILER_CHANNELS = {
     'UCGOhiv4Mmqmk2GL_fROIukA': 'סרטי נחשון',
     'UCWf6fxz4OrF3woGgou8BBpg': 'Netflix Israel',
 }
-TR_NOISE = re.compile(r'טריילר|מדובב(?:ת|ים)?|לעברית|בעברית|רשמי|ראשון|שני|חדש|סופי|טיזר|קדימון|בקולנוע|בבתי הקולנוע|בקרוב|רק|HD|4K|official|trailer|dubbed|hebrew|\d{1,2}[./]\d{1,2}(?:[./]\d{2,4})?', re.I)
+# Filmhouse shows its family films in Hebrew only, so its trailers don't say "מדובב" ("פרנקי והמפלצות - הקיץ בבתי הקולנוע")
+TR_DUB_ONLY = {'UC2IAMxGcmYcN5SHbgFFz1uQ', 'UC7MDjOvwR6K9-R_nNWgJCww', 'UCm8IDoHXBASu3gj7xJfvE8g'}
+TR_NOISE = re.compile(r'הקיץ|החורף|בבתי הקולנוע|טריילר|מדובב(?:ת|ים)?|לעברית|בעברית|רשמי|ראשון|שני|חדש|סופי|טיזר|קדימון|בקולנוע|בבתי הקולנוע|בקרוב|רק|HD|4K|official|trailer|dubbed|hebrew|\d{1,2}[./]\d{1,2}(?:[./]\d{2,4})?', re.I)
 
 def add_trailers(prods):
     """A dubbed trailer for a title, from the official channels' videos whose name says "מדובב"."""
@@ -1742,8 +1744,9 @@ def add_trailers(prods):
                 found[vid] = (html.unescape(t), int(pub))
         except Exception as e:
             log('trailers feed error', chname, e)
-        try:  # older ones, by searching the channel
-            h = page(f'https://www.youtube.com/channel/{cid}/search?query=' + urllib.parse.quote('מדובב'))
+        for query in (['מדובב', 'בקולנוע'] if cid in TR_DUB_ONLY else ['מדובב']):
+          try:  # older ones, by searching the channel
+            h = page(f'https://www.youtube.com/channel/{cid}/search?query=' + urllib.parse.quote(query))
             m = re.search(r'var ytInitialData = (\{.*?\});</script>', h, re.S)
             this_year = datetime.datetime.utcnow().year
             def walk(o):
@@ -1765,10 +1768,10 @@ def add_trailers(prods):
                         walk(x)
             if m:
                 walk(json.loads(m.group(1)))
-        except Exception as e:
-            log('trailers search error', chname, e)
+          except Exception as e:
+              log('trailers search error', chname, e)
         for vid, (t, pub) in found.items():
-            if 'מדובב' in t and 'כתוביות' not in t:
+            if 'כתוביות' not in t and ('מדובב' in t or (cid in TR_DUB_ONLY and not re.search(r'שניות|מאחורי הקלעים|ראיון|קליפ', t))):
                 old = cache.get(vid, {})
                 cache[vid] = {'t': t, 'ch': chname, 'y': pub or old.get('y'), 'at': old.get('at') or time.time()}
     save_cache('trailers', cache)
@@ -1777,7 +1780,8 @@ def add_trailers(prods):
         if p['cr'] or p.get('now'):
             by.setdefault(tkey(p['title']), []).append(p)
     hits = 0
-    for vid, v in sorted(cache.items(), key=lambda kv: kv[1].get('at', 0)):
+    # the last match wins, so a trailer that says "מדובב" goes last and beats one that doesn't
+    for vid, v in sorted(cache.items(), key=lambda kv: ('מדובב' in kv[1]['t'], kv[1].get('at', 0))):
         for seg in re.split(r'\s*[|–—]\s*|\s+-\s+', v['t']):
             k = tkey(TR_NOISE.sub(' ', seg))
             if len(k) < 2 or k not in by:
