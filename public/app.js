@@ -48,11 +48,11 @@ function heroBg(p){return p.poster?`<div class="hero-bg" aria-hidden="true" styl
 function knownFor(name,voice){const out=[],seen=new Set(),bad=/דמויות שונות|דמויות נוספות|קולות רקע|קולות נוספים|ניצב/;
  const pos=x=>{const L=x.p.cr.filter(c=>c[1]==="cast"),i=L.findIndex(c=>c[0]===name);return i<0?99:i};
  const ch=x=>(x.r||"").split("/")[0].replace(/\s*\([^)]*\)/g,"").trim();
- const ok=voice.filter(x=>x.p.poster&&x.r&&!bad.test(x.r)&&ch(x)),sc=new Map();
+ const ok=voice.filter(x=>(x.p.poster||chImg(x.p,x.r))&&x.r&&!bad.test(x.r)&&ch(x)),sc=new Map();
  for(const x of ok){const i=pos(x),w=(x.k==="cast"?1:.3)*(i<=1?5:i<=4?.8:.2);sc.set(ch(x),(sc.get(ch(x))||0)+w)}
  const order=[...ok].sort((a,b)=>sc.get(ch(b))-sc.get(ch(a))||pos(a)-pos(b)||b.p.cr.length-a.p.cr.length||byNew(a.p,b.p));
  for(const pass of [1,2])for(const x of order){if(out.length>=10)break;if(seen.has(x.p.id)||(pass===1&&out.some(o=>ch(o)===ch(x))))continue;seen.add(x.p.id);out.push(x)}
- if(out.length<3)return"";return `<section class="sec" aria-labelledby="kf"><h2 id="kf">דמויות בולטות</h2><ul class="kf">${out.map(x=>`<li><a href="${pl(x.p.id)}"><img src="${esc(x.p.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span class="kf-r">${esc(x.r.split("/")[0].trim())}</span><span class="kf-t">${esc(x.p.title)}</span></a></li>`).join("")}</ul></section>`}
+ if(out.length<3)return"";return `<section class="sec" aria-labelledby="kf"><h2 id="kf">דמויות בולטות</h2><ul class="kf">${out.map(x=>`<li><a href="${pl(x.p.id)}"><img src="${esc(chImg(x.p,x.r)||x.p.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span class="kf-r">${esc(x.r.split("/")[0].trim())}</span><span class="kf-t">${esc(x.p.title)}</span></a></li>`).join("")}</ul></section>`}
 function isOut(p){const t=new Date().toISOString().slice(0,10),pr=p.now_premiere||p.premiere;return pr?pr>t:(p.y1||0)>+t.slice(0,4)}
 function soon(){return P.filter(p=>isOut(p)).sort((a,b)=>(a.premiere||"9999").localeCompare(b.premiere||"9999"))}
 function cinema(){return P.filter(p=>p.now&&!isOut(p)).sort((a,b)=>(b.now_premiere||b.premiere||"").localeCompare(a.now_premiere||a.premiere||""))}
@@ -124,11 +124,12 @@ function prodSub(p){return [p.kind!=="אחר"?p.kind:"",yrs(p)?ltr(yrs(p)):"",p.
 
 // admin changes (photos, posters, edits) are read straight from the repository, so they show without waiting for a new deploy
 const RAW="https://raw.githubusercontent.com/Elior-sasi/echodub/main/public/";
-let PH={},OV={},MERGE={},LOGO={};
+let PH={},OV={},MERGE={},LOGO={},CHA={},CHM={};
 let readyRes;const READY=new Promise(r=>readyRes=r);const onAdmin=()=>location.pathname.startsWith("/admin");
 async function init(){
  if(location.hash.startsWith("#/"))history.replaceState(null,"",location.hash.slice(1)); // old links with # keep working
  if(onAdmin())admin(new URLSearchParams(location.search)); // the admin page doesn't wait for the whole database
+ Promise.all(["charauto.json","charimgs.json"].map(f=>fetch(RAW+f+"?t="+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({})))).then(([a,m])=>{CHA=a||{};CHM={};for(const k in m||{})CHM[tkey(k)]=RAW+String(m[k]).replace(/^\//,"");if((Object.keys(CHA).length||Object.keys(CHM).length)&&!onAdmin()&&D)route()});
  fetch(RAW+"logos.json?t="+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{LOGO={};for(const k in j||{})LOGO[k]=RAW+String(j[k]).replace(/^\//,"");if(Object.keys(LOGO).length&&!onAdmin()&&D)route()}).catch(()=>{});
  fetch(RAW+"photos.json?t="+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{PH=j||{};for(const k in PH)if(!/^(https?:|data:)/.test(PH[k]))PH[k]=RAW+PH[k].replace(/^\//,"");if(Object.keys(PH).length&&!onAdmin()&&D)route()}).catch(()=>{});
  try{const ovP=fetch(RAW+"overrides.json?t="+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({}));D=await (await fetch("/data.json")).json();if(D.v===2){const N=D.names,K=D.kinds;for(const p of D.prods){p.cr=p.cr.map(c=>c.length>3?[N[c[0]],K[c[1]],c[2]||"",c[3]]:[N[c[0]],K[c[1]],c[2]||""]);const s=p.poster;if(s)p.poster=s[0]==="t"?"https://image.tmdb.org/t/p/w342"+s.slice(1):s[0]==="w"?"https://static.wikia.nocookie.net/"+s.slice(1):s;for(const k of["title","base","variant","orig","plot","len","type","kind","studio","platform"])if(p[k]==null)p[k]="";for(const k of["genres","channels"])if(!p[k])p[k]=[];if(p.id==null)p.id=D.prods.indexOf(p)}D.src=[]}SLUG=buildSlugs(D.prods);LIFE=new Map();if(D.life)for(const [i,v] of Object.entries(D.life))LIFE.set(D.names[+i],v);OV=await ovP;MERGE=OV._people||{};for(const p of D.prods)for(const c of p.cr)if(MERGE[c[0]])c[0]=MERGE[c[0]];for(const p of D.prods)p.okey=p.title+"|"+(p.y1||"");{const have=new Set(D.prods.map(p=>p.okey));for(const k of Object.keys(OV)){if(k[0]==="_"||have.has(k))continue;const [t,y]=k.split("|"),c=D.prods.filter(p=>p.title===t||(p.aka||[]).includes(t)),m=c.length===1?c:c.filter(p=>String(p.premiere||"").slice(0,4)===y);if(m.length===1&&!OV[m[0].okey])OV[m[0].okey]=OV[k]}}/* an edit saved before the title's year changed (a dub year found later) still finds its title */for(const p of D.prods){const o=OV[p.okey];if(!o)continue;if("platform" in o){p.platform=o.platform||"";p.channels=o.platform?o.platform.split(/\s*,\s*/):[]}if("studio" in o)p.studio=(o.studio||"").split(/\s*,\s*/).map(x=>STUDIO_SAME[x]||x).filter((x,i,l)=>x&&l.indexOf(x)===i).join(", ");if(o.kind)p.kind=o.kind;if("y1" in o)p.y1=o.y1;if("y2" in o)p.y2=o.y2;if(o.tposter)p.poster="https://image.tmdb.org/t/p/w342"+o.tposter;if(o.poster)p.poster=RAW+o.poster.replace(/^\//,"");if(o.trailer)p.trailer={id:o.trailer,ch:""};applyCr(p,o);if(Object.keys(o).some(k=>k!=="add"&&k!=="del"))p.edited=true}}catch(e){$("#view").innerHTML='<p role="alert">לא הצלחנו לטעון את המאגר. נסו לרענן את הדף.</p>';return}
@@ -200,6 +201,11 @@ function buildChars(){for(const p of P)for(const c of p.cr){if(!VOICE.includes(c
   if(!CH.has(k))CH.set(k,{names:new Map(),L:[]});const e=CH.get(k);e.names.set(nm,(e.names.get(nm)||0)+1);if(!e.L.some(x=>x.p===p&&x.n===c[0]))e.L.push({p,n:c[0]})}}
  for(const[k,e]of CH){if(new Set(e.L.map(x=>x.p)).size<2){CH.delete(k);continue}e.name=[...e.names].sort((a,b)=>b[1]-a[1])[0][0]}}
 const logo=(st,big)=>LOGO[st]?`<span class="logo${big?" big":""}"><img src="${esc(LOGO[st])}" alt="" loading="lazy"></span>`:"";
+/* character pictures: one uploaded by hand (any title) wins over the automatic one for that title */
+const chKeyOf=r=>tkey(chName(String(r||"").split("/")[0]));
+function chImg(p,r){const k=chKeyOf(r);if(!k)return"";if(CHM[k])return CHM[k];const t=CHA[p.title+"|"+(p.y1||"")];return t&&t[k]||""}
+function chImgAny(nm,L){const k=tkey(nm);if(CHM[k])return CHM[k];for(const x of L){const t=CHA[x.p.title+"|"+(x.p.y1||"")];if(t&&t[k])return t[k]}return""}
+const chPic=(u,cls)=>u?`<img class="${cls}" src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
 const chl=nm=>"/ch/"+encodeURIComponent(nm);
 function roleLinks(r){if(!r)return"";return String(r).split(/(\s*\/\s*)/).map(part=>{if(/^\s*\/\s*$/.test(part))return esc(part);const e=CH.get(tkey(chName(part)));return e&&!CH_BAD.test(part)?`<a class="chl" href="${chl(e.name)}">${esc(part)}</a>`:esc(part)}).join("")}
 function character(raw){const e=CH.get(tkey(raw));if(!e)throw 0;const nm=e.name,ys=x=>dy(x.p)||0;
@@ -209,12 +215,12 @@ function character(raw){const e=CH.get(tkey(raw));if(!e)throw 0;const nm=e.name,
  const topSt=L=>{const m=new Map();L.forEach(x=>(x.p.studio||"").split(", ").filter(Boolean).forEach(s=>m.set(s,(m.get(s)||0)+1)));const t=[...m].sort((a,b)=>b[1]-a[1])[0];return t?`<bdi dir="auto">${esc(t[0])}</bdi>`:""};
  const tl=titles.slice().sort((a,b)=>(dy(a)||9999)-(dy(b)||9999)||byDub(a,b));
  render(`<div class="stack"><nav class="crumb" aria-label="מיקום"><a href="/voices">מדבבים</a></nav>
- <section class="card"><p class="muted" style="margin:0">דמות</p><h1>${esc(nm)}</h1>${shareBtn(nm+" - מי דיבב בעברית")}
- <dl class="stats"><div><dt>${vs.length===1?"קול":"קולות"}</dt><dd>${vs.length}</dd></div><div><dt>כותרים</dt><dd>${titles.length}</dd></div>${allY.length?`<div class="wide"><dt>שנים</dt><dd>${span(e.L)}</dd></div>`:""}</dl></section>
+ <section class="card ch-hero">${chPic(chImgAny(nm,e.L),"chi big")}<div style="flex:1;min-width:0"><p class="muted" style="margin:0">דמות</p><h1>${esc(nm)}</h1>${shareBtn(nm+" - מי דיבב בעברית")}
+ <dl class="stats"><div><dt>${vs.length===1?"קול":"קולות"}</dt><dd>${vs.length}</dd></div><div><dt>כותרים</dt><dd>${titles.length}</dd></div>${allY.length?`<div class="wide"><dt>שנים</dt><dd>${span(e.L)}</dd></div>`:""}</dl></div></section>
  <section class="sec"><h2>מי דיבב את ${esc(nm)}</h2><div class="rows">${vs.map(([n,L])=>{const tc=new Set(L.map(x=>x.p)).size;return `<div class="row"><div class="rowl">${av(n)}<div class="l"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s">${[tc===1?"כותר אחד":tc+" כותרים",span(L),topSt(L)].filter(Boolean).join(" · ")}</span></div></div></div>`}).join("")}</div></section>
  <section class="sec"><h2>לאורך השנים</h2><div class="rows">${tl.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${[dy(p)?ltr(String(dy(p))):"",e.L.filter(x=>x.p===p).map(x=>esc(x.n)).join(", ")].filter(Boolean).join(" · ")}</span></div></div></div>`).join("")}</div></section></div>`,nm)}
 function crewBlock(p,kinds){return kinds.map(k=>{const L=p.cr.filter(c=>c[1]===k);if(!L.length)return"";
- if(VOICE.includes(k))return `<section class="sec" id="k-${k}"><h2>${KIND[k]} <span class="muted" style="font-size:.95rem;font-weight:400">(${L.length})</span></h2><div class="grid">${L.map(c=>`<div class="tile av-on st">${av(c[0])}<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><a class="nm" href="${nl(c[0])}">${esc(c[0])}</a><span class="rl">${roleLinks(c[2])}</span></div></div>`).join("")}</div></section>`;
+ if(VOICE.includes(k))return `<section class="sec" id="k-${k}"><h2>${KIND[k]} <span class="muted" style="font-size:.95rem;font-weight:400">(${L.length})</span></h2><div class="grid">${L.map(c=>(()=>{const ci=chImg(p,c[2]);return ci?`<div class="tile av-on st has-ch">${chPic(ci,"chi")}<div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1"><a class="nm" href="${nl(c[0])}">${esc(c[0])}</a><span class="rl">${roleLinks(c[2])}</span></div>${av(c[0])}</div>`:`<div class="tile av-on st">${av(c[0])}<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><a class="nm" href="${nl(c[0])}">${esc(c[0])}</a><span class="rl">${roleLinks(c[2])}</span></div></div>`})()).join("")}</div></section>`;
  return `<section class="sec" id="k-${k}"><h2>${KIND[k]}</h2><div class="rows">${L.map(c=>`<div class="row"><div class="l">${NOT_PERSON.has(c[0])?`<span class="t">${esc(c[0])}</span>`:`<a class="t" href="${nl(c[0])}">${esc(c[0])}</a>`}${c[2]?`<span class="s">${esc(c[2])}</span>`:""}</div></div>`).join("")}</div></section>`}).join("")}
 function jumpNav(p,vers,hasCrew){if(partsBlock(p))return"";const has=k=>p.cr.some(c=>c[1]===k),crew=hasCrew?CREW_TOP.find(has):null;
  const J=[p.trailer?["tr-h","טריילר"]:null,vers?["k-vers","גרסאות"]:null,crew?["k-"+crew,"צוות הדיבוב"]:null,VOICE.find(has)?["k-"+VOICE.find(has),"מדבבים"]:null,hasCrew&&has("music")?["k-music","מוזיקה ושירה"]:null].filter(Boolean);
@@ -411,6 +417,12 @@ function admin(prm){
     <label id="ec-pl" hidden>גרסה<select id="ec-p"></select></label>
     <button class="btn pri" type="button" id="ec-add">הוספה</button><p id="ec-st" role="status" class="muted"></p></fieldset>
    <div id="ec-list" class="rows"></div></section></section>
+  <section class="card stack" aria-labelledby="ci-h"><h2 id="ci-h">תמונה לדמות</h2>
+  <p class="muted">לדמויות שאין להן תמונה אוטומטית (אנימה מגיעה לבד מ-AniList). התמונה תופיע בכל הכותרים שבהם הדמות מופיעה בשם הזה.</p>
+  <label>דמות<input id="ci-n" list="ci-l" autocomplete="off" placeholder="התחילו להקליד שם דמות"></label><datalist id="ci-l"></datalist>
+  <div id="ci-cur" class="lg-cur" aria-live="polite"></div>
+  <label>תמונה<input id="ci-f" type="file" accept="image/*"></label>
+  <div class="chips"><button class="btn pri" type="button" id="ci-go">העלאה</button><button class="btn" type="button" id="ci-del" hidden>הסרת התמונה</button></div><p id="ci-st" role="status" class="muted"></p></section>
   <section class="card stack" aria-labelledby="lg-h"><h2 id="lg-h">לוגו לאולפן</h2>
   <p class="muted">עדיף PNG עם רקע שקוף. הלוגו מוצג על רקע לבן, גדול בדף האולפן וקטן ליד שם האולפן בדף הכותר.</p>
   <label>אולפן<input id="lg-s" list="lg-sl" autocomplete="off" placeholder="התחילו להקליד שם אולפן"></label><datalist id="lg-sl"></datalist>
@@ -646,6 +658,18 @@ function admin(prm){
   hookSug($("#mg-a"),$("#mg-as"),mgOpts);hookSug($("#mg-b"),$("#mg-bs"),mgOpts);
   const mgList=()=>{const L=Object.entries(MERGE);$("#mg-list").innerHTML=L.length?`<h3 style="margin:8px 0 4px;font-size:1rem">איחודים קיימים</h3><div class="rows">${L.map(([f,t])=>`<div class="row"><div class="l"><span class="t">${esc(f)} ← מוצג כ: ${esc(t)}</span></div><button class="btn" type="button" data-unmg="${esc(f)}">ביטול<span class="sr"> האיחוד של ${esc(f)}</span></button></div>`).join("")}</div>`:""};
   mgList();
+  {READY.then(()=>{$("#ci-l").innerHTML=[...CH.values()].map(e=>`<option value="${esc(e.name)}">`).join("")});
+   const curC=()=>{const v=$("#ci-n").value.trim(),e=CH.get(tkey(v)),u=e?chImgAny(e.name,e.L):"";$("#ci-cur").innerHTML=u?`<img class="chi big" src="${esc(u)}" alt="התמונה הנוכחית של ${esc(v)}">`:(e?'<p class="muted">אין עדיין תמונה לדמות הזאת.</p>':"");$("#ci-del").hidden=!CHM[tkey(v)]};
+   Promise.all(["charauto.json","charimgs.json"].map(f=>fetch(RAW+f+"?t="+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({})))).then(([a,m])=>{CHA=a||{};CHM={};for(const k in m||{})CHM[tkey(k)]=RAW+String(m[k]).replace(/^\//,"");curC()});
+   $("#ci-n").addEventListener("input",curC);
+   $("#ci-go").addEventListener("click",async()=>{const st=$("#ci-st"),v=$("#ci-n").value.trim(),e=CH.get(tkey(v)),fl=$("#ci-f").files[0];
+    if(!e){st.textContent="בחרו דמות מהרשימה.";$("#ci-n").focus();return}if(!fl){st.textContent="בחרו תמונה.";$("#ci-f").focus();return}
+    st.textContent="מכין...";try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(fl)});
+     const k=Math.min(1,600/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+     st.textContent="שומר...";const r=await call({action:"charimg",character:e.name,image:c.toDataURL("image/jpeg",.88)});CHM[tkey(e.name)]=RAW+String(r.img).replace(/^\//,"");curC();$("#ci-f").value="";st.textContent="התמונה נשמרה. היא תופיע באתר תוך כמה דקות."}
+    catch(err){st.textContent=err===401?"הסיסמה לא נכונה.":"השמירה נכשלה. נסו תמונה אחרת."}});
+   $("#ci-del").addEventListener("click",async()=>{const st=$("#ci-st"),v=$("#ci-n").value.trim(),e=CH.get(tkey(v));if(!e||!confirm("להסיר את התמונה של "+e.name+"?"))return;
+    try{await call({action:"charimgDelete",character:e.name});delete CHM[tkey(e.name)];curC();st.textContent="התמונה הוסרה."}catch(err){st.textContent="ההסרה נכשלה."}})}
   {const sl=$("#lg-sl");READY.then(()=>{sl.innerHTML=[...studios.keys()].sort().map(x=>`<option value="${esc(x)}">`).join("")});
    const cur=()=>{const v=$("#lg-s").value.trim(),u=LOGO[v];$("#lg-cur").innerHTML=u?`<span class="logo big"><img src="${esc(u)}" alt="הלוגו הנוכחי של ${esc(v)}"></span>`:(v&&studios.has(v)?'<p class="muted">אין עדיין לוגו לאולפן הזה.</p>':"");$("#lg-del").hidden=!u};
    fetch(RAW+"logos.json?t="+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{LOGO={};for(const k in j||{})LOGO[k]=RAW+String(j[k]).replace(/^\//,"");cur()}).catch(()=>{});

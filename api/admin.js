@@ -184,6 +184,32 @@ export default async function handler(req, res) {
       return res.status(502).json({ error: String(e.message || e) });
     }
   }
+  if (b.action === 'charimg' || b.action === 'charimgDelete') {
+    // a character's picture, uploaded by hand; it wins over the automatic (AniList) one
+    const ch = String(b.character || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 120);
+    if (!ch) return res.status(400).json({ error: 'character' });
+    const cid = crypto.createHash('sha1').update(ch).digest('hex').slice(0, 12);
+    const cfile = `public/charimgs/${cid}.jpg`;
+    try {
+      const curImg = await gh('/contents/' + cfile + '?ref=main');
+      if (b.action === 'charimg') {
+        const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(b.image || ''));
+        const bytes = m ? Buffer.from(m[1], 'base64') : null;
+        if (!bytes || bytes.length < 1000 || bytes.length > 900000 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return res.status(400).json({ error: 'image' });
+        await gh('/contents/' + cfile, 'PUT', { message: `דמות: ${ch}`, branch: 'main', content: bytes.toString('base64'), ...(curImg ? { sha: curImg.sha } : {}) });
+      } else if (curImg) {
+        await gh('/contents/' + cfile, 'DELETE', { message: `הסרת תמונת דמות: ${ch}`, branch: 'main', sha: curImg.sha });
+      }
+      const idx = await gh('/contents/public/charimgs.json?ref=main');
+      const list = idx ? JSON.parse(Buffer.from(idx.content, 'base64').toString('utf8') || '{}') : {};
+      if (b.action === 'charimg') list[ch] = `charimgs/${cid}.jpg?v=${Date.now().toString(36)}`; else delete list[ch];
+      await gh('/contents/public/charimgs.json', 'PUT', { message: 'עדכון תמונות הדמויות', branch: 'main',
+        content: Buffer.from(JSON.stringify(list, null, 0)).toString('base64'), ...(idx ? { sha: idx.sha } : {}) });
+      return res.status(200).json({ ok: true, img: list[ch] || null });
+    } catch (e) {
+      return res.status(502).json({ error: String(e.message || e) });
+    }
+  }
   if (b.action === 'logo' || b.action === 'logoDelete') {
     // a dubbing studio's logo, uploaded by hand (PNG, so a transparent background stays transparent)
     const studio = String(b.studio || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 120);

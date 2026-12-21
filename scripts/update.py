@@ -2039,6 +2039,112 @@ def compact(base):
     life = {str(ix[n]): v for n, v in (base.get('life') or {}).items() if n in ix}  # [born, died] by name number
     return {'v': 2, 'names': names, 'kinds': kinds, 'prods': prods, 'life': life, 'updated': base.get('updated')}
 
+# ---------------------------------------------------------------- character pictures (AniList)
+CH_HEB={'ב':'B','ג':'G','ד':'D','ז':'Z','ח':'H','ט':'T','ת':'T','כ':'K','ך':'K','ק':'K','ל':'R','מ':'M','ם':'M','נ':'N','ן':'N','ס':'S','ש':'X','צ':'S','ץ':'S','פ':'P','ף':'P','ר':'R'}
+CH_STOP={'dr','mr','mrs','ms','jr','sr','the','of','de','von','van','no','san','kun','chan','sama','king','queen','prince','princess','master','captain','doctor','professor'}
+CH_SONG=re.compile(r'שיר|ביצוע|ליווי|ניהול מוזיקלי|פתיח|סיום')
+def heb_tok(w):
+    w=re.sub(r'[\u0591-\u05c7]','',w).replace('׳',"'").replace('"','').replace('״','')
+    v=None
+    i=2 if len(w)>2 and w[1]=="'" else 1
+    if len(w)>i and w[i] in 'אוי' and w[0] not in 'אוי':
+        v={'א':'a','ו':'ou','י':'ie'}[w[i]]
+    w=('B'+w[1:]) if w.startswith('ו') and len(w)>2 and w[1] not in 'וי' else w
+    w=w.replace("ג'",'J').replace("ז'",'J').replace("צ'",'C').replace("ץ'",'C')
+    out=[]
+    for ch in w:
+        if ch=='J': out.append('G')
+        elif ch in 'BC': out.append(ch)
+        elif ch in CH_HEB: out.append(CH_HEB[ch])
+    return re.sub(r'(.)\1+',r'\1',''.join(out)),v
+def lat_tok(w):
+    w=w.lower()
+    lead=re.match(r'(sh|ch|ts|ph|[b-df-hj-np-tv-z])([aeiouy]?)',w)
+    v=lead.group(2) if lead else ''
+    w2=w.replace('sh','X').replace('ch','C').replace('ts','S').replace('tz','S').replace('ph','P').replace('j','G')
+    m={'b':'B','v':'B','g':'G','d':'D','z':'Z','t':'T','k':'K','c':'K','q':'K','l':'R','r':'R','m':'M','n':'N','s':'S','p':'P','f':'P','x':'KS'}
+    s=''.join(ch if ch in 'XCSPG' else m.get(ch,'') for ch in w2)
+    return re.sub(r'(.)\1+',r'\1',s),v
+def match(role,chars):
+    if CH_SONG.search(role): return None
+    r=re.sub(r'\s*\([^)]*\)','',role.split('/')[0]).strip()
+    r=re.split(r'\s+-\s+',r)[0]
+    digits=re.findall(r'\d+',r)
+    toks=[heb_tok(t) for t in re.split(r'[\s\-־]+',re.sub(r'\d+','',r)) if t]
+    toks=[t for t in toks if len(t[0])>=2 and t[0] not in ('MR','DR')]
+    if not toks: return None
+    best=[]
+    for full,alts,img in chars:
+        names=[full]+list(alts)
+        if digits and not any(set(digits)<=set(re.findall(r'\d+',n)) for n in names): continue
+        lt=[]
+        for n in names:
+            for t in re.split(r'[\s\-.]+',n or ''):
+                if t.lower() in CH_STOP or not t: continue
+                s,v=lat_tok(t)
+                if len(s)>=2: lt.append((s,v))
+        ok=0
+        for s,v in toks:
+            if any(s==ls and (v is None or (lv and lv in v)) for ls,lv in lt): ok+=1
+        if ok==len(toks): best.append((ok,img,full))
+    if len(best)!=1: return None
+    return best[0]
+
+def char_pictures(prods, limit=500):
+    """Pictures of anime characters from AniList, matched to the Hebrew role by the sound of the name
+    ("גוקו" ~ "Goku", "וג'יטה" ~ "Vegeta"). Only a title AniList lists under exactly the same original name.
+    Written to public/charauto.json ({"title|year": {character key: picture}}); the site reads it live."""
+    cache = load_cache('anilist')
+    Q = ('query($s:String){Page(perPage:5){media(search:$s,type:ANIME){id format title{romaji english native} synonyms '
+         'characters(perPage:50,sort:ROLE){nodes{name{full alternative} image{large}}}}}}')
+    asked = 0
+    for p in prods:
+        o = p.get('orig')
+        # anime only: an original name with Japanese in it ("Dragon Ball Super / ドラゴンボール超")
+        if not p['cr'] or not o or not re.search('[\u3040-\u30ff\u4e00-\u9fff]', o) or o in cache or asked >= limit:
+            continue
+        names_o = [x.strip(' -') for x in o.split(' / ') if x.strip(' -')]
+        asked += 1
+        res = None
+        for _ in range(3):
+            try:
+                req = urllib.request.Request('https://graphql.anilist.co', data=json.dumps({'query': Q, 'variables': {'s': names_o[0]}}).encode(),
+                                             headers={'Content-Type': 'application/json', 'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0 (echodub.org dubbing credits)'})
+                res = json.load(urllib.request.urlopen(req, timeout=30))['data']['Page']['media']
+                break
+            except urllib.error.HTTPError as e:
+                time.sleep(65 if e.code == 429 else 3)
+            except Exception:
+                time.sleep(3)
+        time.sleep(2.1)  # AniList allows about 30 questions a minute
+        if res is None:
+            continue
+        want = {tkey(x) for x in names_o}
+        hit = next((m for m in res if want & ({tkey(m['title'].get('romaji') or ''), tkey(m['title'].get('english') or ''), tkey(m['title'].get('native') or '')} | {tkey(x) for x in m.get('synonyms') or []})), None)
+        cache[o] = None if not hit else {'id': hit['id'], 'c': [[n['name']['full'], n['name'].get('alternative') or [], n['image']['large']]
+                                                              for n in hit['characters']['nodes'] if (n.get('image') or {}).get('large') and '/default' not in n['image']['large']]}
+        if asked % 50 == 0:
+            save_cache('anilist', cache)
+    save_cache('anilist', cache)
+    out = {}
+    for p in prods:
+        hit = cache.get(p.get('orig') or '')
+        if not hit or not hit.get('c'):
+            continue
+        got = {}
+        for c in p['cr']:
+            if c[1] not in ('cast', 'guest') or len(c) < 3 or not c[2]:
+                continue
+            r = match(c[2], hit['c'])
+            if r:
+                k = tkey(re.sub(r'\s*\([^)]*\)', '', c[2].split('/')[0]))
+                if k and k not in got:
+                    got[k] = r[1]
+        if got:
+            out[f"{p['title']}|{p.get('y1') or ''}"] = got
+    json.dump(out, open(os.path.join(ROOT, 'public', 'charauto.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    log('character pictures: asked', asked, 'titles with pictures', len(out), 'pictures', sum(len(v) for v in out.values()))
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--only', default='')
@@ -2102,6 +2208,10 @@ def main():
         add_trailers(base['prods'])
     except Exception as e:
         log('trailers FAILED', e)
+    try:
+        char_pictures(base['prods'])
+    except Exception as e:
+        log('character pictures FAILED', e)
     try:
         base['life'] = person_dates(base['prods'])
     except Exception as e:

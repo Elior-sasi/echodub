@@ -244,3 +244,9 @@ html{scroll-behavior:smooth}
 #view.fi{animation:fi .15s ease-out}
 @keyframes fi{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){#view.fi,.sk{animation:none}html{scroll-behavior:auto}}
+
+/* character pictures (AniList or uploaded in the admin page) */
+.chi{width:56px;height:56px;border-radius:12px;object-fit:cover;object-position:top;flex:none;background:#1b1e24}
+.chi.big{width:110px;height:150px;border-radius:16px}
+.ch-hero{display:flex;gap:16px;align-items:center}
+.tile.has-ch .av{width:40px;height:40px}
