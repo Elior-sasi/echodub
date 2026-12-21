@@ -500,15 +500,25 @@ def person_dates(prods):
     cache = load_cache('lifedates')
     # Wikidata, once a week
     if time.time() - cache.get('wd_at', 0) > 7 * 86400:
-        q = """SELECT ?p ?l ?b ?d WHERE { ?p wdt:P31 wd:Q5; wdt:P27 wd:Q801; wdt:P569 ?b; wdt:P106 ?o.
+        q = """SELECT ?p ?l ?b ?d ?va WHERE { ?p wdt:P31 wd:Q5; wdt:P27 wd:Q801; wdt:P569 ?b; wdt:P106 ?o.
           VALUES ?o {wd:Q2405480 wd:Q33999 wd:Q10800557 wd:Q177220 wd:Q488111 wd:Q3282637 wd:Q947873 wd:Q245068 wd:Q639669 wd:Q2259451 wd:Q10798782 wd:Q36180 wd:Q333634}
-          {?p rdfs:label ?l} UNION {?p skos:altLabel ?l} FILTER(lang(?l)="he") OPTIONAL{?p wdt:P570 ?d} }"""
+          {?p rdfs:label ?l} UNION {?p skos:altLabel ?l} FILTER(lang(?l)="he") OPTIONAL{?p wdt:P570 ?d}
+          OPTIONAL{?p schema:description ?desc FILTER(lang(?desc)="he")}
+          BIND(EXISTS{?p wdt:P106 wd:Q2405480} || CONTAINS(COALESCE(?desc, ""), "מדבב") || CONTAINS(COALESCE(?desc, ""), "דיבוב") AS ?va) }"""
         try:
             js = json.loads(get('https://query.wikidata.org/sparql?' + urllib.parse.urlencode({'query': q, 'format': 'json'}), 'utf-8', delay=0))
-            by = {}
+            by, va = {}, {}
             for x in js['results']['bindings']:
                 by.setdefault(x['l']['value'], {})[x['p']['value']] = [x['b']['value'][:10], x.get('d', {}).get('value', '')[:10]]
-            cache['wd'] = {n: list(v.values())[0] for n, v in by.items() if len(v) == 1}
+                if x.get('va', {}).get('value') == 'true':
+                    va.setdefault(x['l']['value'], set()).add(x['p']['value'])
+            wd = {}
+            for n, v in by.items():
+                if len(v) == 1:
+                    wd[n] = list(v.values())[0]
+                elif len(va.get(n, ())) == 1:  # several people of one name: the one who is a voice actor
+                    wd[n] = v[next(iter(va[n]))]
+            cache['wd'] = wd
             cache['wd_at'] = time.time()
         except Exception as e:
             log('wikidata dates error', e)
