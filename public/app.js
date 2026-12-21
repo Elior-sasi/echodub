@@ -222,7 +222,7 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  return [...g].map(([p,labs])=>`<div class="row"><div class="l"><span class="t">${prodLink(p)}</span><span class="s">${esc(labs.join(", "))}${dy(p)?" · "+dy(p):""}</span></div></div>`).join("")})()}</div></section>`:""}
  </div><aside class="stack" aria-label="קשרים">
  ${top.length?`<section class="sec"><h2>עבדו יחד</h2><div class="rows">${top.map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${c} הפקות משותפות</span></div>`).join("")}</div></section>`:""}
- ${topD.length?`<section class="sec"><h2>במאים שעבד איתם</h2><div class="rows">${topD.map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${c} הפקות</span></div>`).join("")}</div></section>`:""}
+ ${topD.length?`<section class="sec"><h2>בבימוי של</h2><div class="rows">${topD.map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${c} הפקות</span></div>`).join("")}</div></section>`:""}
  <section class="card"><h2>חסר קרדיט?</h2><p class="muted">מכירים תפקיד שלא מופיע כאן?</p><a class="btn pri" href="/fix?n=${encodeURIComponent(name)}">דיווח על קרדיט חסר</a></section>
  </aside></div></div>`,name)
 }
