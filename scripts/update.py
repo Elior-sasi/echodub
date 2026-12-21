@@ -443,7 +443,8 @@ def src_cartoons(limit):
         slugs = sorted(set(re.findall(r'href="(?:https://www\.cartoons\.co\.il)?/series/([^"?#/]+)"', idx)))
     except Exception as e:
         log('cartoons list error', e); slugs = list(cache)
-    todo = [s for s in slugs if time.time() - cache.get(s, {}).get('at', 0) > 7 * 86400][: limit or 600]
+    todo = [s for s in slugs if time.time() - cache.get(s, {}).get('at', 0) > 7 * 86400
+            or (cache[s].get('prod') and 'pids' not in cache[s]['prod'])][: limit or 600]
     log('cartoons: series', len(slugs), 'to read', len(todo))
     for s in todo:
         url = 'https://www.cartoons.co.il/series/' + s
@@ -454,7 +455,7 @@ def src_cartoons(limit):
         t = re.search(r'<h1[^>]*>(.*?)</h1>', h, re.S)
         title = norm(re.sub(r'<.*?>', '', t.group(1))) if t else ''
         voice = re.search(r'series-people-voice"(.*?)(?=<section class="media-block series-people|</main>|$)', h, re.S)
-        cr = []
+        cr, pids = [], {}
         for c in re.finditer(r'<article class="series-person-card">(.*?)</article>', voice.group(1) if voice else '', re.S):
             n = re.search(r'series-person-name">\s*(?:<a[^>]*>)?(.*?)<', c.group(1), re.S)
             ch = re.search(r'series-person-character">(.*?)</p>', c.group(1), re.S)
@@ -466,15 +467,80 @@ def src_cartoons(limit):
             if role and yr and norm(yr.group(1)):
                 role += ' (' + norm(re.sub(r'<.*?>', '', yr.group(1))) + ')'
             cr.append([name, 'cast', role])
+            pid = re.search(r'href="/people/(\d+)"', c.group(1))
+            if pid:
+                pids[name] = pid.group(1)
         # the year the Hebrew dub came out, from the "בישראל" section, tells this dub from a newer one of the same name
         il = re.search(r'<h2[^>]*>\s*בישראל\s*</h2>(.*?)</section>', h, re.S)
         ys = [int(y) for y in re.findall(r'\b(19[5-9]\d|20[0-2]\d)\b', re.sub(r'<.*?>', ' ', il.group(1)))] if il else []
         if not ys:  # else the years written on the cards ("1994")
             ys = [int(y) for c in cr for y in re.findall(r'\((?:.*?\D)?(19[5-9]\d|20[0-2]\d)\)', c[2])]
-        prod = {'title': title, 'y1': min(ys) if ys else None, 'kind': 'סדרה', 'cr': cr, 'url': url} if title and cr else None
+        prod = {'title': title, 'y1': min(ys) if ys else None, 'kind': 'סדרה', 'cr': cr, 'url': url, 'pids': pids} if title and cr else None
         cache[s] = {'at': time.time(), 'prod': prod}
         save_cache('cartoons', cache)
     return [v['prod'] for v in cache.values() if v.get('prod')], 'המצוירים'
+
+# ---------------------------------------------------------------- birth and death dates
+HE_MONTHS = {'ינואר': 1, 'פברואר': 2, 'מרץ': 3, 'מרס': 3, 'אפריל': 4, 'מאי': 5, 'יוני': 6, 'יולי': 7, 'אוגוסט': 8,
+             'ספטמבר': 9, 'אוקטובר': 10, 'נובמבר': 11, 'דצמבר': 12}
+
+def he_date(t):
+    """"24 באוגוסט 1950" -> "1950-08-24"; "1950" alone -> "1950"."""
+    m = re.match(r'(\d{1,2})\s+ב?(' + '|'.join(HE_MONTHS) + r')\s+((?:18|19|20)\d\d)', t)
+    if m:
+        return f'{m.group(3)}-{HE_MONTHS[m.group(2)]:02d}-{int(m.group(1)):02d}'
+    m = re.match(r'((?:18|19|20)\d\d)\b', t)
+    return m.group(1) if m else ''
+
+def person_dates(prods):
+    """Birth (and death) dates for people with a public page: Wikidata (Israeli actors, voice actors, singers...)
+    and the person pages of cartoons.co.il. A name that two Wikidata people share is left out."""
+    names = {c[0] for p in prods for c in p['cr']}
+    life = {}
+    cache = load_cache('lifedates')
+    # Wikidata, once a week
+    if time.time() - cache.get('wd_at', 0) > 7 * 86400:
+        q = """SELECT ?p ?l ?b ?d WHERE { ?p wdt:P31 wd:Q5; wdt:P27 wd:Q801; wdt:P569 ?b; wdt:P106 ?o.
+          VALUES ?o {wd:Q2405480 wd:Q33999 wd:Q10800557 wd:Q177220 wd:Q488111 wd:Q3282637 wd:Q947873 wd:Q245068 wd:Q639669 wd:Q2259451 wd:Q10798782 wd:Q36180 wd:Q333634}
+          {?p rdfs:label ?l} UNION {?p skos:altLabel ?l} FILTER(lang(?l)="he") OPTIONAL{?p wdt:P570 ?d} }"""
+        try:
+            js = json.loads(get('https://query.wikidata.org/sparql?' + urllib.parse.urlencode({'query': q, 'format': 'json'}), 'utf-8', delay=0))
+            by = {}
+            for x in js['results']['bindings']:
+                by.setdefault(x['l']['value'], {})[x['p']['value']] = [x['b']['value'][:10], x.get('d', {}).get('value', '')[:10]]
+            cache['wd'] = {n: list(v.values())[0] for n, v in by.items() if len(v) == 1}
+            cache['wd_at'] = time.time()
+        except Exception as e:
+            log('wikidata dates error', e)
+    for n, v in (cache.get('wd') or {}).items():
+        if n in names:
+            life[n] = v
+    # cartoons.co.il person pages ("נולד ב-24 באוגוסט 1950"), read once each
+    pids = {}
+    for v in load_cache('cartoons').values():
+        for n, i in ((v.get('prod') or {}).get('pids') or {}).items():
+            pids.setdefault(n, i)
+    cp = cache.setdefault('cartoons', {})
+    for n, i in pids.items():
+        if i not in cp:
+            try:
+                h = html.unescape(get('https://www.cartoons.co.il/people/' + i, 'utf-8', delay=0.4))
+                t = re.sub(r'\s+', ' ', re.sub(r'<.*?>', ' ', re.sub(r'<script.*?</script>|<style.*?</style>', '', h, flags=re.S)))
+                b = re.search(r'נולד(?:ה)?\s+ב-?\s*([^)\.,]{4,30})', t)
+                d = re.search(r'נפטר(?:ה)?\s+ב-?\s*([^)\.,]{4,30})', t)
+                cp[i] = [he_date(b.group(1)) if b else '', he_date(d.group(1)) if d else '']
+            except Exception as e:
+                log('cartoons person error', i, e); continue
+        b, d = cp[i]
+        if b and n in names and (n not in life or len(life[n][0]) < len(b)):
+            life[n] = [b, d or (life.get(n) or ['', ''])[1]]
+    # the Ishim archive (read once, see ishim_dates)
+    for n, v in (cache.get('ishim') or {}).items():
+        if n in names and v[0] and (n not in life or len(life[n][0]) < len(v[0])):
+            life[n] = v
+    save_cache('lifedates', cache)
+    log('birth dates for', len(life), 'people')
+    return life
 
 # ---------------------------------------------------------------- movieland
 def src_movieland(limit):
@@ -1743,7 +1809,8 @@ def compact(base):
         if not any(pt(r) is not None for r in p['cr']):
             q.pop('parts', None)
         prods.append(q)
-    return {'v': 2, 'names': names, 'kinds': kinds, 'prods': prods, 'updated': base.get('updated')}
+    life = {str(ix[n]): v for n, v in (base.get('life') or {}).items() if n in ix}  # [born, died] by name number
+    return {'v': 2, 'names': names, 'kinds': kinds, 'prods': prods, 'life': life, 'updated': base.get('updated')}
 
 def main():
     ap = argparse.ArgumentParser()
@@ -1808,6 +1875,10 @@ def main():
         add_trailers(base['prods'])
     except Exception as e:
         log('trailers FAILED', e)
+    try:
+        base['life'] = person_dates(base['prods'])
+    except Exception as e:
+        log('birth dates FAILED', e)
     json.dump(compact(base), open(os.path.join(ROOT, 'public', 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     log(f'merged: +{ap_} titles, +{ac_} credits, total {len(base["prods"])} titles')
     open(os.path.join(ROOT, 'data', 'last-run.txt'), 'w', encoding='utf-8').write('\n'.join(LOG) + '\n')

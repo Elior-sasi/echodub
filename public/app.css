@@ -174,3 +174,7 @@ footer{border-top:1px solid var(--ln);padding:20px 0 40px;color:var(--mu);font-s
 .sug-row{display:flex;width:100%;text-align:right;background:transparent;border:0;border-bottom:1px solid var(--ln,#2A2C33);color:inherit;font:inherit;padding:12px 4px;min-height:52px;cursor:pointer}
 .sug-row .l{display:flex;flex-direction:column;gap:2px}
 .sug-row:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+
+/* birthday card: one person a row, photo or initials beside the name */
+.td-l.bd{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:10px}
+.td-l.bd li{display:flex;align-items:center;gap:10px}
