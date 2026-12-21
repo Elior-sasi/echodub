@@ -215,7 +215,7 @@ const logo=(st,big)=>LOGO[st]?`<span class="logo${big?" big":""}"><img src="${es
 const chKeyOf=r=>tkey(chName(String(r||"").split("/")[0]));
 function chImg(p,r){const k=chKeyOf(r);if(!k)return"";if(CHM[k])return CHM[k];const t=CHA[p.title+"|"+(p.y1||"")];return t&&t[k]||""}
 /* a picture of this character from another title - only the same voice, in the same franchise (Aladdin's Jasmine is not Total Drama's) */
-const frKey=p=>{const o=(p.orig||"").split(" / ")[0].toLowerCase().match(/[a-z0-9]+/g);return o&&o.length?o.filter(w=>!/^(the|a|an|lego|disney|disneys|marvel|dc)$/.test(w))[0]||o[0]:(p.base||p.title||"").split(/[\s:\-]+/)[0]};
+const frKey=p=>{const o=(p.orig||"").split(" / ")[0].toLowerCase().match(/[a-z0-9]+/g);if(o&&o.length){const w=o.filter(w=>!/^(the|a|an|my|of|and|lego|disney|disneys|marvel|dc|new|super)$/.test(w));return (w.length?w:o).slice(0,2).join(" ")}return (p.base||p.title||"").split(/[\s:\-]+/).slice(0,2).join(" ")};
 function chImgKey(k,who,p0){if(!k)return"";if(CHM[k])return CHM[k];if(!who||!p0)return"";const fk=frKey(p0);for(const p of P){if(!p||frKey(p)!==fk)continue;const t=CHA[p.title+"|"+(p.y1||"")];if(t&&t[k]&&p.cr.some(c=>c[0]===who&&chKeyOf(c[2])===k))return t[k]}return""}
 function chImgAny(nm,L){const k=tkey(nm);if(CHM[k])return CHM[k];for(const x of L){const t=CHA[x.p.title+"|"+(x.p.y1||"")];if(t&&t[k])return t[k]}return""}
 const chPic=(u,cls)=>u?`<img class="${cls}" src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
