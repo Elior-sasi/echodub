@@ -169,9 +169,11 @@ function partsBlock(p){if(!p.parts||p.parts.length<2)return"";const sub=f=>({...
  const one=(q,title,i)=>`<section class="card stack part" aria-labelledby="part-${i}"><h2 id="part-${i}">${title}</h2>${h3(crewBlock(q,CREW_TOP)+crewBlock(q,VOICE)+crewBlock(q,["music"]))}</section>`;
  const rest=sub(c=>c[3]==null);
  return p.parts.map((x,i)=>one(sub(c=>c[3]===i),`${x.channel?`גרסת ${esc(x.channel)}${x.studio?` <span class="muted" style="font-weight:400;font-size:.95rem">· </span>`:""}`:""}${x.studio?`<a href="/s/${encodeURIComponent(x.studio)}">${esc(x.studio)}</a>`:""}${x.eps?` <span class="muted" style="font-weight:400;font-size:.95rem">· ${esc(x.eps)}</span>`:""}`,i)).join("")+(rest.cr.length?one(rest,"קרדיטים נוספים","x"):"")}
+/* groups credited like people (a fan community that translated): shown as text, with no page of their own */
+const NOT_PERSON=new Set(["דרגון בול ישראל"]);
 function crewBlock(p,kinds){return kinds.map(k=>{const L=p.cr.filter(c=>c[1]===k);if(!L.length)return"";
  if(VOICE.includes(k))return `<section class="sec"><h2>${KIND[k]} <span class="muted" style="font-size:.95rem;font-weight:400">(${L.length})</span></h2><div class="grid">${L.map(c=>`<a class="tile av-on" href="${nl(c[0])}">${av(c[0])}<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="nm">${esc(c[0])}</span><span class="rl">${c[2]?esc(c[2]):""}</span></div></a>`).join("")}</div></section>`;
- return `<section class="sec"><h2>${KIND[k]}</h2><div class="rows">${L.map(c=>`<div class="row"><div class="l"><a class="t" href="${nl(c[0])}">${esc(c[0])}</a>${c[2]?`<span class="s">${esc(c[2])}</span>`:""}</div></div>`).join("")}</div></section>`}).join("")}
+ return `<section class="sec"><h2>${KIND[k]}</h2><div class="rows">${L.map(c=>`<div class="row"><div class="l">${NOT_PERSON.has(c[0])?`<span class="t">${esc(c[0])}</span>`:`<a class="t" href="${nl(c[0])}">${esc(c[0])}</a>`}${c[2]?`<span class="s">${esc(c[2])}</span>`:""}</div></div>`).join("")}</div></section>`}).join("")}
 function prod(id){const p=P[id];if(!p)throw 0;
  const same=(a,b)=>a.orig&&b.orig?tkey(a.orig)===tkey(b.orig):Math.abs((a.y1||0)-(b.y1||0))<=2,grp=(byBase.get(tkey(p.base))||[]).filter(x=>x!==p&&x.cr.length),vers=grp.filter(x=>same(x,p)),alike=grp.filter(x=>!same(x,p));
  const hasCrew=CREW.some(k=>p.cr.some(c=>c[1]===k));
@@ -468,7 +470,7 @@ function admin(prm){
   $("#ec-k").addEventListener("change",()=>{const v=$("#ec-k").value;$("#ec-rl").firstChild.textContent=v==="cast"||v==="guest"?"דמות":"פירוט (לא חובה)";$("#ec-r").placeholder=v==="cast"||v==="guest"?"למשל: גוקו":v==="other"?"למשל: תרגום":""});
   hookSug($("#ec-n"),$("#ec-ns"),()=>{});
   const ecSave=async(op,credit,done)=>{const st=$("#ec-st");st.textContent=op==="add"?"מוסיף...":"מסיר...";
-   try{await call({action:"credit",op,key:cur.okey,credit});done();ecList();people.clear();for(const p of P)for(const c of p.cr){if(!people.has(c[0]))people.set(c[0],[]);people.get(c[0]).push({p,k:c[1],r:c[2],part:c[3]})}
+   try{await call({action:"credit",op,key:cur.okey,credit});done();ecList();people.clear();for(const p of P)for(const c of p.cr){if(NOT_PERSON.has(c[0]))continue;if(!people.has(c[0]))people.set(c[0],[]);people.get(c[0]).push({p,k:c[1],r:c[2],part:c[3]})}
     st.textContent=(op==="add"?"נוסף: ":"הוסר: ")+credit.name+". באתר זה יופיע תוך דקה-שתיים."}
    catch(c){if(c===401){login();return}st.textContent=op==="add"?"ההוספה נכשלה. נסו שוב.":"ההסרה נכשלה. נסו שוב."}};
   $("#ec-add").addEventListener("click",()=>{const name=$("#ec-n").value.trim().replace(/\s+/g," "),kind=$("#ec-k").value,role=$("#ec-r").value.trim();

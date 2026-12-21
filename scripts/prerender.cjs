@@ -4,6 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const { slugBase, nameSlug, buildSlugs } = require('../public/slug.js');
+const NOT_PERSON = new Set(['דרגון בול ישראל']);  // same list as the site
 
 const PUB = path.join(__dirname, '..', 'public');
 const SITE = (process.env.SITE_URL || 'https://www.echodub.org').replace(/\/$/, '');
@@ -64,6 +65,7 @@ for (const p of D.prods) for (const c of p.cr) if (MERGE[c[0]]) c[0] = MERGE[c[0
 const shown = D.prods.filter(p => p.cr.length || p.now);
 const people = new Map();
 for (const p of shown) for (const c of p.cr) {
+  if (NOT_PERSON.has(c[0])) continue;  // a group credited like a person: no page
   if (!people.has(c[0])) people.set(c[0], []);
   people.get(c[0]).push({ p, k: c[1], r: c[2] });
 }
@@ -117,7 +119,7 @@ for (const p of shown) {
   const secs = ORDER.map(k => {
     const L = p.cr.filter(c => c[1] === k);
     if (!L.length) return '';
-    return `<section class="sec"><h2>${KIND[k]}</h2><ul>${L.map(c => `<li><a href="${nl(c[0])}">${esc(c[0])}</a>${c[2] ? ` - ${esc(c[2])}` : ''}</li>`).join('')}</ul></section>`;
+    return `<section class="sec"><h2>${KIND[k]}</h2><ul>${L.map(c => `<li>${NOT_PERSON.has(c[0]) ? esc(c[0]) : `<a href="${nl(c[0])}">${esc(c[0])}</a>`}${c[2] ? ` - ${esc(c[2])}` : ''}</li>`).join('')}</ul></section>`;
   }).join('');
   const body = `<div class="stack"><h1>${esc(p.title)}</h1>${p.orig ? `<p lang="en" dir="auto">${esc(p.orig)}</p>` : ''}${facts ? `<p>${facts}</p>` : ''}`
     + (p.poster ? `<img src="${esc(p.poster)}" alt="כרזה: ${esc(p.title)}" width="171" referrerpolicy="no-referrer">` : '')
