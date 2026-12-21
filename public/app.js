@@ -329,7 +329,7 @@ function compare(base){const vs=(byBase.get(tkey(base))||[]).slice().sort((a,b)=
 
 function studio(s){const L0=studios.get(s);if(!L0)throw 0;/* newest first */const L=[...L0].sort((a,b)=>Math.max(b.y2||0,b.y1||0)-Math.max(a.y2||0,a.y1||0)||(b.y1||0)-(a.y1||0)||a.title.localeCompare(b.title,"he"));
  const ppl=new Map();L.forEach(p=>p.cr.forEach(c=>{if(VOICE.includes(c[1]))ppl.set(c[0],(ppl.get(c[0])||0)+1)}));
- render(`<div class="stack"><section class="card st-hero">${logo(s,1)}<div><h1>${esc(s)}</h1><p class="muted" style="margin:0">אולפן דיבוב · ${L.length} הפקות במאגר</p></div></section>
+ render(`<div class="stack"><section class="card st-hero">${logo(s,1)}<div class="st-tx"><h1><bdi>${esc(s)}</bdi></h1><p class="muted">אולפן דיבוב · ${L.length} הפקות</p></div></section>
  <section class="sec"><h2>הפקות</h2><div class="rows">${L.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div></div>`).join("")}</div></section>
  <section class="sec"><h2>מדבבים באולפן</h2><div class="chips">${[...ppl].sort((a,b)=>b[1]-a[1]).slice(0,40).map(([n])=>`<a class="chip" href="${nl(n)}">${esc(n)}</a>`).join("")}</div></section></div>`,s)
 }

@@ -302,3 +302,8 @@ input:disabled{opacity:.5}
 .sg-ph{display:block;background:var(--ln2)}
 .sg-lg{border-radius:10px;background:#fff;padding:3px;box-sizing:border-box}
 .sg-lg img{width:100%;height:100%;object-fit:contain}
+/* studio header: name and line stay on one line each, right-aligned */
+.st-hero .logo.big{width:80px;height:80px;padding:8px}
+.st-tx{flex:1;min-width:0;text-align:start}
+.st-tx h1{margin:0;font-size:clamp(1.3rem,6vw,1.9rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-tx p{margin:4px 0 0;white-space:nowrap}
