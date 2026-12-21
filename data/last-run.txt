@@ -21,10 +21,11 @@ cartoons: 66 titles with data
 english names given in hebrew: 1039
 english names matched to hebrew by sound: 61
 tmdb: details filled for 293
+poster suggestions for review: 68
 official names from the wiki + TMDB: 7
 tmdb: streaming services added for 248
 tmdb: looked up 2600
-posters: 2788
+posters: 2751
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: אג'י באג'י 2015 <- אג'י באג'י 2015
   joined: בוב הבנאי 1999 <- בוב הבנאי 1999
@@ -87,10 +88,10 @@ posters: 2788
   joined: הדרדסים 1981 <- הדרדסים 1981
   joined: המומינים 1990 <- המומינים 1990
 joined duplicate titles: 61
-company names dropped from credits 193
-israeli cinema posters: found 76 used 2
-more posters: looked up 2 in use 269
+company names dropped from credits 192
+israeli cinema posters: found 77 used 2
+more posters: looked up 0 in use 264
 studio parts: archive crew credits placed 12
-trailers: known 184 matched 124
+trailers: known 187 matched 126
 birth dates for 958 people
 merged: +396 titles, +22704 credits, total 3941 titles
