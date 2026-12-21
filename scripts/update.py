@@ -1501,6 +1501,9 @@ def finish_titles(prods):
             studios.setdefault(re.sub(r'[^a-z0-9]', '', p['studio'].lower()), p['studio'])
     for p in prods:
         fix_studio(p)
+        # a version label that tells nothing the page doesn't already show: "דיבוב עברי", "סרט", "1997"
+        if re.fullmatch(r'דיבוב עברי|דיבוב לעברית|סדרה|סרט|(?:19|20)\d\d', (p.get('variant') or '').strip()):
+            p['variant'] = ''
     # the studio a director or producer works with almost always (>=75% of at least 5 titles that name a studio)
     from collections import Counter
     seen, tot = {}, Counter()
