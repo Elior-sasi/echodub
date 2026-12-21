@@ -45,6 +45,8 @@ function knownFor(name,voice){const seen=new Set(),out=[];for(const x of [...voi
 function cinema(){return P.filter(p=>p.now).sort((a,b)=>(b.now_premiere||b.premiere||"").localeCompare(a.now_premiere||a.premiere||""))}
 // the year it was dubbed into Hebrew, when known (a 2020 show dubbed in 2022 counts as 2022)
 function dy(p){const y=+(p.premiere||"").slice(0,4);return y&&y>=(p.y1||0)?y:p.y1}
+/* the year of this person's own dub version: a later version of a show (NDG took over Dragon Ball Super) is dated by the show's last year, and a line without a version follows the person's line that has one */
+function xdy(x,L){const late=q=>q.part!=null&&q.part>0&&(q.p.parts||[]).length>1&&q.p.y2;if(late(x))return x.p.y2;if(x.part==null&&L){const o=L.find(q=>q.p===x.p&&late(q));if(o)return x.p.y2}return dy(x.p)}
 function byDub(a,b){return (dy(b)||0)-(dy(a)||0)||(b.premiere||"").localeCompare(a.premiere||"")}
 // credits added or taken off by hand in the admin page
 const crSame=(c,x)=>c[0]===x[0]&&c[1]===x[1]&&(c[2]||"")===(x[2]||"")&&(x.length<4||c[3]===x[3]);
@@ -193,12 +195,12 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  const bd=bdayAge(name);const voice=L.filter(x=>VOICE.includes(x.k)), crew=L.filter(x=>CREW.includes(x.k));
  const prodsV=new Set(voice.map(x=>x.p));
  const chars=new Set();voice.forEach(x=>(x.r||"").split("/").map(s=>s.trim()).filter(s=>s&&s!=="דמויות שונות").forEach(s=>chars.add(x.p.id+"|"+s)));
- const ys=L.map(x=>dy(x.p)).filter(Boolean);const y1=Math.min(...ys),y2=Math.max(...L.map(x=>Math.max(x.p.y2||0,dy(x.p)||0)));
+ const ys=L.map(x=>xdy(x,L)).filter(Boolean);const y1=Math.min(...ys),y2=Math.max(...L.map(x=>Math.max(xdy(x,L)||0)));
  const yf=prm.get("y")||"";
- const byYear=new Set(voice.map(x=>dy(x.p))).size<=8;const decade=y=>y?(byYear||y>=2023?String(y):y>=2010?"2010-2022":"לפני 2010"):"ללא שנה";
+ const byYear=new Set(voice.map(x=>xdy(x,L))).size<=8;const decade=y=>y?(byYear||y>=2023?String(y):y>=2010?"2010-2022":"לפני 2010"):"ללא שנה";
  const groups=new Map();
- for(const x of voice.sort((a,b)=>byDub(a.p,b.p))){const g=decade(dy(x.p));if(yf&&g!==yf)continue;if(!groups.has(g))groups.set(g,[]);groups.get(g).push(x)}
- const allG=[...new Set(voice.sort((a,b)=>byDub(a.p,b.p)).map(x=>decade(dy(x.p))))];
+ for(const x of voice.sort((a,b)=>(xdy(b,L)||0)-(xdy(a,L)||0)||byDub(a.p,b.p))){const g=decade(xdy(x,L));if(yf&&g!==yf)continue;if(!groups.has(g))groups.set(g,[]);groups.get(g).push(x)}
+ const allG=[...new Set(voice.sort((a,b)=>(xdy(b,L)||0)-(xdy(a,L)||0)||byDub(a.p,b.p)).map(x=>decade(xdy(x,L))))];
  const co=new Map();for(const x of voice){for(const c of x.p.cr){if(c[0]!==name&&VOICE.includes(c[1]))co.set(c[0],(co.get(c[0])||0)+1)}}
  const top=[...co].sort((a,b)=>b[1]-a[1]).slice(0,8).filter(t=>t[1]>1);
  const dirs=new Map();for(const x of voice){for(const c of x.p.cr){if(c[1]==="director"&&c[0]!==name)dirs.set(c[0],(dirs.get(c[0])||0)+1)}}

@@ -1834,6 +1834,8 @@ def drop_part_doubles(prods):
         out = []
         for r in p['cr']:
             have = inpart.get((r[0], r[1]))
+            if pt(r) is None and r[1] == 'guest' and have is None:
+                have = inpart.get((r[0], 'cast'))  # a guest line with no studio, for someone cast in a part ("ביארה")
             if pt(r) is None and have is not None:
                 left = [x for x in (r[2] or '').split(' / ') if x.strip() and key(x) not in have]
                 if not left or left == ['דמויות שונות']:
