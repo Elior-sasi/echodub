@@ -48,7 +48,10 @@ function dy(p){const y=+(p.premiere||"").slice(0,4);return y&&y>=(p.y1||0)?y:p.y
 function byDub(a,b){return (dy(b)||0)-(dy(a)||0)||(b.premiere||"").localeCompare(a.premiere||"")}
 // credits added or taken off by hand in the admin page
 const crSame=(c,x)=>c[0]===x[0]&&c[1]===x[1]&&(c[2]||"")===(x[2]||"")&&(x.length<4||c[3]===x[3]);
-function applyCr(p,o){if(o.del)p.cr=p.cr.filter(c=>!o.del.some(x=>crSame(c,x)));if(o.add)for(const x of o.add){const n=MERGE[x[0]]||x[0];if(!p.cr.some(c=>crSame(c,[n,x[1],x[2],x[3]])))p.cr.push(x.length>3?[n,x[1],x[2]||"",x[3]]:[n,x[1],x[2]||""])}
+function applyCr(p,o){if(o.del)p.cr=p.cr.filter(c=>!o.del.some(x=>crSame(c,x)));if(o.add)for(const x of o.add){const n=MERGE[x[0]]||x[0];if(p.cr.some(c=>crSame(c,[n,x[1],x[2],x[3]])))continue;
+  // the same person already listed without a role keeps their place in the list and gets the role
+  const bare=x[2]&&p.cr.find(c=>c[0]===n&&c[1]===x[1]&&!c[2]&&(x.length<4||(c[3]??null)===(x[3]??null)));if(bare){bare[2]=x[2];continue}
+  p.cr.push(x.length>3?[n,x[1],x[2]||"",x[3]]:[n,x[1],x[2]||""])}
  // a role added by hand for someone already listed without one ("עדי ארד" -> "עדי ארד · סבתא"): one line, with the role
  p.cr=p.cr.filter(c=>c[2]||!p.cr.some(x=>x!==c&&x[0]===c[0]&&x[1]===c[1]&&x[2]&&(x[3]??null)===(c[3]??null)))}
 // "1950-08-24" -> "24.8.1950"; a year alone stays a year
