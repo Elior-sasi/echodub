@@ -516,6 +516,7 @@ def src_hotcinema(limit):
 def tmdb_queries(p):
     qs = []
     for raw in [p.get('orig') or '', p['title']]:
+        raw = re.sub(r'\s*\((?:19|20)\d\d\)\s*$', '', raw)  # "シャーマンキング (2001)": the year only tells two shows apart
         for part in re.split(r'\s+/\s+|\.{3,}', raw):
             part = re.sub(r'^[^:]{2,20}:\s*(?=\S)', lambda m: m.group(0) if len(part) < 25 else '', part).strip(' .')
             for q in (part, re.split(r'\s+[-–:]\s+', part)[0]):
@@ -528,9 +529,12 @@ def tmdb_find(p, tm):
     first = 'tv' if p.get('kind') in ('סדרה', 'תוכנית') else 'movie'
     kinds = [first, 'movie' if first == 'tv' else 'tv']
     names = {tkey(x) for x in [p['title'], p.get('orig') or ''] + tmdb_queries(p) if x}
+    # a new dub of an old show ("שאמאן קינג", NDG 2026) is searched by the show's own year when the wiki gives it
+    oy = re.search(r'\(((?:19|20)\d\d)\)\s*$', p.get('orig') or '')
+    ref = int(oy.group(1)) if oy else p.get('y1')
     for q in tmdb_queries(p):
         for kind in kinds:
-            for year in ([p.get('y1'), None] if p.get('y1') else [None]):
+            for year in ([ref, None] if ref else [None]):
                 args = {'query': q, 'language': 'he-IL', 'include_adult': 'false'}
                 if year:
                     args['primary_release_year' if kind == 'movie' else 'first_air_date_year'] = year
@@ -544,9 +548,9 @@ def tmdb_find(p, tm):
                         continue
                     d = (r0.get('release_date') or r0.get('first_air_date') or '')[:4]
                     # the year must fit (a dub can come out a few years after the original)
-                    if p.get('y1') and d.isdigit() and not (-1 <= p['y1'] - int(d) <= 6):
+                    if ref and d.isdigit() and not (-1 <= ref - int(d) <= 6):
                         continue
-                    if p.get('y1') and not d.isdigit():
+                    if ref and not d.isdigit():
                         continue
                     # and the name must really match, not just contain a word ("North" is not "North by Northwest")
                     got = {tkey(r0.get(k) or '') for k in ('title', 'original_title', 'name', 'original_name')}
@@ -629,7 +633,7 @@ def add_tmdb_posters(prods, limit=2600):
         if p.get('poster'):
             continue
         ck = f"{p['title']}|{p.get('y1') or ''}"
-        ck2 = ck + '|v6'  # a miss with the old narrow search gets one more try with the wider one
+        ck2 = ck + ('|v7' if re.search(r'\((?:19|20)\d\d\)\s*$', p.get('orig') or '') else '|v6')  # v7: searched by the show's own year
         if ck2 not in cache:
             if done >= limit:
                 continue
@@ -676,7 +680,7 @@ def add_tmdb_posters(prods, limit=2600):
             if chans != (p.get('channels') or []):
                 p['channels'] = chans; pv += 1
     log('tmdb: streaming services added for', pv)
-    for k in [k for k in cache if not (k.endswith('|v6') or k.startswith('meta|') or k.startswith('watch|'))]:
+    for k in [k for k in cache if not (k.endswith('|v6') or k.endswith('|v7') or k.startswith('meta|') or k.startswith('watch|'))]:
         del cache[k]  # older, looser matches
     save_cache('tmdb', cache)
     log('tmdb: looked up', done)
@@ -1612,6 +1616,8 @@ def compact(base):
                 if r[1] not in ('cast', 'guest'):
                     r[2] = re.sub(r'\s+לעברית(?=$|\s*/)', '', r[2])  # "תמלול לעברית" -> "תמלול": every dub here is into Hebrew
         q = {k: v for k, v in p.items() if k not in ('src', 'cr') and v not in (None, '', [], False)}
+        if q.get('orig'):
+            q['orig'] = re.sub(r'\s*\((?:19|20)\d\d\)\s*$', '', q['orig'])  # the year was only there to tell two shows apart
         q.pop('poster_he', None)
         if q.get('poster', '').startswith(TMDB_IMG):
             q['poster'] = 't' + q['poster'][len(TMDB_IMG):]
