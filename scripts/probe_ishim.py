@@ -1,9 +1,15 @@
 """Test only: which Ishim page types the web archive holds, and what a person page says about birth dates."""
 import urllib.request, re, collections, html
 UA = 'echodub-probe/1.0 (+https://www.echodub.org)'
+import time
 def get(u):
-    return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': UA}), timeout=90).read().decode('utf-8', 'ignore')
-cdx = get('https://web.archive.org/cdx/search/cdx?url=ishim.co.il/*&filter=statuscode:200&collapse=urlkey&fl=original,timestamp&limit=200000')
+    for i in range(6):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': UA}), timeout=120).read().decode('utf-8', 'ignore')
+        except Exception as e:
+            print('retry', i, e); time.sleep(15 * (i + 1))
+    raise RuntimeError('archive not answering')
+cdx = get('https://web.archive.org/cdx/search/cdx?url=ishim.co.il/*&filter=statuscode:200&collapse=urlkey&fl=original,timestamp&limit=30000')
 rows = [l.split(' ') for l in cdx.splitlines() if l]
 print('archived urls', len(rows))
 kinds = collections.Counter(re.sub(r'\?.*', '', r[0].split('ishim.co.il')[-1]) for r in rows)
