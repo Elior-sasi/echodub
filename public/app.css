@@ -257,3 +257,8 @@ html{scroll-behavior:smooth}
 .jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px;margin-inline:-2px;overscroll-behavior-x:contain}
 .jump::-webkit-scrollbar{display:none}
 .jump .chip{flex:none;white-space:nowrap}
+/* now shelf filter: the chosen place is filled */
+.svc{margin:2px 0 12px}
+.svc .chip{cursor:pointer;min-height:40px}
+.svc .chip[aria-pressed=true]{background:var(--tx);color:#0B0B0D;border-color:var(--tx);font-weight:700}
+.shelf>[hidden]{display:none}
