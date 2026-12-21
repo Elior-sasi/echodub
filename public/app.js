@@ -40,7 +40,13 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-yt]");if(!
 function ytId(u){u=String(u||"").trim();const m=/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/.exec(u)||/^([\w-]{11})$/.exec(u);return m?m[1]:""}
 function heroBg(p){return p.poster?`<div class="hero-bg" aria-hidden="true" style="background-image:url('${esc(p.poster).replace(/'/g,"%27")}')"></div>`:""}
 // the parts a voice is best known for: their biggest productions, one poster each
-function knownFor(name,voice){const seen=new Set(),out=[];for(const x of [...voice].sort((a,b)=>b.p.cr.length-a.p.cr.length||byNew(a.p,b.p))){if(!x.p.poster||!x.r||seen.has(x.p.id))continue;seen.add(x.p.id);out.push(x);if(out.length>=10)break}
+/* the characters a voice is known for: a lead role (high in the title's cast list, which follows the wiki's order of importance)
+   comes first, then a character they played in several titles, then the bigger titles; crowd roles never count */
+function knownFor(name,voice){const seen=new Set(),out=[];
+ const lead=x=>{const L=x.p.cr.filter(c=>c[1]==="cast"),i=L.findIndex(c=>c[0]===name);return i<0?99:i};
+ const ch=x=>(x.r||"").split("/")[0].replace(/\s*\([^)]*\)/g,"").trim(),again=new Map();voice.forEach(x=>{const c=ch(x);if(c)again.set(c,(again.get(c)||0)+1)});
+ const score=x=>(x.k==="cast"?0:50)+Math.min(lead(x),12)*3-(again.get(ch(x))-1)*6;
+ for(const x of [...voice].sort((a,b)=>score(a)-score(b)||b.p.cr.length-a.p.cr.length||byNew(a.p,b.p))){if(!x.p.poster||!x.r||/דמויות שונות|דמויות נוספות|קולות רקע|קולות נוספים|ניצב/.test(x.r)||seen.has(x.p.id))continue;seen.add(x.p.id);out.push(x);if(out.length>=10)break}
  if(out.length<3)return"";return `<section class="sec" aria-labelledby="kf"><h2 id="kf">דמויות בולטות</h2><ul class="kf">${out.map(x=>`<li><a href="${pl(x.p.id)}"><img src="${esc(x.p.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span class="kf-r">${esc(x.r.split("/")[0].trim())}</span><span class="kf-t">${esc(x.p.title)}</span></a></li>`).join("")}</ul></section>`}
 function cinema(){return P.filter(p=>p.now).sort((a,b)=>(b.now_premiere||b.premiere||"").localeCompare(a.now_premiere||a.premiere||""))}
 // the year it was dubbed into Hebrew, when known (a 2020 show dubbed in 2022 counts as 2022)
