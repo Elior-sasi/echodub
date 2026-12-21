@@ -2299,6 +2299,8 @@ def anim_check(prods):
     json.dump(out, open(os.path.join(ROOT, 'data', 'anim-check.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     log('animation check: not animation on TMDB', len(out))
 
+JUNK_NAMES = {'Choir','Cast','Chorus','unknown','Unknown','Various','Unidentified voice','SC Produb','TK Israel','The Kitchen Miami'}
+
 def one_episode(prods):
     """'(פרקים 1)' reads '(פרק 1)' - a single episode is singular."""
     for p in prods:
@@ -2307,6 +2309,7 @@ def one_episode(prods):
                 c[2] = re.sub(r'\(פרקים (\d+)\)', r'(פרק \1)', c[2])
                 c[2] = re.sub(r'\s*/\s*/\s*', ' / ', c[2])
         seen, keep = set(), []
+        p['cr'] = [c for c in p['cr'] if c[0] not in JUNK_NAMES]  # placeholders / studios listed as people
         for c in p['cr']:  # the same credit twice (two sources, same words) is kept once
             k = (c[0], c[1], c[2] if len(c) > 2 else '')
             if k not in seen:
