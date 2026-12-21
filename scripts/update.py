@@ -2187,6 +2187,44 @@ def char_pictures(prods, limit=500):
     json.dump(out, open(os.path.join(ROOT, 'public', 'charauto.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     log('character pictures: asked', asked, 'titles with pictures', len(out), 'pictures', sum(len(v) for v in out.values()))
 
+# ---------------------------------------------------------------- yes VOD (read on Elior's computer: yes blocks servers abroad)
+def yes_vod():
+    """The dubbed titles on yes's site ("דרדסים (מדובב)") with the day each was added. Run on Elior's PC;
+    saved to data/cache/yes.json for the nightly update."""
+    cache = load_cache('yes')
+    n0 = len(cache)
+    for path in ('kids/', 'movies/', 'series/', ''):
+        try:
+            h = get('https://www.yes.co.il/' + ('content/' + path if path else ''), 'utf-8', delay=1)
+        except Exception as e:
+            log('yes error', path, e); continue
+        for m in re.finditer(r'"([^"]{2,80}?)\s*\((?:מדובב|מדובבת)\)","(20\d\d-\d\d-\d\d)T', h):
+            pre = h[max(0, m.start() - 12):m.start()]
+            k = 'סדרה' if 'series' in pre else 'סרט' if 'movie' in pre else ''
+            t = html.unescape(m.group(1)).strip()
+            old = cache.get(t, {})
+            cache[t] = {'d': min(old.get('d') or m.group(2), m.group(2)), 'k': old.get('k') or k}
+    save_cache('yes', cache)
+    log('yes: dubbed titles', len(cache), 'new', len(cache) - n0)
+    return cache
+
+def apply_yes(prods):
+    """Mark the titles that yes offers dubbed, with the day it added them (for "עכשיו בדיבוב")."""
+    cache = load_cache('yes')
+    by = {}
+    for p in prods:
+        by.setdefault(tkey(p['title']), []).append(p)
+    n = 0
+    for t, v in cache.items():
+        ym = re.search(r'\s*\(((?:19|20)\d\d)\)$', t)
+        L = [p for p in by.get(tkey(t[:ym.start()] if ym else t), []) if p['cr']]
+        L = [p for p in L if not v.get('k') or p.get('kind') == v['k']] or L
+        if ym and len(L) > 1:
+            L = [p for p in L if abs((p.get('y1') or 0) - int(ym.group(1))) <= 2] or L
+        if len(L) == 1:
+            L[0]['yes'] = v['d']; n += 1
+    log('yes: matched', n, 'of', len(cache))
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--only', default='')
@@ -2250,6 +2288,10 @@ def main():
         add_trailers(base['prods'])
     except Exception as e:
         log('trailers FAILED', e)
+    try:
+        apply_yes(base['prods'])
+    except Exception as e:
+        log('yes FAILED', e)
     try:
         char_pictures(base['prods'])
     except Exception as e:
