@@ -61,11 +61,15 @@ const confetti=()=>{const c=["#FF8A3D","#3B82F6","#F6D365","#5ED6A5","#E8A9D0"];
  return `<span class="confetti" aria-hidden="true">${h}</span>`};
 function byNew(a,b){return (b.y1||0)-(a.y1||0)||(b.premiere||"").localeCompare(a.premiere||"")}
 function guessStudio(p){
- // the studio a dubbing director worked at in the same years; only a suggestion for the admin form, never shown on the site
- const dirs=p.cr.filter(c=>c[1]==="director").map(c=>c[0]);let best=null;
- for(const d of dirs){const cnt=new Map();let of=0;
-  for(const x of people.get(d)||[]){const st=x.part!=null&&x.p.parts?(x.p.parts[x.part]||{}).studio:x.p.studio;if(x.k!=="director"||!st||st.includes(", ")||x.p===p)continue;if(p.y1&&x.p.y1&&Math.abs(x.p.y1-p.y1)>5)continue;of++;cnt.set(st,(cnt.get(st)||0)+1)}
-  for(const [studio,n] of cnt)if(n>=2&&n/of>=.6&&(!best||n>best.n))best={dir:d,studio,n,of}}
+ // the studio a dubbing director worked at around the same time; only a suggestion for the admin form, never shown on the site.
+ // Only the director's credits within two years count, and none of the nearest ones (a year either way) may be at another studio,
+ // so a director who moved studios (רועי גבע: NDG until about 2020, DubiDub after) gets no guess for the years in between
+ const dirs=p.cr.filter(c=>c[1]==="director").map(c=>c[0]);let best=null;if(!p.y1)return null;
+ for(const d of dirs){const cnt=new Map(),near=new Set();let of=0;
+  for(const x of people.get(d)||[]){const st=x.part!=null&&x.p.parts?(x.p.parts[x.part]||{}).studio:x.p.studio;if(x.k!=="director"||!st||st.includes(", ")||x.p===p||!x.p.y1)continue;
+   const dy=Math.abs(x.p.y1-p.y1);if(dy>2)continue;of++;cnt.set(st,(cnt.get(st)||0)+1);if(dy<=1)near.add(st)}
+  if(near.size!==1)continue;const studio=[...near][0],n=cnt.get(studio);
+  if(n>=2&&n/of>=.75&&(!best||n>best.n))best={dir:d,studio,n,of}}
  return best}
 function shareBtn(text){return `<button type="button" class="btn share" data-share="${esc(text)}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>שיתוף</button><span class="sr" role="status" data-share-st></span>`}
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-share]");if(!b)return;const st=b.nextElementSibling,url=location.href,text=b.dataset.share;
@@ -410,7 +414,7 @@ function admin(prm){
    try{await call({action:"delete",name:n});delete PH[n];panel();$("#dls").textContent="התמונה של "+n+" הוסרה."}
    catch(c){if(c===401){login();return}st.textContent="ההסרה נכשלה. נסו שוב."}}));
   let cur=null;const pick=id=>{cur=P[id];if(!cur)return;$("#ed").hidden=false;$("#ec").hidden=false;ecList();ecParts();$("#ed-t").textContent=cur.title+(cur.edited?" · נערך ידנית":"");
-   $("#ed-pl").value=cur.platform||"";$("#ed-tr").value=cur.trailer?"https://youtu.be/"+(cur.trailer.id||cur.trailer):"";$("#ed-y1").value=cur.y1||"";$("#ed-y2").value=cur.y2||"";$("#ed-k").value=["סרט","סדרה","תוכנית","אחר"].includes(cur.kind)?cur.kind:"אחר";$("#ed-st").value=cur.studio||"";$("#eds").textContent="";showPoster();const g=cur.studio?null:guessStudio(cur);$("#ed-sth").textContent=g?`הצעה לפי במאי הדיבוב ${g.dir}: ${g.studio} (${g.n} מתוך ${g.of} ההפקות בבימוי זה באותן שנים). בדקו לפני שמירה.`:"";if(g)$("#ed-st").value=g.studio};
+   $("#ed-pl").value=cur.platform||"";$("#ed-tr").value=cur.trailer?"https://youtu.be/"+(cur.trailer.id||cur.trailer):"";$("#ed-y1").value=cur.y1||"";$("#ed-y2").value=cur.y2||"";$("#ed-k").value=["סרט","סדרה","תוכנית","אחר"].includes(cur.kind)?cur.kind:"אחר";$("#ed-st").value=cur.studio||"";$("#eds").textContent="";showPoster();const g=cur.studio?null:guessStudio(cur);$("#ed-sth").textContent=g?`הצעה לפי במאי הדיבוב ${g.dir}: ${g.studio} (${g.n} מתוך ${g.of} ההפקות בבימוי זה, שנתיים לפני ואחרי). בדקו לפני שמירה.`:"";if(g)$("#ed-st").value=g.studio};
   const showPoster=()=>{const im=$("#ed-pimg"),own=!!(OV[cur.okey]&&OV[cur.okey].poster);$("#ed-pst").textContent="";$("#ed-pfile").value="";
    if(cur.poster){im.src=cur.poster;im.style.display="";$("#ed-pnone").hidden=true}else{im.removeAttribute("src");im.style.display="none";$("#ed-pnone").hidden=false}$("#ed-pdel").hidden=!own};
   $("#ed-pfile").addEventListener("change",async e=>{const f=e.target.files[0],st=$("#ed-pst");if(!f||!cur)return;st.textContent="מכין את התמונה...";
