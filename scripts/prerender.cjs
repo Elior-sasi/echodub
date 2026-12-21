@@ -57,7 +57,13 @@ for (const p of D.prods) {
   if (o.add) for (const x of o.add) {
     if (p.cr.some(c => same(c, x))) continue;
     const bare = x[2] && p.cr.find(c => c[0] === x[0] && c[1] === x[1] && !c[2]);  // keeps its place, gets the role
-    if (bare) bare[2] = x[2]; else p.cr.push([x[0], x[1], x[2] || '']);
+    if (bare) { bare[2] = x[2]; continue; }
+    // goes with its own kind, after the last one of that kind with a role (same rule as the site)
+    const row = [x[0], x[1], x[2] || ''];
+    let at = -1, any = -1, first = -1;
+    p.cr.forEach((c, i) => { if (c[1] === row[1]) { if (first < 0) first = i; any = i; if (c[2] || !row[2]) at = i; } });
+    const i = row[2] ? (at >= 0 ? at + 1 : first >= 0 ? first : p.cr.length) : (any >= 0 ? any + 1 : p.cr.length);
+    p.cr.splice(i, 0, row);
   }
   if (o.add) p.cr = p.cr.filter(c => c[2] || !p.cr.some(x => x !== c && x[0] === c[0] && x[1] === c[1] && x[2]));
 }

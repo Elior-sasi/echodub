@@ -63,10 +63,12 @@ function xdy(x,L){const late=q=>q.part!=null&&q.part>0&&(q.p.parts||[]).length>1
 function byDub(a,b){return (dy(b)||0)-(dy(a)||0)||(b.premiere||"").localeCompare(a.premiere||"")}
 // credits added or taken off by hand in the admin page
 const crSame=(c,x)=>c[0]===x[0]&&c[1]===x[1]&&(c[2]||"")===(x[2]||"")&&(x.length<4||c[3]===x[3]);
+/* a credit added by hand goes with its own kind: after the last one of that kind that has a role, so it isn't left at the very end */
+function crSlot(cr,row){let at=-1,any=-1;cr.forEach((c,i)=>{if(c[1]===row[1]&&(c[3]??null)===(row[3]??null)){any=i;if(c[2]||!row[2])at=i}});const i=row[2]?(at>=0?at:any>=0?cr.findIndex(c=>c[1]===row[1]&&(c[3]??null)===(row[3]??null))-1:-2):any;return i===-2?cr.length:i+1}
 function applyCr(p,o){if(o.del){/* a line taken off and added back with another role (a season added) keeps its place */const keep=new Set();if(o.add)p.cr.forEach((c,i)=>{if(o.del.some(x=>crSame(c,x))){const r=o.add.find(x=>(MERGE[x[0]]||x[0])===c[0]&&x[1]===c[1]&&!keep.has(x));if(r){keep.add(r);p.cr[i]=r.length>3?[c[0],c[1],r[2]||"",r[3]]:[c[0],c[1],r[2]||""]}}});p.cr=p.cr.filter(c=>!o.del.some(x=>crSame(c,x)))}if(o.add)for(const x of o.add){const n=MERGE[x[0]]||x[0];if(p.cr.some(c=>crSame(c,[n,x[1],x[2],x[3]])))continue;
   // the same person already listed without a role keeps their place in the list and gets the role
   const bare=x[2]&&p.cr.find(c=>c[0]===n&&c[1]===x[1]&&!c[2]&&(x.length<4||(c[3]??null)===(x[3]??null)));if(bare){bare[2]=x[2];continue}
-  p.cr.push(x.length>3?[n,x[1],x[2]||"",x[3]]:[n,x[1],x[2]||""])}
+  const row=x.length>3?[n,x[1],x[2]||"",x[3]]:[n,x[1],x[2]||""];p.cr.splice(crSlot(p.cr,row),0,row)}
  // a role added by hand for someone already listed without one ("עדי ארד" -> "עדי ארד · סבתא"): one line, with the role
  p.cr=p.cr.filter(c=>c[2]||!p.cr.some(x=>x!==c&&x[0]===c[0]&&x[1]===c[1]&&x[2]&&(x[3]??null)===(c[3]??null)))}
 // "1950-08-24" -> "24.8.1950"; a year alone stays a year
