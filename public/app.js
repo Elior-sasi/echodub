@@ -326,6 +326,11 @@ function admin(prm){
     <p id="crop-s" role="status" class="muted"></p>
    </div>
    <button class="btn pri" type="submit">העלאה לאתר</button><p id="ups" role="status" class="muted"></p></form></section>
+  <section class="card stack" aria-labelledby="bu-h"><h2 id="bu-h">הוספת כמה תמונות בבת אחת</h2>
+   <p class="muted" style="margin:0">בוחרים כמה תמונות מהגלריה. כל תמונה ממוסגרת אוטומטית על הפנים, ונשאר רק לכתוב לכל אחת שם.</p>
+   <label>תמונות<input id="bu-files" type="file" accept="image/*" multiple></label>
+   <div id="bu-list" class="bu-grid"></div>
+   <button class="btn pri" type="button" id="bu-go" hidden>העלאת כל התמונות</button><p id="bu-st" role="status" class="muted"></p></section>
   <section class="card stack"><h2>עריכת פרטי כותר</h2>
   <label>כותר<input id="ed-q" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="התחילו להקליד שם" aria-controls="ed-sug"></label><div id="ed-sug" class="rows" role="list" aria-label="כותרים מתאימים"></div>
   <form id="ed" class="stack" hidden novalidate>
@@ -482,6 +487,39 @@ function admin(prm){
     await call({action:"reportDone",n:r.n,ok:!!ok});RP.splice(idx,1);rpDraw();st.textContent=ok?`נוסף: ${r.name} ב${r.title}. באתר זה יופיע תוך דקה-שתיים.`:"הדיווח נדחה ונסגר."}
    catch(c){if(c===401){login();return}st.textContent="הפעולה נכשלה. נסו שוב."}});
   rpLoad();
+  // several photos at once: each framed on the face automatically, then a name for each and one upload
+  const faceLoad=async()=>{if(!FD){const v=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs");
+    const fs=await v.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+    FD=await v.FaceDetector.createFromOptions(fs,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite"},runningMode:"IMAGE",minDetectionConfidence:.4})}return FD};
+  let BU=[];
+  const buCrop=(img,box)=>{let cx=img.width/2,cy=img.height/2,side=Math.min(img.width,img.height);
+   if(box){cx=box.cx;cy=box.cy;side=Math.min(Math.min(img.width,img.height),Math.max(40,box.side))}
+   cx=Math.min(img.width-side/2,Math.max(side/2,cx));cy=Math.min(img.height-side/2,Math.max(side/2,cy)); // the circle stays inside the photo
+   const c=document.createElement("canvas");c.width=c.height=600;const g=c.getContext("2d");g.fillStyle="#16171B";g.fillRect(0,0,600,600);const k=600/side;
+   g.drawImage(img,(-cx+side/2)*k,(-cy+side/2)*k,img.width*k,img.height*k);return c.toDataURL("image/jpeg",.88)};
+  const buDraw=()=>{$("#bu-go").hidden=!BU.length;$("#bu-list").innerHTML=BU.map((b,i)=>`<div class="bu-item"><img src="${b.data}" alt="תמונה ${i+1}${b.name?" - "+esc(b.name):""}" class="bu-img">
+    <label>שם (תמונה ${i+1})<input data-bn="${i}" value="${esc(b.name)}" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="מספיק להתחיל להקליד"></label><div class="chips" data-bs="${i}"></div>
+    <p class="muted" style="margin:0">${b.face?"ממוסגר על הפנים":"לא נמצאו פנים - ממוסגר במרכז"}</p>
+    <div class="chips"><button type="button" class="btn" data-bfix="${i}">מסגור ידני</button><button type="button" class="btn icon-del" data-bdel="${i}" aria-label="הסרת תמונה ${i+1} מהרשימה"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button></div></div>`).join("");
+   BU.forEach((b,i)=>{const inp=$(`[data-bn="${i}"]`);hookSug(inp,$(`[data-bs="${i}"]`),()=>{b.name=inp.value.trim()});inp.addEventListener("input",()=>{b.name=inp.value.trim()})})};
+  $("#bu-files").addEventListener("change",async e=>{const files=[...e.target.files].slice(0,40),st=$("#bu-st");if(!files.length)return;
+   st.textContent=`מכין ${files.length} תמונות...`;let fd=null;try{fd=await faceLoad()}catch(err){}
+   for(const f of files){try{const bm=await createImageBitmap(f);const k=Math.min(1,2000/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+     let box=null;if(fd){const s2=Math.min(1,1024/Math.max(c.width,c.height)),t=document.createElement("canvas");t.width=Math.round(c.width*s2);t.height=Math.round(c.height*s2);t.getContext("2d").drawImage(c,0,0,t.width,t.height);
+      const d=(fd.detect(t).detections||[]).map(x=>x.boundingBox).sort((a,b)=>b.width*b.height-a.width*a.height)[0];
+      if(d)box={cx:(d.originX+d.width/2)/s2,cy:(d.originY+d.height*.42)/s2,side:Math.max(d.width,d.height)/s2*2.1}}
+     const guess=f.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim();
+     BU.push({img:c,face:!!box,data:buCrop(c,box),name:people.has(guess)?guess:""})}catch(err){}}
+   e.target.value="";buDraw();st.textContent=`${BU.length} תמונות מוכנות. כתבו שם לכל אחת ולחצו "העלאת כל התמונות".`});
+  $("#bu-list").addEventListener("click",e=>{const d=e.target.closest("[data-bdel]"),fx=e.target.closest("[data-bfix]");
+   if(d){BU.splice(+d.dataset.bdel,1);buDraw();$("#bu-st").textContent="התמונה הוסרה מהרשימה."}
+   if(fx){const b=BU[+fx.dataset.bfix];BU.splice(+fx.dataset.bfix,1);buDraw();cr.img=b.img;$("#up-name").value=b.name;$("#crop").hidden=false;whole();$("#up").scrollIntoView({block:"start"});$("#crop-s").textContent="אפשר לגרור ולהגדיל, ואז ללחוץ \"העלאה לאתר\"."}});
+  $("#bu-go").addEventListener("click",async()=>{const st=$("#bu-st"),bad=BU.filter(b=>!b.name||!people.has(MERGE[b.name]||b.name));
+   if(bad.length){st.textContent=`חסר שם, או שהשם לא נמצא באתר, ב-${bad.length} תמונות. בחרו שם מההצעות.`;return}
+   let ok=0;for(const b of [...BU]){st.textContent=`מעלה ${ok+1} מתוך ${BU.length+ok}...`;
+    try{const n=MERGE[b.name]||b.name;await call({action:"upload",name:n,image:b.data});PH[n]=b.data;ok++;BU.splice(BU.indexOf(b),1)}
+    catch(c){if(c===401){login();return}st.textContent=`העלאה נעצרה אחרי ${ok} תמונות. התמונות שנשארו ברשימה לא עלו - נסו שוב.`;buDraw();return}}
+   await panel();$("#bu-st").textContent=`${ok} תמונות עלו לאתר. הן יופיעו תוך דקה-שתיים.`;$("#bu-h").scrollIntoView()});
   const mgOpts=()=>{const a=$("#mg-a").value.trim(),b=$("#mg-b").value.trim(),ok=a&&b&&a!==b;$("#mg-pick").hidden=!ok;if(!ok)return;
    const cnt=n=>(people.get(MERGE[n]||n)||[]).length,ny=n=>Math.max(0,...(people.get(n)||[]).map(x=>x.p.y2||x.p.y1||0));const def=ny(b)>ny(a)?b:a;
    $("#mg-opts").innerHTML=[a,b].map(n=>`<label class="ck"><input type="radio" name="mg-to" value="${esc(n)}" ${n===def?"checked":""}><span>${esc(n)} <span class="muted">(${crN(cnt(n))}${ny(n)?", אחרון ב-"+ny(n):""})</span></span></label>`).join("")};
