@@ -1,5 +1,5 @@
 dubdb: pages in category 1672
-dubdb: changed pages 1
+dubdb: changed pages 1672
 dubdb: posters to resolve 0
 dubdb: english-hebrew name pairs 3560
 dubdb: 1635 titles with data
@@ -86,7 +86,9 @@ israeli cinema posters: found 186 used 8
 more posters: looked up 0 in use 239
 studio parts: archive crew credits placed 12
 trailers: looked up by name 0
-trailers: known 281 matched 134
-character pictures: asked 188 titles with pictures 115 pictures 645
+trailers: known 283 matched 133
+character pictures (wiki) error HTTP Error 400: Bad Request
+character pictures from the dub wiki 15203
+character pictures: asked 188 titles with pictures 1373 pictures 15744
 birth dates for 958 people
 merged: +396 titles, +22704 credits, total 3948 titles
