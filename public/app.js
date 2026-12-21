@@ -218,7 +218,7 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  const topD=[...dirs].sort((a,b)=>b[1]-a[1]).slice(0,4).filter(t=>t[1]>1);
  const roleTags=[voice.length?"דיבוב":"",crew.some(x=>x.k==="director")?"בימוי דיבוב":"",crew.some(x=>x.k==="producer")?"הפקת דיבוב":"",crew.some(x=>x.k==="music")?"מוזיקה":""].filter(Boolean);
  render(`<div class="stack">
- <nav class="crumb" aria-label="מיקום"><a href="/browse">אנשים וכותרים</a></nav>
+ ${voice.length?"":`<nav class="crumb" aria-label="מיקום"><a href="/directors">צוות</a></nav>`}
  <section class="card hero${bd?" bday":""}">${bd?confetti():""}${av(name,1)}<div style="flex:1;min-width:0"><div class="chips">${roleTags.map(t=>`<span class="chip role">${t}</span>`).join("")}</div><h1>${esc(name)}</h1>${bd?`<p class="bd-tag"><span aria-hidden="true">🎂</span> יום הולדת ${ltr(bd)} היום</p>`:""}${shareBtn(name+" - קרדיטים בדיבוב")}${(()=>{try{return localStorage.getItem("ed-admin")}catch(e){return null}})()?`<a class="btn" style="align-self:flex-start;margin-top:8px" href="/admin?photo=${encodeURIComponent(name)}">${PH[name]?"החלפת התמונה":"הוספת תמונה"}</a>`:""}
  <dl class="stats">${(()=>{const L=lifeOf(name);if(!L||!L[0])return"";/* age in years between two ISO dates */const age=(b,e)=>{const B=new Date(b),E=e?new Date(e):new Date();let n=E.getFullYear()-B.getFullYear();if(E.getMonth()<B.getMonth()||(E.getMonth()===B.getMonth()&&E.getDate()<B.getDate()))n--;return n};const full=/^\d{4}-\d\d-\d\d$/.test(L[0]);return `<div class="wide top"><dt>תאריך לידה</dt><dd>${ltr(fmtDate(L[0]))}${!L[1]&&full?` <span class="muted">(${age(L[0])})</span>`:""}</dd></div>`+(L[1]?`<div class="wide top"><dt>תאריך פטירה</dt><dd>${ltr(fmtDate(L[1]))}${full&&/^\d{4}-\d\d-\d\d$/.test(L[1])?` <span class="muted">(בגיל ${age(L[0],L[1])})</span>`:""}</dd></div>`:"")})()}${voice.length?`<div><dt>דיבוב</dt><dd>${prodsV.size} הפקות</dd></div><div><dt>דמויות</dt><dd>${ltr(chars.size)}</dd></div>`:""}${crew.length?`<div><dt>צוות</dt><dd>${new Set(crew.map(x=>x.p)).size} הפקות</dd></div>`:""}${isFinite(y1)?`<div><dt>שנים</dt><dd style="white-space:nowrap">${ltr(y1===y2?y1:y1+"-"+y2)}</dd></div>`:""}</dl></div></section>
  ${knownFor(name,voice)}
@@ -257,7 +257,7 @@ function directors(){
  const dm=new Map();P.forEach(p=>p.cr.forEach(c=>{if(c[1]==="director")dm.set(c[0],(dm.get(c[0])||0)+1)}));
  const top=[...dm].sort((a,b)=>b[1]-a[1]);
  render(`<div class="stack"><h1>במאים ואולפנים</h1>
- ${studios.size?`<section class="sec"><h2>אולפנים</h2><div class="chips">${[...studios].map(([s,l])=>`<a class="btn" href="/s/${encodeURIComponent(s)}">${esc(s)} (${l.length})</a>`).join("")}</div><p class="muted" style="margin:0">בדפים של אישים לא נרשם אולפן, ולכן כאן מופיעים רק אולפנים מהמקורות הנוספים.</p></section>`:""}
+ ${studios.size?`<section class="sec"><h2>אולפנים</h2><div class="chips">${[...studios].map(([s,l])=>`<a class="btn" href="/s/${encodeURIComponent(s)}">${esc(s)} (${l.length})</a>`).join("")}</div></section>`:""}
  <section class="sec"><h2>במאי דיבוב <span class="muted" style="font-size:.95rem;font-weight:400">(${top.length})</span></h2><div class="rows">${top.slice(0,150).map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${c} הפקות</span></div>`).join("")}</div></section></div>`,"במאים ואולפנים")
 }
 
