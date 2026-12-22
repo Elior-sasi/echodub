@@ -14,6 +14,6 @@ fi
 git cat-file -e "$base^{commit}" 2>/dev/null || exit 1
 git diff --quiet "$base" HEAD -- . \
   ':(exclude)public/overrides.json' ':(exclude)public/photos.json' ':(exclude)public/photos' ':(exclude)public/logos.json' ':(exclude)public/logos' ':(exclude)public/charauto.json' ':(exclude)public/charimgs.json' ':(exclude)public/charpick.json' ':(exclude)public/charimgs' ':(exclude)public/facts.json' \
-  ':(exclude)data' ':(exclude)scripts/update.py' ':(exclude)scripts/probe_anime.py' \
+  ':(exclude)data' ':(exclude)scripts/update.py' ':(exclude)scripts/import_drive_chars.py' ':(exclude)scripts/probe_anime.py' \
   ':(exclude)scripts/probe_ishim.py' ':(exclude)scripts/ishim_dates.py' ':(exclude).github'
 [ $? -eq 0 ] && exit 0 || exit 1
