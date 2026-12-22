@@ -50,6 +50,21 @@ export default async function handler(req, res) {
       return res.status(502).json({ error: String(e.message || e) });
     }
   }
+  if (b.action === 'reportNew') {
+    // a report written in the admin page itself: same shape as the site's form, so it lists and closes the same way
+    const clip = (v, n) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').slice(0, n).trim();
+    const title = clip(b.title, 200), name = clip(b.name, 120);
+    if (!title || !name) return res.status(400).json({ error: 'missing' });
+    const url = /^https:\/\//.test(b.url || '') ? clip(b.url, 500) : '';
+    const body = [`**כותר:** ${title}`, `**שם:** ${name}`, `**תפקיד או דמות:** ${clip(b.role, 200) || '-'}`,
+      `**מקור:** ${url || '-'}`, `**הערה:** ${clip(b.note, 1000) || '-'}`, b.prod !== '' && b.prod != null ? `**מזהה באתר:** ${Number(b.prod)}` : ''].join('\n\n');
+    try {
+      await gh('/issues', 'POST', { title: `קרדיט חסר: ${name} ב${title}`, body, labels: ['דיווח'] });
+      return res.status(200).json({ ok: true });
+    } catch (e) {
+      return res.status(502).json({ error: String(e.message || e) });
+    }
+  }
   if (b.action === 'reportDone') {
     // a report handled in the admin page: closed, with a word on what was done
     const n = Number(b.n);

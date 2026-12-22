@@ -471,6 +471,19 @@ function admin(prm){
    catch(c){st.textContent=c===401?"הסיסמה שגויה.":c===503?"עוד לא הוגדרה סיסמה לאתר ב-Vercel.":typeof c==="number"?"השרת החזיר שגיאה "+c+". נסו שוב בעוד רגע.":"לא הצלחנו להגיע לשרת ("+(c&&c.message||c)+"). רעננו את הדף ונסו שוב."}})};
  const panel=async()=>{if(!P||!people.size){render('<div class="stack"><h1>ניהול האתר</h1><p class="muted" role="status">טוען את רשימת המדבבים...</p></div>',"ניהול");await READY}const names=[...people.keys()].sort((a,b)=>a.localeCompare(b,"he"));const have=Object.keys(PH).sort((a,b)=>a.localeCompare(b,"he"));
   render(`<div class="stack"><h1>ניהול האתר</h1>
+  <section class="card stack" aria-labelledby="rp-h"><h2 id="rp-h">דיווחים מהאתר <span id="rp-n" class="muted" style="font-size:.95rem;font-weight:400"></span></h2>
+   <p class="muted" style="margin:0">קרדיטים שגולשים שלחו. אפשר לתקן כל שדה לפני ההוספה. "הוספה" מוסיפה את הקרדיט לכותר וסוגרת את הדיווח, ו"דחייה" רק סוגרת.</p>
+   <div id="rp-list" class="stack"><p class="muted">טוען...</p></div><p id="rp-st" role="status" class="muted"></p>
+   <details><summary class="btn" style="display:inline-flex">דיווח חדש</summary>
+    <form id="rp-new" class="stack" style="margin-top:10px" novalidate>
+     <label>כותר<input id="rpn-t" list="rp-titles" required autocomplete="off"></label>
+     <label>שם<input id="rpn-n" list="rp-names" required autocomplete="off"></label>
+     <label>תפקיד או דמות<input id="rpn-r" autocomplete="off"></label>
+     <label>קישור למקור (לא חובה)<input id="rpn-u" type="url" dir="ltr" autocomplete="off"></label>
+     <label>הערה (לא חובה)<input id="rpn-o" autocomplete="off"></label>
+     <div class="chips"><button class="btn pri" type="submit">שמירת הדיווח</button></div>
+    </form></details>
+   <datalist id="rp-titles"></datalist><datalist id="rp-names"></datalist></section>
   <section class="card stack"><h2>הוספת תמונה</h2>
   <form id="up" class="stack" novalidate>
    <label>שם<input id="up-name" list="up-names" autocomplete="off" required placeholder="מספיק להתחיל להקליד" aria-describedby="up-hint"></label><div id="up-sug" class="chips" aria-label="שמות מתאימים"></div><p id="up-hint" class="sr">אחרי שתי אותיות יופיעו שמות מתאימים לבחירה.</p><datalist id="up-names">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
@@ -545,9 +558,7 @@ function admin(prm){
    <div class="chips"><button class="btn" type="button" id="bl-chk">בדיקה</button></div>
    <div id="bl-res" class="stack"></div>
    <div class="chips"><button class="btn pri" type="button" id="bl-go" hidden>הוספת המסומנים</button></div><p id="bl-st" role="status" class="muted"></p></section>
-  <section class="card stack" aria-labelledby="rp-h"><h2 id="rp-h">דיווחים מהאתר</h2>
-   <p class="muted" style="margin:0">קרדיטים חסרים שגולשים שלחו. "הוספה" מוסיפה את הקרדיט לכותר וסוגרת את הדיווח, ו"דחייה" רק סוגרת.</p>
-   <div id="rp-list" class="stack"><p class="muted">טוען...</p></div><p id="rp-st" role="status" class="muted"></p></section>
+
   <section class="card stack"><h2>תמונות באתר (${have.length})</h2>
   ${have.length?`<div class="rows">${have.map(n=>`<div class="row"><div class="rowl">${av(n)}<div class="l"><a class="t" href="${nl(n)}">${esc(n)}</a></div></div><button class="btn icon-del" data-del="${esc(n)}" aria-label="הסרת התמונה של ${esc(n)}" title="הסרה"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button></div>`).join("")}</div>`:'<p class="muted">עוד אין תמונות.</p>'}
   <p id="dls" role="status" class="muted"></p></section>
@@ -649,16 +660,20 @@ function admin(prm){
   let RP=[];
   const rpDraw=()=>{const box=$("#rp-list");if(!RP.length){box.innerHTML='<p class="muted">אין דיווחים פתוחים.</p>';return}
    box.innerHTML=RP.map((r,i)=>{const p=(r.prod!==""&&P[+r.prod]&&P[+r.prod].title===r.title?P[+r.prod]:null)||P.find(x=>x.title===r.title);
-    return `<article class="row" style="flex-direction:column;align-items:stretch;gap:8px" aria-labelledby="rp-${i}"><h3 id="rp-${i}" style="margin:0;font-size:1.05rem">${esc(r.name)} ב${esc(r.title)}</h3>
+    return `<article class="row" style="flex-direction:column;align-items:stretch;gap:8px" aria-labelledby="rp-${i}"><h3 id="rp-${i}" style="margin:0;font-size:1.05rem">${esc(r.name)} ב${esc(r.title)}</h3><div class="chips" style="gap:8px"><label style="flex:1">שם<input data-nm="${i}" list="rp-names" value="${esc(r.name)}"></label><label style="flex:1">כותר<input data-tt="${i}" list="rp-titles" value="${esc(p?p.title+(p.y1?" ("+p.y1+")":""):r.title)}"></label></div>
     <p class="muted" style="margin:0">${p?"נמצא באתר: "+esc(p.title)+(p.y1?" · "+p.y1:""):"הכותר לא נמצא באתר בשם הזה"}${r.note?"<br>הערה: "+esc(r.note):""}${r.url?`<br><a href="${esc(r.url)}" target="_blank" rel="noopener" dir="ltr">${esc(r.url)}</a>`:""}</p>
-    ${p?`<div class="chips" style="gap:8px"><label style="flex:1">תפקיד<select data-k="${i}"><option value="cast">דיבוב</option><option value="guest">דיבוב אורח</option><option value="director">בימוי דיבוב</option><option value="producer">הפקת דיבוב</option><option value="music">מוזיקה ושירה</option><option value="other">תפקיד נוסף</option></select></label>
+    ${true?`<div class="chips" style="gap:8px"><label style="flex:1">תפקיד<select data-k="${i}"><option value="cast">דיבוב</option><option value="guest">דיבוב אורח</option><option value="director">בימוי דיבוב</option><option value="producer">הפקת דיבוב</option><option value="music">מוזיקה ושירה</option><option value="other">תפקיד נוסף</option></select></label>
     <label style="flex:2">דמות או פירוט<input data-r="${i}" value="${esc(r.role)}"></label></div>`:""}
-    <div class="chips"><button type="button" class="btn pri" data-ok="${i}" ${p?"":"disabled"}>הוספה</button><button type="button" class="btn" data-no="${i}">דחייה</button></div></article>`}).join("")};
-  const rpLoad=async()=>{try{const j=await call({action:"reports"});RP=j.reports||[];rpDraw()}catch(c){if(c===401){login();return}$("#rp-list").innerHTML='<p class="muted">לא הצלחנו לטעון את הדיווחים.</p>'}};
+    <div class="chips"><button type="button" class="btn pri" data-ok="${i}">הוספה</button><button type="button" class="btn" data-no="${i}">דחייה</button></div></article>`}).join("")};
+  const rpProd=v=>{const m=v.match(/^(.*?)\s*\((\d{4})\)$/);return m?P.find(x=>x.title===m[1]&&String(x.y1)===m[2]):P.find(x=>x.title===v)};
+  $("#rp-titles").innerHTML=P.filter(p=>p.cr.length).map(p=>`<option value="${esc(p.title+(p.y1?" ("+p.y1+")":""))}">`).join("");$("#rp-names").innerHTML=names.map(n=>`<option value="${esc(n)}">`).join("");
+  $("#rp-new").addEventListener("submit",async e=>{e.preventDefault();const t=$("#rpn-t").value.trim(),n=$("#rpn-n").value.trim(),st=$("#rp-st");if(!t||!n){st.textContent="צריך כותר ושם.";(t?$("#rpn-n"):$("#rpn-t")).focus();return}const p=rpProd(t);
+   try{st.textContent="שומר...";await call({action:"reportNew",title:p?p.title:t,name:n,role:$("#rpn-r").value.trim(),url:$("#rpn-u").value.trim(),note:$("#rpn-o").value.trim(),prod:p?String(P.indexOf(p)):""});e.target.reset();st.textContent="הדיווח נשמר.";rpLoad()}catch(c){if(c===401){login();return}st.textContent="השמירה נכשלה. נסו שוב."}});
+  const rpLoad=async()=>{try{const j=await call({action:"reports"});RP=j.reports||[];$("#rp-n").textContent=RP.length?`(${RP.length} פתוחים)`:"";rpDraw()}catch(c){if(c===401){login();return}$("#rp-list").innerHTML='<p class="muted">לא הצלחנו לטעון את הדיווחים.</p>'}};
   $("#rp-list").addEventListener("click",async e=>{const ok=e.target.closest("[data-ok]"),no=e.target.closest("[data-no]");if(!ok&&!no)return;
    const i=+(ok||no).dataset.ok||+(ok||no).dataset.no||0,idx=ok?+ok.dataset.ok:+no.dataset.no,r=RP[idx],st=$("#rp-st");
-   try{if(ok){const p=(r.prod!==""&&P[+r.prod]&&P[+r.prod].title===r.title?P[+r.prod]:null)||P.find(x=>x.title===r.title);
-     const kind=$(`[data-k="${idx}"]`).value,role=$(`[data-r="${idx}"]`).value.trim(),name=MERGE[r.name]||r.name;
+   try{if(ok){const tv=$(`[data-tt="${idx}"]`).value.trim(),p=rpProd(tv)||((r.prod!==""&&P[+r.prod]&&P[+r.prod].title===r.title?P[+r.prod]:null)||P.find(x=>x.title===r.title));if(!p){st.textContent="הכותר לא נמצא באתר. בחרו כותר מהרשימה.";$(`[data-tt="${idx}"]`).focus();return}
+     const nv=$(`[data-nm="${idx}"]`).value.trim()||r.name,kind=$(`[data-k="${idx}"]`).value,role=$(`[data-r="${idx}"]`).value.trim(),name=MERGE[nv]||nv;r.name=name;r.title=p.title;
      st.textContent="מוסיף...";await call({action:"credit",op:"add",key:p.okey,credit:{name,kind,role}});
      if(!p.cr.some(c=>crSame(c,[name,kind,role])))p.cr.push([name,kind,role])}
     else st.textContent="סוגר...";
