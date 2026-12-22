@@ -1010,6 +1010,12 @@ def merge(base, found):
                     p['poster'] = it['poster']
                 prods.append(p); by.setdefault(tkey(p['title']), []).append(p); added_p += 1
             else:
+                # an archive title with no year takes the year of the first source that matches it, so a second dub
+                # far apart in years ("אווטאר" 2006 on Nickelodeon / 2024 live action on Netflix) stays its own title
+                if not p.get('y1') and it.get('y1'):
+                    p['y1'] = it['y1']
+                    if it.get('y2') and not p.get('y2'):
+                        p['y2'] = it['y2']
                 if it.get('poster') and (it.get('poster_sure') or not p.get('poster')):
                     p['poster'] = it['poster']
                 for f in ('studio', 'platform', 'orig'):
