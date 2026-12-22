@@ -2484,6 +2484,7 @@ def main():
         apply_vod(base['prods'])
     except Exception as e:
         log('vod FAILED', e)
+    merge_duplicate_titles(base['prods'])  # streaming lists (apply_vod) can bring a second spelling of a title
     try:
         char_pictures(base['prods'])
     except Exception as e:
