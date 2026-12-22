@@ -45,13 +45,15 @@ function heroBg(p){return p.poster?`<div class="hero-bg" aria-hidden="true" styl
 /* the characters a voice is known for: each character is scored by how often they played it as a lead (top of the
    title's cast list, which follows the wiki's order of importance), so Phineas (lead in 10 titles) beats Daisy Duck
    (a side role in 25); one card per character first, the biggest title for it; crowd roles never count */
-function knownFor(name,voice){const out=[],seen=new Set(),bad=/דמויות שונות|דמויות נוספות|קולות רקע|קולות נוספים|ניצב/;
+function knownFor(name,voice){const out=[],seen=new Set(),bad=/^\s*קריינ|^\s*קריין|^\s*המספר|^\s*דמויות|דמויות שונות|דמויות נוספות|קולות רקע|קולות נוספים|ניצב/;
  const pos=x=>{const L=x.p.cr.filter(c=>c[1]==="cast"),i=L.findIndex(c=>c[0]===name);return i<0?99:i};
  const ch=x=>(x.r||"").split("/")[0].replace(/\s*\([^)]*\)/g,"").trim();
  const ok=voice.filter(x=>(x.p.poster||chImg(x.p,x.r))&&x.r&&!bad.test(x.r)&&ch(x)),sc=new Map();
  for(const x of ok){const i=pos(x),w=(x.k==="cast"?1:.3)*(i<=1?5:i<=4?.8:.2);sc.set(ch(x),(sc.get(ch(x))||0)+w)}
- const order=[...ok].sort((a,b)=>sc.get(ch(b))-sc.get(ch(a))||pos(a)-pos(b)||b.p.cr.length-a.p.cr.length||byNew(a.p,b.p));
- for(const pass of [1,2])for(const x of order){if(out.length>=10)break;if(seen.has(x.p.id)||(pass===1&&out.some(o=>ch(o)===ch(x))))continue;seen.add(x.p.id);out.push(x)}
+ const idn=x=>fr1(x.p)+"|"+tkey(ch(x).split(/[\s\-]+/)[0]),isc=new Map(),rep=new Map();
+ for(const x of ok){const k=idn(x);isc.set(k,(isc.get(k)||0)+sc.get(ch(x)));const r=rep.get(k),own=y=>chImg(y.p,y.r)?1:0;if(!r||own(x)-own(r)||(own(x)===own(r)&&(x.p.cr.length-r.p.cr.length||pos(r)-pos(x))>0))rep.set(k,x)}
+ const order=[...rep].sort((a,b)=>isc.get(b[0])-isc.get(a[0])||pos(a[1])-pos(b[1])||byNew(a[1].p,b[1].p)).map(e=>e[1]);
+ for(const x of order){if(out.length>=10)break;const im=x=>chImg(x.p,x.r)||chImgKey(chKeyOf(x.r),name,x.p,x.r);if(seen.has(x.p.id)||out.some(o=>tkey(ch(o))===tkey(ch(x))||(fr1(o.p)===fr1(x.p)&&im(o)&&im(o)===im(x))))continue;seen.add(x.p.id);out.push(x)}
  if(out.length<3)return"";return `<section class="sec" aria-labelledby="kf"><h2 id="kf">דמויות בולטות</h2><ul class="kf">${out.map(x=>`<li><a href="${pl(x.p.id)}"><img src="${esc(chImg(x.p,x.r)||chImgKey(chKeyOf(x.r),name,x.p,x.r)||x.p.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span class="kf-r">${esc(x.r.split("/")[0].trim())}</span><span class="kf-t">${esc(x.p.title)}</span></a></li>`).join("")}</ul></section>`}
 function isOut(p){const t=new Date().toISOString().slice(0,10),pr=p.now_premiere||p.premiere;return pr?pr>t:(p.y1||0)>+t.slice(0,4)}
 function soon(){return P.filter(p=>isOut(p)).sort((a,b)=>(a.premiere||"9999").localeCompare(b.premiere||"9999"))}
