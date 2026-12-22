@@ -334,3 +334,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 .tv-ph{display:grid;place-items:center;width:96px;height:96px;flex:none;border-radius:20px;background:var(--sf2);font-size:2rem;font-weight:800;color:var(--or)}
 .st-tx p{white-space:normal;overflow:visible;text-overflow:clip}
+
+.logo.dk,.sg-lg.dk{background:#1D1F24}
