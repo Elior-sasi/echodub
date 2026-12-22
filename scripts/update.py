@@ -758,7 +758,8 @@ def tmdb_find(p, tm):
     TMDB_CAND.clear()
     first = 'tv' if p.get('kind') in ('סדרה', 'תוכנית') else 'movie'
     kinds = [first, 'movie' if first == 'tv' else 'tv']
-    if first == 'tv' and (p.get('eps') or 0) > 1:
+    eps = int(re.sub(r'\D', '', str(p.get('eps') or '')) or 0)  # eps can come as text ("52")
+    if first == 'tv' and eps > 1:
         kinds = ['tv']  # a series with episodes never takes a film's poster ("הרפתקאות טינטין" 2017 got Spielberg's film)
     names = {tkey(x) for x in [p['title'], p.get('orig') or ''] + tmdb_queries(p) if x}
     # a new dub of an old show ("שאמאן קינג", NDG 2026) is searched by the show's own year when the wiki gives it
