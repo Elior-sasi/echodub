@@ -2358,6 +2358,18 @@ def one_episode(prods):
                 seen.add(k); keep.append(c)
         p['cr'] = keep
 
+def drop_empty_twins(prods):
+    """A title with no credits of its own beside a same-name, same-year title that has credits is the same
+    show from another source (\"סמי הכבאי\" 1987 twice, once as the Welsh "Sam Tân"): the empty one goes."""
+    full = {(p['title'], p.get('y1')) for p in prods if p['cr']}
+    keep = []
+    for p in prods:
+        if not p['cr'] and (p['title'], p.get('y1')) in full:
+            log('dropped empty twin', p['title'], p.get('y1'), p.get('orig'))
+            continue
+        keep.append(p)
+    prods[:] = keep
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--only', default='')
@@ -2401,6 +2413,7 @@ def main():
     hebrew_by_sound(base['prods'])
     add_tmdb_posters(base['prods'])
     one_episode(base['prods'])
+    drop_empty_twins(base['prods'])
     try:
         anim_check(base['prods'])
     except Exception as e:
