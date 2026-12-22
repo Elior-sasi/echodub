@@ -341,3 +341,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .st-tx h1{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;text-wrap:balance;line-height:1.2}
 .st1 dd{padding-inline-end:76px;overflow-wrap:normal;word-break:normal}
 .jump:not(.yrs){flex-wrap:wrap;overflow:visible;margin-inline:0}
+
+/* several voices for one character: small overlapping photos in the photo slot, names wrap */
+.avs{position:relative;width:44px;height:44px;flex:none;display:block}
+.avs>*{position:absolute!important;width:28px!important;height:28px!important;box-shadow:0 0 0 2px var(--sf,#15161A)}
+.avs>:nth-child(1){top:0;inset-inline-start:0}.avs>:nth-child(2){bottom:0;inset-inline-end:0}.avs>:nth-child(3){top:0;inset-inline-end:0}
+.avs>* svg{width:14px;height:14px}
+.nms{display:flex;flex-wrap:wrap;column-gap:.35em;row-gap:2px;align-items:baseline}
+.nms>span{white-space:nowrap}
