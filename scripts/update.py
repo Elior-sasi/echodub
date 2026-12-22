@@ -1056,6 +1056,13 @@ def merge(base, found):
                 if ex is not None:
                     continue
                 p['cr'].append([n, k, norm(r), s]); have.add((n, k)); have_names.add(n); added_c += 1
+    # a yearless archive title that was split from a second dub years away gets the year of its own source,
+    # so the two dubs don't end up with one title and one year (Avatar 2006 / 2024)
+    for t, L in by.items():
+        if len(L) > 1:
+            for p in L:
+                if not p.get('y1') and p.get('_my') and any(q is not p and q.get('y1') and all(abs(y - int(q['y1'])) > 3 for y in p['_my']) for q in L):
+                    p['y1'] = min(p['_my'])
     return added_p, added_c
 
 HEB = '\u0590-\u05FF'
@@ -1447,6 +1454,9 @@ def merge_duplicate_titles(prods):
                 # one source gives the film's own year (2020), another the year of the Hebrew dub (2022):
                 # with the very same original title, a few years apart is still one dub
                 if ya and yb and abs(ya - yb) > (3 if oa and oa == ob else 1):
+                    continue
+                # a yearless archive title already tied to a source years away from the other one: two dubs (Avatar)
+                if (not ya and yb and any(abs(y - yb) > 3 for y in a.get('_my', []))) or (not yb and ya and any(abs(y - ya) > 3 for y in b.get('_my', []))):
                     continue
                 if oa and ob and oa != ob and not (oa in ob or ob in oa):
                     continue  # different originals (Spider-Woman is not Spider-Man)
