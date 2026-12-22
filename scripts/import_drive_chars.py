@@ -17,14 +17,20 @@ STATE = 'data/drive-charimgs.json'
 def nz(s): return re.sub(r'[\W_]', '', s.lower())
 
 def main():
-    lst = json.load(open(sys.argv[1]))
+    fill = '--fill' in sys.argv  # re-check files already listed as seen: import those whose picture never reached charauto.json
+    lst = json.load(open([a for a in sys.argv[1:] if not a.startswith('--')][0]))
     st = json.load(open(STATE))
-    seen = st['seen']; seen_names = set(seen.values())
+    seen = st['seen']; seen_names = set() if fill else set(seen.values())
     d = json.load(open('public/data.json')); N = d['names']; K = d['kinds']
     ov = json.load(open('public/overrides.json')); ca = json.load(open('public/charauto.json'))
+    # titles the nightly update renames (TITLE_SPELL in update.py): pictures named by the old title still match
+    import ast
+    src = open('scripts/update.py', encoding='utf-8').read()
+    m = re.search(r'^TITLE_SPELL\s*=\s*(\{.*?\})\s*$', src, re.S | re.M)
+    spell = ast.literal_eval(m.group(1)) if m else {}
     byt = {}
     for p in d['prods']:
-        for t in [p['title']] + (p.get('aka') or []):
+        for t in [p['title']] + (p.get('aka') or []) + [o for o, n in spell.items() if n == p['title']]:
             byt.setdefault(nz(t), []).append(p)
     def roles(p):
         k = f"{p['title']}|{p.get('y1') or ''}"
@@ -37,7 +43,7 @@ def main():
         return k, out
     added, notitle, guessed, bad = [], [], [], []
     for fid, fn in lst.items():
-        if fid in seen or fn in seen_names or '|' in fn:
+        if (fid in seen and not fill) or fn in seen_names or '|' in fn:
             continue
         b = re.sub(r'\.\w+$', '', fn); parts = b.split(' - '); cands = []; ch = ''
         for j in range(len(parts) - 1, 0, -1):
@@ -54,6 +60,8 @@ def main():
         if not best:
             p = max(cands, key=lambda p: len(p['cr'])); best = (f"{p['title']}|{p.get('y1') or ''}", c0); guessed.append(fn)
         k, key = best
+        if fill and key in ca.get(k, {}) and 'charimgs/' in ca[k][key]:
+            continue
         try:
             raw = urllib.request.urlopen(urllib.request.Request(f'https://drive.usercontent.google.com/download?id={fid}&export=download', headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read()
             im = Image.open(BytesIO(raw)).convert('RGB')
