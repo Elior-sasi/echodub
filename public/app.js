@@ -203,6 +203,8 @@ function route(){
  notFound(seg)
 }
 /* a broken link: guess what was meant from the words in the address */
+/* "הפקה אחת", "שתי הפקות", "5 הפקות" */
+const nP=n=>n===1?"הפקה אחת":n===2?"שתי הפקות":n+" הפקות";
 function notFound(seg){
  const raw=decodeURIComponent(seg.slice(-1)[0]||"").replace(/-\d{4}(-\d+)?$/,"").replace(/[-_+]+/g," ").trim(),q=tkey(raw);
  const bg=s=>{const o=new Set();for(let i=0;i<s.length-1;i++)o.add(s.slice(i,i+2));return o},Q=bg(q);
@@ -368,7 +370,7 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  render(`<div class="stack">
  <nav class="crumb" aria-label="מיקום">${voice.length?`<a href="/voices">מדבבים</a>`:`<a href="/directors">צוות</a>`}</nav>
  <section class="card hero${bd?" bday":""}">${bd?confetti():""}${av(name,1)}<div style="flex:1;min-width:0"><div class="chips">${roleTags.map(t=>`<span class="chip role">${t}</span>`).join("")}</div><h1>${esc(name)}</h1>${akaOf(name).length?`<p class="orig" style="margin:2px 0 0">${akaOf(name).length>1?"כינויים":"כינוי"}: ${akaOf(name).map(esc).join(", ")}</p>`:""}${bd?`<p class="bd-tag"><span aria-hidden="true">🎂</span> יום הולדת ${ltr(bd)} היום</p>`:""}${shareBtn(name+" - קרדיטים בדיבוב")}${(()=>{try{return localStorage.getItem("ed-admin")}catch(e){return null}})()?`<a class="btn" style="align-self:flex-start;margin-top:8px" href="/admin?photo=${encodeURIComponent(name)}">${PH[name]?"החלפת התמונה":"הוספת תמונה"}</a>`:""}
- <dl class="stats">${(()=>{const L=lifeOf(name);if(!L||!L[0])return"";/* age in years between two ISO dates */const age=(b,e)=>{const B=new Date(b),E=e?new Date(e):new Date();let n=E.getFullYear()-B.getFullYear();if(E.getMonth()<B.getMonth()||(E.getMonth()===B.getMonth()&&E.getDate()<B.getDate()))n--;return n};const full=/^\d{4}-\d\d-\d\d$/.test(L[0]);return `<div class="wide top"><dt>תאריך לידה</dt><dd>${ltr(fmtDate(L[0]))}${!L[1]&&full?` <span class="muted">(${age(L[0])})</span>`:""}</dd></div>`+(L[1]?`<div class="wide top"><dt>תאריך פטירה</dt><dd>${ltr(fmtDate(L[1]))}${full&&/^\d{4}-\d\d-\d\d$/.test(L[1])?` <span class="muted">(בגיל ${age(L[0],L[1])})</span>`:""}</dd></div>`:"")})()}${voice.length?`<div><dt>דיבוב</dt><dd>${prodsV.size} הפקות</dd></div><div><dt>דמויות</dt><dd>${ltr(chars.size)}</dd></div>`:""}${crew.length?`<div><dt>צוות</dt><dd>${new Set(crew.map(x=>x.p)).size} הפקות</dd></div>`:""}${isFinite(y1)?`<div><dt>שנים</dt><dd style="white-space:nowrap">${ltr(y1===y2?y1:y1+"-"+y2)}</dd></div>`:""}</dl></div></section>
+ <dl class="stats">${(()=>{const L=lifeOf(name);if(!L||!L[0])return"";/* age in years between two ISO dates */const age=(b,e)=>{const B=new Date(b),E=e?new Date(e):new Date();let n=E.getFullYear()-B.getFullYear();if(E.getMonth()<B.getMonth()||(E.getMonth()===B.getMonth()&&E.getDate()<B.getDate()))n--;return n};const full=/^\d{4}-\d\d-\d\d$/.test(L[0]);return `<div class="wide top"><dt>תאריך לידה</dt><dd>${ltr(fmtDate(L[0]))}${!L[1]&&full?` <span class="muted">(${age(L[0])})</span>`:""}</dd></div>`+(L[1]?`<div class="wide top"><dt>תאריך פטירה</dt><dd>${ltr(fmtDate(L[1]))}${full&&/^\d{4}-\d\d-\d\d$/.test(L[1])?` <span class="muted">(בגיל ${age(L[0],L[1])})</span>`:""}</dd></div>`:"")})()}${voice.length?`<div><dt>דיבוב</dt><dd>${nP(prodsV.size)}</dd></div><div><dt>דמויות</dt><dd>${ltr(chars.size)}</dd></div>`:""}${crew.length?`<div><dt>צוות</dt><dd>${nP(new Set(crew.map(x=>x.p)).size)}</dd></div>`:""}${isFinite(y1)?`<div><dt>שנים</dt><dd style="white-space:nowrap">${ltr(y1===y2?y1:y1+"-"+y2)}</dd></div>`:""}</dl></div></section>
  ${knownFor(name,voice)}
  <div class="two"><div class="stack">
  ${voice.length?`<div role="group" aria-label="סינון לפי שנה" class="chips jump yrs"><button type="button" class="chip" aria-pressed="${!yf}" onclick="goKeep('${nl(name)}')">הכול</button>${allG.map(g=>`<button type="button" class="chip" aria-pressed="${yf===g}" onclick="goKeep('${nl(name)}?y=${encodeURIComponent(g)}')">${esc(g)}</button>`).join("")}</div>
@@ -380,8 +382,8 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  return block("בצוות הדיבוב",work,x=>x.k==="other"&&x.r?x.r:KIND[x.k]+(x.r&&x.k!=="director"?" · "+x.r:""))
   +block("מוזיקה ושירה",song,x=>(x.r||"").replace(/\s*\((?:ביצוע|שירה)\)\s*/g," ").trim()||"שירה")})()}
  </div><aside class="stack" aria-label="קשרים">
- ${top.length?`<section class="sec"><h2>עבדו יחד</h2><div class="rows">${top.map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${c} הפקות משותפות</span></div>`).join("")}</div></section>`:""}
- ${topD.length?`<section class="sec"><h2>בבימוי של</h2><div class="rows">${topD.map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${c} הפקות</span></div>`).join("")}</div></section>`:""}
+ ${top.length?`<section class="sec"><h2>עבדו יחד</h2><div class="rows">${top.map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${c===1?"הפקה משותפת אחת":c===2?"שתי הפקות משותפות":c+" הפקות משותפות"}</span></div>`).join("")}</div></section>`:""}
+ ${topD.length?`<section class="sec"><h2>בבימוי של</h2><div class="rows">${topD.map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${nP(c)}</span></div>`).join("")}</div></section>`:""}
  <section class="card"><h2>חסר קרדיט?</h2><p class="muted">מכירים תפקיד שלא מופיע כאן?</p><a class="btn pri" href="/fix?n=${encodeURIComponent(name)}">דיווח על קרדיט חסר</a></section>
  </aside></div></div>`,name)
 }
@@ -418,7 +420,7 @@ function directors(){
  const top=[...dm].sort((a,b)=>b[1]-a[1]);
  render(`<div class="stack"><h1>במאים ואולפנים</h1>
  ${studios.size?`<section class="sec"><h2>אולפנים</h2><div class="chips">${[...studios].map(([s,l])=>`<a class="btn" href="/s/${encodeURIComponent(s)}">${esc(s)} (${l.length})</a>`).join("")}</div></section>`:""}
- <section class="sec"><h2>במאי דיבוב <span class="muted" style="font-size:.95rem;font-weight:400">(${top.length})</span></h2><div class="rows">${top.slice(0,150).map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${c} הפקות</span></div>`).join("")}</div></section></div>`,"במאים ואולפנים")
+ <section class="sec"><h2>במאי דיבוב <span class="muted" style="font-size:.95rem;font-weight:400">(${top.length})</span></h2><div class="rows">${top.slice(0,150).map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${nP(c)}</span></div>`).join("")}</div></section></div>`,"במאים ואולפנים")
 }
 
 function newest(){const L=newList();
