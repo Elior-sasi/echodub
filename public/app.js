@@ -419,7 +419,7 @@ function search(qs){
  const N=[...people.keys()].filter(n=>tkey(n).includes(q)).slice(0,40);
  const H=chanIndex().filter(([c])=>tkey(c).includes(q)),ST=[...studios.keys()].filter(st=>tkey(st).includes(q));
  const C=[];for(const p of P){for(const c of p.cr){if(c[2]&&VOICE.includes(c[1])&&tkey(c[2]).includes(q)){C.push([p,c])}}}C.sort((a,b)=>byNew(a[0],b[0]));C.length=Math.min(C.length,60);
- render(`<div class="stack"><h1>תוצאות עבור: <bdi>${esc(qs)}</bdi></h1><p class="muted" role="status">${T.length} כותרים, ${N.length} אנשים, ${C.length} דמויות${H.length+ST.length?`, ${H.length+ST.length} ערוצים ואולפנים`:""}</p>
+ render(`<div class="stack"><h1>תוצאות עבור: <bdi>${esc(qs)}</bdi></h1><p class="muted" role="status">${(n=>n===0?"לא נמצאו תוצאות":n===1?"נמצאה תוצאה אחת":n===2?"נמצאו שתי תוצאות":`נמצאו ${n} תוצאות`)(T.length+N.length+C.length+H.length+ST.length)}</p>
  ${H.length+ST.length?`<section class="sec"><h2>ערוצים ואולפנים</h2><div class="chips">${H.map(([c,n])=>`<a class="btn" href="${tvl(c)}">${esc(c)} (${n})</a>`).join("")}${ST.map(st=>`<a class="btn" href="/s/${encodeURIComponent(st)}">${esc(st)} (${studios.get(st).length})</a>`).join("")}</div></section>`:""}
  ${T.length?`<section class="sec"><h2>כותרים</h2><div class="rows">${T.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div></div>`).join("")}</div></section>`:""}
  ${N.length?`<section class="sec"><h2>אנשים</h2><div class="chips">${N.map(n=>`<a class="btn" href="${nl(n)}">${esc(n)}</a>`).join("")}</div></section>`:""}
