@@ -152,6 +152,7 @@ async function init(){
   for(const c of p.cr){if(!people.has(c[0]))people.set(c[0],[]);people.get(c[0]).push({p,k:c[1],r:c[2],part:c[3]})}
  }
  for(const n of people.keys()){let s=nameSlug(n),k=s,i=2;while(NBY.has(k))k=s+"-"+i++;NBY.set(k,n);NSL.set(n,k)}
+ {const RF=Object.entries(OV._roles||{});if(RF.length)for(const p of P)for(const c of p.cr){if(!c[2])continue;let r=c[2];for(const [f,t] of RF)r=r.split(f).join(t);c[2]=[...new Set(r.split(/\s*\/\s*/))].join(" / ")}}
  buildChars();
  readyRes();suggest();if(!onAdmin())route();
 }
