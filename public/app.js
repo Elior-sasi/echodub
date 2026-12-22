@@ -210,7 +210,7 @@ const vodOne=v=>v&&/vod/i.test(v)?[...new Set(String(v).split(/\s*,\s*/).map(x=>
 // otherwise streaming/VOD wins over TV channels, and TV channels over an old cinema run
 const PL_CIN=/קולנוע|cinema/i,PL_STR=/vod|נטפליקס|netflix|disney\+|דיסני\+|hbo|max\b|sting|apple tv|prime|אמזון|paramount|free ?tv|youtube|יוטיוב|cellcom|סלקום|partner|פרטנר|walla|וואלה/i;
 const platList=p=>{const L=(p.platform||"").split(/\s*,\s*/).filter(Boolean);if(p.kind==="סרט"&&p.premiere&&!L.some(x=>PL_CIN.test(x)))L.unshift("קולנוע");return L};
-const platBox=p=>{const L=platList(p);if(!L.length)return"";cin=L.filter(x=>PL_CIN.test(x)),str=L.filter(x=>!PL_CIN.test(x)&&PL_STR.test(x)),tv=L.filter(x=>!PL_CIN.test(x)&&!PL_STR.test(x));
+const platBox=p=>{const L=platList(p);if(!L.length)return"";const cin=L.filter(x=>PL_CIN.test(x)),str=L.filter(x=>!PL_CIN.test(x)&&PL_STR.test(x)),tv=L.filter(x=>!PL_CIN.test(x)&&!PL_STR.test(x));
  const pr=p.now_premiere||p.premiere||"",inCin=cin.length&&(isOut(p)||(pr&&(Date.now()-new Date(pr))/864e5<=120));
  const [t,xs]=inCin||(!str.length&&!tv.length)?["הקרנה",cin]:str.length?["צפייה",str]:["שידור",tv];const v=xs.join(", ");
  return`<div${v.length>18?' class="wide"':""}><dt>${t}</dt><dd>${xs.map(x=>`<a href="${tvl(x)}"><bdi dir="auto">${esc(x)}</bdi></a>`).join(", ")}</dd></div>`};
