@@ -277,9 +277,9 @@ document.addEventListener("click",e=>{const t=e.target.closest(".cast .seg butto
 document.addEventListener("input",e=>{if(e.target.classList.contains("cl-q"))castUpd(e.target.closest(".cast"))});
 let FACTS={};
 const factsOf=p=>FACTS[p.title+"|"+(p.y1||"")]||[];
-const factsBlock=p=>{const F=factsOf(p);return F.length?`<section class="sec" id="k-facts" aria-labelledby="k-facts-h"><h2 id="k-facts-h">מאחורי הקלעים</h2><ul class="facts">${F.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></section>`:""};
+const factsBlock=p=>{const F=factsOf(p);return F.length?`<section class="sec" id="k-facts" aria-labelledby="k-facts-h"><h2 id="k-facts-h">על הדיבוב</h2><ul class="facts">${F.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></section>`:""};
 function jumpNav(p,vers,hasCrew){if(partsBlock(p))return"";const has=k=>p.cr.some(c=>c[1]===k),crew=hasCrew?CREW_TOP.find(has):null;
- const J=[p.trailer?["tr-h","טריילר"]:null,vers?["k-vers","גרסאות"]:null,crew?["k-"+crew,"צוות הדיבוב"]:null,VOICE.find(has)?["k-"+VOICE.find(has),"מדבבים"]:null,hasCrew&&has("music")?["k-music","מוזיקה ושירה"]:null,factsOf(p).length?["k-facts","מאחורי הקלעים"]:null].filter(Boolean);
+ const J=[p.trailer?["tr-h","טריילר"]:null,vers?["k-vers","גרסאות"]:null,crew?["k-"+crew,"צוות הדיבוב"]:null,VOICE.find(has)?["k-"+VOICE.find(has),"מדבבים"]:null,hasCrew&&has("music")?["k-music","מוזיקה ושירה"]:null,factsOf(p).length?["k-facts","על הדיבוב"]:null].filter(Boolean);
  return J.length<2?"":`<nav class="chips jump" aria-label="קפיצה לחלק בדף">${J.map(([id,t])=>`<button type="button" class="chip" data-jump="${id}">${t}</button>`).join("")}</nav>`}
 function prod(id){const p=P[id];if(!p)throw 0;
  const same=(a,b)=>a.orig&&b.orig?tkey(a.orig)===tkey(b.orig):Math.abs((a.y1||0)-(b.y1||0))<=2,grp=(byBase.get(tkey(p.base))||[]).filter(x=>x!==p&&x.cr.length),vers=grp.filter(x=>same(x,p)),alike=grp.filter(x=>!same(x,p));
