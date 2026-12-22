@@ -78,22 +78,21 @@ posters: 2982
   joined: מארחת הפוקמונים 2023 <- מארחת הפוקימונים None
   joined: נינג'גו: עליית הדרקונים 2023 <- נינג'גו: עליית הדרקונים 2024
   joined: ריינבואו היי 2022 <- ריינבואו היי 2024
+  joined: היו היה סטודיו 2023 <- היו היה סטודיו 2023
   joined: מואנה 2 2024 <- מואנה 2 2024
   joined: תעלול של מרוץ 2024 <- תעלול של מירוץ 2025
   joined: אנגרי בירדס - הסרט 3 2026 <- אנגרי בירדס 3 2026
-joined duplicate titles: 48
-company names dropped from credits 193
-israeli cinema posters: found 188 used 8
+joined duplicate titles: 49
+company names dropped from credits 192
+israeli cinema posters: found 148 used 8
 more posters: looked up 0 in use 239
 studio parts: archive crew credits placed 12
 trailers: looked up by name 0
-trailers: known 317 matched 140
-freetv error HTTP Error 403: Forbidden
-freetv error HTTP Error 403: Forbidden
+trailers: known 320 matched 142
 freetv: dubbed titles 63
 yes matched 58 of 62
 FREE TV matched 57 of 63
 character pictures from the dub wiki 16084
-character pictures: asked 0 titles with pictures 1621 pictures 17732
+character pictures: asked 0 titles with pictures 1620 pictures 17730
 birth dates for 958 people
-merged: +398 titles, +22751 credits, total 3950 titles
+merged: +398 titles, +22751 credits, total 3949 titles
