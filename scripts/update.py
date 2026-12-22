@@ -2096,6 +2096,42 @@ def match(role,chars):
     if len(best)!=1: return None
     return best[0]
 
+def anilist_sequels(cache, limit=40):
+    QS = ('query($i:Int){Media(id:$i){relations{edges{relationType node{id type format '
+          'characters(perPage:50,sort:ROLE){nodes{name{full alternative} image{large}}}}}}}}')
+    seq_asked = 0
+    for o, hit in list(cache.items()):
+        if not hit or hit.get('seq') or seq_asked >= limit:
+            continue
+        cur, seen_ids, extra = hit['id'], {hit['id']}, []
+        for _ in range(8):
+            r = None
+            for _t in range(3):
+                try:
+                    req = urllib.request.Request('https://graphql.anilist.co', data=json.dumps({'query': QS, 'variables': {'i': cur}}).encode(),
+                                                 headers={'Content-Type': 'application/json', 'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0 (echodub.org dubbing credits)'})
+                    r = json.load(urllib.request.urlopen(req, timeout=30))['data']['Media']['relations']['edges']
+                    break
+                except urllib.error.HTTPError as e:
+                    time.sleep(65 if e.code == 429 else 3)
+                except Exception:
+                    time.sleep(3)
+            time.sleep(2.1)
+            nxt = next((e['node'] for e in (r or []) if e['relationType'] == 'SEQUEL' and e['node']['type'] == 'ANIME'
+                        and e['node']['format'] in ('TV', 'TV_SHORT') and e['node']['id'] not in seen_ids), None)
+            if not nxt:
+                break
+            seen_ids.add(nxt['id']); cur = nxt['id']
+            extra += [[n['name']['full'], n['name'].get('alternative') or [], n['image']['large']]
+                      for n in nxt['characters']['nodes'] if (n.get('image') or {}).get('large') and '/default' not in n['image']['large']]
+        if r is None and not extra:
+            continue
+        have = {c[0] for c in hit['c']}
+        hit['c'] += [c for c in extra if c[0] not in have and not have.add(c[0])]
+        hit['seq'] = 1
+        seq_asked += 1
+        save_cache('anilist', cache)
+
 def char_pictures(prods, limit=500):
     """Pictures of anime characters from AniList, matched to the Hebrew role by the sound of the name
     ("גוקו" ~ "Goku", "וג'יטה" ~ "Vegeta"). Only a title AniList lists under exactly the same original name.
@@ -2132,6 +2168,9 @@ def char_pictures(prods, limit=500):
         if asked % 50 == 0:
             save_cache('anilist', cache)
     save_cache('anilist', cache)
+    # a long series is split on AniList into seasons ("Sailor Moon", "Sailor Moon S", ... "Sailor Stars"):
+    # the later seasons' characters (Sailor Uranus, the Starlights) are added by following the sequels
+    anilist_sequels(cache)
     out = {}
     for p in prods:
         hit = cache.get(p.get('orig') or '')

@@ -117,7 +117,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/27749.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Tenkai Knights / テンカイナイト": {
 "id": 20905,
@@ -154,11 +155,13 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b158305-rQiJf5nbqdU6.png"
 ]
-]
+],
+"seq": 1
 },
 "Grimm's Fairy Tale Classics / グリム名作劇場": {
 "id": 4060,
-"c": []
+"c": [],
+"seq": 1
 },
 "My Favorite Fairy Tales / 世界童話アニメ全集": {
 "id": 7216,
@@ -193,7 +196,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/32834.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Jungle Tales / ウリクペン救助隊": {
 "id": 4598,
@@ -263,7 +267,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b179439-kf4ACSaxcb38.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Ōban Star-Racers / オーバン・スターレーサーズ": {
 "id": 1212,
@@ -393,7 +398,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b340843-RBefZ1qribC6.png"
 ]
-]
+],
+"seq": 1
 },
 "Inazuma Eleven / イナズマイレブン": {
 "id": 5231,
@@ -594,8 +600,266 @@
 "Tori"
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b31850-93lq2PFXrG7y.jpg"
+],
+[
+"Tenma Matsukaze",
+[
+"Arion Sherwind"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b41766-9gpqLtVHETiO.png"
+],
+[
+"Kyousuke Tsurugi",
+[
+"Victor Blade"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b41960-wVuedD1Ey8Ls.png"
+],
+[
+"Takuto Shindou",
+[
+"Shin",
+"Riccardo Di Rigo"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b41961-LFI97KskRPyY.png"
+],
+[
+"Shinsuke Nishizono",
+[
+"Jean-Pierre Lapin"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b42878-FoApplzu65mU.png"
+],
+[
+"Kakeru Megane",
+[
+"Wily Glass "
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b31851-8IJPFfqCFV9M.png"
+],
+[
+"Hiroto Kiyama",
+[
+"Gran",
+"Xavier Blitz",
+"Hiroto Kira (吉良ヒロト)",
+"Tatsuya Kiyama (基山タツヤ)"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b31943-6l9496U8O08O.png"
+],
+[
+"Osamu Saginuma",
+[
+"Desarm"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b32155-0dvGLJeuhCcx.png"
+],
+[
+"Jirou Sakuma",
+[
+"David Samford"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/32306.jpg"
+],
+[
+"Ryuuji Midorikawa",
+[
+"Reize",
+"Jordan Greenway",
+"Janus"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b32307-cmzddWV4BU5T.png"
+],
+[
+"Seiya Tobitaka",
+[
+"Archer Hawkins"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/32574.jpg"
+],
+[
+"Toramaru Utsunomiya",
+[
+"Austin Hobbs"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/32575.jpg"
+],
+[
+"Fuyuka Kudou",
+[
+"Camellia Travis"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/32622.jpg"
+],
+[
+"Fei Rune",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b61553-wEPj5mtRehpd.jpg"
+],
+[
+"Ranmaru Kirino",
+[
+"Gabriel Garcia",
+"Gabi"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b42504-DbyH9ao8BWSI.png"
+],
+[
+"Daichi Amagi",
+[
+"Wanli Changcheng",
+"Wan-Chang"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b42872-GZf3k8a1LGKa.jpg"
+],
+[
+"Gouichi Kurumada",
+[
+"Subaru Honda",
+"Rusty"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b42873-nOQOOhQdYlY0.jpg"
+],
+[
+"Kaiji Hamano",
+[
+"Hama-chan",
+"Adé Kébé"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b42874-6ni7VTiqNnI5.jpg"
+],
+[
+"Tsurumasa Hayami",
+[
+"Eugene Peabody"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b42875-eVWDJDxiXo2f.jpg"
+],
+[
+"Norihito Kurama",
+[
+"Michael Ballzack",
+"Kaiser"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b42876-ZPm6Gk6eqXxw.jpg"
+],
+[
+"Taichi Sangoku",
+[
+"Samguk Han",
+"Sam"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b42877-jCC4EJ9LNK8x.jpg"
+],
+[
+"Midori Seto",
+[
+"Jade Greene"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b42910-C2Cnn2kj9pTS.jpg"
+],
+[
+"Aoi Sorano",
+[
+"Skie Blue"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b42911-tU8oA2Y0sWyc.png"
+],
+[
+"Akane Yamana",
+[
+"Rosie Redd"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/42912-SeAFqxfwx2LG.jpg"
+],
+[
+"Suguru Fuyukai",
+[
+"Frank Wintersea"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/42915.jpg"
+],
+[
+"Shin Tetsukado",
+[
+"Frank Foreman"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b85753-oDjBnB9ThYVC.png"
+],
+[
+"Hayato Matatagi",
+[
+"Falco Flashman"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b85755-T0OZVXbYVkXy.png"
+],
+[
+"Munemasa Ibuki",
+[
+"Terry Archibald"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b85757-UALZMiHvrhEL.jpg"
+],
+[
+"Ryuuji Kusaka",
+[
+"Buddy Fury"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b85759-NMmDnpO6icwy.png"
+],
+[
+"Jinichirou Manabe",
+[
+"Zippy Lerner"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b85761-KfHH3jcn8KpA.png"
+],
+[
+"Kazuto Minaho",
+[
+"Keenan Sharpe"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/85765.jpg"
+],
+[
+"Sakura Nozaki",
+[
+"Cerise Blossom"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b85767-N3hoSeDr2uFB.png"
+],
+[
+"Konoha Morimura",
+[
+"Trina Verdure"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b85769-xxIvso4UDoir.png"
+],
+[
+"Reiji Kageyama",
+[
+"Ray Dark",
+"Mr. K."
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b32156-aVGpcDv7UNru.png"
+],
+[
+"Akio Fudou",
+[
+"Caleb Stonewall "
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b32308-dTBRrI4iDYig.jpg"
+],
+[
+"Atsushi Minamisawa",
+[
+"Doug McArthur",
+"Dodge"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b42907-KTkFV9VnxI4H.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Inazuma Eleven Go / イナズマイレブンGO": {
 "id": 10507,
@@ -792,8 +1056,200 @@
 "Camellia Travis"
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/32622.jpg"
+],
+[
+"Fei Rune",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b61553-wEPj5mtRehpd.jpg"
+],
+[
+"Heigorou Kabeyama",
+[
+"Jack Wallside"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b29850-oTdYJzgWrlig.png"
+],
+[
+"Teppei Kurimatsu",
+[
+"Todd Ironside",
+"Tepei Kurimatsu"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b29853-8gwDrCJ123yc.jpg"
+],
+[
+"Daisuke Endou",
+[
+"Mr. Araya",
+"Master D",
+"David Evans"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b31778-emxTGhdGxyBC.png"
+],
+[
+"Ranmaru Kirino",
+[
+"Gabriel Garcia",
+"Gabi"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b42504-DbyH9ao8BWSI.png"
+],
+[
+"Daichi Amagi",
+[
+"Wanli Changcheng",
+"Wan-Chang"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b42872-GZf3k8a1LGKa.jpg"
+],
+[
+"Gouichi Kurumada",
+[
+"Subaru Honda",
+"Rusty"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b42873-nOQOOhQdYlY0.jpg"
+],
+[
+"Kaiji Hamano",
+[
+"Hama-chan",
+"Adé Kébé"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b42874-6ni7VTiqNnI5.jpg"
+],
+[
+"Tsurumasa Hayami",
+[
+"Eugene Peabody"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b42875-eVWDJDxiXo2f.jpg"
+],
+[
+"Norihito Kurama",
+[
+"Michael Ballzack",
+"Kaiser"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b42876-ZPm6Gk6eqXxw.jpg"
+],
+[
+"Taichi Sangoku",
+[
+"Samguk Han",
+"Sam"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b42877-jCC4EJ9LNK8x.jpg"
+],
+[
+"Midori Seto",
+[
+"Jade Greene"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b42910-C2Cnn2kj9pTS.jpg"
+],
+[
+"Aoi Sorano",
+[
+"Skie Blue"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b42911-tU8oA2Y0sWyc.png"
+],
+[
+"Akane Yamana",
+[
+"Rosie Redd"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/42912-SeAFqxfwx2LG.jpg"
+],
+[
+"Suguru Fuyukai",
+[
+"Frank Wintersea"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/42915.jpg"
+],
+[
+"Shin Tetsukado",
+[
+"Frank Foreman"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b85753-oDjBnB9ThYVC.png"
+],
+[
+"Hayato Matatagi",
+[
+"Falco Flashman"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b85755-T0OZVXbYVkXy.png"
+],
+[
+"Munemasa Ibuki",
+[
+"Terry Archibald"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b85757-UALZMiHvrhEL.jpg"
+],
+[
+"Ryuuji Kusaka",
+[
+"Buddy Fury"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b85759-NMmDnpO6icwy.png"
+],
+[
+"Jinichirou Manabe",
+[
+"Zippy Lerner"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b85761-KfHH3jcn8KpA.png"
+],
+[
+"Kazuto Minaho",
+[
+"Keenan Sharpe"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/85765.jpg"
+],
+[
+"Sakura Nozaki",
+[
+"Cerise Blossom"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b85767-N3hoSeDr2uFB.png"
+],
+[
+"Konoha Morimura",
+[
+"Trina Verdure"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b85769-xxIvso4UDoir.png"
+],
+[
+"Reiji Kageyama",
+[
+"Ray Dark",
+"Mr. K."
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b32156-aVGpcDv7UNru.png"
+],
+[
+"Akio Fudou",
+[
+"Caleb Stonewall "
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b32308-dTBRrI4iDYig.jpg"
+],
+[
+"Atsushi Minamisawa",
+[
+"Doug McArthur",
+"Dodge"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b42907-KTkFV9VnxI4H.jpg"
 ]
-]
+],
+"seq": 1
 },
 "The Littl' Bits / 森の陽気な小人たち ベルフィーとリルビット": {
 "id": 3810,
@@ -867,7 +1323,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/75742.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Bob in a Bottle / ハクション大魔王": {
 "id": 2892,
@@ -893,7 +1350,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/44232.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Bobobo-bo Bo-bobo / ボボボーボ・ボーボボ": {
 "id": 1050,
@@ -1076,7 +1534,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b151398-SOzJ1zgjOs4F.png"
 ]
-]
+],
+"seq": 1
 },
 "Battle B-Daman / B-伝説! バトルビーダマン": {
 "id": 2789,
@@ -1190,8 +1649,24 @@
 "Ababa",
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b225042-XRxK8JUibE1U.png"
+],
+[
+"Cain McDonald",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/16131.jpg"
+],
+[
+"Akyuras Yokomane",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/22769.jpg"
+],
+[
+"Gunnos",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/29027.jpg"
 ]
-]
+],
+"seq": 1
 },
 "B-Daman Crossfire / クロスファイトビーダマン": {
 "id": 11177,
@@ -1289,8 +1764,14 @@
 "Laigo Ogra",
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b64931-OM9fmslCUWOy.png"
+],
+[
+"Kamon Godai",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b71833-JbTMcB7Qw7Z7.png"
 ]
-]
+],
+"seq": 1
 },
 "Beyblade / 爆転シュートベイブレード": {
 "id": 288,
@@ -1434,8 +1915,91 @@
 "Akira",
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b414968-5AvCiSdPSE4E.png"
+],
+[
+"Ozuma",
+[
+"Mr. X"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/3242.jpg"
+],
+[
+"Hiromi Tachibana",
+[
+"Hilary Tatibana"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/7125.jpg"
+],
+[
+"Mariam",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/10756.jpg"
+],
+[
+"Doctor K",
+[
+"Dr. K"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/32648.jpg"
+],
+[
+"Salima",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/32649.jpg"
+],
+[
+"Queen",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b321623-MsRgHpuJYMGn.jpg"
+],
+[
+"Kane Yamashita",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b321625-dL5Hrztg1iXT.png"
+],
+[
+"Daichi Sumeragi",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b7131-LGrtD3KxiC0B.png"
+],
+[
+"Hitoshi Kinomiya",
+[
+"Hiro Gragner"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/7121.jpg"
+],
+[
+"Brooklyn Masefield",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/7122.jpg"
+],
+[
+"Mystel",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/7132.jpg"
+],
+[
+"Ming Ming",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/14028.jpg"
+],
+[
+"Mathilda Alster",
+[
+"Matilda"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/28090.jpg"
+],
+[
+"Mihael",
+[
+"Miguel"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b332376-FvBKDvh9SBxd.png"
 ]
-]
+],
+"seq": 1
 },
 "Beyblade: Metal Fusion / メタルファイトベイブレード": {
 "id": 5962,
@@ -1611,12 +2175,128 @@
 "旁白"
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
+],
+[
+"Masamune Kadoya",
+[
+"James"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/34245.jpg"
+],
+[
+"Nile",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/51135.jpg"
+],
+[
+"Toby",
+[
+"Faust"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/65253.jpg"
+],
+[
+"Zeo Abyss",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/65275.jpg"
+],
+[
+"Selen Gracy",
+[
+"Selen Garcia"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b227597-fMx4SKvHvtXR.jpg"
+],
+[
+"Chi-Yun Li",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b227598-fNoc3DKz7xXH.jpg"
+],
+[
+"Sophie",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b227599-YGAljBhj9mfO.jpg"
+],
+[
+"Dashan Wang",
+[
+"Wang Da Xian"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b227600-YaU1IfCzGILa.png"
+],
+[
+"Ziggurat",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b227601-7Ub7MhqPVSzj.png"
+],
+[
+"Damian Hart",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b342042-ZfFECoZenRdf.jpg"
+],
+[
+"Yuki Mizusawa",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b41164-1sjvp6m1ibhi.png"
+],
+[
+"Zero Kurogane",
+[
+"The Blader of Fire"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/62107-2WaGHsUZHq1A.png"
+],
+[
+"Shinobu Hiryuin",
+[
+"The Invincible Salamander"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/62111-2aEikEameEIi.png"
+],
+[
+"Eight Unabara",
+[
+"Eito"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/62113-vJQBNhcwMPYd.png"
+],
+[
+"Kite Unabara",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/62683.jpg"
+],
+[
+"Ren Kurenai",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/84859-oMBXi8z4m5Rd.png"
+],
+[
+"Kira Hayama",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b191865-ma14QIQaru6K.jpg"
+],
+[
+"Mal",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/62109-vAQZXGqTItmq.png"
+],
+[
+"Takanosuke Shishiya",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/68641.jpg"
+],
+[
+"Sakyo Kurayami",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b223205-B1RGhFRM9eCh.png"
 ]
-]
+],
+"seq": 1
 },
 "Noozles / ふしぎなコアラブリンキー": {
 "id": 1333,
-"c": []
+"c": [],
+"seq": 1
 },
 "Mermaid Melody Pichi Pichi Pitch / マーメイドメロディーぴちぴちピッチ": {
 "id": 521,
@@ -1772,8 +2452,71 @@
 "Gura"
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b54161-wt2Kw7bVP5sv.png"
+],
+[
+"Seira",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b6081-8NvNHxEFpp39.png"
+],
+[
+"Rihito Amagi",
+[
+"Maestro"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b7206-GUUpjPc1icr1.png"
+],
+[
+"Lady Bat",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b12791-GALJpalV3Tak.png"
+],
+[
+"Masahiro Hamasaki",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b15136-WKXSzZQVKlf9.png"
+],
+[
+"Mikeru",
+[
+"Michel"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b22664-G9pwwCTRow1K.png"
+],
+[
+"Nagisa Shirai",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b22668-4VIavBBsMVTy.png"
+],
+[
+"Mikaru Amagi",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/23017.jpg"
+],
+[
+"Lanhua",
+[
+"Ranpha",
+"Ranfa",
+"Lang Fa"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/27277.jpg"
+],
+[
+"Fuku",
+[
+"Fuku-chan"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b32151-nM6nQ4vZ19eb.png"
+],
+[
+"Arara",
+[
+"Alala"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b32186-YNqG73wxNcny.png"
 ]
-]
+],
+"seq": 1
 },
 "Bakugan Battle Brawlers / 爆丸バトルブローラーズ": {
 "id": 2156,
@@ -1916,8 +2659,120 @@
 "Ventus Skyress"
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b264623-14loDdR0VRc8.jpg"
+],
+[
+"Mira Fermin",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b22167-XLG3AFke14QA.jpg"
+],
+[
+"Ace Grit",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/23920.jpg"
+],
+[
+"Baron Rich",
+[
+"Baron Leltoy"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/23921.jpg"
+],
+[
+"Spectra Phantom",
+[
+"Keith Clay"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/29250.jpg"
+],
+[
+"Lync Volan",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/27906.jpg"
+],
+[
+"Gus Grav",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/27908.jpg"
+],
+[
+"Shadow Prove",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b44627-OMKZvBRJWBAM.png"
+],
+[
+"Mylene Farrow",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/44631.jpg"
+],
+[
+"Aquos Elfin",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b376065-O6sssgiaiZXd.png"
+],
+[
+"Fabia Sheen",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/33720.jpg"
+],
+[
+"Ren Krawler",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/34133.jpg"
+],
+[
+"Jacob Vallory",
+[
+"Jake"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/37868.jpg"
+],
+[
+"Kazarina",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/37121.jpg"
+],
+[
+"Paige",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/42068.jpg"
+],
+[
+"Rafe",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/55869.jpg"
+],
+[
+"Gunz Lazar",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/55871.jpg"
+],
+[
+"Anubias",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/41007.jpg"
+],
+[
+"Sellon",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/55873.jpg"
+],
+[
+"Dylan",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/55875.jpg"
+],
+[
+"Noah",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b55953-ypZJhqq3Dn6a.png"
+],
+[
+"Mag Mel",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b325795-qpE933If9S4g.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Adventures of the Little Mermaid / 人魚姫マリーナの冒険": {
 "id": 3194,
@@ -1979,7 +2834,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/49523.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Dino Girl Gauko / 恐竜少女ガウ子": {
 "id": 109639,
@@ -1991,13 +2847,15 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b304661-VeRX3XuRSQTF.png"
 ]
-]
+],
+"seq": 1
 },
 "Mrs. Pepper Pot / スプーンおばさん": null,
 "GOGO Bus / 百变校巴": null,
 "～Heroes: Legend of the Battle Disks / ヒーローズ ～バトルディスク伝説": {
 "id": 206517,
-"c": []
+"c": [],
+"seq": 1
 },
 "Glitter Force / スマイルプリキュア": {
 "id": 12191,
@@ -2185,7 +3043,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b197796-KVvXWoAbkTAI.png"
 ]
-]
+],
+"seq": 1
 },
 "Glitter Force Doki Doki / ドキドキ！プリキュア": {
 "id": 16419,
@@ -2370,7 +3229,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b202549-VlC3Zlagd2dw.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Duel Masters / デュエル・マスターズ": {
 "id": 1685,
@@ -2442,8 +3302,92 @@
 "Gyuujirou Japan",
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b314011-eX11pvsU2PYP.png"
+],
+[
+"George Kamamoto",
+[
+"Jouji",
+"Boy George"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b276933-3rzaPcpRQtOO.jpg"
+],
+[
+"Yuu Fua",
+[
+"Yumama"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b276931-uC9yEcuqqEqa.jpg"
+],
+[
+"Zakira Fua",
+[
+"Zakira Joule"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b276932-u5jjZ54wKoM6.jpg"
+],
+[
+"Katta Kirifuda",
+[
+"Katsuta"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b263015-wjEdLMDXc7m4.jpg"
+],
+[
+"Tatsuya Tsutomu",
+[
+"べんちゃん",
+"Benchan"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b263113-SZlucs6mhubK.jpg"
+],
+[
+"Chatarou Buke",
+[
+"ぶっちゃけ",
+"Bucchake"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b263114-2iT88Tz3KOId.jpg"
+],
+[
+"Louis Yodewara",
+[
+"ヨーデル",
+"Yohdel"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b263115-lE3ZR8gGoGnU.jpg"
+],
+[
+"Dragon Ryu",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b267120-rXyFEKUM6yMk.jpg"
+],
+[
+"Onsen",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b267119-caJ7NvTE2BGJ.jpg"
+],
+[
+"Leo Hyakujuu",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b263112-Vc7F6QywCKC1.jpg"
+],
+[
+"Prin Prin",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b279408-aTa2W8JI8ID5.jpg"
+],
+[
+"Zorro Star",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b279553-TulBG0RmEnFc.jpg"
+],
+[
+"Rei Puramai",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b279554-l313d5rdnmel.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Doraemon / ドラえもん": {
 "id": 501,
@@ -2491,8 +3435,45 @@
 "Hidetoshi Dekisugi",
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b31870-GGFedy239Ddk.png"
+],
+[
+"Dorami",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b61815-iYem2dlcvRU9.png"
+],
+[
+"Sewashi",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b163719-YcJdWAUtoPe1.jpg"
+],
+[
+"Tamako Nobi",
+[
+"Mama (ママ)",
+"のびたまこ",
+"Tamako Kataoka (片岡玉子)"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b163725-HLpX1CACQtVL.png"
+],
+[
+"Nobisuke Nobi",
+[
+"Papa (パパ)"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b163726-PR4mAPmZpfnw.png"
+],
+[
+"Masaaki Fukuyama",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/40228.jpg"
+],
+[
+"Noramyako",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b163720-9C0xEGHn41wn.png"
 ]
-]
+],
+"seq": 1
 },
 "Digimon Data Squad / デジモンセイバーズ": {
 "id": 859,
@@ -2673,7 +3654,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b68447-ItV64SFMG392.png"
 ]
-]
+],
+"seq": 1
 },
 "Digimon Tamers / デジモンテイマーズ": {
 "id": 874,
@@ -2823,7 +3805,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b312566-J2UsurmIBFOT.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Digimon Fusion / デジモンクロスウォーズ": {
 "id": 8624,
@@ -2958,8 +3941,120 @@
 "Tactimon",
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/70375.jpg"
+],
+[
+"Yuu Amano",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/47789.jpg"
+],
+[
+"Mervamon",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/52893.jpg"
+],
+[
+"Dorbickmon",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/66937.jpg"
+],
+[
+"Zamielmon",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/66941.jpg"
+],
+[
+"Splashmon",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/66943.jpg"
+],
+[
+"Gumdramon",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/47785.jpg"
+],
+[
+"Tagiru Akashi",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/47863.jpg"
+],
+[
+"Takuya Kanbara",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b1888-i5bjRjKH4D5W.png"
+],
+[
+"Taichi Yagami",
+[
+"Tai",
+"Taichi Kamiya"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b1907-ZWmX1dVGPfqn.png"
+],
+[
+"Daisuke Motomiya",
+[
+"Davis"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b1960-oYyird0GsbgC.png"
+],
+[
+"Ken Ichijouji",
+[
+"Digimon Emperor",
+"Digimon Kaiser (デジモンカイザー)"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b1962-Ullc11tNI6fU.png"
+],
+[
+"Ruki Makino",
+[
+"Rika Nonaka"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b3540-RpO54KVQXzVR.png"
+],
+[
+"Masaru Daimon",
+[
+"Marcus Damon"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b3563-YpOF9wObxPth.png"
+],
+[
+"Takato Matsuda",
+[
+"Takato Matsuki"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/4168.jpg"
+],
+[
+"Ren Tobari",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/47793.jpg"
+],
+[
+"Dracumon",
+[
+"Dracmon"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b47795-ocHpzBzNt46Z.jpg"
+],
+[
+"Airu Suzaki",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/47797.jpg"
+],
+[
+"Opossumon",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/47799.jpg"
+],
+[
+"Ryouma Mogami",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/47801.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Digimon Frontier / デジモンフロンティア": {
 "id": 1132,
@@ -3110,7 +4205,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/26561.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Ordy ou les Grandes Découvertes / ミームいろいろ夢の旅": null,
 "Dragon Ball GT / ドラゴンボールGT": {
@@ -3315,7 +4411,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/2141.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Ball Super / ドラゴンボール超": {
 "id": 21175,
@@ -3525,7 +4622,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b2159-qtEuMYyOUkwY.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Force / 钢铁飞龙2": null,
 "Anne of Green Gables / 赤毛のアン": {
@@ -3685,7 +4783,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/64543.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Maya the Honey Bee / みつばちマーヤの冒険": null,
 "3000 Leagues in Search of Mother / 母をたずねて三千里": {
@@ -3773,7 +4872,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "キティズパラダイス": {
 "id": 4023,
@@ -3790,7 +4890,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b18159-FbTSXO4Cos88.png"
 ]
-]
+],
+"seq": 1
 },
 "Hamtaro / とっとこハム太郎": {
 "id": 508,
@@ -3962,11 +5063,13 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/52011.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Holly the Ghost / おばけのホーリー": {
 "id": 9015,
-"c": []
+"c": [],
+"seq": 1
 },
 "The Wonderful Wizard of Oz / オズの魔法使い": {
 "id": 2826,
@@ -3981,7 +5084,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/29457.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Huckleberry Finn / ハックルベリィの冒険": {
 "id": 2545,
@@ -3991,7 +5095,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/9487.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Dagon in the Land of Weeds / いきなりダゴン": null,
 "Maple Town / メイプルタウン物語": {
@@ -4002,7 +5107,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/19924.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Beyblade Burst / ベイブレードバースト": {
 "id": 21236,
@@ -4173,8 +5279,38 @@
 "旁白"
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
+],
+[
+"Free De La Hoya",
+[
+"Golden Boy"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b133720-RjcbPr2laHSo.jpg"
+],
+[
+"Silas Karlisle",
+[
+"Sisco Karlisle"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b134227-dlvQUoQacNM8.png"
+],
+[
+"Kit Lopez",
+[
+"The Knight of The Wind",
+"Master of The Wind"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b184063-JaFgK9YtPi6B.png"
+],
+[
+"Aiga Akaba",
+[
+"Aiger Akabane"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b134090-m3zCh3nsU0gW.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Angel / 花の子ルンルン": {
 "id": 2230,
@@ -4186,7 +5322,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/36264.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Bosco Adventure / ボスコアドベンチャー": {
 "id": 3460,
@@ -4211,7 +5348,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/17748.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Taotao /タオタオ絵本館": null,
 "Mew Mew Power / 東京ミュウミュウ": {
@@ -4354,7 +5492,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b277525-5vrvGmkYgOef.png"
 ]
-]
+],
+"seq": 1
 },
 "Thumbelina: A Magical Story / おやゆび姫物語": {
 "id": 2783,
@@ -4406,7 +5545,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Yu Yu Hakusho / 幽☆遊☆白書": {
 "id": 392,
@@ -4564,7 +5704,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/8640.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Yu-Gi-Oh! 5D's / 遊☆戯☆王5D's": {
 "id": 3972,
@@ -4746,7 +5887,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/28171.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Yu-Gi-Oh! GX / 遊☆戯☆王デュエルモンスターズGX": {
 "id": 482,
@@ -4940,8 +6082,186 @@
 "Yubel",
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/12141.jpg"
+],
+[
+"Yusei Fudou",
+[
+"Shooting Star",
+"Daniel"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b9700-5cbgNJYOtiOc.jpg"
+],
+[
+"Jack Atlas",
+[
+"King"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/10235.jpg"
+],
+[
+"Aki Izayoi",
+[
+"Akiza Izinski",
+"Black Rose Witch",
+"Queen of Queens",
+"Daddy's little rose"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/10236.jpg"
+],
+[
+"Lua",
+[
+"Leo",
+"Rua"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b10811-p03D1dzXxaCb.png"
+],
+[
+"Luca",
+[
+"Luna",
+"Ruka"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/10812.jpg"
+],
+[
+"Crow Hogan",
+[
+"The Blackbullet",
+"Big Brother Crow",
+"Trick Star"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b16590-OJqOCRNCkWen.png"
+],
+[
+"Rex Godwin",
+[
+"Goodwin"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/10814.jpg"
+],
+[
+"Tetsu Ushio",
+[
+"Trudge"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/10815.jpg"
+],
+[
+"Rally Dawson",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/11088.jpg"
+],
+[
+"Jin Himuro",
+[
+"Bolt Tanner"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/14154.jpg"
+],
+[
+"Yanagi Tenzen",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/15467.jpg"
+],
+[
+"Mikage Sagiri",
+[
+"Mina"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/15785.jpg"
+],
+[
+"Carly Nagisa",
+[
+"Carly Carmine"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/16591.jpg"
+],
+[
+"Misty Lola",
+[
+"Misty Tredwell"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/17518.jpg"
+],
+[
+"Kyosuke Kiryu",
+[
+"Kalin Kessler"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/17519.jpg"
+],
+[
+"Uryu",
+[
+"Lenny"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/19955.jpg"
+],
+[
+"Fudou Hakase",
+[
+"Professor"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/21656.jpg"
+],
+[
+"Rudger Godwin",
+[
+"Roman Goodwin"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/21657.jpg"
+],
+[
+"Divine",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/23804.jpg"
+],
+[
+"Yeager",
+[
+"Lazar"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/23848.jpg"
+],
+[
+"Sherry Leblanc",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b24522-BLVy47JLjACC.png"
+],
+[
+"Placido",
+[
+"Primo"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/28064.jpg"
+],
+[
+"Bruno",
+[
+"Dark Glass",
+"Antinomy",
+"Vizor"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b28157-Pq9UH8PSen8a.png"
+],
+[
+"Lucciano",
+[
+"Lester"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/28170.jpg"
+],
+[
+"Jose",
+[
+"Jacob"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/28171.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Yu-Gi-Oh! Arc-V / 遊☆戯☆王ARC-V": {
 "id": 20552,
@@ -5119,7 +6439,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b271295-TXGEQRrXZheb.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Yu-Gi-Oh! Vrains / 遊☆戯☆王VRAINS": {
 "id": 98231,
@@ -5289,7 +6610,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/n131973-jYH014PwqWpG.png"
 ]
-]
+],
+"seq": 1
 },
 "Yu-Gi-Oh! / 遊☆戯☆王デュエルモンスターズ": {
 "id": 550,
@@ -5467,7 +6789,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/42300.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Yo-kai Watch / 妖怪ウォッチ": {
 "id": 19157,
@@ -5655,8 +6978,28 @@
 "Neko-nisei"
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b303050-AvU6h7dr6AAg.jpg"
+],
+[
+"Fuyunyan",
+[
+"Hovernyan"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b223877-qnQSxl2wAmRm.png"
+],
+[
+"Onnanoko",
+[
+"Korone (ころね)"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b299816-D1kFjh2jcche.png"
+],
+[
+"Natsume Amano",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b158044-uQjMWOabpLCL.jpg"
 ]
-]
+],
+"seq": 1
 },
 "GGO Football / 超智能足球": {
 "id": 103426,
@@ -5667,8 +7010,51 @@
 "Isaac"
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b230964-1FUnDuKLTJO9.png"
+],
+[
+"Aoni Jian",
+[
+"Shawn"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b230965-L0CBEGA7yv8f.png"
+],
+[
+"Feibao",
+[
+"Timmy"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b230966-HqOPltrn529Y.png"
+],
+[
+"Wang Hua",
+[
+"Karl"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b230967-8e1AGRo0LKTd.png"
+],
+[
+"Maomao",
+[
+"Cat"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b230968-EXcglSdWBjzJ.png"
+],
+[
+"Cong Yang",
+[
+"Oscar"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b230969-Rz2UTZMBJnav.png"
+],
+[
+"Lieba Nanjue",
+[
+"Tyrant"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b230970-Q3PSrV2vKwyG.png"
 ]
-]
+],
+"seq": 1
 },
 "Medabots / メダロット": {
 "id": 1138,
@@ -5781,7 +7167,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b35170-E7viLIv96Ayu.png"
 ]
-]
+],
+"seq": 1
 },
 "Around the World with Willy Fog / アニメ80日間世界一周": {
 "id": 2579,
@@ -5894,11 +7281,13 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Funky Fables / ポンキッキめいさくわーるど": {
 "id": 130366,
-"c": []
+"c": [],
+"seq": 1
 },
 "-NARUTO-ナルト": {
 "id": 20,
@@ -6073,8 +7462,61 @@
 "Slug Princess"
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b2767-r61Cj9v8I0wl.png"
+],
+[
+"Sasori",
+[
+"Akasuna no Sasori (赤砂のサソリ)",
+"Sasori of the Red Sand"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b1900-Dpd9wVWtlvIx.png"
+],
+[
+"Sai",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b1901-vJRGRONNpaiG.jpg"
+],
+[
+"Suigetsu Houzuki",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/1903.jpg"
+],
+[
+"Yamato",
+[
+"Tenzou (テンゾウ)"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b2006-FTCz2Eu3cXsI.png"
+],
+[
+"Boruto Uzumaki",
+[
+"Uzumaki Bolt"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b121439-0XY8buCyFI94.png"
+],
+[
+"Sarada Uchiha",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b121440-gaUIBrChR9Wo.png"
+],
+[
+"Mitsuki",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b121444-efjlKLZCvGhz.png"
+],
+[
+"Kawaki",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b130426-umQ1G1MjtYJ9.png"
+],
+[
+"Karin",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b3151-HDcp9mHbUvS7.png"
 ]
-]
+],
+"seq": 1
 },
 "The Wonderful Adventures of Nils / ニルスのふしぎな旅": {
 "id": 2151,
@@ -6131,7 +7573,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Cardcaptor Sakura / カードキャプターさくら": {
 "id": 232,
@@ -6317,7 +7760,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b285725-e2tJUQieXZbO.png"
 ]
-]
+],
+"seq": 1
 },
 "Sonic X / ソニックX": {
 "id": 1816,
@@ -6475,8 +7919,26 @@
 "Gerald Robotnik",
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b14753-r3A1E0dSlSAE.png"
+],
+[
+"Bokkun",
+[
+"Messenger Robot (メッセンジャーロボ)"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/14755.jpg"
+],
+[
+"Helen",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b14770-lmWDSOyPLY1b.jpg"
+],
+[
+"Molly",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b14772-JGVL9FmqFhqp.png"
 ]
-]
+],
+"seq": 1
 },
 "Super 10 / 钶龙战记": null,
 "Super Pig / 愛と勇気のピッグガール とんでぶーりん": {
@@ -6554,7 +8016,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/31036.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Stitch! / スティッチ!": {
 "id": 5027,
@@ -6634,7 +8097,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b272251-9AxlXi77An08.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Sailor Moon / 美少女戦士セーラームーン‏": {
 "id": 530,
@@ -6854,8 +8318,361 @@
 "Sam"
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b18346-a7YDFcjVydgo.jpg"
+],
+[
+"Chibiusa",
+[
+"Rini",
+"Small Lady",
+"Sailor Chibi Moon",
+"Camille",
+"Chibusa"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b2827-XDpzQoIQSPL8.jpg"
+],
+[
+"Setsuna Meiou",
+[
+"Guardian of Time",
+"Sailor Pluto",
+"Puu"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b2828-1mJZhqN5Tzoo.png"
+],
+[
+"Green Esmeraude",
+[
+"Emerald",
+"Esmeralda"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b8881-vngHOpNhG04J.jpg"
+],
+[
+"Crimson Rubeus",
+[
+"Rubeus",
+"Ruben"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b8882-SvGmIllQW1S1.png"
+],
+[
+"Cooan",
+[
+"Catzi",
+"Koan",
+"Chermesite",
+"Kermesite"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b8883-LogXCBpREsFG.jpg"
+],
+[
+"Berthier",
+[
+"Beruche",
+"Bertie",
+"Birdy",
+"Berthierite",
+"Bertesite"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/8884.jpg"
+],
+[
+"Calaveras",
+[
+"Avery",
+"Calaverite",
+"Calver"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b8887-5PArlkejjD1Y.jpg"
+],
+[
+"Petz",
+[
+"Prizma",
+"Petzite"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b8888-krWs4w1hKybn.jpg"
+],
+[
+"Saphir",
+[
+"Blue Saphir",
+"Zaffiro",
+"Saffir"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b8890-6Bd4gpMfplQo.jpg"
+],
+[
+"Prince Dimande",
+[
+"Dimando",
+"Demand",
+"Diamond",
+"Diamant",
+"Principe Diamond",
+"Prins Diamund"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b8892-URauR71hHYQU.jpg"
+],
+[
+"Wiseman",
+[
+"Death Phantom (デス・ファントム)",
+"Doom Phantom",
+"Vecchio Saggio",
+"Supremo Fantasma",
+"Dödens Fantom"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b8899-lAd76GAOsv89.jpg"
+],
+[
+"Unazuki Furuhata",
+[
+"Lizzie",
+"Elizabeth Hansford",
+"Ursula"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b8907-TRG4w35O2tZb.png"
+],
+[
+"Ail",
+[
+"Ali",
+"Alan Granger",
+"Seiijuurou Ginga",
+"Ale"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b8913-NyDth4T1j0BQ.jpg"
+],
+[
+"Michiru Kaiou",
+[
+"Sailor Neptune",
+"Michelle"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b2829-UlgVH6pJExiB.png"
+],
+[
+"Haruka Tenou",
+[
+"Sailor Uranus",
+"Amara",
+"Hellis"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b2830-m2n08NMoFPRy.jpg"
+],
+[
+"Hotaru Tomoe",
+[
+"Sailor Saturn"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b2875-kces9U1sPUNm.png"
+],
+[
+"Souichi Tomoe",
+[
+"Professor",
+"Doctor"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/8900-Ni5MFcIGBxGY.png"
+],
+[
+"Kaolinite",
+[
+"Magus",
+"Kaori",
+"Kaorinite",
+"Kaori Night",
+"Katia",
+"Kaolinite"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/8901.jpg"
+],
+[
+"Mistress 9",
+[
+"Messiah of Silence",
+"Despota 9"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/8903.jpg"
+],
+[
+"Eudial",
+[
+"Chief",
+"Eugeal",
+"Yuko Arimura"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/8972-41dtoMaxNKoM.png"
+],
+[
+"Mimete",
+[
+"Mimet",
+"Mimi Hanyu",
+"Mimma"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b11904-7454atBkrn3a.jpg"
+],
+[
+"Tellu",
+[
+"Telulu",
+"Lulu Teruno"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b11905-Om4twNxHfQeO.jpg"
+],
+[
+"Viluy",
+[
+"Byruit",
+"Yui Bidoh",
+"Viruit"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b11906-2gLElZxwwl2A.jpg"
+],
+[
+"Helios",
+[
+"Pegasus"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b6846-nJ4ddEyX8jZH.png"
+],
+[
+"Joou Nehellenia",
+[
+"Nehelenia",
+"Neherenia",
+"Queen Nehellenia"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b11909-PqFa59tz8uYs.png"
+],
+[
+"Zirconia",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b11910-7p4m3bCUi8Nd.png"
+],
+[
+"Tiger's Eye",
+[
+"Tigerseye"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/9122.jpg"
+],
+[
+"Diana",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b11899-qj8UghpgTrLA.png"
+],
+[
+"Fish Eye",
+[
+"Fisheye"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/12409-8YCABcy3Dlug.png"
+],
+[
+"Hawk's Eye",
+[
+"Hawkseye"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b12410-mDBegP9jkBDH.png"
+],
+[
+"CereCere",
+[
+"Cele Cele",
+"Sailor Ceres",
+"Flora"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/12412-XuxY3c0P2EPL.png"
+],
+[
+"PallaPalla",
+[
+"Para Para",
+"Sailor Pallas"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/12414-jjdJtJs2MwmC.png"
+],
+[
+"JunJun",
+[
+"Jun Jun",
+"Sailor Juno"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/12415-k8vVDtZSaDmg.png"
+],
+[
+"Seiya Kou",
+[
+"Sailor Star Fighter",
+"Sailor Star Regina del Coraggio"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b2876-FW1a0w9J6Oqp.png"
+],
+[
+"Taiki Kou",
+[
+"Sailor Star Maker",
+"Sailor Star Polvere di Stelle"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b2877-Z2RBVGRv4wi4.jpg"
+],
+[
+"Yaten Kou",
+[
+"Sailor Star Healer",
+"Sailor Star Cuore del Futuro"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b2878-KHIV9jM1AzLW.jpg"
+],
+[
+"Chibi Chibi",
+[
+"Chibi Chibi Moon"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b3281-rQUb9lrzqdoW.png"
+],
+[
+"Sailor Galaxia",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b4900-tZaavKaGHeMJ.jpg"
+],
+[
+"Kakyuu Koujo",
+[
+"Sailor Kakyuu",
+"Princess Fireball",
+"Princess Kakyuu"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/11900.jpg"
+],
+[
+"Chaos",
+[
+"Sailor Chaos"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b12417-2Q7l86lCBsE0.png"
+],
+[
+"Sailor Iron Mouse",
+[
+"Chuuko Nezu (根津 宙子)",
+"Sailor Cuore di Ferro"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b12418-ajiUSD83E8mc.png"
+],
+[
+"Sailor Aluminum Siren",
+[
+"Reiko Aya",
+"Sailor Fantàsia"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/12419-OdZLWhJs5Alh.png"
 ]
-]
+],
+"seq": 1
 },
 "Fables of the Green Forest / 山ねずみロッキーチャック": {
 "id": 4615,
@@ -7017,7 +8834,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b295223-YTTsncEqAdwI.png"
 ]
-]
+],
+"seq": 1
 },
 "Ox Tales / げらげらブース物語": {
 "id": 2815,
@@ -7054,7 +8872,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b223610-7n6cygAXidTz.jpg"
 ]
-]
+],
+"seq": 1
 },
 "The Jungle Book: The Adventures of Mowgli / ジャングルブック 少年モーグリ": null,
 "~Spider Riders / スパイダーライダーズ ~オラクルの勇者たち": {
@@ -7157,11 +8976,13 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Wowser / どんどんドメルとロン": {
 "id": 2814,
-"c": []
+"c": [],
+"seq": 1
 },
 "Parasol Henbē / パラソルヘンべえ": null,
 "Pokémon / ポケットモンスター": null,
@@ -7225,7 +9046,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b346635-FljT7aZtM2p6.png"
 ]
-]
+],
+"seq": 1
 },
 "Adventures of Pinocchio / ピコリーノの冒険": null,
 "Saban's The Adventures of Pinocchio / 樫の木モック": {
@@ -7238,7 +9060,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b45917-ADsWcRLY70Xr.png"
 ]
-]
+],
+"seq": 1
 },
 "Beyblade Burst Rise / ベイブレードバーストGT": {
 "id": 108853,
@@ -7321,7 +9144,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Beyblade Burst Turbo / ベイブレードバースト 超ゼツ": {
 "id": 101115,
@@ -7399,7 +9223,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b184063-JaFgK9YtPi6B.png"
 ]
-]
+],
+"seq": 1
 },
 "Flint the Time Detective / 時空探偵ゲンシクン": {
 "id": 2281,
@@ -7587,7 +9412,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/18741.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Monster Hunter Stories: Ride On / モンスターハンター ストーリーズ RIDE ON": {
 "id": 21363,
@@ -7662,7 +9488,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b176164-jGwWaxJBsV8b.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Calimero / カリメロ": {
 "id": 2827,
@@ -7681,8 +9508,14 @@
 "Peter Jobatta",
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/74880.jpg"
+],
+[
+"Giuliano",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/74882.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Sgt. Frog / ケロロ軍曹": {
 "id": 516,
@@ -7837,7 +9670,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/10160.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Transformers: Armada / 超ロボット生命体トランスフォーマー マイクロン伝説": {
 "id": 1675,
@@ -7965,8 +9799,39 @@
 "旁白"
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
+],
+[
+"Kicker Jones",
+[
+"Chad Jones"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b25638-ZC3c8xoJQYAt.png"
+],
+[
+"Sally Jones",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b36331-ocAOCs4Fwkpb.png"
+],
+[
+"Inferno",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/36333.jpg"
+],
+[
+"Roadbuster",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/36335.jpg"
+],
+[
+"Misha Miramond",
+[
+"Mika",
+"Micha"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b314888-QsvznaTpTBaW.png"
 ]
-]
+],
+"seq": 1
 },
 "The Adventures of Hutch the Honeybee / 昆虫物語 みなしごハッチ": {
 "id": 3858,
@@ -8015,7 +9880,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b241296-BAeDT5oFyBmp.png"
 ]
-]
+],
+"seq": 1
 },
 "Alfred Jodocus Kwak / 小さなアヒルの大きな愛の物語 あひるのクワック": {
 "id": 2813,
@@ -8056,7 +9922,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b9694-v0rZiReGS7A6.png"
 ]
-]
+],
+"seq": 1
 },
 "Shaman King / シャーマンキング": {
 "id": 154,
@@ -8221,7 +10088,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b20240-nEEEQcCdoqE9.png"
 ]
-]
+],
+"seq": 1
 },
 "The Legend of Snow White / 白雪姫の伝説": {
 "id": 3809,
@@ -8240,7 +10108,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b342838-wp7VXhOPHzny.png"
 ]
-]
+],
+"seq": 1
 },
 "Dogtanian and the Three Muskehounds / ワンワン三銃士": {
 "id": 3761,
@@ -8307,11 +10176,13 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Three Little Ghosts / ちいさなおばけアッチ・コッチ・ソッチ": {
 "id": 310,
-"c": []
+"c": [],
+"seq": 1
 },
 "Little Lulu and Her Little Friends / リトル・ルルとちっちゃい仲間": null,
 "Doraemon: Nobita's Little Star Wars 2021 / 映画ドラえもん のび太の宇宙小戦争 2021": {
@@ -8375,7 +10246,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b163725-HLpX1CACQtVL.png"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Ball: The Path to Power / ドラゴンボール 最強への道": {
 "id": 893,
@@ -8529,7 +10401,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Ball: Curse of the Blood Rubies / ドラゴンボール 神龍の伝説": {
 "id": 502,
@@ -8664,7 +10537,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Ball: Sleeping Princess in Devil's Castle / ドラゴンボール 魔神城のねむり姫": {
 "id": 891,
@@ -8801,7 +10675,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Ball: Mystical Adventure / ドラゴンボール　魔訶不思議大冒険": {
 "id": 892,
@@ -9009,7 +10884,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/18063.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Ball GT: A Hero's Legacy / ドラゴンボールGT: 悟空外伝!勇気の証しは四星球": {
 "id": 987,
@@ -9068,7 +10944,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Ball Z: Dead Zone / ドラゴンボールZ オラの悟飯をかえせッ!!": {
 "id": 894,
@@ -9226,7 +11103,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Ball Z: Bardock – The Father of Goku / ドラゴンボールZ たったひとりの最終決戦 フリーザに挑んだZ戦士 孫悟空の父": {
 "id": 986,
@@ -9344,7 +11222,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/5224.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Ball Z: The History of Trunks / ドラゴンボールZ 絶望への反抗!!残された超戦士・悟飯とトランクス": {
 "id": 985,
@@ -9536,7 +11415,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/2094.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Ball Z: Broly – Second Coming / ドラゴンボールZ 危険なふたり!超戦士はねむれない": {
 "id": 903,
@@ -9621,7 +11501,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/41523.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Ball Z: Bio-Broly / ドラゴンボールZ 超戦士撃破!!勝つのはオレだ": {
 "id": 904,
@@ -9745,7 +11626,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Ball Z: Fusion Reborn / ドラゴンボールZ 復活のフュージョン!!悟空とベジータ": {
 "id": 905,
@@ -9925,7 +11807,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Ball Z: Wrath of the Dragon / ドラゴンボールZ 龍拳爆発!!悟空がやらねば誰がやる": {
 "id": 906,
@@ -10091,7 +11974,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Ball Z: The World's Strongest / ドラゴンボールZ　この世で一番強いヤツ": {
 "id": 895,
@@ -10255,7 +12139,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b140986-M8NEQ4V9Zorn.png"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Ball Z: The Tree of Might / ドラゴンボールZ 地球まるごと超決戦": {
 "id": 896,
@@ -10481,7 +12366,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Ball Z: Lord Slug / ドラゴンボールZ 超サイヤ人だ孫悟空": {
 "id": 897,
@@ -10687,7 +12573,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Ball Z: Cooler's Revenge / ドラゴンボールZ とびっきりの最強対最強": {
 "id": 898,
@@ -10852,7 +12739,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Ball Z: The Return of Cooler / ドラゴンボールZ 激突!!100億パワーの戦士たち": {
 "id": 899,
@@ -10996,7 +12884,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b199536-0rnkqg55IIeo.png"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Ball Z: Super Android 13! / ドラゴンボールZ 極限バトル!!三大超サイヤ人": {
 "id": 900,
@@ -11173,7 +13062,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b4318-HfIy9rOIOZXM.png"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Ball Z: Broly – The Legendary Super Saiyan / ドラゴンボールZ 燃えつきろ!!熱戦・烈戦・超激戦": {
 "id": 901,
@@ -11357,7 +13247,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Dragon Ball Z: Bojack Unbound / ドラゴンボールZ 銀河ギリギリ!!ぶっちぎりの凄い奴": {
 "id": 902,
@@ -11568,7 +13459,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/44779.jpg"
 ]
-]
+],
+"seq": 1
 },
 "2112年 ドラえもん誕生": null,
 "Howl's Moving Castle / ハウルの動く城": {
@@ -11649,7 +13541,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b279025-FislaRWHN9UE.jpg"
 ]
-]
+],
+"seq": 1
 },
 "The Secret World of Arrietty / 借りぐらしのアリエッティ": {
 "id": 7711,
@@ -11702,7 +13595,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b35045-ao35DqmLT0vn.png"
 ]
-]
+],
+"seq": 1
 },
 "Comet in Moominland / ムーミン谷の彗星": {
 "id": 2313,
@@ -11857,8 +13751,112 @@
 "旁白"
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
+],
+[
+"Moran",
+[
+"The Groke",
+"Mörkö",
+"Mårran",
+"Buka"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b16090-XWDEIMnK1LbC.png"
+],
+[
+"Too-Ticky",
+[
+"Tuu-tikki"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/49339.jpg"
+],
+[
+"Stinky",
+[
+"Haisuli",
+"Bobek"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/51511.jpg"
+],
+[
+"Hikou-oni",
+[
+"Hobgoblin",
+"Taikuri",
+"Trollkarl"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b51513-haQ2mZhNqVpl.png"
+],
+[
+"Ninny",
+[
+"Ninni"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/52075.jpg"
+],
+[
+"Tofslan",
+[
+"Thingumy",
+"Tiuhti"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b52077-JXMUBeThoCo1.png"
+],
+[
+"Alicia",
+[
+"Alisa",
+"Alice"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/52079.jpg"
+],
+[
+"Clarissa",
+[
+"The Witch"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b52081-dpAHZn79pykk.png"
+],
+[
+"Joxter",
+[
+"Joxaren",
+"Joksu"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b146465-Uyu5JRH87ucB.png"
+],
+[
+"Yuubinya-san",
+[
+"Post Man"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b160319-4ewhBrzbCACT.png"
+],
+[
+"Taichou",
+[
+"Captain Rumpot",
+"Captain Bad",
+"Hutikka"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b184973-RSxCUZn8QodG.png"
+],
+[
+"Nana",
+[
+"Nanna"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b219497-plSxR2cI9sOR.jpg"
+],
+[
+"Rappu",
+[
+"Kiiltopää",
+"Sprett"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b226463-hTZl7B6VF1eJ.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Spirited Away / 千と千尋の神隠し": {
 "id": 199,
@@ -11963,7 +13961,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b279064-vMl5VUpUrDdh.jpg"
 ]
-]
+],
+"seq": 1
 },
 "The Wind Rises / 風立ちぬ": {
 "id": 16662,
@@ -12027,7 +14026,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b321123-eB9RNPVkzxqW.png"
 ]
-]
+],
+"seq": 1
 },
 "The Adventures of Pinocchio / 樫の木モック": {
 "id": 2567,
@@ -12069,7 +14069,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "My Neighbor Totoro / となりのトトロ": {
 "id": 523,
@@ -12185,7 +14186,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b334520-SIBl0iTlBni1.png"
 ]
-]
+],
+"seq": 1
 },
 "Pikachu's Vacation / ピカチュウのなつやすみ": {
 "id": 5526,
@@ -12358,7 +14360,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b3854-qMVUF2YmWYoW.png"
 ]
-]
+],
+"seq": 1
 },
 "Yo-kai Watch: The Movie / 映画 妖怪ウォッチ 誕生の秘密だニャン!": {
 "id": 20936,
@@ -12461,7 +14464,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b243004-00A0ZFkMMDwq.png"
 ]
-]
+],
+"seq": 1
 },
 "Timefighters / タイムボカン": null,
 "Pikachu's Rescue Adventure / ピカチュウたんけんたい": {
@@ -12512,7 +14516,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/19852.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Cardcaptor Sakura Movie 2: The Sealed Card / 劇場版カードキャプターさくら 封印されたカード": {
 "id": 372,
@@ -12654,12 +14659,57 @@
 "Maggie"
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b50347-GxRjg21Evcdv.png"
+],
+[
+"Nadeshiko Kinomoto",
+[
+"Natasha Avalon",
+"Nadeshiko Amamiya (雨宮撫子)"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b3615-hLaXEz5IOHrQ.png"
+],
+[
+"Nakuru Akizuki",
+[
+"Ruby Moon"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b3617-dBVAoa2mSEn3.jpg"
+],
+[
+"Spinel Sun",
+[
+"Suppie",
+"Soupy"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/3618.jpg"
+],
+[
+"Wei Wang",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/n32625-2QMATMl40bV1.png"
+],
+[
+"Akiho Shinomoto",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b126108-L5NGHtjzvKIP.png"
+],
+[
+"Yuna D. Kaito",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b127807-Dq2b8ECj655B.png"
+],
+[
+"Masaki Amamiya",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b285725-e2tJUQieXZbO.png"
 ]
-]
+],
+"seq": 1
 },
 "Spycies / 动物特工局": {
 "id": 163696,
-"c": []
+"c": [],
+"seq": 1
 },
 "Ponyo / 崖の上のポニョ": {
 "id": 2890,
@@ -12738,7 +14788,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b189003-SiJtLK9SeX5T.png"
 ]
-]
+],
+"seq": 1
 },
 "Pokémon: Arceus and the Jewel of Life / 劇場版ポケットモンスター ダイヤモンド&パール アルセウス 超克の時空へ": null,
 "Pokémon: The First Movie: Mewtwo Strikes Back / 劇場版ポケットモンスター ミュウツーの逆襲": null,
@@ -12766,7 +14817,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b149940-6jPx8RaNSH8u.png"
 ]
-]
+],
+"seq": 1
 },
 "Pikachu and Pichu / ピチューとピカチュウ": {
 "id": 4793,
@@ -12849,7 +14901,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b53521-5reh4aWyEZfN.png"
 ]
-]
+],
+"seq": 1
 },
 "熊猫总动员": null,
 "Mary and the Witch's Flower / メアリと魔女の花": {
@@ -12933,7 +14986,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b326435-b07Yrh3LKLjl.jpg"
 ]
-]
+],
+"seq": 1
 },
 "Inazuma Eleven: Orion no Kokuin / イナズマイレブン オリオンの刻印": {
 "id": 104077,
@@ -13120,7 +15174,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b209715-347JOXOPldEu.png"
 ]
-]
+],
+"seq": 1
 },
 "Inazuma Eleven: Ares / イナズマイレブン アレスの天秤": {
 "id": 21879,
@@ -13322,19 +15377,95 @@
 "Percy "
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/36729.jpg"
+],
+[
+"Ichihoshi Hikaru",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b182645-4JuDCXettS9E.jpg"
+],
+[
+"Asuka Domon",
+[
+"Bobby Shearer "
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b29985-0HvvdALWPD0X.png"
+],
+[
+"Natsumi Raimon",
+[
+"Nelly"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b31783-F4bSTx1oJiBg.png"
+],
+[
+"Kazuya Ichinose",
+[
+"Erik Eagle",
+"Field Magician",
+"The Magician of the field"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/31810.jpg"
+],
+[
+"Atsuya Fubuki",
+[
+"Aiden Froste"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/38599.jpg"
+],
+[
+"Seiryuu Mizukamiya",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/126873-TR2TRfYqvY6r.png"
+],
+[
+"Kirina  Hiura",
+[
+"Valentin Eisner"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b141759-PnFSlX0lXfdI.png"
+],
+[
+"Seiya  Nishikage",
+[
+"Duske Grayling"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b141761-dYVADjlyt8uE.jpg"
+],
+[
+"Takashi  Iwato",
+[
+"Golem"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b141762-h8t9STQqBFmi.jpg"
+],
+[
+"Hiroto Kira",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b145279-B0OY3IXVhsxU.png"
+],
+[
+"Norika Umihara",
+[
+"Sandra Fischer"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b209715-347JOXOPldEu.png"
 ]
-]
+],
+"seq": 1
 },
 "Bakugan / 爆丸バトルクラン": {
 "id": 177166,
-"c": []
+"c": [],
+"seq": 1
 },
 "Keroppi and Friends / けろけろけろっぴ": null,
 "ふしぎ大調査": null,
 "Leo the Lion: King of the Jungle / 新ジャングル大帝 進めレオ!": null,
 "Cats and Peachtopia / 猫与桃花源": {
 "id": 102060,
-"c": []
+"c": [],
+"seq": 1
 },
 "Goldbeak / 老鹰抓小鸡": null,
 "Toys & Pets / 阿唐奇遇": null,
@@ -13518,11 +15649,13 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b246733-NETkZdT3khnl.jpg"
 ]
-]
+],
+"seq": 1
 },
 "へーい！ブンブー": {
 "id": 3434,
-"c": []
+"c": [],
+"seq": 1
 },
 "楽しいムーミン一家": {
 "id": 2150,
@@ -13740,8 +15873,39 @@
 "Sprett"
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b226463-hTZl7B6VF1eJ.jpg"
+],
+[
+"Narrator",
+[
+"Katarite (語り手)",
+"Narration (ナレーション)",
+"Narrador",
+"Rozprávač",
+"Vyprávěč",
+"Dış ses",
+"Narratore",
+"Pripovjedač",
+"Narradora",
+"Рассказчик",
+"Người dẫn chuyện",
+"Tagapagsalaysay",
+"내레이터",
+"Narratore",
+"Erzählperson",
+"מספר",
+"Narrátor",
+"讲述人",
+"راوي",
+"Forteller",
+"Berättare",
+"Αφηγητής",
+"Narrate",
+"旁白"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "シルバニアファミリー ミニストーリー": {
 "id": 187052,
@@ -13886,7 +16050,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "ポケットモンスター (2019)": {
 "id": 112153,
@@ -14090,8 +16255,116 @@
 "Ectoplasma"
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b25680-trcx01Kv1BuL.png"
+],
+[
+"Kasumi",
+[
+"Misty",
+"Ondine"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b2909-wNDR5aaxwDdi.png"
+],
+[
+"Kenji",
+[
+"Tracey Sketchit"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/19852.jpg"
+],
+[
+"Junsa",
+[
+"Officer Jenny"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/26545.jpg"
+],
+[
+"Hanako",
+[
+"Delia Ketchum"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/29184.jpg"
+],
+[
+"Dent",
+[
+"Cilan"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/35525.jpg"
+],
+[
+"Koduck",
+[
+"Psyduck",
+"Psykokwak",
+"Enton"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b136296-2N0Jp2pV8DeV.png"
+],
+[
+"Kairyu",
+[
+"Dragonite",
+"Dragoran",
+"Dracolosse"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b142475-s0UL21Qb4nr4.png"
+],
+[
+"Sonans",
+[
+"Wobbuffet",
+"Woingenau",
+"Qulbutoké"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b144635-gUHUUYtPcxuV.png"
+],
+[
+"Latias",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b147268-grmjjNgeSLl4.png"
+],
+[
+"Latios",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b147269-kx8NVtCiXaWs.png"
+],
+[
+"Gureggru",
+[
+"Croagunk",
+"Cradopaud",
+"Glibunkel",
+"Pitakguri"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b149751-CksceMVTsujR.png"
+],
+[
+"Barri-chan",
+[
+"Mimey"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b152206-TEBlsOK6TwyP.png"
+],
+[
+"Hikozaru",
+[
+"Chimchar",
+"Ouisticram",
+"Panflam"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b169027-phU6SpQvXhNc.png"
+],
+[
+"Naetle",
+[
+"Turtwig",
+"Chelast"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b169028-wxKcFhl4DJB6.png"
 ]
-]
+],
+"seq": 1
 },
 "星のカービィ": {
 "id": 2390,
@@ -14260,7 +16533,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b330937-7dVGZeSkXfmb.png"
 ]
-]
+],
+"seq": 1
 },
 "新幹線変形ロボ シンカリオンZ THE ANIMATION": {
 "id": 128737,
@@ -14396,7 +16670,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b229670-JwGmjQtDqVVP.png"
 ]
-]
+],
+"seq": 1
 },
 "ドラゴンボールZ": {
 "id": 813,
@@ -14606,8 +16881,75 @@
 "Great Saiyagirl"
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b2111-9XqkV0tpjRPB.png"
+],
+[
+"Trunks",
+[
+"Kid Trunks",
+"Future Trunks"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/b2707-YKWmn4q87oF8.png"
+],
+[
+"Pan",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b3168-z2Iy2r5zVUTe.png"
+],
+[
+"Giru",
+[
+"Gear",
+"Gil",
+"G2006"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/9379.jpg"
+],
+[
+"Umigame",
+[
+"Turtle",
+"Sea Turtle"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/2112.jpg"
+],
+[
+"Paresu",
+[
+"Valese",
+"Paris",
+"Palace"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/2119.jpg"
+],
+[
+"Shu",
+[
+"Soba"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/2133.jpg"
+],
+[
+"General Blue",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b2138-Jg42fRDMvrDQ.png"
+],
+[
+"Staff Officer Black",
+[
+"Adjutant Black",
+"Assistant Black"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/2139.jpg"
+],
+[
+"Pilaf",
+[
+"Emperor Pilaf"
+],
+"https://s4.anilist.co/file/anilistcdn/character/large/2141.jpg"
 ]
-]
+],
+"seq": 1
 },
 "ハクション大魔王": {
 "id": 2892,
@@ -14633,7 +16975,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/44232.jpg"
 ]
-]
+],
+"seq": 1
 },
 "BORUTO -ボルト- NARUTO NEXT GENERATIONS": {
 "id": 97938,
@@ -14803,7 +17146,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b3151-HDcp9mHbUvS7.png"
 ]
-]
+],
+"seq": 1
 },
 "デジモンゴーストゲーム": {
 "id": 137309,
@@ -14968,7 +17312,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b260927-74j2ie2cknu4.jpg"
 ]
-]
+],
+"seq": 1
 },
 "ドラゴンボール 摩訶不思議大冒険": {
 "id": 892,
@@ -15176,7 +17521,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/18063.jpg"
 ]
-]
+],
+"seq": 1
 },
 "ドラゴンボールZ 銀河ギリギリ！！ぶっちぎりの凄い奴": {
 "id": 902,
@@ -15387,7 +17733,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/44779.jpg"
 ]
-]
+],
+"seq": 1
 },
 "ドラゴンボールZ この世で一番強いヤツ": null,
 "ドラゴンボールZ 龍拳爆発！！悟空がやらねば誰がやる": null,
@@ -15570,7 +17917,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b36309-6KM0riV4lqfN.jpg"
 ]
-]
+],
+"seq": 1
 },
 "ドラゴンボールZ 地球まるごと超決戦": null,
 "ドラゴンボール改": {
@@ -15783,7 +18131,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b4014-of2ONLvA7T8p.jpg"
 ]
-]
+],
+"seq": 1
 },
 "熊出没": null,
 "寻梦泡泡岛": null,
@@ -15808,7 +18157,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b388552-IehuDp7QRkcO.jpg"
 ]
-]
+],
+"seq": 1
 },
 "ポケモンコンシェルジュ": {
 "id": 162147,
@@ -15854,7 +18204,8 @@
 [],
 "https://s4.anilist.co/file/anilistcdn/character/large/b322265-VHKDaKUrun92.png"
 ]
-]
+],
+"seq": 1
 },
 "シルバニアファミリー フレアのハッピーダイアリー": {
 "id": 168559,
@@ -15937,8 +18288,69 @@
 "Chocolat Usagi no Obaa-san (ショコラウサギのおばあさん)"
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b356311-dAibAwO0B73T.png"
+],
+[
+"Emilia Snow",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b357527-rrvrE3B9RQk9.png"
+],
+[
+"Skye Persian",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b357535-9Efl9KgECbB3.png"
+],
+[
+"Ambrose Walnut",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b357537-kBG2UGvIfRca.png"
+],
+[
+"Lucas Persian",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b357543-8jzuXstD0RUZ.png"
+],
+[
+"Patrick Petite",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b357545-VDuTMN9n9GVJ.png"
+],
+[
+"Hayden Husky",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b357546-MkfhwGCTII4u.png"
+],
+[
+"William Cinnamon",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b357550-fJ4FSjyizTWp.png"
+],
+[
+"Pauline Husky",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b375217-f9yYxhrv5mgn.png"
+],
+[
+"Theo Biscuit",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b375206-lKejOmGfsy0d.png"
+],
+[
+"Noa Biscuit",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b375208-puUWSfxkFl4N.png"
+],
+[
+"Alice Flora",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b357533-VxwzN97bkOna.png"
+],
+[
+"Yardley Walnut",
+[],
+"https://s4.anilist.co/file/anilistcdn/character/large/b357534-FAJfWkxneLM5.png"
 ]
-]
+],
+"seq": 1
 },
 "ポケットモンスター (2023)": {
 "id": 158871,
@@ -16149,7 +18561,8 @@
 ],
 "https://s4.anilist.co/file/anilistcdn/character/large/b304180-VLbNO7wMdm0X.jpg"
 ]
-]
+],
+"seq": 1
 },
 "シャーマンキング (2001)": null
 }
