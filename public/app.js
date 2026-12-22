@@ -194,6 +194,7 @@ function route(){
  if(seg[0]==="browse")return browse(prm);
  if(seg[0]==="new")return newest();
  if(seg[0]==="voices")return voices(prm);if(seg[0]==="directors")return directors();
+ if(seg[0]==="about")return about();
  if(seg[0]==="fix")return fix(prm);
  if(seg[0]==="admin")return admin(prm);
  }catch(e){console.error(e)}
@@ -447,7 +448,19 @@ function search(qs){
  ${!T.length&&!N.length&&!C.length?'<p class="muted">לא נמצא דבר. נסו כתיב אחר.</p>':""}</div>`,"חיפוש")
 }
 
-async function fix(prm){const p=prm.has("p")?P[+prm.get("p")]:null, n=prm.get("n")||"";
+async function about(){
+ const T=P.filter(p=>p.cr.length).length,Pp=people.size,Dd=[...people].filter(([,L])=>L.some(x=>x.k==="director")).length,S=studios.size;
+ const fmt=n=>n.toLocaleString("he-IL");
+ render(`<div class="stack"><h1>אודות אקודאב</h1>
+ <section class="card stack"><p style="margin:0">אקודאב הוא מאגר הקרדיטים של הדיבוב העברי: מי דיבב את מי, באיזה כותר ובאיזה אולפן.</p>
+ <p style="margin:0">הרבה קרדיטים לא מתועדים בשום מקום. המאגר מרכז אותם במקום אחד, כדי שלא יאבדו.</p>
+ <dl class="stats"><div><dt>כותרים</dt><dd>${fmt(T)}</dd></div><div><dt>אנשים</dt><dd>${fmt(Pp)}</dd></div><div><dt>במאים</dt><dd>${fmt(Dd)}</dd></div><div><dt>אולפנים</dt><dd>${fmt(S)}</dd></div></dl></section>
+ <section class="sec" aria-labelledby="ab-what"><h2 id="ab-what">מה יש במאגר?</h2><ul class="facts">
+ <li>כותרים מדובבים, עם פוסטר ופרטי הפקה</li><li>מדבבים והדמויות שדיבבו, עם תמונות</li><li>במאים, מפיקים, מתרגמים, מתמללים, מוזיקאים וזמרים</li><li>אולפנים וערוצים, עם לוגואים</li><li>עובדות על הדיבוב העברי</li></ul></section>
+ <section class="sec" aria-labelledby="ab-src"><h2 id="ab-src">מאיפה המידע?</h2><p>מקרדיטי הסיום של הכותרים, מאישים, מ-<bdi lang="en" dir="ltr" style="white-space:nowrap">The Dubbing Database</bdi>, מ-<bdi lang="en" dir="ltr">TMDB</bdi> ומפרסומים רשמיים&nbsp;- וגם ממחקר עצמאי ומתרומות מהקהל.</p></section>
+ <section class="card stack"><h2 style="margin:0">רואים שמשהו חסר?</h2><p class="muted" style="margin:0">אם אתם רואים שמשהו חסר, אל תהססו לדווח בתיבת הדיווח של האתר.</p><a class="btn pri" href="/fix">לתיבת הדיווח</a></section>
+ </div>`,"אודות")}
+function fix(prm){const p=prm.has("p")?P[+prm.get("p")]:null, n=prm.get("n")||"";
  render(`<div class="stack"><h1>דיווח על קרדיט חסר או שגוי</h1>
  <form id="fx" class="card stack" novalidate>
  <label>כותר<input id="f-title" name="title" required value="${esc(p?p.title:"")}"></label>
@@ -455,13 +468,14 @@ async function fix(prm){const p=prm.has("p")?P[+prm.get("p")]:null, n=prm.get("n
  <label>תפקיד או דמות<input id="f-role" name="role"></label>
  <label>קישור למקור (לא חובה)<input dir="ltr" id="f-url" name="url" type="url" inputmode="url" placeholder="https://"></label>
  <label>הערה<textarea id="f-note" name="note"></textarea></label>
+ <label>מייל לתשובה (לא חובה)<input dir="ltr" id="f-mail" name="mail" type="email" inputmode="email" autocomplete="email"><span class="muted" style="font-size:.9rem;font-weight:400">רק כדי לעדכן אתכם כשהקרדיט נוסף או תוקן. לא יוצג באתר.</span></label>
  <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="vh">
  <button class="btn pri" type="submit">שליחה</button>
  <p id="fxs" role="status" class="muted"></p></form></div>`,"דיווח");
  $("#fx").addEventListener("submit",async e=>{e.preventDefault();const form=e.currentTarget,st=$("#fxs");const f=Object.fromEntries(new FormData(form));
   if(!f.title.trim()||!f.name.trim()){st.textContent="צריך למלא כותר ושם.";return}
   st.textContent="שולח...";
-  try{const r=await fetch("/api/suggest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:f.title.slice(0,200),name:f.name.slice(0,120),role:(f.role||"").slice(0,200),url:/^https:\/\//.test(f.url||"")?f.url.slice(0,500):"",note:(f.note||"").slice(0,1000),prod:p?p.id:null,site:f.site||""})});
+  try{const r=await fetch("/api/suggest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:f.title.slice(0,200),name:f.name.slice(0,120),role:(f.role||"").slice(0,200),url:/^https:\/\//.test(f.url||"")?f.url.slice(0,500):"",note:(f.note||"").slice(0,1000),mail:(f.mail||"").trim().slice(0,200),prod:p?p.id:null,site:f.site||""})});
    if(!r.ok)throw new Error(r.status);
    form.reset();st.textContent="תודה! הדיווח נשלח, ונבדוק אותו לפני שנוסיף."}
   catch(err){st.textContent="השליחה נכשלה. נסו שוב מאוחר יותר."}
@@ -670,7 +684,7 @@ function admin(prm){
   const rpDraw=()=>{const box=$("#rp-list");if(!RP.length){box.innerHTML='<p class="muted">אין דיווחים פתוחים.</p>';return}
    box.innerHTML=RP.map((r,i)=>{const p=(r.prod!==""&&P[+r.prod]&&P[+r.prod].title===r.title?P[+r.prod]:null)||P.find(x=>x.title===r.title);
     return `<article class="row" style="flex-direction:column;align-items:stretch;gap:8px" aria-labelledby="rp-${i}"><h3 id="rp-${i}" style="margin:0;font-size:1.05rem">${esc(r.name)} ב${esc(r.title)}</h3><div class="chips" style="gap:8px"><label style="flex:1">שם<input data-nm="${i}" list="rp-names" value="${esc(r.name)}"></label><label style="flex:1">כותר<input data-tt="${i}" list="rp-titles" value="${esc(p?p.title+(p.y1?" ("+p.y1+")":""):r.title)}"></label></div>
-    <p class="muted" style="margin:0">${p?"נמצא באתר: "+esc(p.title)+(p.y1?" · "+p.y1:""):"הכותר לא נמצא באתר בשם הזה"}${r.note?"<br>הערה: "+esc(r.note):""}${r.url?`<br><a href="${esc(r.url)}" target="_blank" rel="noopener" dir="ltr">${esc(r.url)}</a>`:""}</p>
+    <p class="muted" style="margin:0">${p?"נמצא באתר: "+esc(p.title)+(p.y1?" · "+p.y1:""):"הכותר לא נמצא באתר בשם הזה"}${r.note?"<br>הערה: "+esc(r.note):""}${r.mail?`<br>מייל לתשובה: <a href="mailto:${esc(r.mail)}" dir="ltr">${esc(r.mail)}</a>`:""}${r.url?`<br><a href="${esc(r.url)}" target="_blank" rel="noopener" dir="ltr">${esc(r.url)}</a>`:""}</p>
     ${true?`<div class="chips" style="gap:8px"><label style="flex:1">תפקיד<select data-k="${i}"><option value="cast">דיבוב</option><option value="guest">דיבוב אורח</option><option value="director">בימוי דיבוב</option><option value="producer">הפקת דיבוב</option><option value="music">מוזיקה ושירה</option><option value="other">תפקיד נוסף</option></select></label>
     <label style="flex:2">דמות או פירוט<input data-r="${i}" value="${esc(r.role)}"></label></div>`:""}
     <div class="chips"><button type="button" class="btn pri" data-ok="${i}">הוספה</button><button type="button" class="btn" data-no="${i}">דחייה</button></div></article>`}).join("")};

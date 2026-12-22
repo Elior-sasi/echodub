@@ -37,6 +37,7 @@ export default async function handler(req, res) {
     if (!r.ok) throw new Error(path + ' ' + r.status);
     return r.json();
   };
+  const unseal = s => { try { if (!s) return ''; const buf = Buffer.from(s.trim(), 'base64'), key = crypto.createHash('sha256').update('echodub-mail:' + process.env.GH_TOKEN).digest(); const dc = crypto.createDecipheriv('aes-256-gcm', key, buf.subarray(0, 12)); dc.setAuthTag(buf.subarray(12, 28)); return Buffer.concat([dc.update(buf.subarray(28)), dc.final()]).toString('utf8'); } catch (e) { return ''; } };
   if (b.action === 'reports') {
     // open "missing credit" reports sent from the site (GitHub issues labelled דיווח)
     try {
@@ -45,7 +46,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, reports: L.filter(i => !i.pull_request).map(i => ({
         n: i.number, at: i.created_at, title: field(i.body, 'כותר'), name: field(i.body, 'שם'),
         role: field(i.body, 'תפקיד או דמות').replace(/^-$/, ''), url: field(i.body, 'מקור').replace(/^-$/, ''),
-        note: field(i.body, 'הערה').replace(/^-$/, ''), prod: field(i.body, 'מזהה באתר') })) });
+        note: field(i.body, 'הערה').replace(/^-$/, ''), prod: field(i.body, 'מזהה באתר'), mail: unseal(field(i.body, 'מייל \\(מוצפן\\)')) })) });
     } catch (e) {
       return res.status(502).json({ error: String(e.message || e) });
     }
