@@ -1,6 +1,6 @@
 dubdb: pages in category 1673
-dubdb: changed pages 1
-dubdb: posters to resolve 1
+dubdb: changed pages 0
+dubdb: posters to resolve 0
 dubdb: english-hebrew name pairs 3560
 dubdb: 1636 titles with data
 edb: titles known 103 to check 0
@@ -20,21 +20,18 @@ cartoons: series 479 to read 0
 cartoons: 66 titles with data
 english names given in hebrew: 1039
 english names matched to hebrew by sound: 61
-tmdb: details filled for 293
+tmdb: details filled for 216
 poster suggestions for review: 74
 official names from the wiki + TMDB: 7
-tmdb: streaming services added for 249
-tmdb: looked up 2
+tmdb: streaming services added for 241
+tmdb: looked up 70
 dropped empty twin בילבי 1969 Pippi Långstrump
-dropped empty twin הדרדסים 1981 The Smurfs
-dropped empty twin הדרדסים 1981 The Smurfs
-dropped empty twin המומינים 1990 楽しいムーミン一家
 dropped empty twin סמי הכבאי 1987 Sam Tân
 dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הנסיך הקטן 2015 The Little Prince
 dropped empty twin מולאן 1998 Mulan
 animation check: not animation on TMDB 11
-posters: 2978
+posters: 2984
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: אג'י באג'י 2015 <- אג'י באג'י 2015
   joined: בוב הבנאי 1999 <- בוב הבנאי 1999
@@ -85,16 +82,17 @@ posters: 2978
   joined: אנגרי בירדס - הסרט 3 2026 <- אנגרי בירדס 3 2026
 joined duplicate titles: 48
 company names dropped from credits 192
-filmhouse posters error <urlopen error [Errno -3] Temporary failure in name resolution>
-israeli cinema posters: found 48 used 0
-more posters: looked up 0 in use 244
+israeli cinema posters: found 188 used 8
+more posters: looked up 26 in use 239
 studio parts: archive crew credits placed 12
 trailers: looked up by name 0
-trailers: known 302 matched 137
+trailers: known 317 matched 141
+freetv error HTTP Error 403: Forbidden
+freetv error HTTP Error 403: Forbidden
 freetv: dubbed titles 63
 yes matched 58 of 62
 FREE TV matched 57 of 63
-character pictures from the dub wiki 16063
-character pictures: asked 0 titles with pictures 1618 pictures 17717
+character pictures from the dub wiki 17457
+character pictures: asked 0 titles with pictures 1674 pictures 19085
 birth dates for 958 people
-merged: +396 titles, +22714 credits, total 3946 titles
+merged: +398 titles, +22751 credits, total 3951 titles
