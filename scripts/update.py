@@ -993,7 +993,10 @@ def merge(base, found):
             if not it or not it.get('title'):
                 continue
             cands = by.get(tkey(it['title']), [])
-            p = next((c for c in cands if not it.get('y1') or not c.get('y1') or abs(int(c['y1']) - int(it['y1'])) <= 1), None)
+            # an archive title with no year matches any source, but not two sources far apart in years: those are two dubs
+            # ("אווטאר" 2006 on Nickelodeon / 2024 live action on Netflix); the second one becomes its own title
+            p = next((c for c in cands if not it.get('y1') or (not c.get('y1') and all(abs(y - int(it['y1'])) <= 3 for y in c.get('_my', [])))
+                      or (c.get('y1') and abs(int(c['y1']) - int(it['y1'])) <= 1)), None)
             s = src(label, it.get('url', ''))
             if p is None:
                 p = {'title': it['title'], 'base': it['title'], 'variant': '', 'y1': it.get('y1'), 'y2': it.get('y2'), 'ongoing': False,
@@ -1010,12 +1013,8 @@ def merge(base, found):
                     p['poster'] = it['poster']
                 prods.append(p); by.setdefault(tkey(p['title']), []).append(p); added_p += 1
             else:
-                # an archive title with no year takes the year of the first source that matches it, so a second dub
-                # far apart in years ("אווטאר" 2006 on Nickelodeon / 2024 live action on Netflix) stays its own title
-                if not p.get('y1') and it.get('y1'):
-                    p['y1'] = it['y1']
-                    if it.get('y2') and not p.get('y2'):
-                        p['y2'] = it['y2']
+                if it.get('y1'):
+                    p.setdefault('_my', []).append(int(it['y1']))
                 if it.get('poster') and (it.get('poster_sure') or not p.get('poster')):
                     p['poster'] = it['poster']
                 for f in ('studio', 'platform', 'orig'):
@@ -2470,6 +2469,8 @@ def main():
         base['life'] = person_dates(base['prods'])
     except Exception as e:
         log('birth dates FAILED', e)
+    for p in base['prods']:
+        p.pop('_my', None)
     json.dump(compact(base), open(os.path.join(ROOT, 'public', 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     log(f'merged: +{ap_} titles, +{ac_} credits, total {len(base["prods"])} titles')
     open(os.path.join(ROOT, 'data', 'last-run.txt'), 'w', encoding='utf-8').write('\n'.join(LOG) + '\n')
