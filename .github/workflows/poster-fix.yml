@@ -1,0 +1,35 @@
+name: poster-fix
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the series poster from TMDB
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.parse,hashlib
+          k=os.environ['TMDB_KEY'].strip()
+          def tm(path,**q):
+              h={'Authorization':'Bearer '+k} if len(k)>40 else {}
+              if not h: q['api_key']=k
+              return json.load(urllib.request.urlopen(urllib.request.Request('https://api.themoviedb.org/3'+path+'?'+urllib.parse.urlencode(q),headers=h)))
+          r=[x for x in tm('/search/tv',query='The Adventures of Tintin',first_air_date_year=1991)['results'] if x.get('poster_path')][0]
+          imgs=tm(f"/tv/{r['id']}/images",include_image_language='he,en,null').get('posters',[])
+          he=[x for x in imgs if x.get('iso_639_1')=='he']
+          path=(he[0]['file_path'] if he else r['poster_path'])
+          b=urllib.request.urlopen('https://image.tmdb.org/t/p/w500'+path).read()
+          open('public/posters/tintin-tv-1991.jpg','wb').write(b)
+          v=hashlib.sha1(b).hexdigest()[:8]
+          o=json.load(open('public/overrides.json'))
+          o.setdefault('הרפתקאות טינטין|2017',{})['poster']='/posters/tintin-tv-1991.jpg?v='+v
+          json.dump(o,open('public/overrides.json','w'),ensure_ascii=False,separators=(',',':'))
+          print(r['name'],r.get('first_air_date'),path)
+          PY
+      - run: |
+          git config user.name "echodub-bot"; git config user.email "bot@echodub.org"
+          git add public/posters public/overrides.json && git commit -m "Tintin 2017 series: its own TMDB poster" && git push
