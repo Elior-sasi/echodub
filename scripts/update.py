@@ -1408,8 +1408,12 @@ def tidy_text(v):
     return re.sub(r'\s{2,}', ' ', v).strip()
 
 SEQ = r'(?:Z|GT|GX|II|III|IV|X|3D)'
+# a source's misspelling of a title another source spells right; joined by merge_duplicate_titles afterwards
+TITLE_SPELL = {'היה היה סטודיו': 'היו היה סטודיו'}
+
 def fix_title(t):
     t = tidy_text(t)
+    t = TITLE_SPELL.get(t, t)
     t = re.sub(r'\s*\((?:19|20)\d\d\)\s*$', '', t)      # "גארפילד: הסרט (2024)" - the year is shown anyway
     t = re.sub(r'^\((?:19|20)\d\d\)\s*', '', t)
     # visual-order leftovers: "Z דרגון בול" -> "דרגון בול Z", "GX !יו־גי־הו" -> "יו־גי־הו! GX"
