@@ -606,7 +606,8 @@ function admin(prm){
     whole();st.textContent="";auto()}
    catch(err){st.textContent="לא הצלחנו לקרוא את התמונה. נסו קובץ JPG או PNG."}});
   $("#up").addEventListener("submit",async e=>{e.preventDefault();const form=e.currentTarget,st=$("#ups"),n=$("#up-name").value.trim();
-   if(!people.has(n)){st.textContent="צריך לבחור שם מהרשימה.";return}
+   if(!n){st.textContent="צריך לכתוב שם.";$("#up-name").focus();return}
+   if(!people.has(n)&&form.dataset.newName!==n){form.dataset.newName=n;st.textContent=`"${n}" עוד לא מופיע באתר. אם זה מדבב חדש, לחצו שוב על "העלאה לאתר" והתמונה תישמר בשם הזה ותופיע כשיתווספו לו קרדיטים.`;return}
    if(!cr.img){st.textContent="צריך לבחור תמונה.";return}
    st.textContent="מעלה...";const data=output();
    try{await call({action:"upload",name:n,image:data});PH[n]=data;await panel();$("#ups").textContent="התמונה של "+n+" נשמרה, והיא מופיעה ברשימה למטה. באתר עצמו היא תופיע תוך דקה-שתיים.";$("#ups").scrollIntoView({block:"center"})}
