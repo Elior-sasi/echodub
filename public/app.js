@@ -253,7 +253,9 @@ const platList=p=>{const L=(p.platform||"").split(/\s*,\s*/).filter(Boolean);if(
 const platBox=p=>{const L=platList(p);if(!L.length)return"";const cin=L.filter(x=>PL_CIN.test(x)),str=L.filter(x=>!PL_CIN.test(x)&&PL_STR.test(x)),tv=L.filter(x=>!PL_CIN.test(x)&&!PL_STR.test(x));
  const pr=p.now_premiere||p.premiere||"",inCin=cin.length&&(isOut(p)||(pr&&(Date.now()-new Date(pr))/864e5<=120));
  const [t,xs]=inCin||(!str.length&&!tv.length)?["הקרנה",cin]:str.length?["צפייה",str]:["שידור",tv];const v=xs.join(", ");
- return`<div${v.length>18?' class="wide"':""}><dt>${t}</dt><dd>${xs.map(x=>`<a href="${tvl(x)}"><bdi dir="auto">${esc(x)}</bdi></a>`).join(", ")}</dd></div>`};
+ /* one channel or service: its logo beside it, like the studio box */
+ const one=xs.length===1&&LOGO[xs[0]];
+ return`<div${one?' class="wide st1"':v.length>18?' class="wide"':""}><dt>${t}</dt><dd>${one?`<span class="st-l">${logo(xs[0])}<a href="${tvl(xs[0])}"><bdi dir="auto">${esc(xs[0])}</bdi></a></span>`:xs.map(x=>`<a href="${tvl(x)}"><bdi dir="auto">${esc(x)}</bdi></a>`).join(", ")}</dd></div>`};
 const JUNK_N=new Set(["Choir","Cast","Chorus","unknown","Unknown","Various","Unidentified voice","SC Produb","TK Israel","The Kitchen Miami"]);
 
 /* character pages: one page per character that has been voiced in 2+ titles */
