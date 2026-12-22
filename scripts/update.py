@@ -758,6 +758,8 @@ def tmdb_find(p, tm):
     TMDB_CAND.clear()
     first = 'tv' if p.get('kind') in ('סדרה', 'תוכנית') else 'movie'
     kinds = [first, 'movie' if first == 'tv' else 'tv']
+    if first == 'tv' and (p.get('eps') or 0) > 1:
+        kinds = ['tv']  # a series with episodes never takes a film's poster ("הרפתקאות טינטין" 2017 got Spielberg's film)
     names = {tkey(x) for x in [p['title'], p.get('orig') or ''] + tmdb_queries(p) if x}
     # a new dub of an old show ("שאמאן קינג", NDG 2026) is searched by the show's own year when the wiki gives it
     oy = re.search(r'\(((?:19|20)\d\d)\)\s*$', p.get('orig') or '')
@@ -778,7 +780,8 @@ def tmdb_find(p, tm):
                         continue
                     d = (r0.get('release_date') or r0.get('first_air_date') or '')[:4]
                     # the year must fit (a dub can come out a few years after the original)
-                    if ref and d.isdigit() and not (-1 <= ref - int(d) <= 6):
+                    # a series can be dubbed decades after it first aired (Tintin 1991, dubbed 2017)
+                    if ref and d.isdigit() and not (-1 <= ref - int(d) <= (40 if kind == 'tv' and not year else 6)):
                         continue
                     if ref and not d.isdigit():
                         continue
