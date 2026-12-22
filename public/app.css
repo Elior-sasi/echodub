@@ -339,3 +339,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(max-width:599px){.hero>div>.orig{margin-top:-8px!important}}
 .kf-r,.kf-t,h1,h2,.t,.s,.sg-t,.facts li{text-wrap:balance}.kf-r,.kf-t{text-wrap:balance;word-break:normal;overflow-wrap:break-word}
 .st-tx h1{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;text-wrap:balance;line-height:1.2}
+.st1 dd{padding-inline-end:76px;overflow-wrap:normal;word-break:normal}
