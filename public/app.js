@@ -206,6 +206,13 @@ const NOT_PERSON=new Set(["דרגון בול ישראל"]);
 /* placeholders and studios that a source listed as if they were people */
 // "yes VOD", "HOT VOD Young": a dubbed film is usually on every VOD service, so just "VOD"
 const vodOne=v=>v&&/vod/i.test(v)?[...new Set(String(v).split(/\s*,\s*/).map(x=>/vod/i.test(x)?"VOD":x))].join(", "):v;
+// where to watch it now: one box. A film still in cinemas (premiere in the last 4 months, or not out yet) shows the cinema;
+// otherwise streaming/VOD wins over TV channels, and TV channels over an old cinema run
+const PL_CIN=/קולנוע|cinema/i,PL_STR=/vod|נטפליקס|netflix|disney\+|דיסני\+|hbo|max\b|sting|apple tv|prime|אמזון|paramount|free ?tv|youtube|יוטיוב|cellcom|סלקום|partner|פרטנר|walla|וואלה/i;
+const platBox=p=>{if(!p.platform)return"";const L=p.platform.split(/\s*,\s*/).filter(Boolean),cin=L.filter(x=>PL_CIN.test(x)),str=L.filter(x=>!PL_CIN.test(x)&&PL_STR.test(x)),tv=L.filter(x=>!PL_CIN.test(x)&&!PL_STR.test(x));
+ const pr=p.now_premiere||p.premiere||"",inCin=cin.length&&(isOut(p)||(pr&&(Date.now()-new Date(pr))/864e5<=120));
+ const [t,xs]=inCin||(!str.length&&!tv.length)?["הקרנה",cin]:str.length?["צפייה",str]:["שידור",tv];const v=xs.join(", ");
+ return`<div${v.length>18?' class="wide"':""}><dt>${t}</dt><dd>${xs.map(x=>`<bdi dir="auto">${esc(x)}</bdi>`).join(", ")}</dd></div>`};
 const JUNK_N=new Set(["Choir","Cast","Chorus","unknown","Unknown","Various","Unidentified voice","SC Produb","TK Israel","The Kitchen Miami"]);
 
 /* character pages: one page per character that has been voiced in 2+ titles */
@@ -290,7 +297,7 @@ function prod(id){const p=P[id];if(!p)throw 0;
  <nav class="crumb" aria-label="מיקום"><a href="/browse?type=${encodeURIComponent(p.kind)}">${p.kind==="סרט"?"סרטים":p.kind==="סדרה"?"סדרות":"כותרים"}</a>${p.y1?" › "+p.y1:""}</nav>
  <section class="card hero has-bg">${heroBg(p)}${pst(p)}<div style="flex:1;min-width:0"><div class="chips"><span class="chip on">${esc(p.kind==="אחר"?"כותר":p.kind)}</span>${isOut(p)?`<span class="chip">טרם יצא</span>`:""}${p.variant&&!/^(?:דיבוב עברי|דיבוב לעברית|סדרה|סרט|(?:19|20)\d\d)$/.test(p.variant)?`<span class="chip">גרסה: ${esc(p.variant)}</span>`:""}${p.ongoing?'<span class="chip">ממשיך</span>':""}</div>
  <h1>${esc(p.title)}</h1>${p.orig?`<p class="muted orig" style="margin:0"><bdi dir="auto">${esc(p.orig)}</bdi></p>`:""}${(p.aka||[]).length?`<p class="muted" style="margin:0">נקרא גם: ${p.aka.map(esc).join(", ")}</p>`:""}${shareBtn(p.title+(p.y1?" ("+p.y1+")":"")+" - מי דיבב בעברית")}
- <dl class="stats">${yrs(p)?`<div><dt>${p.y2&&p.y2!==p.y1?"שנים":"שנה"}</dt><dd>${ltr(yrs(p))}</dd></div>`:""}${p.rerelease?`<div><dt>הקרנה מחודשת</dt><dd>${ltr(p.rerelease)}</dd></div>`:""}${p.platform?`<div${p.platform.length>18?' class="wide"':""}><dt>${p.kind==="סרט"?"הקרנה וצפייה":"גוף שידור"}</dt><dd>${p.platform.split(", ").map(x=>`<bdi dir="auto">${esc(x)}</bdi>`).join(", ")}</dd></div>`:""}${p.studio?`<div class="${p.studio.length>10?"wide":""}${!p.studio.includes(", ")&&LOGO[p.studio]?" st1":""}"><dt>${p.studio.includes(", ")?"אולפנים":"אולפן"}</dt><dd>${p.studio.split(", ").map(x=>`<span class="st-l">${logo(x)}<a href="/s/${encodeURIComponent(x)}">${esc(x)}</a></span>`).join(" ")}</dd></div>`:""}${p.eps?`<div><dt>פרקים</dt><dd>${esc(p.eps)}</dd></div>`:""}</dl>
+ <dl class="stats">${yrs(p)?`<div><dt>${p.y2&&p.y2!==p.y1?"שנים":"שנה"}</dt><dd>${ltr(yrs(p))}</dd></div>`:""}${p.rerelease?`<div><dt>הקרנה מחודשת</dt><dd>${ltr(p.rerelease)}</dd></div>`:""}${platBox(p)}${p.studio?`<div class="${p.studio.length>10?"wide":""}${!p.studio.includes(", ")&&LOGO[p.studio]?" st1":""}"><dt>${p.studio.includes(", ")?"אולפנים":"אולפן"}</dt><dd>${p.studio.split(", ").map(x=>`<span class="st-l">${logo(x)}<a href="/s/${encodeURIComponent(x)}">${esc(x)}</a></span>`).join(" ")}</dd></div>`:""}${p.eps?`<div><dt>פרקים</dt><dd>${esc(p.eps)}</dd></div>`:""}</dl>
  ${p.plot?`<p style="margin:12px 0 0">${esc(p.plot)}</p>`:""}</div></section>
  ${jumpNav(p,vers.length,hasCrew)}
  ${trailerBlock(p)}
