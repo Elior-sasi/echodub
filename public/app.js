@@ -448,7 +448,7 @@ function search(qs){
  ${!T.length&&!N.length&&!C.length?'<p class="muted">לא נמצא דבר. נסו כתיב אחר.</p>':""}</div>`,"חיפוש")
 }
 
-async /* the Echodub Facebook page for general contact; the section shows once this is set */
+/* the Echodub Facebook page for general contact; the section shows once this is set */
 const FB_URL="";
 function about(){
  const T=P.filter(p=>p.cr.length).length,Pp=people.size,Dd=[...people].filter(([,L])=>L.some(x=>x.k==="director")).length,S=studios.size;
@@ -463,7 +463,7 @@ function about(){
  <section class="card stack"><h2 style="margin:0">רואים שמשהו חסר?</h2><p class="muted" style="margin:0">אם אתם רואים שמשהו חסר, אל תהססו לדווח בתיבת הדיווח של האתר.</p><a class="btn pri" href="/fix">לתיבת הדיווח</a></section>
  ${FB_URL?`<section class="card stack"><h2 style="margin:0">פניות</h2><p class="muted" style="margin:0">לכל פנייה אחרת, אפשר לכתוב לנו בדף הפייסבוק של אקודאב.</p><a class="btn" href="${esc(FB_URL)}" target="_blank" rel="noopener">לדף הפייסבוק <span class="sr">(נפתח בחלון חדש)</span></a></section>`:""}
  </div>`,"אודות")}
-function fix(prm){const p=prm.has("p")?P[+prm.get("p")]:null, n=prm.get("n")||"";
+async function fix(prm){const p=prm.has("p")?P[+prm.get("p")]:null, n=prm.get("n")||"";
  render(`<div class="stack"><h1>דיווח על קרדיט חסר או שגוי</h1>
  <form id="fx" class="card stack" novalidate>
  <label>כותר<input id="f-title" name="title" required value="${esc(p?p.title:"")}"></label>
