@@ -328,3 +328,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .stack>*,.sec,.card{min-width:0}
 .jump,.yrs{max-width:100%;min-width:0}
 .two>*{min-width:0}
+
+.facts{margin:0;padding:0 1.2em 0 0;display:grid;gap:10px;line-height:1.65}
+.facts li::marker{color:var(--or)}
