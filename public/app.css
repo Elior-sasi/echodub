@@ -322,3 +322,9 @@ input:disabled{opacity:.5}
 .cr-all{padding-inline-start:56px}
 /* person page year filter: one sideways-scrolling row; the chosen year is filled */
 .yrs .chip{cursor:pointer;min-height:40px}
+
+/* a scrolling chip row must not widen the page (iOS then blows up the text) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.stack>*,.sec,.card{min-width:0}
+.jump,.yrs{max-width:100%;min-width:0}
+.two>*{min-width:0}
