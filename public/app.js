@@ -225,7 +225,7 @@ const chFor=(nm,p)=>{const L=CHN.get(tkey(chName(nm)));if(!L)return null;if(!p)r
 const logo=(st,big)=>LOGO[st]?`<span class="logo${big?" big":""}"><img src="${esc(LOGO[st])}" alt="" loading="lazy"></span>`:"";
 /* character pictures: one uploaded by hand (any title) wins over the automatic one for that title */
 const chKeyOf=r=>tkey(chName(String(r||"").split("/")[0]));
-function chImg(p,r){const k=chKeyOf(r);if(!k)return"";if(CHM[k])return CHM[k];const t=CHA[p.title+"|"+(p.y1||"")];return t&&t[k]||""}
+function chImg(p,r){const k=chKeyOf(r);if(!k)return"";if(CHM[k])return CHM[k];const t=CHA[p.title+"|"+(p.y1||"")];if(!t)return"";if(t[k])return t[k];if(k.length<6)return"";const m=Object.keys(t).filter(x=>x.length>=6&&(x.startsWith(k)||k.startsWith(x)));return m.length===1?t[m[0]]:""}
 /* a picture of this character from another title - only the same voice, in the same franchise (Aladdin's Jasmine is not Total Drama's) */
 const frKey=p=>{const o=(p.orig||"").split(" / ")[0].toLowerCase().match(/[a-z0-9]+/g);if(o&&o.length){const w=o.filter(w=>!/^(the|a|an|my|of|and|lego|disney|disneys|marvel|dc|new|super)$/.test(w));return (w.length?w:o).slice(0,2).join(" ")}return (p.base||p.title||"").split(/[\s:\-]+/).slice(0,2).join(" ")};
 function chImgKey(k,who,p0,raw){if(!k)return"";if(CHM[k])return CHM[k];if(!who||!p0)return"";const fk=frKey(p0);for(const p of P){if(!p||frKey(p)!==fk)continue;const t=CHA[p.title+"|"+(p.y1||"")];if(t&&t[k]&&p.cr.some(c=>c[0]===who&&chKeyOf(c[2])===k))return t[k]}const lw=raw?tkey(chName(String(raw).split("/")[0]).split(" ").pop()):"";if(lw.length<3)return"";const f1=fr1(p0);
