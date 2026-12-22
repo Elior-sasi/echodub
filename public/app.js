@@ -468,14 +468,13 @@ function fix(prm){const p=prm.has("p")?P[+prm.get("p")]:null, n=prm.get("n")||""
  <label>תפקיד או דמות<input id="f-role" name="role"></label>
  <label>קישור למקור (לא חובה)<input dir="ltr" id="f-url" name="url" type="url" inputmode="url" placeholder="https://"></label>
  <label>הערה<textarea id="f-note" name="note"></textarea></label>
- <label>מייל לתשובה (לא חובה)<input dir="ltr" id="f-mail" name="mail" type="email" inputmode="email" autocomplete="email"><span class="muted" style="font-size:.9rem;font-weight:400">רק כדי לעדכן אתכם כשהקרדיט נוסף או תוקן. לא יוצג באתר.</span></label>
  <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="vh">
  <button class="btn pri" type="submit">שליחה</button>
  <p id="fxs" role="status" class="muted"></p></form></div>`,"דיווח");
  $("#fx").addEventListener("submit",async e=>{e.preventDefault();const form=e.currentTarget,st=$("#fxs");const f=Object.fromEntries(new FormData(form));
   if(!f.title.trim()||!f.name.trim()){st.textContent="צריך למלא כותר ושם.";return}
   st.textContent="שולח...";
-  try{const r=await fetch("/api/suggest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:f.title.slice(0,200),name:f.name.slice(0,120),role:(f.role||"").slice(0,200),url:/^https:\/\//.test(f.url||"")?f.url.slice(0,500):"",note:(f.note||"").slice(0,1000),mail:(f.mail||"").trim().slice(0,200),prod:p?p.id:null,site:f.site||""})});
+  try{const r=await fetch("/api/suggest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:f.title.slice(0,200),name:f.name.slice(0,120),role:(f.role||"").slice(0,200),url:/^https:\/\//.test(f.url||"")?f.url.slice(0,500):"",note:(f.note||"").slice(0,1000),prod:p?p.id:null,site:f.site||""})});
    if(!r.ok)throw new Error(r.status);
    form.reset();st.textContent="תודה! הדיווח נשלח, ונבדוק אותו לפני שנוסיף."}
   catch(err){st.textContent="השליחה נכשלה. נסו שוב מאוחר יותר."}
