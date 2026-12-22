@@ -209,7 +209,8 @@ const vodOne=v=>v&&/vod/i.test(v)?[...new Set(String(v).split(/\s*,\s*/).map(x=>
 // where to watch it now: one box. A film still in cinemas (premiere in the last 4 months, or not out yet) shows the cinema;
 // otherwise streaming/VOD wins over TV channels, and TV channels over an old cinema run
 const PL_CIN=/קולנוע|cinema/i,PL_STR=/vod|נטפליקס|netflix|disney\+|דיסני\+|hbo|max\b|sting|apple tv|prime|אמזון|paramount|free ?tv|youtube|יוטיוב|cellcom|סלקום|partner|פרטנר|walla|וואלה/i;
-const platBox=p=>{if(!p.platform)return"";const L=p.platform.split(/\s*,\s*/).filter(Boolean),cin=L.filter(x=>PL_CIN.test(x)),str=L.filter(x=>!PL_CIN.test(x)&&PL_STR.test(x)),tv=L.filter(x=>!PL_CIN.test(x)&&!PL_STR.test(x));
+const platList=p=>{const L=(p.platform||"").split(/\s*,\s*/).filter(Boolean);if(p.kind==="סרט"&&p.premiere&&!L.some(x=>PL_CIN.test(x)))L.unshift("קולנוע");return L};
+const platBox=p=>{const L=platList(p);if(!L.length)return"";cin=L.filter(x=>PL_CIN.test(x)),str=L.filter(x=>!PL_CIN.test(x)&&PL_STR.test(x)),tv=L.filter(x=>!PL_CIN.test(x)&&!PL_STR.test(x));
  const pr=p.now_premiere||p.premiere||"",inCin=cin.length&&(isOut(p)||(pr&&(Date.now()-new Date(pr))/864e5<=120));
  const [t,xs]=inCin||(!str.length&&!tv.length)?["הקרנה",cin]:str.length?["צפייה",str]:["שידור",tv];const v=xs.join(", ");
  return`<div${v.length>18?' class="wide"':""}><dt>${t}</dt><dd>${xs.map(x=>`<a href="${tvl(x)}"><bdi dir="auto">${esc(x)}</bdi></a>`).join(", ")}</dd></div>`};
@@ -363,12 +364,12 @@ function studio(s){const L0=studios.get(s);if(!L0)throw 0;/* newest first */cons
 }
 
 const tvl=x=>"/tv/"+encodeURIComponent(x);
-const chanOf=p=>[...new Set([...(p.platform||"").split(/\s*,\s*/),...(p.channels||[]).map(vodOne)].filter(Boolean))];
+const chanOf=p=>[...new Set([...platList(p),...(p.channels||[]).map(vodOne)].filter(Boolean))];
 function chanPage(raw){const s=decodeURIComponent(raw);const L=P.filter(p=>p.cr.length&&chanOf(p).includes(s)).sort((a,b)=>Math.max(b.y2||0,b.y1||0)-Math.max(a.y2||0,a.y1||0)||(b.y1||0)-(a.y1||0)||a.title.localeCompare(b.title,"he"));if(!L.length)throw 0;
  const ys=L.map(p=>p.y1).filter(Boolean),y0=ys.length?Math.min(...ys):0,y1=Math.max(0,...L.map(p=>p.y2||p.y1||0)),kinds=new Map();L.forEach(p=>kinds.set(p.kind,(kinds.get(p.kind)||0)+1));
  const decOf=p=>p.y1?Math.floor(p.y1/10)*10:0,dec=[...new Set(L.map(decOf).filter(Boolean))].sort((a,b)=>b-a),what=PL_CIN.test(s)?"הקרנה בקולנוע":PL_STR.test(s)?"שירות צפייה":"ערוץ שידור";
  const KN={"סדרה":"סדרות","סרט":"סרטים"};
- render(`<div class="stack"><section class="card st-hero">${LOGO[s]?logo(s,1):`<span class="tv-ph" aria-hidden="true">${esc(s.replace(/^ערוץ\s+/,"").slice(0,2))}</span>`}<div class="st-tx"><h1><bdi>${esc(s)}</bdi></h1><p class="muted">${what} · ${L.length} כותרים מדובבים${y0?`<br>${ltr(y0===y1?y0:y0+"-"+y1)}`:""}</p></div></section>
+ render(`<div class="stack"><section class="card st-hero">${LOGO[s]?logo(s,1):PL_CIN.test(s)?`<span class="tv-ph" aria-hidden="true"><svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 11l-.6-3.2a1 1 0 0 1 .8-1.2l13.8-2.5a1 1 0 0 1 1.2.8L19.6 7 4 11z"/><path d="M8.5 6.2l2 3.6M13 5.4l2 3.6"/></svg></span>`:`<span class="tv-ph" aria-hidden="true">${esc(s.replace(/^ערוץ\s+/,"").slice(0,2))}</span>`}<div class="st-tx"><h1><bdi>${esc(s)}</bdi></h1><p class="muted">${what} · ${L.length} כותרים מדובבים${y0?`<br>${ltr(y0===y1?y0:y0+"-"+y1)}`:""}</p></div></section>
  <dl class="stats">${[...kinds].sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div><dt>${KN[k]||"אחר"}</dt><dd>${n}</dd></div>`).join("")}</dl>
  ${dec.length>1?`<nav class="chips jump yrs tv-dec" aria-label="סינון לפי עשור"><button type="button" class="chip on" aria-pressed="true" data-dec="">הכול</button>${dec.map(d=>`<button type="button" class="chip" aria-pressed="false" data-dec="${d}">${d===2000?"שנות ה-2000":"שנות ה-"+String(d).slice(2)}</button>`).join("")}</nav>`:""}
  <section class="sec"><h2>כותרים</h2><div class="rows tv-rows">${L.map(p=>`<div class="row" data-dec="${decOf(p)}"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div></div>`).join("")}</div></section></div>`,s)}
