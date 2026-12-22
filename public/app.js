@@ -13,7 +13,10 @@ const pl=id=>"/p/"+encodeURIComponent(P[id].slug), nl=n=>"/n/"+encodeURIComponen
 let SLUG=new Map(),NSL=new Map(),NBY=new Map();
 function go(h){if(h.startsWith("#"))h=h.slice(1);history.pushState(null,"",h);route()}
 /* a filter on the same page (year chips): stay where the reader is, no fade, focus stays on the chosen chip */
-let KEEP=null;function goKeep(h){const r=document.querySelector(".yrs");KEEP={y:scrollY,sl:r?r.scrollLeft:0};history.replaceState(null,"",h);route()}
+let KEEP=null,LOADED=false;
+/* data that arrives later (photos, logos, character pictures) redraws the page where the reader is */
+function reRoute(){const r=document.querySelector(".yrs");KEEP={y:scrollY,sl:r?r.scrollLeft:0};route()}
+function goKeep(h){const r=document.querySelector(".yrs");KEEP={y:scrollY,sl:r?r.scrollLeft:0,f:1};history.replaceState(null,"",h);route()}
 document.addEventListener("click",e=>{const b=e.target.closest("button[data-svc]");if(!b)return;const g=b.parentElement,v=b.dataset.svc,sh=document.getElementById("cn-shelf");for(const x of g.children)x.setAttribute("aria-pressed",x===b);if(sh){for(const a of sh.children)a.hidden=!!v&&a.dataset.svc!==v;sh.scrollLeft=0}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-jump]");if(!b)return;const t=document.getElementById(b.dataset.jump);if(!t)return;
  const h=t.matches("h2")?t:t.querySelector("h2")||t;h.setAttribute("tabindex","-1");h.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});h.focus({preventScroll:true})});
@@ -21,7 +24,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a|
  const raw=a.getAttribute("href");if(raw.startsWith("#"))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname.startsWith("/api/")||/\.[a-z0-9]+$/i.test(u.pathname))return;
  e.preventDefault();if(u.pathname+u.search!==location.pathname+location.search)history.pushState(null,"",u.pathname+u.search);route()});
-window.addEventListener("popstate",()=>{if(D)route()});
+window.addEventListener("popstate",()=>{if(LOADED)route()});
 function srcTag(i){const s=D.src[i];if(!s)return"";const ok=/^https:\/\//.test(s.u);
  return ok?'<a class="src" href="'+esc(s.u)+'" target="_blank" rel="noopener" aria-label="מקור: '+esc(s.l)+' (נפתח בחלון חדש)" title="'+esc(s.n)+'">'+esc(s.l)+"</a>":'<span class="src">'+esc(s.l)+"</span>"}
 const AVC=["#FF8A3D","#7AB4FF","#C4B5FD","#5EEAD4","#F9A8D4","#FCD34D"];
@@ -155,9 +158,9 @@ let readyRes;const READY=new Promise(r=>readyRes=r);const onAdmin=()=>location.p
 async function init(){
  if(location.hash.startsWith("#/"))history.replaceState(null,"",location.hash.slice(1)); // old links with # keep working
  if(onAdmin())admin(new URLSearchParams(location.search)); // the admin page doesn't wait for the whole database
- Promise.all(["charauto.json","charimgs.json","facts.json"].map(f=>fetch(RAW+f+"?t="+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({})))).then(([a,m,fx])=>{CHA=a||{};FACTS=fx||{};CHM={};for(const k in m||{})CHM[tkey(k)]=RAW+String(m[k]).replace(/^\//,"");if((Object.keys(CHA).length||Object.keys(CHM).length)&&!onAdmin()&&D)route()});
- fetch(RAW+"logos.json?t="+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{LOGO={};for(const k in j||{})LOGO[k]=RAW+String(j[k]).replace(/^\//,"");heLogos();if(Object.keys(LOGO).length&&!onAdmin()&&D)route()}).catch(()=>{});
- fetch(RAW+"photos.json?t="+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{PH=j||{};for(const k in PH)if(!/^(https?:|data:)/.test(PH[k]))PH[k]=RAW+PH[k].replace(/^\//,"");if(Object.keys(PH).length&&!onAdmin()&&D)route()}).catch(()=>{});
+ Promise.all(["charauto.json","charimgs.json","facts.json"].map(f=>fetch(RAW+f+"?t="+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({})))).then(([a,m,fx])=>{CHA=a||{};FACTS=fx||{};CHM={};for(const k in m||{})CHM[tkey(k)]=RAW+String(m[k]).replace(/^\//,"");if((Object.keys(CHA).length||Object.keys(CHM).length)&&!onAdmin()&&LOADED)reRoute()});
+ fetch(RAW+"logos.json?t="+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{LOGO={};for(const k in j||{})LOGO[k]=RAW+String(j[k]).replace(/^\//,"");heLogos();if(Object.keys(LOGO).length&&!onAdmin()&&LOADED)reRoute()}).catch(()=>{});
+ fetch(RAW+"photos.json?t="+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{PH=j||{};for(const k in PH)if(!/^(https?:|data:)/.test(PH[k]))PH[k]=RAW+PH[k].replace(/^\//,"");if(Object.keys(PH).length&&!onAdmin()&&LOADED)reRoute()}).catch(()=>{});
  try{const ovP=fetch(RAW+"overrides.json?t="+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({}));D=await (await fetch("/data.json")).json();if(D.v===2){const N=D.names,K=D.kinds;for(const p of D.prods){p.cr=p.cr.map(c=>{const r=(c[2]||"").replace(/\(פרקים (\d+)\)/g,"(פרק $1)").replace(/\/\s*\//g,"/").replace(/\s+\/(?=\S)/g," / ");return c.length>3?[N[c[0]],K[c[1]],r,c[3]]:[N[c[0]],K[c[1]],r]});{const seen=new Set();p.cr=p.cr.filter(c=>{if(JUNK_N.has(c[0]))return false;const k=c[0]+"|"+c[1]+"|"+c[2];if(seen.has(k))return false;seen.add(k);return true})}const s=p.poster;if(s)p.poster=s[0]==="t"?"https://image.tmdb.org/t/p/w342"+s.slice(1):s[0]==="w"?"https://static.wikia.nocookie.net/"+s.slice(1):s;for(const k of["title","base","variant","orig","plot","len","type","kind","studio","platform"])if(p[k]==null)p[k]="";p.platform=vodOne(p.platform);for(const k of["genres","channels"])if(!p[k])p[k]=[];if(p.id==null)p.id=D.prods.indexOf(p)}D.src=[]}SLUG=buildSlugs(D.prods);LIFE=new Map();if(D.life)for(const [i,v] of Object.entries(D.life))LIFE.set(D.names[+i],v);OV=await ovP;MERGE=OV._people||{};for(const p of D.prods)for(const c of p.cr)if(MERGE[c[0]])c[0]=MERGE[c[0]];for(const p of D.prods)p.okey=p.title+"|"+(p.y1||"");{const have=new Set(D.prods.map(p=>p.okey));for(const k of Object.keys(OV)){if(k[0]==="_"||have.has(k))continue;const [t,y]=k.split("|"),c=D.prods.filter(p=>p.title===t||(p.aka||[]).includes(t)),m=c.length===1?c:c.filter(p=>String(p.premiere||"").slice(0,4)===y);if(m.length===1&&!OV[m[0].okey])OV[m[0].okey]=OV[k]}}/* an edit saved before the title's year changed (a dub year found later) still finds its title */for(const p of D.prods){const o=OV[p.okey];if(!o)continue;if("platform" in o){p.platform=o.platform||"";p.channels=o.platform?o.platform.split(/\s*,\s*/):[]}if("studio" in o)p.studio=(o.studio||"").split(/\s*,\s*/).map(x=>STUDIO_SAME[x]||x).filter((x,i,l)=>x&&l.indexOf(x)===i).join(", ");if(o.kind)p.kind=o.kind;if("y1" in o)p.y1=o.y1;if("y2" in o)p.y2=o.y2;if("ongoing" in o)p.ongoing=!!o.ongoing;if(Array.isArray(o.genres))p.genres=o.genres;if(o.tposter)p.poster="https://image.tmdb.org/t/p/w342"+o.tposter;if(o.poster)p.poster=RAW+o.poster.replace(/^\//,"");if(o.noposter&&!o.poster)p.poster="";if(o.trailer)p.trailer={id:o.trailer,ch:""};applyCr(p,o);if(Object.keys(o).some(k=>k!=="add"&&k!=="del"))p.edited=true}}catch(e){$("#view").innerHTML='<p role="alert">לא הצלחנו לטעון את המאגר. נסו לרענן את הדף.</p>';return}
  P=D.prods;if(D.updated){const u=D.updated.split("-");$("#upd").textContent="עודכן לאחרונה: "+u[2]+"."+u[1]+"."+u[0]}
  {const hp=(x,y)=>x?[...new Set(x.split(/\s*,\s*/).map(c=>plYear(PLHE[c]||c,y)))].join(", "):x;for(const p of P){p.platform=hp(p.platform,p.y1||0);if(p.channels)p.channels=[...new Set(p.channels.map(c=>plYear(PLHE[c]||c,p.y1||0)))];if(p.parts)for(const q of p.parts)if(q&&q.channel)q.channel=PLHE[q.channel]||q.channel}}
@@ -170,13 +173,14 @@ async function init(){
  }
  for(const n of people.keys()){let s=nameSlug(n),k=s,i=2;while(NBY.has(k))k=s+"-"+i++;NBY.set(k,n);NSL.set(n,k)}
  buildChars();genLogos();
- readyRes();suggest();if(!onAdmin())route();
+ LOADED=true;readyRes();suggest();if(!onAdmin())route();
 }
 function setNav(){const h=decodeURI(location.pathname)+location.search;document.querySelectorAll("nav.main a, nav.tabs a").forEach(a=>{const on=a.getAttribute("href")===h||(a.getAttribute("href")!=="/"&&h.startsWith(a.getAttribute("href")));on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")})}
 function fixStats(root){root.querySelectorAll("dl.stats").forEach(dl=>{const kids=[...dl.children],narrow=kids.filter(k=>!k.classList.contains("wide"));
  if(narrow.length%2)narrow[narrow.length-1].classList.add("wide");kids.filter(k=>k.classList.contains("wide")&&!k.classList.contains("top")).forEach(k=>dl.appendChild(k))})}/* "top" stays first (birth date on a person page) */
-function render(html,title){const v=$("#view");v.innerHTML=html;if(!KEEP){v.classList.remove("fi");void v.offsetWidth;v.classList.add("fi")}fixDir(v);fixStats(v);document.title=(title?title+" - ":"")+"אקודאב";setNav();if(KEEP){const k=KEEP;KEEP=null;window.scrollTo(0,k.y);const r=v.querySelector(".yrs");if(r){const on=r.querySelector('[aria-pressed="true"]');if(on)on.focus({preventScroll:true});r.scrollLeft=k.sl;requestAnimationFrame(()=>{r.scrollLeft=k.sl;window.scrollTo(0,k.y)})}return}const m=$("#main");m.focus({preventScroll:true});window.scrollTo(0,0)}
+function render(html,title){const v=$("#view");v.innerHTML=html;if(!KEEP){v.classList.remove("fi");void v.offsetWidth;v.classList.add("fi")}fixDir(v);fixStats(v);document.title=(title?title+" - ":"")+"אקודאב";setNav();if(KEEP){const k=KEEP;KEEP=null;window.scrollTo(0,k.y);requestAnimationFrame(()=>window.scrollTo(0,k.y));const r=v.querySelector(".yrs");if(r){const on=k.f&&r.querySelector('[aria-pressed="true"]');if(on)on.focus({preventScroll:true});r.scrollLeft=k.sl;requestAnimationFrame(()=>{r.scrollLeft=k.sl;window.scrollTo(0,k.y)})}return}const m=$("#main");m.focus({preventScroll:true});window.scrollTo(0,0)}
 function route(){
+ if(!LOADED)return; /* before the data is in, keep the prerendered page or skeleton - never a passing "not found" */
  if(!location.pathname.startsWith("/search"))$("#q").value="";
  const path=decodeURIComponent(location.pathname||"/");const prm=new URLSearchParams(location.search);const seg=path.split("/").filter(Boolean);
  try{
