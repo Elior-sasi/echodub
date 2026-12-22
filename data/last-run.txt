@@ -1,7 +1,7 @@
 dubdb: pages in category 1673
-dubdb: changed pages 0
+dubdb: changed pages 2
 dubdb: posters to resolve 0
-dubdb: english-hebrew name pairs 3560
+dubdb: english-hebrew name pairs 3562
 dubdb: 1636 titles with data
 edb: titles known 103 to check 0
 edb: 22 titles with data
@@ -24,7 +24,7 @@ tmdb: details filled for 289
 poster suggestions for review: 74
 official names from the wiki + TMDB: 7
 tmdb: streaming services added for 250
-tmdb: looked up 0
+tmdb: looked up 1
 dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הדרדסים 1981 The Smurfs
 dropped empty twin סמי הכבאי 1987 Sam Tân
@@ -32,7 +32,7 @@ dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הנסיך הקטן 2015 The Little Prince
 dropped empty twin מולאן 1998 Mulan
 animation check: not animation on TMDB 11
-posters: 2982
+posters: 2983
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: אג'י באג'י 2015 <- אג'י באג'י 2015
   joined: בוב הבנאי 1999 <- בוב הבנאי 1999
@@ -83,16 +83,18 @@ posters: 2982
   joined: תעלול של מרוץ 2024 <- תעלול של מירוץ 2025
   joined: אנגרי בירדס - הסרט 3 2026 <- אנגרי בירדס 3 2026
 joined duplicate titles: 49
-company names dropped from credits 192
-israeli cinema posters: found 148 used 8
+company names dropped from credits 193
+israeli cinema posters: found 187 used 8
 more posters: looked up 0 in use 239
 studio parts: archive crew credits placed 12
 trailers: looked up by name 0
-trailers: known 320 matched 142
+trailers: known 324 matched 144
+freetv error HTTP Error 403: Forbidden
+freetv error HTTP Error 403: Forbidden
 freetv: dubbed titles 63
 yes matched 58 of 62
 FREE TV matched 57 of 63
 character pictures from the dub wiki 16084
 character pictures: asked 0 titles with pictures 1620 pictures 17730
 birth dates for 958 people
-merged: +398 titles, +22751 credits, total 3949 titles
+merged: +398 titles, +22756 credits, total 3950 titles
