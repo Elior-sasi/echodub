@@ -1,5 +1,5 @@
 dubdb: pages in category 1673
-dubdb: changed pages 2
+dubdb: changed pages 0
 dubdb: posters to resolve 0
 dubdb: english-hebrew name pairs 3562
 dubdb: 1636 titles with data
@@ -24,7 +24,7 @@ tmdb: details filled for 289
 poster suggestions for review: 74
 official names from the wiki + TMDB: 7
 tmdb: streaming services added for 250
-tmdb: looked up 1
+tmdb: looked up 0
 dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הדרדסים 1981 The Smurfs
 dropped empty twin סמי הכבאי 1987 Sam Tân
@@ -35,12 +35,14 @@ animation check: not animation on TMDB 11
 posters: 2983
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: אג'י באג'י 2015 <- אג'י באג'י 2015
+  joined: אלוויןןן!!! והצ'יפמאנקס 2015 <- אלוויןןן!!! והצ'יפמאנקס 2015
   joined: בוב הבנאי 1999 <- בוב הבנאי 1999
   joined: בית פוסטר לחברים דימיוניים 2006 <- בית פוסטר לחברים דמיוניים 2006
   joined: ברוכים הבאים לוויין 2015 <- ברוכים הבאים לוויין 2015
   joined: ג'וני טסט 2018 <- ג'וני טסט 2018
   joined: המכשפים מווייברלי פלייס 2010 <- המכשפים מוויברלי פלייס 2010
   joined: הסרטים המצוירים של מיני 2012 <- הסרטים המצויירים של מיני 2012
+  joined: עולם הווינקס 2017 <- עולם הווינקס 2017
   joined: הקוסם מארץ עוץ 1988 <- הקוסם מארץ עוץ None
   joined: חבריי טיגר ופו 2009 <- חבריי טיגר ופו 2009
   joined: חקירות חיתיות 2022 <- חקירות חייתיות 2022
@@ -51,7 +53,10 @@ posters: 2983
   joined: לגו מלחמת הכוכבים: יומני יודה החדשים 2014 <- לגו מלחמת הכוכבים: יומני יודה החדשים 2017
   joined: לגו מלחמת הכוכבים: סיפורי דרואידים 2015 <- לגו מלחמת הכוכבים: סיפורי דרואידים 2015
   joined: מאשה והדוב 2014 <- מאשה והדב None
+  joined: מועדון ווינקס 2004 <- מועדון ווינקס 2004
   joined: סאקורה לוכדת הקלפים 2004 <- סאקורה לוכדת הקלפים 2004
+  joined: סוניק 2012 <- סוניק 2012
+  joined: סוניק 1995 <- סוניק 1995
   joined: עלילות טדי דוב 1990 <- עלילות טדי דוב 1990
   joined: פפה 2007 <- פפה None
   joined: צבי הנינג'ה הסרט 2007 <- צבי הנינג'ה 2007
@@ -66,6 +71,9 @@ posters: 2983
   joined: הקטר הקטן 1991 <- הקטר הקטן 1994
   joined: הרקולס 1997 <- הרקולס 1997
   joined: חתול תעלול 2026 <- חתול תעלול: הסרט 2026
+  joined: מועדון ווינקס: במעמקי הים הקסום 2014 <- מועדון ווינקס: במעמקי הים הקסום 2014
+  joined: מועדון ווינקס: הרפתקה קסומה 2011 <- מועדון ווינקס: הרפתקה קסומה 2011
+  joined: מועדון ווינקס: סוד הממלכה האבודה 2007 <- מועדון ווינקס: סוד הממלכה האבודה 2008
   joined: מכוניות 2 2011 <- 2 מכוניות 2011
   joined: סרט לגו באטמן 2017 <- סרט באטמן לגו 2017
   joined: עידן הקרח: הרפתקאות באק וויילד 2022 <- עידן הקרח: הרפתקאות באק ויילד 2022
@@ -82,19 +90,19 @@ posters: 2983
   joined: מואנה 2 2024 <- מואנה 2 2024
   joined: תעלול של מרוץ 2024 <- תעלול של מירוץ 2025
   joined: אנגרי בירדס - הסרט 3 2026 <- אנגרי בירדס 3 2026
-joined duplicate titles: 49
+joined duplicate titles: 57
 company names dropped from credits 193
-israeli cinema posters: found 187 used 8
-more posters: looked up 0 in use 239
+israeli cinema posters: found 145 used 8
+more posters: looked up 1 in use 239
 studio parts: archive crew credits placed 12
 trailers: looked up by name 0
-trailers: known 324 matched 144
+trailers: known 330 matched 149
 freetv error HTTP Error 403: Forbidden
 freetv error HTTP Error 403: Forbidden
 freetv: dubbed titles 63
 yes matched 58 of 62
 FREE TV matched 57 of 63
 character pictures from the dub wiki 16084
-character pictures: asked 0 titles with pictures 1620 pictures 17730
+character pictures: asked 0 titles with pictures 1621 pictures 17730
 birth dates for 958 people
-merged: +398 titles, +22756 credits, total 3950 titles
+merged: +398 titles, +22756 credits, total 3942 titles
