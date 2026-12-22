@@ -294935,5 +294935,158 @@
 "img_file": "Fennec - title card (Hebrew).jpg",
 "url": "https://dubdb.fandom.com/wiki/%D7%A4%D7%A0%D7%A7_%D7%A9%D7%95%D7%A2%D7%9C_%D7%91%D7%9C%D7%A9"
 }
+},
+"רולבוטס": {
+"rev": 2617372,
+"pv": 8,
+"prod": {
+"title": "רולבוטס",
+"orig": "RollBots",
+"y1": 2010,
+"y2": 2011,
+"studio": "DubiDub Studios",
+"platform": "Arutz HaYeladim",
+"kind": "סדרה",
+"cr": [
+[
+"תומר גלר",
+"cast",
+"ספין"
+],
+[
+"חנן רוזן",
+"cast",
+"לאנס"
+],
+[
+"מייה קדוש",
+"cast",
+"פני"
+],
+[
+"ברק ברויטמן",
+"cast",
+"טיני"
+],
+[
+"עפרון אטקין",
+"cast",
+"קפטן פאונדר"
+],
+[
+"מיכה אוזין סליאן",
+"cast",
+"וורטקס"
+],
+[
+"טליה ברקאי",
+"cast",
+"מנקס"
+],
+[
+"אביתר אדיר",
+"cast",
+"בוץ'"
+],
+[
+"סער בדישי",
+"cast",
+"מקרו"
+],
+[
+"יובל גרבש",
+"cast",
+"דאסו"
+],
+[
+"יובל גרבש",
+"cast",
+"קוטו"
+],
+[
+"מירב דמארי",
+"cast",
+"אריה"
+],
+[
+"אורלי קטן",
+"guest",
+""
+],
+[
+"אלה פטר",
+"guest",
+""
+],
+[
+"אלי לולאי",
+"guest",
+""
+],
+[
+"שמחה ברבירו",
+"guest",
+""
+],
+[
+"ליאור סול",
+"guest",
+""
+],
+[
+"ליאור סול",
+"director",
+""
+],
+[
+"ליאור סול",
+"other",
+"הקלטה ומיקס"
+],
+[
+"דנה הררי",
+"other",
+"תרגום"
+],
+[
+"רחלי גליקמן",
+"other",
+"ייעוץ לשוני"
+],
+[
+"עמי איילי",
+"other",
+"עריכה אלקטרונית"
+],
+[
+"אסף רוזנפלד",
+"other",
+"גרפיקה"
+],
+[
+"ענבר שטגר עזרא",
+"producer",
+"ניהול הפקה"
+]
+],
+"premiere": "",
+"title_other": "",
+"img_file": "Rollbots.jpeg",
+"char_files": {
+"ספין": "Spin (RollBots).png",
+"לאנס": "Lance (RollBots).png",
+"פני": "Penny (RollBots).png",
+"טיני": "Tinny (RollBots).png",
+"קפטן פאונדר": "Captain Pounder (RollBots).png",
+"וורטקס": "Vertex (RollBots).png",
+"מנקס": "Manx (RollBots).png",
+"בוץ'": "Botch (RollBots).png",
+"מקרו": "Macro (RollBots).png",
+"דאסו": "Daso (RollBots).png",
+"קוטו": "Chief Surgeon Koto (RollBots).png",
+"אריה": "Mayor Aria (RollBots).png"
+},
+"url": "https://dubdb.fandom.com/wiki/%D7%A8%D7%95%D7%9C%D7%91%D7%95%D7%98%D7%A1"
+}
 }
 }
