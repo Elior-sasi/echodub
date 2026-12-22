@@ -143,7 +143,9 @@ let PH={},OV={},MERGE={},LOGO={},CHA={},CHM={};
 const HI=(u,w)=>!u?u:/image\.tmdb\.org\/t\/p\/w\d+\//.test(u)?u.replace(/\/t\/p\/w\d+\//,"/t/p/"+(w>=780?"w780":"w500")+"/"):/scale-to-width-down\/\d+/.test(u)?u.replace(/scale-to-width-down\/\d+/,"scale-to-width-down/"+w):u;
 const STHE={"Videofilm International": "וידאופילם אינטרנשיונל", "DubiDub Studios": "דאבי דאב", "Elrom Studios": "אולפני אלרום", "Tomitoot Productions": "טומיטוט הפקות", "Ullman Media": "אולמן מדיה", "Raz Films Ltd.": "סרטי רז", "Ulpaneto Ltd.": "אולפני אולפנטו", "Kobi Eshel Productions": "קובי אשל הפקות", "Kolinor Studios": "אולפני קולינור", "Israeli Educational Television": "הטלוויזיה החינוכית", "Jaffa Sound Arts": "יפו לאמנויות הקול", "Tzolelet Studios": "אולפני צוללת"},STEN=Object.fromEntries(Object.entries(STHE).map(([a,b])=>[b,a]));
 const PLHE={"Luli TV":"לולי","Luli":"לולי"};
-const heLogos=()=>{for(const M of [STHE,PLHE])for(const k in M)if(LOGO[k]&&!LOGO[M[k]])LOGO[M[k]]=LOGO[k]};
+const heLogos=()=>{for(const M of [STHE,PLHE])for(const k in M)if(LOGO[k]&&!LOGO[M[k]])LOGO[M[k]]=LOGO[k];genLogos()};
+/* a channel or studio with no logo of its own gets the generic TV set / microphone */
+function genLogos(){if(!Object.keys(LOGO).length||typeof P==="undefined"||!P||!P.length)return;for(const [c] of chanIndex())if(!LOGO[c])LOGO[c]=RAW+"logos/gen-tv.png?v=1&d=1";for(const st of studios.keys())if(!LOGO[st])LOGO[st]=RAW+"logos/gen-studio.png?v=1&d=1"}
 
 let readyRes;const READY=new Promise(r=>readyRes=r);const onAdmin=()=>location.pathname.startsWith("/admin");
 async function init(){
@@ -163,7 +165,7 @@ async function init(){
   for(const c of p.cr){if(!people.has(c[0]))people.set(c[0],[]);people.get(c[0]).push({p,k:c[1],r:c[2],part:c[3]})}
  }
  for(const n of people.keys()){let s=nameSlug(n),k=s,i=2;while(NBY.has(k))k=s+"-"+i++;NBY.set(k,n);NSL.set(n,k)}
- buildChars();
+ buildChars();genLogos();
  readyRes();suggest();if(!onAdmin())route();
 }
 function setNav(){const h=decodeURI(location.pathname)+location.search;document.querySelectorAll("nav.main a, nav.tabs a").forEach(a=>{const on=a.getAttribute("href")===h||(a.getAttribute("href")!=="/"&&h.startsWith(a.getAttribute("href")));on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")})}
