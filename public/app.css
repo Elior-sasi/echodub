@@ -336,3 +336,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .st-tx p{white-space:normal;overflow:visible;text-overflow:clip}
 
 .logo.dk,.sg-lg.dk{background:#1D1F24}
+@media(max-width:599px){.hero>div>.orig{margin-top:-8px!important}}
