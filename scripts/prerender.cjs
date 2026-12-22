@@ -37,9 +37,9 @@ buildSlugs(D.prods); // same addresses as the site, worked out before hand edits
   }
 }
 for (const p of D.prods) {
-  const o = OV[p.title + '|' + (p.y1 || '')];
-  if (!o) continue;
+  const o = OV[p.title + '|' + (p.y1 || '')] || {};
   for (const k of ['platform', 'studio', 'y1', 'y2', 'ongoing', 'genres']) if (k in o) p[k] = o[k];
+  if (p.platform && /vod/i.test(p.platform)) p.platform = [...new Set(p.platform.split(/\s*,\s*/).map(x => /vod/i.test(x) ? 'VOD' : x))].join(', ');
   if (o.tposter) p.poster = 'https://image.tmdb.org/t/p/w342' + o.tposter;  // approved in the poster review queue
   if (o.poster) p.poster = SITE + o.poster;
   else if (o.noposter) p.poster = '';  // a wrong poster taken off by hand

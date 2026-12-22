@@ -2358,6 +2358,13 @@ def one_episode(prods):
                 seen.add(k); keep.append(c)
         p['cr'] = keep
 
+def vod_one(prods):
+    """'yes VOD', 'HOT VOD Young': a dubbed film is usually on every VOD service, so it just reads 'VOD'."""
+    for p in prods:
+        v = p.get('platform') or ''
+        if re.search('vod', v, re.I):
+            p['platform'] = ', '.join(dict.fromkeys('VOD' if re.search('vod', x, re.I) else x for x in re.split(r'\s*,\s*', v)))
+
 def drop_empty_twins(prods):
     """A title with no credits of its own beside a same-name, same-year title that has credits is the same
     show from another source (\"סמי הכבאי\" 1987 twice, once as the Welsh "Sam Tân"): the empty one goes."""
@@ -2414,6 +2421,7 @@ def main():
     add_tmdb_posters(base['prods'])
     one_episode(base['prods'])
     drop_empty_twins(base['prods'])
+    vod_one(base['prods'])
     try:
         anim_check(base['prods'])
     except Exception as e:
