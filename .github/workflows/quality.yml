@@ -1,0 +1,24 @@
+name: דוח איכות שבועי
+on:
+  schedule:
+    - cron: '23 5 * * 0'   # every Sunday, about 07:23-08:23 Israel time
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: update
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python scripts/quality.py
+      - name: Save the report
+        run: |
+          git config user.name "echodub-bot"
+          git config user.email "echodub-bot@users.noreply.github.com"
+          git add public/quality.json
+          git diff --cached --quiet || git commit -m "דוח איכות $(date -u +%F)"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; sleep $((i*5)); done

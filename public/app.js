@@ -164,7 +164,7 @@ async function init(){
  fetch(RAW+"logos.json?t="+FRESH()).then(r=>r.ok?r.json():{}).then(j=>{LOGO={};for(const k in j||{})LOGO[k]=RAW+String(j[k]).replace(/^\//,"");heLogos();if(Object.keys(LOGO).length&&!onAdmin()&&LOADED)reRoute()}).catch(()=>{});
  fetch(RAW+"photos.json?t="+FRESH()).then(r=>r.ok?r.json():{}).then(j=>{PH=j||{};for(const k in PH)if(!/^(https?:|data:)/.test(PH[k]))PH[k]=RAW+PH[k].replace(/^\//,"");if(Object.keys(PH).length&&!onAdmin()&&LOADED)reRoute()}).catch(()=>{});
  try{const ovP=fetch(RAW+"overrides.json?t="+FRESH()).then(r=>r.ok?r.json():{}).catch(()=>({}));D=await (await fetch("/data.json")).json();if(D.v===2){const N=D.names,K=D.kinds;for(const p of D.prods){p.cr=p.cr.map(c=>{const r=(c[2]||"").replace(/\(פרקים (\d+)\)/g,"(פרק $1)").replace(/\/\s*\//g,"/").replace(/\s+\/(?=\S)/g," / ");return c.length>3?[N[c[0]],K[c[1]],r,c[3]]:[N[c[0]],K[c[1]],r]});{const seen=new Set();p.cr=p.cr.filter(c=>{if(JUNK_N.has(c[0]))return false;const k=c[0]+"|"+c[1]+"|"+c[2];if(seen.has(k))return false;seen.add(k);return true})}const s=p.poster;if(s)p.poster=s[0]==="t"?"https://image.tmdb.org/t/p/w342"+s.slice(1):s[0]==="w"?"https://static.wikia.nocookie.net/"+s.slice(1):s;for(const k of["title","base","variant","orig","plot","len","type","kind","studio","platform"])if(p[k]==null)p[k]="";p.platform=vodOne(p.platform);for(const k of["genres","channels"])if(!p[k])p[k]=[];if(p.id==null)p.id=D.prods.indexOf(p)}D.src=[]}SLUG=buildSlugs(D.prods);LIFE=new Map();if(D.life)for(const [i,v] of Object.entries(D.life))LIFE.set(D.names[+i],v);OV=await ovP;MERGE=OV._people||{};for(const p of D.prods)for(const c of p.cr)if(MERGE[c[0]])c[0]=MERGE[c[0]];for(const p of D.prods)p.okey=p.title+"|"+(p.y1||"");{const have=new Set(D.prods.map(p=>p.okey));for(const k of Object.keys(OV)){if(k[0]==="_"||have.has(k))continue;const [t,y]=k.split("|"),c=D.prods.filter(p=>p.title===t||(p.aka||[]).includes(t)),m=c.length===1?c:c.filter(p=>String(p.premiere||"").slice(0,4)===y);if(m.length===1&&!OV[m[0].okey])OV[m[0].okey]=OV[k]}}/* an edit saved before the title's year changed (a dub year found later) still finds its title */for(const p of D.prods){const o=OV[p.okey];if(!o)continue;if("platform" in o){p.platform=o.platform||"";p.channels=o.platform?o.platform.split(/\s*,\s*/):[]}if("studio" in o)p.studio=(o.studio||"").split(/\s*,\s*/).map(x=>STUDIO_SAME[x]||x).filter((x,i,l)=>x&&l.indexOf(x)===i).join(", ");if(o.kind)p.kind=o.kind;if("y1" in o)p.y1=o.y1;if("y2" in o)p.y2=o.y2;if("ongoing" in o)p.ongoing=!!o.ongoing;if(Array.isArray(o.genres))p.genres=o.genres;if(o.tposter)p.poster="https://image.tmdb.org/t/p/w342"+o.tposter;if(o.poster)p.poster=RAW+o.poster.replace(/^\//,"");if(o.noposter&&!o.poster)p.poster="";if(o.trailer)p.trailer={id:o.trailer,ch:""};applyCr(p,o);if(Object.keys(o).some(k=>k!=="add"&&k!=="del"))p.edited=true}}catch(e){$("#view").innerHTML='<p role="alert">לא הצלחנו לטעון את המאגר. נסו לרענן את הדף.</p>';return}
- P=D.prods;if(D.updated){const u=D.updated.split("-");$("#upd").textContent="עודכן לאחרונה: "+u[2]+"."+u[1]+"."+u[0]}
+ P=D.prods;{/* two entries of the same title (admin "איחוד כותרים"): credits move to the kept one, the other one's address leads there */const TM=OV._tmerge||{};for(const fk in TM){const f=P.find(p=>p.slug===fk),t=P.find(p=>p.slug===TM[fk]);if(!f||!t||f===t)continue;const seen=new Set(t.cr.map(c=>c[0]+"|"+c[1]+"|"+c[2]));for(const c of f.cr){const k=c[0]+"|"+c[1]+"|"+c[2];if(!seen.has(k)){seen.add(k);t.cr.push(c)}}for(const k of["poster","studio","platform","plot","orig"])if(!t[k]&&f[k])t[k]=f[k];f.cr=[];f.now=false;f.mergedInto=t}}if(D.updated){const u=D.updated.split("-");$("#upd").textContent="עודכן לאחרונה: "+u[2]+"."+u[1]+"."+u[0]}
  {const hp=(x,y)=>x?[...new Set(x.split(/\s*,\s*/).map(c=>plYear(PLHE[c]||c,y)))].join(", "):x;for(const p of P){p.platform=hp(p.platform,p.y1||0);if(p.channels)p.channels=[...new Set(p.channels.map(c=>plYear(PLHE[c]||c,p.y1||0)))];if(p.parts)for(const q of p.parts)if(q&&q.channel)q.channel=PLHE[q.channel]||q.channel}}
  {const hs=x=>x?x.split(", ").filter(st=>st!=="Zoom Toon").map(st=>STHE[st]||st).join(", "):x;for(const p of P){if(p.studio&&p.studio.includes("Zoom Toon")&&!(p.platform||"").includes("Zoom Toon"))p.platform=(p.platform?p.platform+", ":"")+"Zoom Toon";p.studio=hs(p.studio);if(p.parts)for(const q of p.parts)if(q&&q.studio)q.studio=hs(q.studio)}}
  {const RF=Object.entries(OV._roles||{}),RX=OV._rolefix||{};if(RF.length||Object.keys(RX).length)for(const p of P)for(const c of p.cr){if(!c[2])continue;let r=c[2];for(const [f,t] of RF)r=r.split(f).join(t);const fx=Object.assign({},RX["*"]||{},RX[p.title.split(/[\s:\-]+/)[0]]||{});c[2]=[...new Set(r.split(/\s*\/\s*/).map(x=>fx[x.trim()]||x.trim()))].join(" / ")}}
@@ -187,7 +187,7 @@ function route(){
  const path=decodeURIComponent(location.pathname||"/");const prm=new URLSearchParams(location.search);const seg=path.split("/").filter(Boolean);
  try{
  if(!seg.length)return home();
- if(seg[0]==="p"){let p=SLUG.get(seg[1]);if(!p&&/^\d+$/.test(seg[1])&&P[+seg[1]]){p=P[+seg[1]];history.replaceState(null,"","/p/"+encodeURIComponent(p.slug)+location.search)}if(!p)throw 0;return prod(p.id)}
+ if(seg[0]==="p"){let p=SLUG.get(seg[1]);if(!p&&/^\d+$/.test(seg[1])&&P[+seg[1]]){p=P[+seg[1]];history.replaceState(null,"","/p/"+encodeURIComponent(p.slug)+location.search)}if(!p)throw 0;if(p.mergedInto){p=p.mergedInto;history.replaceState(null,"","/p/"+encodeURIComponent(p.slug)+location.search)}return prod(p.id)}
  if(seg[0]==="n"){const s=seg.slice(1).join("/");let n=NBY.get(s)||s;if(!people.has(n)){const old=Object.keys(MERGE).find(k=>nameSlug(k)===s||k===s);if(old){n=MERGE[old];history.replaceState(null,"",nl(n)+location.search)}}return person(n,prm)}
  if(seg[0]==="c")return compare(seg.slice(1).join("/"));
  if(seg[0]==="ch")return character(seg.slice(1).join("/"));
@@ -200,7 +200,20 @@ function route(){
  if(seg[0]==="fix")return fix(prm);
  if(seg[0]==="admin")return admin(prm);
  }catch(e){console.error(e)}
- render('<h1>הדף לא נמצא</h1><p><a href="/">חזרה לדף הבית</a></p>')
+ notFound(seg)
+}
+/* a broken link: guess what was meant from the words in the address */
+function notFound(seg){
+ const raw=decodeURIComponent(seg.slice(-1)[0]||"").replace(/-\d{4}(-\d+)?$/,"").replace(/[-_+]+/g," ").trim(),q=tkey(raw);
+ const bg=s=>{const o=new Set();for(let i=0;i<s.length-1;i++)o.add(s.slice(i,i+2));return o},Q=bg(q);
+ const sim=s=>{const k=tkey(s);if(!k||!q)return 0;if(k===q)return 2;if(k.includes(q)||q.includes(k))return 1.2;const B=bg(k);let n=0;for(const x of Q)if(B.has(x))n++;return 2*n/((Q.size+B.size)||1)};
+ const top=(L,f)=>L.map(x=>[x,f(x)]).filter(x=>x[1]>=.5).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0]);
+ const T=q.length>1?top(P.filter(p=>p.cr.length),p=>Math.max(sim(p.title),sim(p.orig||""))):[],N=q.length>1?top([...people.keys()],sim):[];
+ render(`<div class="stack"><h1>הדף לא נמצא</h1><p class="muted">ייתכן שהקישור ישן או שהשם השתנה.</p>
+ ${T.length+N.length?`<section class="sec" aria-labelledby="nf-h"><h2 id="nf-h">אולי התכוונתם ל:</h2>
+ ${T.length?`<div class="rows">${T.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div></div>`).join("")}</div>`:""}
+ ${N.length?`<div class="chips">${N.map(n=>`<a class="btn" href="${nl(n)}">${esc(n)}</a>`).join("")}</div>`:""}</section>`:""}
+ <div class="chips">${raw?`<a class="btn pri" href="/search?q=${encodeURIComponent(raw)}">חיפוש: <bdi>${esc(raw)}</bdi></a>`:""}<a class="btn" href="/">חזרה לדף הבית</a></div></div>`,"הדף לא נמצא")
 }
 
 function newList(){return P.filter(p=>p.cr.length&&((p.y1||0)>=2025||(p.y2||0)>=2025||(p.ongoing&&(p.y1||0)>=2023))).sort((a,b)=>Math.max(b.y1||0,b.y2||0)-Math.max(a.y1||0,a.y2||0)||b.cr.length-a.cr.length)}
@@ -510,6 +523,9 @@ function admin(prm){
      <div class="chips"><button class="btn pri" type="submit">שמירת הדיווח</button></div>
     </form></details>
    <datalist id="rp-titles"></datalist><datalist id="rp-names"></datalist></section>
+  <section class="card stack" aria-labelledby="q-h"><h2 id="q-h">דוח איכות <span id="q-n" class="muted"></span></h2>
+  <p class="muted" style="margin:0">בדיקה שבועית שמחפשת דברים שנראים שגויים. כלום לא משתנה עד שתאשרו. "בסדר" מסתיר פריט מהדוחות הבאים.</p>
+  <div role="group" aria-label="סוג" class="chips" id="q-tabs"></div><div id="q-list" class="stack"></div><p id="q-st" role="status" class="muted"></p></section>
   <section class="card stack"><h2>הוספת תמונה</h2>
   <form id="up" class="stack" novalidate>
    <label>שם<input id="up-name" list="up-names" autocomplete="off" required placeholder="מספיק להתחיל להקליד" aria-describedby="up-hint"></label><div id="up-sug" class="chips" aria-label="שמות מתאימים"></div><p id="up-hint" class="sr">אחרי שתי אותיות יופיעו שמות מתאימים לבחירה.</p><datalist id="up-names">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
@@ -571,6 +587,20 @@ function admin(prm){
   <fieldset id="mg-pick" class="stack" hidden style="border:1px solid var(--ln2);border-radius:12px;padding:12px"><legend>איזה שם יוצג באתר?</legend><div id="mg-opts" class="stack"></div></fieldset>
   <div class="chips"><button class="btn pri" type="button" id="mg-go">איחוד</button></div><p id="mg-st" role="status" class="muted"></p>
   <div id="mg-list"></div></section>
+  <section class="card stack" aria-labelledby="tm-h"><h2 id="tm-h">איחוד כותרים</h2>
+  <p class="muted">אותו כותר שמופיע פעמיים. כל הקרדיטים יעברו לכותר שתבחרו, והכתובת של השני תוביל אליו.</p>
+  <label>כותר ראשון<input id="tm-a" list="tm-titles" autocomplete="off"></label>
+  <label>כותר שני<input id="tm-b" list="tm-titles" autocomplete="off"></label><datalist id="tm-titles"></datalist>
+  <fieldset class="stack" style="border:1px solid var(--ln2);border-radius:12px;padding:12px"><legend>איזה כותר יישאר?</legend>
+  <label class="chk"><input type="radio" name="tm-keep" value="a" checked> הראשון</label><label class="chk"><input type="radio" name="tm-keep" value="b"> השני</label></fieldset>
+  <div class="chips"><button class="btn pri" type="button" id="tm-go">איחוד</button></div><p id="tm-st" role="status" class="muted"></p>
+  <div id="tm-list"></div></section>
+  <section class="card stack" aria-labelledby="ak-h"><h2 id="ak-h">כינויים</h2>
+  <p class="muted">שם נוסף שאדם מוכר בו. הכינוי מופיע מתחת לשם בדף שלו, ואפשר לחפש לפיו.</p>
+  <label>שם<input id="ak-n" list="rp-names" autocomplete="off"></label>
+  <label>כינוי<input id="ak-v" autocomplete="off"></label>
+  <div class="chips"><button class="btn pri" type="button" id="ak-go">הוספת כינוי</button></div><p id="ak-st" role="status" class="muted"></p>
+  <div id="ak-list"></div></section>
   <section class="card stack" aria-labelledby="sg-h"><h2 id="sg-h">הצעות אולפן</h2>
   <p class="muted" style="margin:0">כותר אחד בכל פעם, עם מה שהבמאי ביים סביב אותה שנה ובאיזה אולפן. מה שתאשרו יופיע באתר.</p>
   <div role="group" aria-label="איזה הצעות להציג" class="chips"><button type="button" class="chip" id="sg-t1" aria-pressed="true">לאישור</button><button type="button" class="chip" id="sg-t2" aria-pressed="false">אושרו</button></div>
@@ -694,6 +724,35 @@ function admin(prm){
     <div class="chips"><button type="button" class="btn pri" data-ok="${i}">הוספה</button><button type="button" class="btn" data-no="${i}">דחייה</button></div></article>`}).join("")};
   const rpProd=v=>{const m=v.match(/^(.*?)\s*\((\d{4})\)$/);return m?P.find(x=>x.title===m[1]&&String(x.y1)===m[2]):P.find(x=>x.title===v)};
   $("#rp-titles").innerHTML=P.filter(p=>p.cr.length).map(p=>`<option value="${esc(p.title+(p.y1?" ("+p.y1+")":""))}">`).join("");$("#rp-names").innerHTML=names.map(n=>`<option value="${esc(n)}">`).join("");
+  /* a title as typed in the form: "name (year)", and "#2" for a second entry with the same name and year */
+  const tmLabel=p=>{const m=p.slug.match(/-(\d+)$/),tw=p.y1&&m&&p.slug.endsWith(String(p.y1)+"-"+m[1]);return p.title+(p.y1?" ("+p.y1+")":"")+(tw?" #"+m[1]:"")};
+  {const TML=new Map(P.filter(p=>p.cr.length||p.mergedInto).map(p=>[tmLabel(p),p]));
+   $("#tm-titles").innerHTML=[...TML.keys()].map(v=>`<option value="${esc(v)}">`).join("");
+   const tmFind=v=>TML.get(v.trim())||(v=decodeURIComponent(v.trim().replace(/^.*\/p\//,"")),SLUG.get(v));
+   const tmName=sl=>{const p=P.find(x=>x.slug===sl);return p?tmLabel(p):sl};
+   const tmList=()=>{const M=OV._tmerge||{},K=Object.keys(M);$("#tm-list").innerHTML=K.length?`<h3>כותרים שאוחדו</h3><ul class="stack" style="padding:0;list-style:none">${K.map(k=>`<li class="chips" style="align-items:center"><span>${esc(tmName(k))} ← ${esc(tmName(M[k]))}</span><button class="btn" type="button" data-untm="${esc(k)}">ביטול</button></li>`).join("")}</ul>`:""};tmList();
+   $("#tm-go").addEventListener("click",async()=>{const st=$("#tm-st"),a=tmFind($("#tm-a").value),b=tmFind($("#tm-b").value);if(!a||!b||a===b){st.textContent="בחרו שני כותרים שונים מהרשימה.";return}
+    const keepA=($("input[name=tm-keep]:checked")||{}).value!=="b",to=keepA?a:b,from=keepA?b:a;if(!confirm(`להעביר את כל הקרדיטים של "${from.title}" (${from.y1||""}) אל "${to.title}" (${to.y1||""})?`))return;st.textContent="שומר...";
+    try{const r=await call({action:"tmerge",from:from.slug,to:to.slug});OV._tmerge=r.map||{};st.textContent="אוחד. באתר זה יופיע תוך כמה דקות.";$("#tm-a").value=$("#tm-b").value="";tmList()}catch(c){if(c===401){login();return}st.textContent="השמירה נכשלה. נסו שוב."}});
+   $("#tm-list").addEventListener("click",async e=>{const b=e.target.closest("[data-untm]");if(!b)return;const st=$("#tm-st");st.textContent="מבטל...";try{const r=await call({action:"untmerge",from:b.dataset.untm});OV._tmerge=r.map||{};st.textContent="האיחוד בוטל. זה יופיע באתר תוך כמה דקות.";tmList()}catch(c){if(c===401){login();return}st.textContent="הביטול נכשל."}});
+   const akList=()=>{const M=OV._aka||{},K=Object.keys(M).filter(k=>M[k].length);$("#ak-list").innerHTML=K.length?`<h3>כינויים קיימים</h3><ul class="stack" style="padding:0;list-style:none">${K.flatMap(k=>M[k].map(v=>`<li class="chips" style="align-items:center"><span>${esc(k)}: ${esc(v)}</span><button class="btn" type="button" data-unak="${esc(k)}" data-v="${esc(v)}" aria-label="הסרת הכינוי ${esc(v)} של ${esc(k)}">הסרה</button></li>`)).join("")}</ul>`:""};akList();
+   const akSave=async(n,L,msg)=>{const st=$("#ak-st");st.textContent="שומר...";try{const r=await call({action:"aka",name:n,nicks:L});OV._aka=r.map||{};st.textContent=msg;akList()}catch(c){if(c===401){login();return}st.textContent="השמירה נכשלה. נסו שוב."}};
+   $("#ak-go").addEventListener("click",()=>{const n=$("#ak-n").value.trim(),v=$("#ak-v").value.trim(),st=$("#ak-st");if(!people.has(n)){st.textContent="בחרו שם מהרשימה.";$("#ak-n").focus();return}if(!v){st.textContent="כתבו כינוי.";$("#ak-v").focus();return}
+    const L=[...new Set([...akaOf(n),v])];akSave(n,L,`הכינוי "${v}" נוסף ל${n}. באתר זה יופיע תוך כמה דקות.`);$("#ak-v").value=""});
+   $("#ak-list").addEventListener("click",e=>{const b=e.target.closest("[data-unak]");if(!b)return;const n=b.dataset.unak,v=b.dataset.v;akSave(n,akaOf(n).filter(x=>x!==v),`הכינוי "${v}" הוסר.`)})}
+  {const QK={dup_title:"כותרים כפולים",dup_name:"שמות דומים",role:"כתיב דמויות",year:"שנים חשודות"};let Q=[],qk="dup_title";const byKey=k=>P.find(p=>p.slug===k)||SLUG.get(k);
+   const qDraw=()=>{const cnt=k=>Q.filter(x=>x.kind===k).length;$("#q-n").textContent=Q.length?`(${Q.length})`:"";if(!Q.some(x=>x.kind===qk))qk=Object.keys(QK).find(k=>cnt(k))||qk;
+    $("#q-tabs").innerHTML=Object.keys(QK).filter(k=>cnt(k)).map(k=>`<button type="button" class="chip" data-qk="${k}" aria-pressed="${k===qk}">${QK[k]} (${cnt(k)})</button>`).join("");
+    const L=Q.filter(x=>x.kind===qk).slice(0,40);
+    $("#q-list").innerHTML=L.length?L.map(x=>`<article class="card stack" style="padding:12px"><p style="margin:0">${esc(x.text)}</p><div class="chips">${x.links.map(l=>{const p=l.p&&byKey(l.p);return l.n?`<a class="btn" href="${nl(l.n)}" target="_blank" rel="noopener">${esc(l.t)}</a>`:p?`<a class="btn" href="${pl(p.id)}" target="_blank" rel="noopener">${esc(l.t)}</a>`:""}).join("")}</div>
+     <div class="chips">${x.fix?`<button class="btn pri" type="button" data-qfix="${x.id}" data-to="b">לכתוב "${esc(x.fix.b)}"</button><button class="btn pri" type="button" data-qfix="${x.id}" data-to="a">לכתוב "${esc(x.fix.a)}"</button>`:""}${x.tm?`<button class="btn pri" type="button" data-qtm="${x.id}">לאיחוד כותרים</button>`:""}${x.mg?`<button class="btn pri" type="button" data-qmg="${x.id}">לאיחוד אנשים</button>`:""}<button class="btn" type="button" data-qok="${x.id}">בסדר</button></div></article>`).join("")+(cnt(qk)>40?`<p class="muted">ועוד ${cnt(qk)-40}. מה שתסמנו ייעלם ויפנה מקום לבאים.</p>`:""):'<p class="muted">אין כרגע מה לבדוק.</p>'};
+   const done=id=>{Q=Q.filter(x=>x.id!==id);qDraw()};
+   fetch(RAW+"quality.json?t="+Date.now()).then(r=>r.ok?r.json():{items:[]}).then(j=>{const ok=new Set(OV._qok||[]);Q=(j.items||[]).filter(x=>!ok.has(x.id));qDraw()}).catch(e=>{console.error(e);$("#q-list").innerHTML='<p class="muted">עדיין אין דוח.</p>'});
+   $("#q-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-qk]");if(b){qk=b.dataset.qk;qDraw()}});
+   $("#q-list").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const st=$("#q-st"),id=b.dataset.qok||b.dataset.qfix||b.dataset.qtm||b.dataset.qmg,x=Q.find(y=>y.id===id);if(!x)return;
+    if(b.dataset.qtm){const pa=P.find(p=>p.slug===x.tm[0]),pb=P.find(p=>p.slug===x.tm[1]);if(!pa||!pb){st.textContent="הכותר לא נמצא.";return}$("#tm-a").value=tmLabel(pa);$("#tm-b").value=tmLabel(pb);$("#tm-h").scrollIntoView({block:"start"});$("#tm-a").focus();return}
+    if(b.dataset.qmg){$("#mg-a").value=x.mg[0];$("#mg-b").value=x.mg[1];$("#mg-a").dispatchEvent(new Event("input",{bubbles:true}));$("#mg-b").dispatchEvent(new Event("input",{bubbles:true}));$("#mg-h").scrollIntoView({block:"start"});$("#mg-a").focus();return}
+    st.textContent="שומר...";try{if(b.dataset.qfix){const to=x.fix[b.dataset.to],from=b.dataset.to==="a"?x.fix.b:x.fix.a;await call({action:"rolefix",f:x.fix.f,from,to});st.textContent=`נשמר: "${from}" ייכתב "${to}". באתר זה יופיע תוך כמה דקות.`}else st.textContent="סומן כבסדר.";await call({action:"qok",id});done(id)}catch(c){if(c===401){login();return}st.textContent="השמירה נכשלה. נסו שוב."}})}
   $("#rp-new").addEventListener("submit",async e=>{e.preventDefault();const t=$("#rpn-t").value.trim(),n=$("#rpn-n").value.trim(),st=$("#rp-st");if(!t||!n){st.textContent="צריך כותר ושם.";(t?$("#rpn-n"):$("#rpn-t")).focus();return}const p=rpProd(t);
    try{st.textContent="שומר...";await call({action:"reportNew",title:p?p.title:t,name:n,role:$("#rpn-r").value.trim(),url:$("#rpn-u").value.trim(),note:$("#rpn-o").value.trim(),prod:p?String(P.indexOf(p)):""});e.target.reset();st.textContent="הדיווח נשמר.";rpLoad()}catch(c){if(c===401){login();return}st.textContent="השמירה נכשלה. נסו שוב."}});
   const rpLoad=async()=>{try{const j=await call({action:"reports"});RP=j.reports||[];$("#rp-n").textContent=RP.length?`(${RP.length} פתוחים)`:"";rpDraw()}catch(c){if(c===401){login();return}$("#rp-list").innerHTML='<p class="muted">לא הצלחנו לטעון את הדיווחים.</p>'}};

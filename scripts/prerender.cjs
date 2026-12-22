@@ -86,7 +86,7 @@ const shell = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
 const LOADING = '<div class="wrap" id="view"><div class="skel" role="status"><span class="sr">טוען את המאגר...</span><div class="sk-card" aria-hidden="true"><div class="sk sk-p"></div><div class="sk-col"><div class="sk sk-t"></div><div class="sk sk-l"></div><div class="sk sk-l2"></div></div></div><div class="sk sk-row" aria-hidden="true"></div><div class="sk sk-row" aria-hidden="true"></div><div class="sk sk-row s2" aria-hidden="true"></div></div></div>';
 if (!shell.includes(LOADING) || !shell.includes('<title>')) throw new Error('index.html changed; update prerender');
 
-function page(url, title, desc, body, img, type) {
+function page(url, title, desc, body, img, type, ld) {
   const head = [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(desc)}">`,
@@ -98,6 +98,7 @@ function page(url, title, desc, body, img, type) {
     `<meta property="og:description" content="${esc(desc)}">`,
     `<meta property="og:url" content="${SITE}${url}">`,
     img ? `<meta property="og:image" content="${esc(img)}">` : '',
+    ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : '',
   ].filter(Boolean).join('\n');
   return shell.replace(/<meta name="description"[^>]*>\n?/, '').replace(/<title>[^<]*<\/title>/, head)
     .replace(LOADING, `<div class="wrap" id="view">${body}</div>`);
@@ -132,7 +133,13 @@ for (const p of shown) {
   const body = `<div class="stack"><h1>${esc(p.title)}</h1>${p.orig ? `<p lang="en" dir="auto">${esc(p.orig)}</p>` : ''}${facts ? `<p>${facts}</p>` : ''}`
     + (p.poster ? `<img src="${esc(p.poster)}" alt="כרזה: ${esc(p.title)}" width="171" referrerpolicy="no-referrer">` : '')
     + (p.plot ? `<p>${esc(p.plot)}</p>` : '') + secs + '</div>';
-  write('p/' + p.slug, page(pl(p), t, desc, body, p.poster, p.kind === 'סרט' ? 'video.movie' : p.kind === 'סדרה' ? 'video.tv_show' : 'website'));
+  const ld = { '@context': 'https://schema.org', '@type': p.kind === 'סרט' ? 'Movie' : p.kind === 'סדרה' ? 'TVSeries' : 'CreativeWork',
+    name: p.title, inLanguage: 'he', url: SITE + pl(p), ...(p.orig ? { alternateName: p.orig } : {}), ...(p.y1 ? { datePublished: String(p.y1) } : {}),
+    ...(p.poster ? { image: p.poster } : {}), ...(p.plot ? { description: p.plot } : {}),
+    ...(p.studio ? { productionCompany: p.studio.split(', ').map(x => ({ '@type': 'Organization', name: x })) } : {}),
+    ...(dir.length ? { director: dir.map(x => ({ '@type': 'Person', name: x, url: SITE + nl(x) })) } : {}),
+    ...(voices.length ? { actor: voices.filter(c => !NOT_PERSON.has(c[0])).slice(0, 60).map(c => ({ '@type': 'PerformanceRole', roleName: c[2] || undefined, actor: { '@type': 'Person', name: c[0], url: SITE + nl(c[0]) } })) } : {}) };
+  write('p/' + p.slug, page(pl(p), t, desc, body, p.poster, p.kind === 'סרט' ? 'video.movie' : p.kind === 'סדרה' ? 'video.tv_show' : 'website', ld));
 }
 
 // a page per person
@@ -147,7 +154,10 @@ for (const [n, L] of people) {
   const body = `<div class="stack"><h1>${esc(n)}</h1><p>${esc(roles.join(' · '))}</p><section class="sec"><h2>הפקות</h2><ul>`
     + list.map(([p, xs]) => `<li><a href="${pl(p)}">${esc(p.title)}</a>${p.y1 ? ` (${p.y1})` : ''} - ${xs.map(x => esc(x.r || KIND[x.k])).join(', ')}</li>`).join('')
     + '</ul></section></div>';
-  write('n/' + NSL.get(n), page(nl(n), t, desc, body, PHOTOS[n] ? 'https://raw.githubusercontent.com/Elior-sasi/echodub/main/public/' + PHOTOS[n].replace(/^\//, '') : null, 'profile'));  // the voice actor's own photo in link previews
+  const pimg = PHOTOS[n] ? 'https://raw.githubusercontent.com/Elior-sasi/echodub/main/public/' + PHOTOS[n].replace(/^\//, '') : null;
+  const pld = { '@context': 'https://schema.org', '@type': 'Person', name: n, url: SITE + nl(n), ...(pimg ? { image: pimg } : {}),
+    jobTitle: roles.join(', '), performerIn: list.slice(0, 40).map(([p]) => ({ '@type': p.kind === 'סרט' ? 'Movie' : p.kind === 'סדרה' ? 'TVSeries' : 'CreativeWork', name: p.title, url: SITE + pl(p) })) };
+  write('n/' + NSL.get(n), page(nl(n), t, desc, body, pimg, 'profile', pld));  // the voice actor's own photo in link previews  // the voice actor's own photo in link previews
 }
 
 // sitemap

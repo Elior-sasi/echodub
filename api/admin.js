@@ -99,7 +99,48 @@ export default async function handler(req, res) {
     } catch (e) {
       return res.status(502).json({ error: String(e.message || e) });
     }
-  }  if (b.action === 'edit' || b.action === 'editMany') {
+  }
+  if (b.action === 'aka' || b.action === 'tmerge' || b.action === 'untmerge' || b.action === 'qok' || b.action === 'rolefix') {
+    // nicknames (_aka) and two entries of one title joined (_tmerge), kept in overrides.json
+    const t = v => String(v || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 160);
+    try {
+      const cur = await gh('/contents/public/overrides.json?ref=main');
+      const all = cur ? JSON.parse(Buffer.from(cur.content, 'base64').toString('utf8') || '{}') : {};
+      let map, msg;
+      if (b.action === 'qok') {
+        // a quality-report item checked and found fine: the weekly report leaves it out
+        const id = t(b.id).replace(/[^0-9a-f]/g, '').slice(0, 12);
+        if (!id) return res.status(400).json({ error: 'id' });
+        map = [...new Set([...(all._qok || []), id])];
+        all._qok = map; msg = 'דוח איכות: נבדק';
+      } else if (b.action === 'rolefix') {
+        // one franchise, a character spelled two ways: write it one way (same as the _rolefix fixes)
+        const f = t(b.f), from = t(b.from), to = t(b.to);
+        if (!f || !from || !to || from === to) return res.status(400).json({ error: 'role' });
+        all._rolefix = all._rolefix || {};
+        all._rolefix[f] = Object.assign(all._rolefix[f] || {}, { [from]: to });
+        map = all._rolefix; msg = 'תיקון דמות: ' + from + ' -> ' + to;
+      } else if (b.action === 'aka') {
+        const name = t(b.name), nicks = (Array.isArray(b.nicks) ? b.nicks : []).map(t).filter(Boolean).slice(0, 10);
+        if (!name) return res.status(400).json({ error: 'name' });
+        map = all._aka || {};
+        if (nicks.length) map[name] = nicks; else delete map[name];
+        all._aka = map; msg = 'כינויים: ' + name;
+      } else {
+        const from = t(b.from), to = t(b.to);
+        if (!from || (b.action === 'tmerge' && (!to || to === from))) return res.status(400).json({ error: 'titles' });
+        map = all._tmerge || {};
+        if (b.action === 'tmerge') { for (const k of Object.keys(map)) if (map[k] === from) map[k] = to; delete map[to]; map[from] = to; } else delete map[from];
+        all._tmerge = map; msg = (b.action === 'tmerge' ? 'איחוד כותרים: ' + from + ' -> ' + to : 'ביטול איחוד כותרים: ' + from);
+      }
+      await gh('/contents/public/overrides.json', 'PUT', { message: msg, branch: 'main',
+        content: Buffer.from(JSON.stringify(all, null, 0)).toString('base64'), ...(cur ? { sha: cur.sha } : {}) });
+      return res.status(200).json({ ok: true, map });
+    } catch (e) {
+      return res.status(502).json({ error: String(e.message || e) });
+    }
+  }
+  if (b.action === 'edit' || b.action === 'editMany') {
     // title details set by hand (broadcaster, year, kind, studio); they win over the sources and survive the nightly update.
     // Only the fields sent are set, so a studio approved alone leaves the rest to the sources.
     const clean = fields => {
