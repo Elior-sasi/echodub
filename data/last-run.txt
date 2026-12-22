@@ -20,18 +20,19 @@ cartoons: series 479 to read 0
 cartoons: 66 titles with data
 english names given in hebrew: 1039
 english names matched to hebrew by sound: 61
-tmdb: details filled for 216
+tmdb: details filled for 293
 poster suggestions for review: 74
 official names from the wiki + TMDB: 7
-tmdb: streaming services added for 241
-tmdb: looked up 70
+tmdb: streaming services added for 250
+tmdb: looked up 0
 dropped empty twin בילבי 1969 Pippi Långstrump
+dropped empty twin הדרדסים 1981 The Smurfs
 dropped empty twin סמי הכבאי 1987 Sam Tân
 dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הנסיך הקטן 2015 The Little Prince
 dropped empty twin מולאן 1998 Mulan
 animation check: not animation on TMDB 11
-posters: 2984
+posters: 2982
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: אג'י באג'י 2015 <- אג'י באג'י 2015
   joined: בוב הבנאי 1999 <- בוב הבנאי 1999
@@ -74,25 +75,26 @@ posters: 2984
   joined: פוקימון: מעשיות ארקיאוס 2022 <- פוקמון: מעשיות ארקיאוס 2022
   joined: פטר והזאב 2001 <- פטר והזאב 2001
   joined: פיניאס ופרב הסרט: קנדיס נגד היקום 2020 <- פיניאס ופרב הסרט: קנדיס נגד היקום 2020
+  joined: אווטאר: כשף האוויר האחרון 2024 <- אווטאר: כשף האוויר האחרון 2024
   joined: מארחת הפוקמונים 2023 <- מארחת הפוקימונים None
   joined: נינג'גו: עליית הדרקונים 2023 <- נינג'גו: עליית הדרקונים 2024
   joined: ריינבואו היי 2022 <- ריינבואו היי 2024
   joined: מואנה 2 2024 <- מואנה 2 2024
   joined: תעלול של מרוץ 2024 <- תעלול של מירוץ 2025
   joined: אנגרי בירדס - הסרט 3 2026 <- אנגרי בירדס 3 2026
-joined duplicate titles: 48
-company names dropped from credits 192
+joined duplicate titles: 49
+company names dropped from credits 193
 israeli cinema posters: found 188 used 8
-more posters: looked up 26 in use 239
+more posters: looked up 0 in use 239
 studio parts: archive crew credits placed 12
 trailers: looked up by name 0
-trailers: known 317 matched 141
+trailers: known 317 matched 140
 freetv error HTTP Error 403: Forbidden
 freetv error HTTP Error 403: Forbidden
 freetv: dubbed titles 63
 yes matched 58 of 62
 FREE TV matched 57 of 63
-character pictures from the dub wiki 17457
-character pictures: asked 0 titles with pictures 1674 pictures 19085
+character pictures from the dub wiki 16063
+character pictures: asked 0 titles with pictures 1618 pictures 17713
 birth dates for 958 people
-merged: +398 titles, +22751 credits, total 3951 titles
+merged: +398 titles, +22751 credits, total 3949 titles
