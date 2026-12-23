@@ -409,3 +409,25 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .hero:has(>.zoom img.av)>.zoom{grid-column:1;grid-row:1/3;order:0!important;align-self:center!important}
  .hero:has(>.zoom img.av) h1,.hero:has(>.zoom img.av) .chips{grid-column:2}
  .hero:has(>.zoom img.av)>div>*:not(h1):not(.chips){grid-column:1/-1}}
+/* posters instead of thin rows: home "חדש בדיבוב", studio / distributor / channel pages (Elior 23.12) */
+.rows.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px;padding:0;background:none;border:0}
+.rows.pgrid.pg2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.rows.pgrid,.rows.pgrid.pg2{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+.rows.pgrid>.row{min-width:0;display:block;border:0;padding:0;margin:0}
+.rows.pgrid>.row[hidden]{display:none}
+.rows.pgrid .rowl{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.rows.pgrid .rowl .pss{width:100%;height:auto;max-height:none;aspect-ratio:2/3;object-fit:cover;border-radius:10px;margin:0}
+.rows.pgrid span.pss{display:block;background:var(--sf2)}
+.rows.pgrid>.row>.tag{display:none}
+.rows.pgrid .cnt-m{display:block}
+.rows.pgrid .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rows.pgrid .t a{text-decoration:none;color:var(--tx);font-weight:600}
+.rows.pgrid .t a::after{content:"";position:absolute;inset:0}
+.rows.pgrid .rowl{position:relative}
+.rows.pgrid .rowl:has(a:focus-visible){outline:3px solid var(--link);outline-offset:3px;border-radius:10px}
+.rows.pgrid .t a:focus-visible{outline:none}
+.rows.pgrid .rowl:hover .t a{color:var(--linkh)}
+.rows.pgrid .rowl:not(:has(.pss))::before{content:"";display:block;aspect-ratio:2/3;background:var(--sf2);border-radius:10px}
+.rows.pgrid .l{min-width:0;display:flex;flex-direction:column}
+.rows.pgrid .s{display:block;overflow-wrap:anywhere;font-size:.85rem}
+.rows.pgrid .s bdi[dir=auto]{display:block;white-space:normal}

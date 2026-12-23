@@ -239,7 +239,7 @@ function home(){
  <div class="shelf">${soon().map(p=>{const pr=p.now_premiere||p.premiere,ps=p.now_poster||p.poster;return `<a class="cin" href="${pl(p.id)}">${ps?`<img src="${esc(ps)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:`<span class="cin-ph" aria-hidden="true"></span>`}<span class="cin-t">${esc(p.title)}</span><span class="cin-s">${pr?"בכורה ב-"+ltr(pr.slice(8,10)+"."+pr.slice(5,7)+(pr.slice(0,4)!==new Date().toISOString().slice(0,4)?"."+pr.slice(2,4):"")):p.y1?"בכורה ב-"+p.y1:""}${p.trailer?" · יש טריילר":""}</span></a>`}).join("")}</div></section>`:""}
  ${today()}
  <section class="sec" aria-labelledby="nh"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="nh">חדש בדיבוב</h2><a href="/new">לכל החדשים</a></div>
- <div class="rows">${nw.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span><span class="s cnt-m">${crN(p.cr.length)}</span></div></div><span class="tag cnt-d">${crN(p.cr.length)}</span></div>`).join("")}</div></section>
+ <div class="rows pgrid pg2">${nw.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span><span class="s cnt-m">${crN(p.cr.length)}</span></div></div><span class="tag cnt-d">${crN(p.cr.length)}</span></div>`).join("")}</div></section>
  <section class="sec"><h2>לפי סוג</h2><div class="chips">${["סרט","סדרה"].map(k=>`<a class="btn" href="/browse?type=${encodeURIComponent(k)}">${k==="סרט"?"סרטים":"סדרות"}</a>`).join("")}<a class="btn" href="/directors">צוות</a></div></section>
  </div>`,"")
 }
@@ -432,7 +432,7 @@ function compare(base){const vs=(byBase.get(tkey(base))||[]).slice().sort((a,b)=
 function studio(s){if(!studios.has(s)&&STHE[s])s=STHE[s];const L0=studios.get(s);if(!L0)throw 0;/* newest first */const L=[...L0].sort((a,b)=>Math.max(b.y2||0,b.y1||0)-Math.max(a.y2||0,a.y1||0)||(b.y1||0)-(a.y1||0)||a.title.localeCompare(b.title,"he"));
  const ppl=new Map();L.forEach(p=>p.cr.forEach(c=>{if(VOICE.includes(c[1]))ppl.set(c[0],(ppl.get(c[0])||0)+1)}));
  render(`<div class="stack"><section class="card st-hero">${logo(s,1)}<div class="st-tx"><h1><bdi>${esc(s)}</bdi></h1>${STEN[s]?`<p class="orig" lang="en" dir="ltr" style="margin:2px 0 0">${esc(STEN[s])}</p>`:""}<p class="muted">אולפן דיבוב · ${L.length} הפקות</p></div></section>
- <section class="sec"><h2>הפקות</h2><div class="rows">${L.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div></div>`).join("")}</div></section>
+ <section class="sec"><h2>הפקות</h2><div class="rows pgrid">${L.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div></div>`).join("")}</div></section>
  <section class="sec"><h2>מדבבים באולפן</h2><div class="chips">${[...ppl].sort((a,b)=>b[1]-a[1]).slice(0,40).map(([n])=>`<a class="chip" href="${nl(n)}">${esc(n)}</a>`).join("")}</div></section></div>`,s)
 }
 
@@ -440,7 +440,7 @@ function studio(s){if(!studios.has(s)&&STHE[s])s=STHE[s];const L0=studios.get(s)
 const dl=x=>"/d/"+encodeURIComponent(x);
 function distPage(s){const L=P.filter(p=>p&&p.dist===s).sort((a,b)=>Math.max(b.y2||0,b.y1||0)-Math.max(a.y2||0,a.y1||0)||a.title.localeCompare(b.title,"he"));if(!L.length)throw 0;const en=(L.find(p=>p.distEn)||{}).distEn;
  render(`<div class="stack"><section class="card st-hero">${logo(s,1)}<div class="st-tx"><h1><bdi>${esc(s)}</bdi></h1>${en?`<p class="orig" lang="en" dir="ltr" style="margin:2px 0 0">${esc(en)}</p>`:""}<p class="muted">חברת הפצה · ${nP(L.length)}</p></div></section>
- <section class="sec"><h2>הפקות</h2><div class="rows">${L.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div></div>`).join("")}</div></section></div>`,s)}
+ <section class="sec"><h2>הפקות</h2><div class="rows pgrid">${L.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div></div>`).join("")}</div></section></div>`,s)}
 const tvl=x=>"/tv/"+encodeURIComponent(x);
 const chanOf=p=>[...new Set([...platList(p),...(p.channels||[]).map(vodOne)].filter(Boolean))];
 let CHX=null;const chanIndex=()=>{if(!CHX){const m=new Map();for(const p of P)if(p.cr.length)for(const c of chanOf(p))m.set(c,(m.get(c)||0)+1);CHX=[...m].sort((a,b)=>b[1]-a[1])}return CHX};
@@ -451,7 +451,7 @@ function chanPage(raw){const s=decodeURIComponent(raw);const L=P.filter(p=>p.cr.
  render(`<div class="stack"><section class="card st-hero">${LOGO[s]?logo(s,1):PL_CIN.test(s)?`<span class="tv-ph" aria-hidden="true"><svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 11l-.6-3.2a1 1 0 0 1 .8-1.2l13.8-2.5a1 1 0 0 1 1.2.8L19.6 7 4 11z"/><path d="M8.5 6.2l2 3.6M13 5.4l2 3.6"/></svg></span>`:`<span class="tv-ph" aria-hidden="true">${esc(s.replace(/^ערוץ\s+/,"").slice(0,2))}</span>`}<div class="st-tx"><h1><bdi>${esc(s)}</bdi></h1>${STEN[s]?`<p class="orig" lang="en" dir="ltr" style="margin:2px 0 0">${esc(STEN[s])}</p>`:""}<p class="muted">${what} · ${L.length} כותרים מדובבים${y0?`<br>${(a=>ltr(a===y1?a:a+"-"+y1))(Math.max(y0,PL_START[s]||0))}`:""}</p></div></section>
  <dl class="stats">${[...kinds].sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div><dt>${KN[k]||"אחר"}</dt><dd>${n}</dd></div>`).join("")}</dl>
  ${dec.length>1?`<nav class="chips jump yrs tv-dec" aria-label="סינון לפי עשור"><button type="button" class="chip on" aria-pressed="true" data-dec="">הכול</button>${dec.map(d=>`<button type="button" class="chip" aria-pressed="false" data-dec="${d}">${(m=>ltr(m===d?String(d):d+"-"+m))(Math.max(...L.filter(p=>decOf(p)===d).map(p=>p.y1)))}</button>`).join("")}</nav>`:""}
- <section class="sec"><h2>כותרים</h2><div class="rows tv-rows">${L.map(p=>`<div class="row" data-dec="${decOf(p)}"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div></div>`).join("")}</div></section></div>`,s)}
+ <section class="sec"><h2>כותרים</h2><div class="rows tv-rows pgrid">${L.map(p=>`<div class="row" data-dec="${decOf(p)}"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div></div>`).join("")}</div></section></div>`,s)}
 document.addEventListener("click",e=>{const b=e.target.closest(".tv-dec [data-dec]");if(!b)return;const d=b.dataset.dec;for(const x of b.parentElement.children)x.setAttribute("aria-pressed",x===b),x.classList.toggle("on",x===b);document.querySelectorAll(".tv-rows .row").forEach(r=>r.hidden=!!d&&r.dataset.dec!==d)});
 function directors(){
  const dm=new Map();P.forEach(p=>p.cr.forEach(c=>{if(c[1]==="director")dm.set(c[0],(dm.get(c[0])||0)+1)}));
