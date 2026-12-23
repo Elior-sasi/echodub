@@ -509,3 +509,6 @@ section.part[hidden]{display:none}
 /* links without underlines (Elior 23.12); the underline comes back on hover and keyboard focus */
 a,a.chl{text-decoration:none}
 a:hover,a:focus-visible,a.chl:hover,a.chl:focus-visible{text-decoration:underline;text-underline-offset:3px}
+/* several studios / channels in one box: one per line with space between (Elior 23.12) */
+dl.stats dd:has(>.st-l+.st-l){display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+dl.stats dd:has(>.st-l+.st-l) .st-l{margin:0}
