@@ -392,3 +392,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .hero.has-bg>div>.orig{order:2}
  .hero.has-bg>div>.chips{order:3}
 }
+
+/* search: a line icon for a channel / studio without a logo (was an emoji) */
+.sg-i.sg-ic{display:inline-flex;align-items:center;justify-content:center;color:var(--mu)}
+/* the page area gets focus after each page change (for screen readers) - no orange frame for that */
+[tabindex="-1"]:focus{outline:none}
