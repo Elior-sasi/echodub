@@ -148,7 +148,7 @@ let PH={},OV={},MERGE={},LOGO={},CHA={},CHM={};
 const akaOf=n=>((OV&&OV._aka)||{})[n]||[];
 /* a bigger copy of the same poster from its own source (TMDB size, wiki scaling); other hosts unchanged */
 const HI=(u,w)=>!u?u:/image\.tmdb\.org\/t\/p\/w\d+\//.test(u)?u.replace(/\/t\/p\/w\d+\//,"/t/p/"+(w>=780?"w780":"w500")+"/"):/scale-to-width-down\/\d+/.test(u)?u.replace(/scale-to-width-down\/\d+/,"scale-to-width-down/"+w):u;
-const STHE={"Videofilm International": "וידאופילם אינטרנשיונל", "DubiDub Studios": "דאבי דאב", "Elrom Studios": "אולפני אלרום", "Tomitoot Productions": "טומיטוט הפקות", "Ullman Media": "אולמן מדיה", "Raz Films Ltd.": "סרטי רז", "Ulpaneto Ltd.": "אולפני אולפנטו", "Kobi Eshel Productions": "קובי אשל הפקות", "Kolinor Studios": "אולפני קולינור", "Israeli Educational Television": "הטלוויזיה החינוכית", "Jaffa Sound Arts": "יפו לאמנויות הקול", "Tzolelet Studios": "אולפני צוללת"},STEN=Object.fromEntries(Object.entries(STHE).map(([a,b])=>[b,a]));
+const STHE={"Videofilm International": "וידאופילם אינטרנשיונל", "DubiDub Studios": "דאבי דאב", "Elrom Studios": "אולפני אלרום", "Tomitoot Productions": "תומיתות הפקות", "Ullman Media": "אולמן מדיה", "Raz Films Ltd.": "סרטי רז", "Ulpaneto Ltd.": "אולפני אולפנטו", "Kobi Eshel Productions": "קובי אשל הפקות", "Kolinor Studios": "אולפני קולינור", "Israeli Educational Television": "הטלוויזיה החינוכית", "Jaffa Sound Arts": "יפו לאמנויות הקול", "Tzolelet Studios": "אולפני צוללת"},STEN=Object.fromEntries(Object.entries(STHE).map(([a,b])=>[b,a]));
 const PLHE={"Luli TV":"לולי","Luli":"לולי","חינוכית 23":"חינוכית"};
 /* the Educational channel is "כאן חינוכית" from 2019 on (it joined Kan in 2018) */
 const plYear=(c,y)=>c==="חינוכית"&&y>=2019?"כאן חינוכית":c;
