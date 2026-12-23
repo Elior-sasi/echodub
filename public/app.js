@@ -197,7 +197,7 @@ function route(){
  if(seg[0]==="n"){const s=seg.slice(1).join("/");let n=NBY.get(s)||s;if(!people.has(n)){const old=Object.keys(MERGE).find(k=>nameSlug(k)===s||k===s);if(old){n=MERGE[old];history.replaceState(null,"",nl(n)+location.search)}}return person(n,prm)}
  if(seg[0]==="c")return compare(seg.slice(1).join("/"));
  if(seg[0]==="ch")return character(seg.slice(1).join("/"));
- if(seg[0]==="s")return studio(seg.slice(1).join("/"));if(seg[0]==="tv")return chanPage(seg.slice(1).join("/"));
+ if(seg[0]==="s")return studio(seg.slice(1).join("/"));if(seg[0]==="d")return distPage(seg.slice(1).join("/"));if(seg[0]==="tv")return chanPage(seg.slice(1).join("/"));
  if(seg[0]==="search")return search(prm.get("q")||"");
  if(seg[0]==="browse")return browse(prm);
  if(seg[0]==="new")return newest();
@@ -369,7 +369,7 @@ function prod(id){const p=P[id];if(!p)throw 0;
  <nav class="crumb" aria-label="מיקום"><a href="/browse?type=${encodeURIComponent(p.kind)}">${p.kind==="סרט"?"סרטים":p.kind==="סדרה"?"סדרות":"כותרים"}</a>${p.y1?" › "+p.y1:""}</nav>
  <section class="card hero has-bg">${heroBg(p)}${pst(p)}<div style="flex:1;min-width:0"><div class="chips"><span class="chip on">${esc(p.kind==="אחר"?"כותר":p.kind)}</span>${isOut(p)?`<span class="chip">טרם יצא</span>`:""}${p.variant&&!/^(?:דיבוב עברי|דיבוב לעברית|סדרה|סרט|(?:19|20)\d\d)$/.test(p.variant)?`<span class="chip">גרסה: ${esc(p.variant)}</span>`:""}${p.ongoing?'<span class="chip">ממשיך</span>':""}</div>
  <h1>${esc(p.title)}</h1>${p.orig?`<p class="muted orig" style="margin:0"><bdi dir="auto">${esc(p.orig)}</bdi></p>`:""}${(p.aka||[]).length?`<p class="muted" style="margin:0">נקרא גם: ${p.aka.map(esc).join(", ")}</p>`:""}${shareBtn(p.title+(p.y1?" ("+p.y1+")":"")+" - מי דיבב בעברית")}
- <dl class="stats">${yrs(p)?`<div><dt>${p.y2&&p.y2!==p.y1?"שנים":"שנה"}</dt><dd>${ltr(yrs(p))}</dd></div>`:""}${p.rerelease?`<div><dt>הקרנה מחודשת</dt><dd>${ltr(p.rerelease)}</dd></div>`:""}${platBox(p)}${p.studio?`<div class="${p.studio.length>10||(!p.studio.includes(", ")&&LOGO[p.studio])?"wide":""}${!p.studio.includes(", ")&&LOGO[p.studio]?" st1":""}"><dt>${p.studio.includes(", ")?"אולפנים":"אולפן"}</dt><dd>${p.studio.split(", ").map(x=>`<span class="st-l">${logo(x)}<a href="/s/${encodeURIComponent(x)}">${esc(x)}</a></span>`).join(" ")}</dd></div>`:""}${p.dist?`<div><dt>מפיץ</dt><dd>${esc(p.dist)}${p.distEn?`<span class="muted dist-en" lang="en" dir="ltr">${esc(p.distEn)}</span>`:""}</dd></div>`:""}${p.eps?`<div><dt>פרקים</dt><dd>${esc(p.eps)}</dd></div>`:p.kind==="סרט"&&p.len?`<div><dt>אורך</dt><dd>${esc(p.len)}</dd></div>`:""}</dl>
+ <dl class="stats">${yrs(p)?`<div><dt>${p.y2&&p.y2!==p.y1?"שנים":"שנה"}</dt><dd>${ltr(yrs(p))}</dd></div>`:""}${p.rerelease?`<div><dt>הקרנה מחודשת</dt><dd>${ltr(p.rerelease)}</dd></div>`:""}${platBox(p)}${p.studio?`<div class="${p.studio.length>10||(!p.studio.includes(", ")&&LOGO[p.studio])?"wide":""}${!p.studio.includes(", ")&&LOGO[p.studio]?" st1":""}"><dt>${p.studio.includes(", ")?"אולפנים":"אולפן"}</dt><dd>${p.studio.split(", ").map(x=>`<span class="st-l">${logo(x)}<a href="/s/${encodeURIComponent(x)}">${esc(x)}</a></span>`).join(" ")}</dd></div>`:""}${p.dist?`<div class="wide st1"><dt>מפיץ</dt><dd><span class="st-l">${logo(p.dist)}<a href="${dl(p.dist)}"><bdi dir="auto">${esc(p.dist)}</bdi></a></span>${p.distEn?`<span class="muted dist-en" lang="en" dir="ltr">${esc(p.distEn)}</span>`:""}</dd></div>`:""}${p.eps?`<div><dt>פרקים</dt><dd>${esc(p.eps)}</dd></div>`:p.kind==="סרט"&&p.len?`<div><dt>אורך</dt><dd>${esc(p.len)}</dd></div>`:""}</dl>
  ${p.plot?`<p style="margin:12px 0 0">${esc(p.plot)}</p>`:""}</div></section>
  ${jumpNav(p,vers.length,hasCrew)}
  ${trailerBlock(p)}
@@ -436,6 +436,11 @@ function studio(s){if(!studios.has(s)&&STHE[s])s=STHE[s];const L0=studios.get(s)
  <section class="sec"><h2>מדבבים באולפן</h2><div class="chips">${[...ppl].sort((a,b)=>b[1]-a[1]).slice(0,40).map(([n])=>`<a class="chip" href="${nl(n)}">${esc(n)}</a>`).join("")}</div></section></div>`,s)
 }
 
+// a distributor (who brought the title to Israel - not the dubbing studio): its titles, newest first, logo like a studio's
+const dl=x=>"/d/"+encodeURIComponent(x);
+function distPage(s){const L=P.filter(p=>p&&p.dist===s).sort((a,b)=>Math.max(b.y2||0,b.y1||0)-Math.max(a.y2||0,a.y1||0)||a.title.localeCompare(b.title,"he"));if(!L.length)throw 0;const en=(L.find(p=>p.distEn)||{}).distEn;
+ render(`<div class="stack"><section class="card st-hero">${logo(s,1)}<div class="st-tx"><h1><bdi>${esc(s)}</bdi></h1>${en?`<p class="orig" lang="en" dir="ltr" style="margin:2px 0 0">${esc(en)}</p>`:""}<p class="muted">מפיץ · ${nP(L.length)}</p></div></section>
+ <section class="sec"><h2>הפקות</h2><div class="rows">${L.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div></div>`).join("")}</div></section></div>`,s)}
 const tvl=x=>"/tv/"+encodeURIComponent(x);
 const chanOf=p=>[...new Set([...platList(p),...(p.channels||[]).map(vodOne)].filter(Boolean))];
 let CHX=null;const chanIndex=()=>{if(!CHX){const m=new Map();for(const p of P)if(p.cr.length)for(const c of chanOf(p))m.set(c,(m.get(c)||0)+1);CHX=[...m].sort((a,b)=>b[1]-a[1])}return CHX};
@@ -939,7 +944,7 @@ function admin(prm){
     catch(err){st.textContent=err===401?"הסיסמה לא נכונה.":"השמירה נכשלה. נסו תמונה אחרת."}});
    $("#ci-del").addEventListener("click",async()=>{const st=$("#ci-st"),v=$("#ci-n").value.trim(),e=chFor(v);if(!e||!confirm("להסיר את התמונה של "+e.name+"?"))return;
     try{await call({action:"charimgDelete",character:e.name});delete CHM[tkey(e.name)];curC();st.textContent="התמונה הוסרה."}catch(err){st.textContent="ההסרה נכשלה."}})}
-  {const sl=$("#lg-sl");READY.then(()=>{sl.innerHTML=[...studios.keys()].sort().map(x=>`<option value="${esc(x)}">`).join("")});
+  {const sl=$("#lg-sl");READY.then(()=>{sl.innerHTML=[...new Set([...studios.keys(),...P.filter(p=>p&&p.dist).map(p=>p.dist)])].sort().map(x=>`<option value="${esc(x)}">`).join("")});
    const cur=()=>{const v=$("#lg-s").value.trim(),u=LOGO[v];$("#lg-cur").innerHTML=u?`<span class="logo big"><img src="${esc(u)}" alt="הלוגו הנוכחי של ${esc(v)}"></span>`:(v&&studios.has(v)?'<p class="muted">אין עדיין לוגו לאולפן הזה.</p>':"");$("#lg-del").hidden=!u};
    fetch(RAW+"logos.json?t="+FRESH()).then(r=>r.ok?r.json():{}).then(j=>{LOGO={};for(const k in j||{})LOGO[k]=RAW+String(j[k]).replace(/^\//,"");heLogos();cur()}).catch(()=>{});
    $("#lg-s").addEventListener("input",cur);
