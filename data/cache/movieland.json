@@ -28,15 +28,17 @@
 "prod": null
 },
 "4928": {
-"at": 1797801865.5377076,
+"at": 1798049609.858007,
 "prod": {
 "title": "האי הנעלם",
 "y1": 2026,
 "kind": "סרט",
 "cr": [],
 "url": "https://movieland.co.il/movie/4928",
-"premiere": "2026-09-24"
-}
+"premiere": "2026-09-24",
+"poster_il": "https://movieland.co.il/cache/w_561,h_814,mode_crop/__%D7%94%D7%90%D7%99_%D7%94%D7%A0%D7%A2%D7%9C%D7%9D-%D7%9E%D7%95%D7%A7%D7%98%D7%9F-kit02.jpg"
+},
+"pv": 2
 },
 "4935": {
 "at": 1797801867.9359357,
@@ -51,22 +53,24 @@
 "prod": null
 },
 "4956": {
-"at": 1797801874.380937,
+"at": 1798049611.25442,
 "prod": {
 "title": "חתול תעלול: הסרט",
 "y1": 2026,
 "kind": "סרט",
 "cr": [],
 "url": "https://movieland.co.il/movie/4956",
-"premiere": "2026-12-03"
-}
+"premiere": "2026-12-03",
+"poster_il": "https://movieland.co.il/cache/w_561,h_814,mode_crop/%D7%97%D7%AA%D7%95%D7%9C_%D7%AA%D7%A2%D7%9C%D7%95%D7%9C-%D7%9E%D7%95%D7%A7%D7%98%D7%9F-kit02"
+},
+"pv": 2
 },
 "4971": {
 "at": 1797801875.7792447,
 "prod": null
 },
 "4972": {
-"at": 1797801877.1772244,
+"at": 1798049612.6521003,
 "prod": {
 "title": "שרק 5",
 "y1": 2027,
@@ -94,8 +98,10 @@
 ]
 ],
 "url": "https://movieland.co.il/movie/4972",
-"premiere": "2027-07-01"
-}
+"premiere": "2027-07-01",
+"poster_il": "https://movieland.co.il/cache/w_561,h_814,mode_crop/images"
+},
+"pv": 2
 },
 "4982": {
 "at": 1797801878.561638,
@@ -106,37 +112,43 @@
 "prod": null
 },
 "4994": {
-"at": 1797801882.3384945,
+"at": 1798049614.0297174,
 "prod": {
 "title": "אנגרי בירדס הסרט 3",
 "y1": 2026,
 "kind": "סרט",
 "cr": [],
 "url": "https://movieland.co.il/movie/4994",
-"premiere": "2026-12-24"
-}
+"premiere": "2026-12-24",
+"poster_il": "https://movieland.co.il/cache/w_561,h_814,mode_crop/%D7%90%D7%A0%D7%92%D7%A8%D7%99_%D7%91%D7%99%D7%A8%D7%93%D7%A1-%D7%9E%D7%95%D7%A7%D7%98%D7%9F-kit01"
+},
+"pv": 2
 },
 "4995": {
-"at": 1797801884.7194123,
+"at": 1798049615.4389808,
 "prod": {
 "title": "הקס: עולם מכושף",
 "y1": 2026,
 "kind": "סרט",
 "cr": [],
 "url": "https://movieland.co.il/movie/4995",
-"premiere": "2026-12-03"
-}
+"premiere": "2026-12-03",
+"poster_il": "https://movieland.co.il/cache/w_561,h_814,mode_crop/HEXED_-1SH-HEB.jpg"
+},
+"pv": 2
 },
 "4996": {
-"at": 1797801887.100755,
+"at": 1798049616.8149474,
 "prod": {
 "title": "גאטו",
 "y1": 2027,
 "kind": "סרט",
 "cr": [],
 "url": "https://movieland.co.il/movie/4996",
-"premiere": "2027-03-04"
-}
+"premiere": "2027-03-04",
+"poster_il": "https://movieland.co.il/cache/w_561,h_814,mode_crop/%D7%A2%D7%93%D7%9B%D7%A0%D7%99"
+},
+"pv": 2
 },
 "5014": {
 "at": 1797801888.6874433,
@@ -155,15 +167,17 @@
 "prod": null
 },
 "5033": {
-"at": 1797801896.2514818,
+"at": 1798049619.220875,
 "prod": {
 "title": "בלואי: הסרט",
 "y1": 2027,
 "kind": "סרט",
 "cr": [],
 "url": "https://movieland.co.il/movie/5033",
-"premiere": "2027-08-05"
-}
+"premiere": "2027-08-05",
+"poster_il": "https://movieland.co.il/cache/w_561,h_814,mode_crop/%D7%A2%D7%93%D7%9B%D7%A0%D7%99"
+},
+"pv": 2
 },
 "5034": {
 "at": 1797801897.6530225,
@@ -174,7 +188,7 @@
 "prod": null
 },
 "5038": {
-"at": 1797801902.4305873,
+"at": 1798049620.8447094,
 "prod": {
 "title": "לא לבד",
 "y1": 2027,
@@ -187,8 +201,10 @@
 ]
 ],
 "url": "https://movieland.co.il/movie/5038",
-"premiere": "2027-04-15"
-}
+"premiere": "2027-04-15",
+"poster_il": "https://movieland.co.il/cache/w_561,h_814,mode_crop/not"
+},
+"pv": 2
 },
 "5039": {
 "at": 1797801904.8334088,
@@ -199,15 +215,17 @@
 "prod": null
 },
 "5047": {
-"at": 1797801907.6276865,
+"at": 1798049622.2259176,
 "prod": {
 "title": "קוקומלון הסרט",
 "y1": 2027,
 "kind": "סרט",
 "cr": [],
 "url": "https://movieland.co.il/movie/5047",
-"premiere": "2027-03-11"
-}
+"premiere": "2027-03-11",
+"poster_il": "https://movieland.co.il/cache/w_561,h_814,mode_crop/cocomelon_muktan_2100x3000.jpg"
+},
+"pv": 2
 },
 "5057": {
 "at": 1797801910.0310392,
@@ -257,15 +275,17 @@
 }
 },
 "5094": {
-"at": 1797801931.3634658,
+"at": 1798049623.622891,
 "prod": {
 "title": "הקסם הצפוני",
 "y1": 2026,
 "kind": "סרט",
 "cr": [],
 "url": "https://movieland.co.il/movie/5094",
-"premiere": "2026-12-03"
-}
+"premiere": "2026-12-03",
+"poster_il": "https://movieland.co.il/cache/w_561,h_814,mode_crop/%D7%94%D7%A7%D7%A1%D7%9D"
+},
+"pv": 2
 },
 "5098": {
 "at": 1797801932.77374,
@@ -311,15 +331,17 @@
 }
 },
 "5112": {
-"at": 1797801941.7211368,
+"at": 1798049626.3927,
 "prod": {
 "title": "הקרב על הבית",
 "y1": 2026,
 "kind": "סרט",
 "cr": [],
 "url": "https://movieland.co.il/movie/5112",
-"premiere": "2026-12-03"
-}
+"premiere": "2026-12-03",
+"poster_il": "https://movieland.co.il/cache/w_561,h_814,mode_crop/MouseHunt.jpg"
+},
+"pv": 2
 },
 "5114": {
 "at": 1797801943.155521,
@@ -370,15 +392,17 @@
 "prod": null
 },
 "5131": {
-"at": 1797801964.3357556,
+"at": 1798049627.7784998,
 "prod": {
 "title": "יוגלי",
 "y1": 2027,
 "kind": "סרט",
 "cr": [],
 "url": "https://movieland.co.il/movie/5131",
-"premiere": "2027-01-14"
-}
+"premiere": "2027-01-14",
+"poster_il": "https://movieland.co.il/cache/w_561,h_814,mode_crop/%D7%99%D7%95%D7%92%D7%9C%D7%99"
+},
+"pv": 2
 },
 "5132": {
 "at": 1797801966.7637522,
@@ -405,15 +429,17 @@
 "prod": null
 },
 "5151": {
-"at": 1797801978.1132996,
+"at": 1798049629.160147,
 "prod": {
 "title": "שועל וארנבת מצילים את היער",
 "y1": 2026,
 "kind": "סרט",
 "cr": [],
 "url": "https://movieland.co.il/movie/5151",
-"premiere": "2026-12-03"
-}
+"premiere": "2026-12-03",
+"poster_il": "https://movieland.co.il/cache/w_561,h_814,mode_crop/FOX"
+},
+"pv": 2
 },
 "5152": {
 "at": 1797801979.5238824,
@@ -464,15 +490,17 @@
 "prod": null
 },
 "5167": {
-"at": 1797801998.2297812,
+"at": 1798049630.5441675,
 "prod": {
 "title": "מדריך לגיבורות על",
 "y1": 2027,
 "kind": "סרט",
 "cr": [],
 "url": "https://movieland.co.il/movie/5167",
-"premiere": "2027-04-15"
-}
+"premiere": "2027-04-15",
+"poster_il": "https://movieland.co.il/cache/w_561,h_814,mode_crop/HFS"
+},
+"pv": 2
 },
 "5168": {
 "at": 1797802000.6293647,
@@ -515,18 +543,70 @@
 "prod": null
 },
 "5179": {
-"at": 1797802017.5717328,
+"at": 1798049637.3416526,
 "prod": {
 "title": "מיס מוקסי",
 "y1": 2027,
 "kind": "סרט",
 "cr": [],
 "url": "https://movieland.co.il/movie/5179",
-"premiere": "2027-01-21"
-}
+"premiere": "2027-01-21",
+"poster_il": "https://movieland.co.il/cache/w_561,h_814,mode_crop/MissMoxy_poster_576-823.jpg"
+},
+"pv": 2
 },
 "5180": {
 "at": 1797802018.975714,
 "prod": null
+},
+"5101": {
+"at": 1798049625.0001867,
+"prod": null,
+"pv": 2
+},
+"5175": {
+"at": 1798049634.941047,
+"prod": null,
+"pv": 2
+},
+"5181": {
+"at": 1798049638.7603555,
+"prod": null,
+"pv": 2
+},
+"5182": {
+"at": 1798049640.1457884,
+"prod": null,
+"pv": 2
+},
+"5183": {
+"at": 1798049641.5285876,
+"prod": null,
+"pv": 2
+},
+"5184": {
+"at": 1798049642.9238513,
+"prod": null,
+"pv": 2
+},
+"5185": {
+"at": 1798049644.2950826,
+"prod": null,
+"pv": 2
+},
+"5186": {
+"at": 1798049645.6924565,
+"prod": null,
+"pv": 2
+},
+"5187": {
+"at": 1798049647.0868843,
+"prod": null,
+"pv": 2
+},
+"5188": {
+"at": 1798049648.4646952,
+"prod": null,
+"pv": 2
 }
 }
