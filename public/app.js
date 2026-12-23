@@ -76,7 +76,7 @@ function cinema(){const t=new Date().toISOString().slice(0,10),from=new Date(Dat
 // the year it was dubbed into Hebrew, when known (a 2020 show dubbed in 2022 counts as 2022)
 function dy(p){const y=+(p.premiere||"").slice(0,4);return y&&y>=(p.y1||0)?y:p.y1}
 /* the year of this person's own dub version: a later version of a show (NDG took over Dragon Ball Super) is dated by the show's last year, and a line without a version follows the person's line that has one */
-function xdy(x,L){const late=q=>q.part!=null&&q.part>0&&(q.p.parts||[]).length>1&&q.p.y2;if(late(x))return x.p.y2;if(x.part==null&&L){const o=L.find(q=>q.p===x.p&&late(q));if(o)return x.p.y2}return dy(x.p)}
+function xdy(x,L){/* a credit whose year differs from the title's (overrides _cryear, e.g. one season dubbed later) */const cy=((OV&&OV._cryear)||{})[x.p.okey];if(cy){const v=cy[x.n+"|"+x.k]||cy[x.n];if(v)return +v}const late=q=>q.part!=null&&q.part>0&&(q.p.parts||[]).length>1&&q.p.y2;if(late(x))return x.p.y2;if(x.part==null&&L){const o=L.find(q=>q.p===x.p&&late(q));if(o)return x.p.y2}return dy(x.p)}
 function byDub(a,b){return (dy(b)||0)-(dy(a)||0)||(b.premiere||"").localeCompare(a.premiere||"")}
 // credits added or taken off by hand in the admin page
 const crSame=(c,x)=>c[0]===x[0]&&c[1]===x[1]&&(c[2]||"")===(x[2]||"")&&(x.length<4||c[3]===x[3]);
@@ -171,7 +171,7 @@ async function init(){
  for(const p of P){
   const k=tkey(p.base);if(!byBase.has(k))byBase.set(k,[]);byBase.get(k).push(p);
   if(p.studio)for(const st of p.studio.split(", ")){if(!studios.has(st))studios.set(st,[]);studios.get(st).push(p)}
-  for(const c of p.cr){if(!people.has(c[0]))people.set(c[0],[]);people.get(c[0]).push({p,k:c[1],r:c[2],part:c[3]})}
+  for(const c of p.cr){if(!people.has(c[0]))people.set(c[0],[]);people.get(c[0]).push({p,n:c[0],k:c[1],r:c[2],part:c[3]})}
  }
  for(const n of people.keys()){let s=nameSlug(n),k=s,i=2;while(NBY.has(k))k=s+"-"+i++;NBY.set(k,n);NSL.set(n,k)}
  buildChars();genLogos();
@@ -716,7 +716,7 @@ function admin(prm){
   $("#ec-k").addEventListener("change",()=>{const v=$("#ec-k").value;$("#ec-rl").firstChild.textContent=v==="cast"||v==="guest"?"דמות":"פירוט (לא חובה)";$("#ec-r").placeholder=v==="cast"||v==="guest"?"למשל: גוקו":v==="other"?"למשל: תרגום":""});
   hookSug($("#ec-n"),$("#ec-ns"),()=>{});
   const ecSave=async(op,credit,done)=>{const st=$("#ec-st");st.textContent=op==="add"?"מוסיף...":"מסיר...";
-   try{await call({action:"credit",op,key:cur.okey,credit});done();ecList();people.clear();for(const p of P)for(const c of p.cr){if(NOT_PERSON.has(c[0]))continue;if(!people.has(c[0]))people.set(c[0],[]);people.get(c[0]).push({p,k:c[1],r:c[2],part:c[3]})}
+   try{await call({action:"credit",op,key:cur.okey,credit});done();ecList();people.clear();for(const p of P)for(const c of p.cr){if(NOT_PERSON.has(c[0]))continue;if(!people.has(c[0]))people.set(c[0],[]);people.get(c[0]).push({p,n:c[0],k:c[1],r:c[2],part:c[3]})}
     st.textContent=(op==="add"?"נוסף: ":"הוסר: ")+credit.name+". באתר זה יופיע תוך דקה-שתיים."}
    catch(c){if(c===401){login();return}st.textContent=op==="add"?"ההוספה נכשלה. נסו שוב.":"ההסרה נכשלה. נסו שוב."}};
   $("#ec-add").addEventListener("click",()=>{const name=$("#ec-n").value.trim().replace(/\s+/g," "),kind=$("#ec-k").value,role=$("#ec-r").value.trim();
