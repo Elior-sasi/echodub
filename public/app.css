@@ -430,4 +430,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .rows.pgrid .rowl:not(:has(.pss))::before{content:"";display:block;aspect-ratio:2/3;background:var(--sf2);border-radius:10px}
 .rows.pgrid .l{min-width:0;display:flex;flex-direction:column}
 .rows.pgrid .s{display:block;overflow-wrap:anywhere;font-size:.85rem}
-.rows.pgrid .s bdi[dir=auto]{display:block;white-space:normal}
+.rows.pgrid .s>bdi[dir=rtl]{display:block;white-space:normal}

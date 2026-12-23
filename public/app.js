@@ -145,7 +145,7 @@ function crN(n){return n===1?"קרדיט אחד":n+" קרדיטים"}
 function fixDir(root){const he=/[\u0590-\u05FF]/,la=/[A-Za-z]/;
  root.querySelectorAll("a,dd,.t,.s,.tag,.rl,.chip,h1,h2,p,span,bdi").forEach(el=>{if(el.children.length)return;const t=el.textContent;if(la.test(t)&&!he.test(t))el.dir="auto"});
  root.querySelectorAll("option").forEach(o=>{if(/[A-Za-z]/.test(o.textContent)&&!/[\u0590-\u05FF]/.test(o.textContent))o.textContent="\u200E"+o.textContent+"\u200E"})}
-function prodSub(p){return [p.kind!=="אחר"?p.kind:"",yrs(p)?ltr(yrs(p)):"",p.platform?`<bdi dir="auto">${esc(p.platform)}</bdi>`:""].filter(Boolean).join(" · ")}
+function prodSub(p){return [p.kind!=="אחר"?p.kind:"",yrs(p)?ltr(yrs(p)):"",p.platform?`<bdi dir="rtl">${p.platform.split(/,\s*/).map(x=>`<bdi dir="auto">${esc(x)}</bdi>`).join(", ")}</bdi>`:""].filter(Boolean).join(" · ")}
 
 // admin changes (photos, posters, edits) are read straight from the repository, so they show without waiting for a new deploy
 const RAW="https://raw.githubusercontent.com/Elior-sasi/echodub/main/public/";
