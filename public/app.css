@@ -473,7 +473,7 @@ dl.stats>div:has(>dd>.st-l:only-child) .st-l a::after{content:"";position:absolu
 @media(max-width:599px){.hero{--avs:clamp(88px,calc(100vw - 258px),132px)}.hero:has(>.av-i)>.av-i svg{width:calc(var(--avs)*.42);height:calc(var(--avs)*.42)}}
 /* title page on narrow phones: the name gets more room - smaller poster column, tighter gaps, no balanced wrapping (Elior 23.12) */
 @media(max-width:599px){
- .hero.has-bg{grid-template-columns:46% minmax(0,1fr);column-gap:12px}/* 46%: Elior 23.12, the poster big and the name still in two lines */
+ .hero.has-bg{grid-template-columns:50% minmax(0,1fr);column-gap:12px}/* 50%: Elior 23.12 (was 46%) */
  .hero.has-bg>div>h1{text-wrap:wrap}}
 @media(max-width:380px){
  .hero.has-bg{padding:14px!important}
