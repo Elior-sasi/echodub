@@ -161,6 +161,7 @@ export default async function handler(req, res) {
       if ('ongoing' in fields) f.ongoing = fields.ongoing ? true : undefined;  // a series still running ("2008-")
       if ('y1' in fields) f.y1 = y(fields.y1);
       if ('y2' in fields) f.y2 = y(fields.y2);
+      if ('dubY' in fields) { const v = y(fields.dubY); if (v === undefined) return null; if (v) f.dubY = v; }  // the Hebrew version's year
       if (('y1' in f && f.y1 === undefined) || ('y2' in f && f.y2 === undefined)) return null;
       return f;
     };
