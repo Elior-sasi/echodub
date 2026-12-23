@@ -526,3 +526,9 @@ ul.cl .cr-m:not(.by-ch){grid-template-columns:64px minmax(0,1fr) auto}
  section.part ul.cl{padding-inline:8px}
  ul.cl .chi{width:72px!important;height:72px!important}
  ul.cl ul.cr-all .chs{width:72px;height:72px}}
+/* inside a studio/season part (already a card): lists without a second box, smaller headings, less space (Elior 23.12) */
+section.part{gap:10px!important}
+section.part h3{font-size:1.05rem;margin:6px 0 2px}
+section.part .rows{border:0;background:none;padding:0}
+section.part .rows .row{padding-inline:0}
+section.part .sec{gap:4px}
