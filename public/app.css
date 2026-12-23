@@ -478,9 +478,11 @@ dl.stats>div:has(>dd>.st-l:only-child) .st-l a::after{content:"";position:absolu
 @media(max-width:380px){
  .hero.has-bg{padding:14px!important}
  .hero.has-bg>div>h1{font-size:1.3rem}}
-/* a voice's other characters, opened with ⌄: one line each, its picture on the same side as the row's big one (Elior 23.12) */
-ul.cl ul.cr-all{list-style:none;margin:0;padding:4px 0 12px;padding-inline-start:76px;display:grid;gap:8px;line-height:1.4}
-ul.cl ul.cr-all>li{display:flex;align-items:center;gap:12px;min-height:56px;font-weight:600;color:var(--tx)}
-ul.cl ul.cr-all>li>span:last-child{flex:1;min-width:0;order:-1}
-ul.cl ul.cr-all .chs{width:56px;height:56px;flex:none;border-radius:12px;object-fit:cover;object-position:top;background:var(--deep,#111)}
-ul.cl ul.cr-all .chs0{display:block;background:transparent}
+/* a voice's other characters (option 7): a line each, name beside a big picture on the same side as the row's own, the voice not repeated (Elior 23.12) */
+ul.cl ul.cr-all{list-style:none;margin:0;padding:0 0 10px;padding-inline-start:76px;display:grid;gap:10px;line-height:1.4}
+ul.cl ul.cr-all>li{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:600;color:var(--tx)}
+ul.cl ul.cr-all>li[hidden]{display:none}
+ul.cl ul.cr-all>li>span{flex:1;min-width:0}
+ul.cl ul.cr-all .chs{width:96px;height:96px;flex:none;border-radius:14px;object-fit:cover;object-position:top;background:var(--deep,#111)}
+ul.cl .cr-mo{display:flex;align-items:center;gap:6px;min-height:44px;margin:0 0 12px;margin-inline-start:76px;padding:0 16px;border:1px solid var(--line,#333);border-radius:12px;background:none;color:var(--acc,#6aa7ff);font:inherit;font-weight:600;cursor:pointer}
+ul.cl .cr-mo[aria-expanded=true] span{display:inline-block;transform:rotate(180deg)}
