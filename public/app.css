@@ -381,3 +381,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .trailer.tall{aspect-ratio:9/16;max-width:min(360px,100%);margin-inline:auto}
 
 .dist-en{display:block;font-size:.85em;margin-top:2px}
+
+/* title page on phones: the poster across the whole width, the title sitting on its lower edge (Elior 23.12) */
+@media (max-width:700px){
+ .hero.has-bg{border:0;background:none;padding:0;overflow:visible}
+ .hero.has-bg>.hero-bg{display:none!important}
+ .hero.has-bg>.zoom,.hero.has-bg>.pst{order:0!important;align-self:stretch!important;margin-inline:calc(50% - 50vw)!important;width:100vw!important}
+ .hero.has-bg .zoom .pst,.hero.has-bg>.pst{width:100vw!important;max-width:none;height:440px;max-height:none;object-fit:cover;object-position:top;border-radius:0;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}
+ .hero.has-bg>div>h1{order:1;margin-top:-64px;position:relative;font-size:2.1rem;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+ .hero.has-bg>div>.orig{order:2}
+ .hero.has-bg>div>.chips{order:3}
+}
