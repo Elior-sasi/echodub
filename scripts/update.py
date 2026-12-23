@@ -140,6 +140,9 @@ def note_he(raw):
     t = m.group(1).strip()
     if re.fullmatch(r'(?:19|20)\d\d(?:\s*[-–]\s*(?:19|20)?\d\d)?', t):
         return t.replace('–', '-').replace(' ', '')
+    o = re.fullmatch(r'(?:from\s+)?eps?\.?\s*(\d+)\s*(?:onwards?|on|and on|\+|-\s*present|-\s*)', t, re.I)
+    if o:  # a voice that took over from an episode on ("ep. 46 onwards": בורוטו, נארוטו, מיטסקי)
+        return 'מפרק ' + o.group(1)
     e = re.fullmatch(r'eps?\.?\s*([\d\s,\-–]+)', t, re.I)
     if e:
         return 'פרקים ' + e.group(1).replace('–', '-').strip()
@@ -147,7 +150,7 @@ def note_he(raw):
         return t
     return next((he for pat, he in NOTE_HE if re.search(pat, t, re.I)), '')
 
-DUBDB_PV = 8
+DUBDB_PV = 9
 NAME_HE = {}  # "eran mor" -> "ערן מור", from {{native name|Eran Mor|he|ערן מור}} on every page  # raise when the page parser changes, so every page is read again
 
 def parse_dubdb(title, w):
@@ -1030,6 +1033,7 @@ def merge(base, found):
                     p['now'] = True
             have = {(c[0], c[1]) for c in p['cr']}
             have_names = {c[0] for c in p['cr']}
+            mine = {}  # this source's own credits on this title, by (name, kind)
             if it.get('parts') and not p.get('parts'):
                 p['parts'] = it['parts']
                 p['studio'] = it.get('studio') or p.get('studio', '')
@@ -1049,6 +1053,12 @@ def merge(base, found):
                     else:
                         p['cr'].append([n, k, norm(r), s, part]); have.add((n, k)); have_names.add(n); added_c += 1
                     continue
+                if (n, k) in mine and r:
+                    # the same source names this person for another character too (בורוטו: דניאל מגון is מיטסקי and נארוטו)
+                    ex = mine[(n, k)]
+                    if norm(r) not in [x.strip() for x in ex[2].split(' / ')]:
+                        ex[2] = (ex[2] + ' / ' if ex[2] else '') + norm(r)
+                    continue
                 if (n, k) in have or (k == 'cast' and n in have_names and not r):
                     continue
                 # fill a missing role on an existing credit instead of adding a duplicate
@@ -1056,6 +1066,7 @@ def merge(base, found):
                 if ex is not None:
                     continue
                 p['cr'].append([n, k, norm(r), s]); have.add((n, k)); have_names.add(n); added_c += 1
+                mine[(n, k)] = p['cr'][-1]
     # a yearless archive title that was split from a second dub years away gets the year of its own source,
     # so the two dubs don't end up with one title and one year (Avatar 2006 / 2024)
     for t, L in by.items():
