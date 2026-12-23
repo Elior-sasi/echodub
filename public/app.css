@@ -512,3 +512,17 @@ a:hover,a:focus-visible,a.chl:hover,a.chl:focus-visible{text-decoration:underlin
 /* several studios / channels in one box: one per line with space between (Elior 23.12) */
 dl.stats dd:has(>.st-l+.st-l){display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 dl.stats dd:has(>.st-l+.st-l) .st-l{margin:0}
+/* cast rows: the name and characters get all the room between the photo and the character picture (Elior 23.12 - on a narrow phone they broke after every word) */
+ul.cl .cr-m:not(.by-ch){grid-template-columns:64px minmax(0,1fr) auto}
+@media(max-width:400px){
+ ul.cl .cr-m:not(.by-ch){grid-template-columns:52px minmax(0,1fr) auto;gap:10px}
+ ul.cl .cr-m>.av{width:52px!important;height:52px!important}
+ ul.cl .chi{width:80px!important;height:80px!important}
+ ul.cl ul.cr-all{padding-inline-start:62px}
+ ul.cl ul.cr-all .chs{width:80px;height:80px}
+ ul.cl .cr-mo{margin-inline-start:62px}}
+@media(max-width:400px){
+ section.part{padding-inline:10px!important}
+ section.part ul.cl{padding-inline:8px}
+ ul.cl .chi{width:72px!important;height:72px!important}
+ ul.cl ul.cr-all .chs{width:72px;height:72px}}
