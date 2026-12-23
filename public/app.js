@@ -375,10 +375,10 @@ function prod(id){const p=P[id];if(!p)throw 0;
  ${trailerBlock(p)}
  ${opBlock(p)}
  ${vers.length?`<section class="sec" id="k-vers"><h2>גרסאות דיבוב נוספות</h2><div class="rows">${vers.map(v=>`<div class="row"><div class="l"><span class="t">${prodLink(v)}</span><span class="s">${[v.variant&&v.variant!==v.kind&&!/^\d{4}/.test(v.variant)?esc(v.variant):"",prodSub(v)].filter(Boolean).join(" · ")}</span></div></div>`).join("")}</div><a class="btn" href="/c/${encodeURIComponent(p.base)}">השוואה בין הגרסאות</a></section>`:""}
- ${alike.length?`<section class="sec"><h2>כותרים נוספים באותו שם</h2><div class="rows">${alike.map(v=>`<div class="row"><div class="l"><span class="t">${prodLink(v)}</span><span class="s">${prodSub(v)}</span></div></div>`).join("")}</div></section>`:""}
  ${partsBlock(p)||((hasCrew?crewBlock(p,CREW_TOP):"")+crewBlock(p,VOICE)+(hasCrew?crewBlock(p,["music"]):""))}
  ${epsBlock(p)}
  ${factsBlock(p)}
+ ${alike.length?`<section class="sec"><h2>כותרים נוספים באותו שם</h2><div class="rows">${alike.map(v=>`<div class="row"><div class="l"><span class="t">${prodLink(v)}</span><span class="s">${prodSub(v)}</span></div></div>`).join("")}</div></section>`:""}
  ${!p.cr.length?`<p class="note">עדיין אין קרדיטים לכותר הזה.</p>`:""}
  ${(()=>{try{return localStorage.getItem("ed-admin")}catch(e){return null}})()?`<a class="btn" href="/admin?edit=${p.id}">עריכת פרטי הכותר</a>`:""}
  <section class="card"><h2>חסר קרדיט או שיש טעות?</h2><p class="muted">ספרו לנו מה חסר, ואם אפשר צרפו קישור למקור.</p><a class="btn pri" href="/fix?p=${p.id}">דיווח על קרדיט חסר</a></section>
