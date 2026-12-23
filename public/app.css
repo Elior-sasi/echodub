@@ -399,3 +399,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .sg-i.sg-ic{display:inline-flex;align-items:center;justify-content:center;color:var(--mu)}
 /* the page area gets focus after each page change (for screen readers) - no orange frame for that */
 [tabindex="-1"]:focus{outline:none}
+
+/* desktop: bigger title poster (Elior 23.12) */
+@media (min-width:701px){.hero .zoom .pst,.hero>.pst{width:240px!important;border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.55)}}
