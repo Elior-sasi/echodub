@@ -42,22 +42,20 @@ for host in ['www.ishim.co.il', 'ishim.co.il']:
         print(host, 'pages so far', len(snaps), flush=True)
         if not key: break
 print('people with an archived page', len(snaps), flush=True)
-SEC = re.compile(r'<h2[^>]*>(.*?)</h2>', re.S)
+ROW = re.compile(r"<span>(\+?)((?:19|20)\d\d)\+?</span>\s*<a href=['\"]m\.php\?s=([^'\"&]+)['\"][^>]*>(.*?)</a>(?:\s*<div>(.*?)</div>)?", re.S)
+HEAD = re.compile(r'<h\d[^>]*>(.*?)</h\d>', re.S)
 def parse(h):
+    # rows look like <div><span>2006</span><a href='m.php?s=…'>title</a><div>role</div></div>, under a heading per job
+    heads = [(m.start(), re.sub(r'<[^>]+>', '', m.group(1)).strip()) for m in HEAD.finditer(h)]
     rows = []
-    secs = [(m.end(), re.sub(r'<[^>]+>', '', m.group(1)).strip()) for m in SEC.finditer(h)]
-    for k, (pos, title) in enumerate(secs):
-        end = secs[k + 1][0] if k + 1 < len(secs) else len(h)
-        part = h[pos:end]
-        for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', part, re.S):
-            tds = re.findall(r'<td[^>]*>(.*?)</td>', tr, re.S)
-            if len(tds) < 2: continue
-            txt = [html.unescape(re.sub(r'<[^>]+>', '', x)).strip() for x in tds]
-            ym = re.search(r'(\+?)((?:19|20)\d\d)', txt[0])
-            if not ym: continue
-            tl = re.search(r"href=['\"]m\.php\?s=([^'\"&]+)", tds[1])
-            t = html.unescape(urllib.parse.unquote_plus(tl.group(1))) if tl else txt[1]
-            rows.append([title, int(ym.group(2)), bool(ym.group(1)), t.strip(), txt[2] if len(txt) > 2 else ''])
+    for m in ROW.finditer(h):
+        sec = ''
+        for pos, t in heads:
+            if pos < m.start(): sec = t
+            else: break
+        t = html.unescape(urllib.parse.unquote_plus(m.group(3))).strip()
+        role = html.unescape(re.sub(r'<[^>]+>', '', m.group(5) or '')).strip()
+        rows.append([sec, int(m.group(2)), bool(m.group(1)), t, role])
     return rows
 lock = threading.Lock()
 todo = [n for n in snaps if n not in out or out[n].get('ts') != snaps[n][1]]
