@@ -2561,6 +2561,14 @@ def main():
         base['life'] = person_dates(base['prods'])
     except Exception as e:
         log('birth dates FAILED', e)
+    try:  # Israeli cinema premieres EDB gave for films that had none (edb_premieres.py)
+        ep = load_cache('edb_premieres')
+        for p in base['prods']:
+            d = ep.get(f"{p['title']}|{p.get('y1')}")
+            if isinstance(d, str) and not p.get('premiere'):
+                p['premiere'] = d
+    except Exception as e:
+        log('edb premieres FAILED', e)
     try:
         dub_years(base['prods'], found)
     except Exception as e:
