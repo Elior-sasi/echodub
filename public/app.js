@@ -360,7 +360,7 @@ const epsBlock=p=>{const E=epsOf(p);if(!E.length)return"";const many=E.length>EP
 document.addEventListener("click",e=>{const b=e.target.closest(".eps-all");if(!b)return;const open=b.getAttribute("aria-expanded")!=="true";const L=b.closest(".eps").querySelectorAll("li");L.forEach((li,i)=>{if(i>=EP_N)li.hidden=!open});b.setAttribute("aria-expanded",open);b.textContent=open?"הסתרת הפרקים":"הצגת כל הפרקים";if(!open)b.closest("section").scrollIntoView({block:"nearest"})});
 const factsBlock=p=>{const F=factsOf(p);return F.length?`<section class="sec" id="k-facts" aria-labelledby="k-facts-h"><h2 id="k-facts-h">על הדיבוב</h2><ul class="facts">${F.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></section>`:""};
 function jumpNav(p,vers,hasCrew){if(partsBlock(p))return"";const has=k=>p.cr.some(c=>c[1]===k),crew=hasCrew?CREW_TOP.find(has):null;
- const J=[p.trailer?["tr-h","טריילר"]:null,(OPS[p.title+"|"+(p.y1||"")]||[]).length?["k-op","פתיח"]:null,vers?["k-vers","גרסאות"]:null,crew?["k-"+crew,"צוות הדיבוב"]:null,VOICE.find(has)?["k-"+VOICE.find(has),"מדבבים"]:null,hasCrew&&has("music")?["k-music","מוזיקה ושירה"]:null,epsOf(p).length?["k-eps","פרקים"]:null,factsOf(p).length?["k-facts","על הדיבוב"]:null].filter(Boolean);
+ const J=[p.trailer?["tr-h","טריילר"]:null,(OPS[p.title+"|"+(p.y1||"")]||[]).length?["k-op","פתיח"]:null,crew?["k-"+crew,"צוות הדיבוב"]:null,VOICE.find(has)?["k-"+VOICE.find(has),"מדבבים"]:null,hasCrew&&has("music")?["k-music","מוזיקה ושירה"]:null,epsOf(p).length?["k-eps","פרקים"]:null,factsOf(p).length?["k-facts","על הדיבוב"]:null,vers?["k-vers","גרסאות"]:null].filter(Boolean);
  return J.length<2?"":`<nav class="chips jump" aria-label="קפיצה לחלק בדף">${J.map(([id,t])=>`<button type="button" class="chip" data-jump="${id}">${t}</button>`).join("")}</nav>`}
 function prod(id){const p=P[id];if(!p)throw 0;
  const same=(a,b)=>a.orig&&b.orig?tkey(a.orig)===tkey(b.orig):Math.abs((a.y1||0)-(b.y1||0))<=2,grp=(byBase.get(tkey(p.base))||[]).filter(x=>x!==p&&x.cr.length),vers=grp.filter(x=>same(x,p)),alike=grp.filter(x=>!same(x,p));
@@ -374,10 +374,10 @@ function prod(id){const p=P[id];if(!p)throw 0;
  ${jumpNav(p,vers.length,hasCrew)}
  ${trailerBlock(p)}
  ${opBlock(p)}
- ${vers.length?`<section class="sec" id="k-vers"><h2>גרסאות דיבוב נוספות</h2><div class="rows">${vers.map(v=>`<div class="row"><div class="l"><span class="t">${prodLink(v)}</span><span class="s">${[v.variant&&v.variant!==v.kind&&!/^\d{4}/.test(v.variant)?esc(v.variant):"",prodSub(v)].filter(Boolean).join(" · ")}</span></div></div>`).join("")}</div><a class="btn" href="/c/${encodeURIComponent(p.base)}">השוואה בין הגרסאות</a></section>`:""}
  ${partsBlock(p)||((hasCrew?crewBlock(p,CREW_TOP):"")+crewBlock(p,VOICE)+(hasCrew?crewBlock(p,["music"]):""))}
  ${epsBlock(p)}
  ${factsBlock(p)}
+ ${vers.length?`<section class="sec" id="k-vers"><h2>גרסאות דיבוב נוספות</h2><div class="rows">${vers.map(v=>`<div class="row"><div class="l"><span class="t">${prodLink(v)}</span><span class="s">${[v.variant&&v.variant!==v.kind&&!/^\d{4}/.test(v.variant)?esc(v.variant):"",prodSub(v)].filter(Boolean).join(" · ")}</span></div></div>`).join("")}</div><a class="btn" href="/c/${encodeURIComponent(p.base)}">השוואה בין הגרסאות</a></section>`:""}
  ${alike.length?`<section class="sec"><h2>כותרים נוספים באותו שם</h2><div class="rows">${alike.map(v=>`<div class="row"><div class="l"><span class="t">${prodLink(v)}</span><span class="s">${prodSub(v)}</span></div></div>`).join("")}</div></section>`:""}
  ${!p.cr.length?`<p class="note">עדיין אין קרדיטים לכותר הזה.</p>`:""}
  ${(()=>{try{return localStorage.getItem("ed-admin")}catch(e){return null}})()?`<a class="btn" href="/admin?edit=${p.id}">עריכת פרטי הכותר</a>`:""}
