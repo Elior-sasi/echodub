@@ -477,7 +477,7 @@ dl.stats>div:has(>dd>.st-l:only-child) .st-l a::after{content:"";position:absolu
  .hero.has-bg>div>h1{text-wrap:wrap}}
 @media(max-width:380px){
  .hero.has-bg{padding:14px!important}
- .hero.has-bg>div>h1{font-size:1.3rem}}
+ .hero.has-bg>div>h1{font-size:1.15rem}}
 /* a voice's other characters (option 7): a line each, name beside a big picture on the same side as the row's own, the voice not repeated (Elior 23.12) */
 ul.cl ul.cr-all{list-style:none;margin:0;padding:0 0 10px;padding-inline-start:76px;display:grid;gap:10px;line-height:1.4}
 ul.cl ul.cr-all>li{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:600;color:var(--tx)}
