@@ -642,5 +642,23 @@
 "4124": {
 "v": 3,
 "prod": null
+},
+"3370": {
+"v": 3,
+"prod": null
+},
+"4125": {
+"v": 3,
+"prod": {
+"poster": "https://hotcinema.co.il/images/Aladdin-A%281%29.jpg",
+"poster_sure": true,
+"title": "סינמה נוסטלגיה - אלאדין 1992",
+"y1": 2027,
+"kind": "סרט",
+"premiere": "2027-03-18",
+"cr": [],
+"url": "https://hotcinema.co.il/movie/4125/aladdin-1992",
+"now": true
+}
 }
 }

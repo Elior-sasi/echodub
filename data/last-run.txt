@@ -15,7 +15,7 @@ movieland list error HTTP Error 403: Forbidden
 movieland: 17 titles with data
 wiki: articles 164
 wiki: 3 titles with data
-hotcinema: 13 titles with data
+hotcinema: 14 titles with data
 cartoons: series 479 to read 0
 cartoons: 66 titles with data
 english names given in hebrew: 1039
@@ -24,7 +24,7 @@ tmdb: details filled for 289
 poster suggestions for review: 74
 official names from the wiki + TMDB: 7
 tmdb: streaming services added for 250
-tmdb: looked up 0
+tmdb: looked up 2
 dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הדרדסים 1981 The Smurfs
 dropped empty twin סמי הכבאי 1987 Sam Tân
@@ -32,7 +32,7 @@ dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הנסיך הקטן 2015 The Little Prince
 dropped empty twin מולאן 1998 Mulan
 animation check: not animation on TMDB 11
-posters: 2983
+posters: 2985
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: אג'י באג'י 2015 <- אג'י באג'י 2015
   joined: אלוויןןן!!! והצ'יפמאנקס 2015 <- אלוויןןן!!! והצ'יפמאנקס 2015
@@ -92,17 +92,11 @@ posters: 2983
   joined: אנגרי בירדס - הסרט 3 2026 <- אנגרי בירדס 3 2026
 joined duplicate titles: 57
 company names dropped from credits 192
-israeli cinema posters: found 187 used 8
-more posters: looked up 0 in use 239
+israeli cinema posters: found 188 used 8
+more posters: looked up 1 in use 239
 studio parts: archive crew credits placed 12
-trailers feed error Disney Israel HTTP Error 503: Service Unavailable
-trailers feed error Disney Channel Israel HTTP Error 503: Service Unavailable
-trailers feed error Disney Junior Israel HTTP Error 503: Service Unavailable
-trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
-trailers feed error Red Cape HTTP Error 503: Service Unavailable
-trailers feed error סרטי נחשון HTTP Error 503: Service Unavailable
-trailers: looked up by name 0
-trailers: known 331 matched 150
+trailers: looked up by name 2
+trailers: known 333 matched 150
 freetv error HTTP Error 403: Forbidden
 freetv error HTTP Error 403: Forbidden
 freetv: dubbed titles 63
@@ -113,4 +107,4 @@ joined duplicate titles: 1
 character pictures from the dub wiki 16084
 character pictures: asked 0 titles with pictures 1621 pictures 17730
 birth dates for 958 people
-merged: +398 titles, +22756 credits, total 3941 titles
+merged: +399 titles, +22756 credits, total 3943 titles
