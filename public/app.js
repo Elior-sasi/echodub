@@ -7,7 +7,8 @@ let LIFE=new Map(), D=null, P=null, people=new Map(), byBase=new Map(), studios=
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const tkey=s=>String(s||"").replace(/[׳']/g,"'").replace(/[^\p{L}\p{N}]/gu,"").toLowerCase();
-const yrs=p=>p.y1?(p.ongoing?p.y1+"-":(p.y2&&p.y2!==p.y1?p.y1+"-"+p.y2:String(p.y1))):"";
+const yrsH=p=>p.ongoing&&p.y1?'<bdi dir="rtl">'+p.y1+"-הווה</bdi>":ltr(yrs(p));/* "2019-הווה" reads right to left */
+const yrs=p=>p.y1?(p.ongoing?p.y1+"-הווה":(p.y2&&p.y2!==p.y1?p.y1+"-"+p.y2:String(p.y1))):"";
 const ltr=s=>'<bdi dir="ltr">'+esc(s)+"</bdi>";
 const pl=id=>"/p/"+encodeURIComponent(P[id].slug), nl=n=>"/n/"+encodeURIComponent(NSL.get(n)||nameSlug(n));
 let SLUG=new Map(),NSL=new Map(),NBY=new Map();
@@ -147,7 +148,7 @@ function crN(n){return n===1?"קרדיט אחד":n+" קרדיטים"}
 function fixDir(root){const he=/[\u0590-\u05FF]/,la=/[A-Za-z]/;
  root.querySelectorAll("a,dd,.t,.s,.tag,.rl,.chip,h1,h2,p,span,bdi").forEach(el=>{if(el.children.length)return;const t=el.textContent;if(la.test(t)&&!he.test(t))el.dir="auto"});
  root.querySelectorAll("option").forEach(o=>{if(/[A-Za-z]/.test(o.textContent)&&!/[\u0590-\u05FF]/.test(o.textContent))o.textContent="\u200E"+o.textContent+"\u200E"})}
-function prodSub(p){return [p.kind!=="אחר"?p.kind:"",yrs(p)?ltr(yrs(p)):"",p.platform?`<bdi dir="rtl">${p.platform.split(/,\s*/).map(x=>`<bdi dir="auto">${esc(x)}</bdi>`).join(", ")}</bdi>`:""].filter(Boolean).join(" · ")}
+function prodSub(p){return [p.kind!=="אחר"?p.kind:"",yrs(p)?yrsH(p):"",p.platform?`<bdi dir="rtl">${p.platform.split(/,\s*/).map(x=>`<bdi dir="auto">${esc(x)}</bdi>`).join(", ")}</bdi>`:""].filter(Boolean).join(" · ")}
 
 // admin changes (photos, posters, edits) are read straight from the repository, so they show without waiting for a new deploy
 const RAW="https://raw.githubusercontent.com/Elior-sasi/echodub/main/public/";
@@ -372,7 +373,7 @@ function prod(id){const p=P[id];if(!p)throw 0;
  <nav class="crumb" aria-label="מיקום"><a href="/browse?type=${encodeURIComponent(p.kind)}">${p.kind==="סרט"?"סרטים":p.kind==="סדרה"?"סדרות":"כותרים"}</a>${p.y1?" › "+p.y1:""}</nav>
  <section class="card hero has-bg">${heroBg(p)}${pst(p)}<div style="flex:1;min-width:0"><div class="chips"><span class="chip on">${esc(p.kind==="אחר"?"כותר":p.kind)}</span>${isOut(p)?`<span class="chip">טרם יצא</span>`:""}${p.variant&&!/^(?:דיבוב עברי|דיבוב לעברית|סדרה|סרט|(?:19|20)\d\d)$/.test(p.variant)?`<span class="chip">גרסה: ${esc(p.variant)}</span>`:""}</div>
  <h1>${esc(p.title)}</h1>${p.orig?`<p class="muted orig" style="margin:0"><bdi dir="auto">${esc(p.orig)}</bdi></p>`:""}${(p.aka||[]).length?`<p class="muted" style="margin:0">נקרא גם: ${p.aka.map(esc).join(", ")}</p>`:""}${shareBtn(p.title+(p.y1?" ("+p.y1+")":"")+" - מי דיבב בעברית")}
- <dl class="stats">${yrs(p)?`<div><dt>${p.y2&&p.y2!==p.y1?"שנים":"שנה"}</dt><dd>${ltr(yrs(p))}</dd></div>`:""}${p.rerelease?`<div><dt>הקרנה מחודשת</dt><dd>${ltr(p.rerelease)}</dd></div>`:""}${platBox(p)}${p.studio?`<div class="${p.studio.length>10||(!p.studio.includes(", ")&&LOGO[p.studio])?"wide":""}${!p.studio.includes(", ")&&LOGO[p.studio]?" st1":""}"><dt>${p.studio.includes(", ")?"אולפנים":"אולפן"}</dt><dd>${p.studio.split(", ").map(x=>`<span class="st-l">${logo(x)}<a href="/s/${encodeURIComponent(x)}">${esc(x)}</a></span>`).join(" ")}</dd></div>`:""}${p.dist?`<div class="wide st1"><dt>הפצה</dt><dd><span class="st-l">${logo(p.dist)}<a href="${dl(p.dist)}"><bdi dir="auto">${esc(p.dist)}</bdi></a></span>${p.distEn?`<span class="muted dist-en" lang="en" dir="ltr">${esc(p.distEn)}</span>`:""}</dd></div>`:""}${p.eps?`<div><dt>פרקים</dt><dd>${esc(p.eps)}</dd></div>`:p.kind==="סרט"&&p.len?`<div><dt>אורך</dt><dd>${esc(p.len)}</dd></div>`:""}</dl>
+ <dl class="stats">${yrs(p)?`<div><dt>${p.ongoing||p.y2&&p.y2!==p.y1?"שנים":"שנה"}</dt><dd>${yrsH(p)}</dd></div>`:""}${p.rerelease?`<div><dt>הקרנה מחודשת</dt><dd>${ltr(p.rerelease)}</dd></div>`:""}${platBox(p)}${p.studio?`<div class="${p.studio.length>10||(!p.studio.includes(", ")&&LOGO[p.studio])?"wide":""}${!p.studio.includes(", ")&&LOGO[p.studio]?" st1":""}"><dt>${p.studio.includes(", ")?"אולפנים":"אולפן"}</dt><dd>${p.studio.split(", ").map(x=>`<span class="st-l">${logo(x)}<a href="/s/${encodeURIComponent(x)}">${esc(x)}</a></span>`).join(" ")}</dd></div>`:""}${p.dist?`<div class="wide st1"><dt>הפצה</dt><dd><span class="st-l">${logo(p.dist)}<a href="${dl(p.dist)}"><bdi dir="auto">${esc(p.dist)}</bdi></a></span>${p.distEn?`<span class="muted dist-en" lang="en" dir="ltr">${esc(p.distEn)}</span>`:""}</dd></div>`:""}${p.eps?`<div><dt>פרקים</dt><dd>${esc(p.eps)}</dd></div>`:p.kind==="סרט"&&p.len?`<div><dt>אורך</dt><dd>${esc(p.len)}</dd></div>`:""}</dl>
  ${p.plot?`<p style="margin:12px 0 0">${esc(p.plot)}</p>`:""}</div></section>
  ${jumpNav(p,vers.length,hasCrew)}
  ${trailerBlock(p)}
@@ -428,7 +429,7 @@ function compare(base){const vs=(byBase.get(tkey(base))||[]).slice().sort((a,b)=
  const chars=new Map();vs.forEach((v,i)=>v.cr.filter(c=>VOICE.includes(c[1])).forEach(c=>{const ks=(c[2]||"").split("/").map(s=>s.trim()).filter(s=>s&&s!=="דמויות שונות");for(const k of ks){if(!chars.has(k))chars.set(k,vs.map(()=>[]));chars.get(k)[i].push(c[0])}}));
  const rows=[...chars].sort((a,b)=>b[1].filter(x=>x.length).length-a[1].filter(x=>x.length).length);
  render(`<div class="stack"><nav class="crumb" aria-label="מיקום"><a href="${pl(vs[0].id)}">${esc(base)}</a> › השוואה</nav><h1>השוואת גרסאות: ${esc(base)}</h1>
- <div class="scroll card" style="padding:4px 10px"><table><caption class="sr">דמויות ומדבבים בכל גרסה</caption><thead><tr><th scope="col">דמות</th>${vs.map(v=>`<th scope="col"><a href="${pl(v.id)}">${esc(v.variant||v.title)}</a><br><span class="muted">${ltr(yrs(v))}</span></th>`).join("")}</tr></thead>
+ <div class="scroll card" style="padding:4px 10px"><table><caption class="sr">דמויות ומדבבים בכל גרסה</caption><thead><tr><th scope="col">דמות</th>${vs.map(v=>`<th scope="col"><a href="${pl(v.id)}">${esc(v.variant||v.title)}</a><br><span class="muted">${yrsH(v)}</span></th>`).join("")}</tr></thead>
  <tbody>${rows.map(([k,cols])=>`<tr><th scope="row">${esc(k)}</th>${cols.map(ns=>`<td>${ns.length?ns.map(n=>`<a href="${nl(n)}">${esc(n)}</a>`).join("<br>"):'<span class="muted">-</span>'}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`,"השוואה - "+base)
 }
 
