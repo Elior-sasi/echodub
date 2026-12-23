@@ -945,7 +945,7 @@ function admin(prm){
    $("#ci-del").addEventListener("click",async()=>{const st=$("#ci-st"),v=$("#ci-n").value.trim(),e=chFor(v);if(!e||!confirm("להסיר את התמונה של "+e.name+"?"))return;
     try{await call({action:"charimgDelete",character:e.name});delete CHM[tkey(e.name)];curC();st.textContent="התמונה הוסרה."}catch(err){st.textContent="ההסרה נכשלה."}})}
   {const sl=$("#lg-sl");READY.then(()=>{sl.innerHTML=[...new Set([...studios.keys(),...P.filter(p=>p&&p.dist).map(p=>p.dist)])].sort().map(x=>`<option value="${esc(x)}">`).join("")});
-   const cur=()=>{const v=$("#lg-s").value.trim(),u=LOGO[v];$("#lg-cur").innerHTML=u?`<span class="logo big"><img src="${esc(u)}" alt="הלוגו הנוכחי של ${esc(v)}"></span>`:(v&&studios.has(v)?'<p class="muted">אין עדיין לוגו לאולפן הזה.</p>':"");$("#lg-del").hidden=!u};
+   const cur=()=>{const v=$("#lg-s").value.trim(),u=LOGO[v];$("#lg-cur").innerHTML=u?`<span class="logo big${/[?&]d=1/.test(u)?" dk":""}"><img src="${esc(u)}" alt="הלוגו הנוכחי של ${esc(v)}"></span>`:(v&&studios.has(v)?'<p class="muted">אין עדיין לוגו לאולפן הזה.</p>':"");$("#lg-del").hidden=!u};
    fetch(RAW+"logos.json?t="+FRESH()).then(r=>r.ok?r.json():{}).then(j=>{LOGO={};for(const k in j||{})LOGO[k]=RAW+String(j[k]).replace(/^\//,"");heLogos();cur()}).catch(()=>{});
    $("#lg-s").addEventListener("input",cur);
    $("#lg-go").addEventListener("click",async()=>{const st=$("#lg-st"),v=$("#lg-s").value.trim(),fl=$("#lg-f").files[0];
