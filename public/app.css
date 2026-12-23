@@ -444,3 +444,6 @@ ul.cl .cr-m.by-ch .cr-v .av{width:48px!important;height:48px!important}
 dl.stats>div:has(>dd>.st-l:only-child){position:relative}
 dl.stats>div:has(>dd>.st-l:only-child) .st-l a::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .logo img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+@media(max-width:599px){
+ .hero:has(>.zoom img.av) h1{font-size:clamp(1.35rem,6.4vw,1.75rem);line-height:1.2;text-wrap:balance}
+ .hero:has(>.zoom img.av) .chips{display:flex;flex-wrap:wrap;gap:6px}}
