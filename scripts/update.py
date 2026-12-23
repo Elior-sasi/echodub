@@ -2070,6 +2070,7 @@ def compact(base):
         q['cr'] = [[ix[r[0]], kx[r[1]]] + ([r[2] if len(r) > 2 else '', pt(r)] if pt(r) is not None else ([r[2]] if len(r) > 2 and r[2] else [])) for r in p['cr']]
         if not any(pt(r) is not None for r in p['cr']):
             q.pop('parts', None)
+        q['id'] = len(prods)  # the position in the file (a later merge can drop a title after ids were first given)
         prods.append(q)
     life = {str(ix[n]): v for n, v in (base.get('life') or {}).items() if n in ix}  # [born, died] by name number
     return {'v': 2, 'names': names, 'kinds': kinds, 'prods': prods, 'life': life, 'updated': base.get('updated')}
