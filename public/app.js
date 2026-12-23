@@ -344,9 +344,8 @@ function castSec(p,k,L){const KL=k==="guest"&&p.kind!=="סדרה"?"קולות נ
  const charRow=([r,N],i)=>{const ci=chImg(p,r)||chImgKey(chKeyOf(r),N[0],p,r);return `<li class="cr${i>=CAST_N?" xtra":""}"${i>=CAST_N?" hidden":""} data-q="${esc((r+" "+N.join(" ")).toLowerCase())}"><div class="cr-m by-ch"><span class="cr-p">${ci?chPic(ci,"chi"):`<span class="chi ph" aria-hidden="true"></span>`}</span><div class="cr-t"><span class="cr-cn">${roleLinks(r,p)}</span></div><div class="cr-v">${N.length>1?nmLines(N,r):nmLinks(N,r)+avs(N)}</div></div></li>`};
  const list=(rows,mode,n,word)=>`<ul class="cl" data-mode="${mode}"${mode==="ch"?" hidden":""}>${n>CAST_N+3?rows.join(""):rows.join("").replace(/ class="cr xtra" hidden/g,' class="cr"')}</ul>${n>CAST_N+3?`<button type="button" class="chip cl-all" data-mode="${mode}"${mode==="ch"?" hidden":""}>הצגת כל ${n} ${word}</button>`:""}`;
  return `<section class="sec cast" id="${id}"><h2>${KL} <span class="muted" style="font-size:.95rem;font-weight:400">(${L.length})</span></h2>
- ${big?`<div class="seg" role="group" aria-label="סידור הרשימה"><button type="button" data-cm="v" aria-pressed="true">לפי מדבב</button><button type="button" data-cm="ch" aria-pressed="false">לפי דמות</button></div>
- <input type="search" class="cl-q" placeholder="חיפוש מדבב או דמות" aria-label="חיפוש מדבב או דמות ב${esc(KL)}" autocomplete="off"><p class="cl-none muted" hidden>לא נמצא</p>`:""}
- ${list(G.map(actorRow),"v",G.length,"המדבבים")}${big?list(chars.map(charRow),"ch",chars.length,"הדמויות"):""}</section>`}
+ ${big?`<input type="search" class="cl-q" placeholder="חיפוש מדבב או דמות" aria-label="חיפוש מדבב או דמות ב${esc(KL)}" autocomplete="off"><p class="cl-none muted" hidden>לא נמצא</p>`:""}
+ ${list(G.map(actorRow),"v",G.length,"המדבבים")}</section>`}/* no "by character" view any more (Elior 23.12): each voice's characters have their own lines and pictures, and the search finds a character */
 function castUpd(sec){const m=sec.querySelector(".seg [aria-pressed=true]")?.dataset.cm||"v",q=(sec.querySelector(".cl-q")?.value||"").trim().toLowerCase();let hits=0;
  for(const ul of sec.querySelectorAll(".cl")){const on=ul.dataset.mode===m;ul.hidden=!on;const open=ul.dataset.open==="1";
   for(const li of ul.children){const ok=q?li.dataset.q.includes(q):(open||!li.classList.contains("xtra"));li.hidden=!ok;if(on&&ok)hits++}}
