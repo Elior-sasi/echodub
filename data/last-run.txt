@@ -24,7 +24,7 @@ tmdb: details filled for 289
 poster suggestions for review: 74
 official names from the wiki + TMDB: 7
 tmdb: streaming services added for 250
-tmdb: looked up 2
+tmdb: looked up 0
 dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הדרדסים 1981 The Smurfs
 dropped empty twin סמי הכבאי 1987 Sam Tân
@@ -93,10 +93,10 @@ posters: 2985
 joined duplicate titles: 57
 company names dropped from credits 192
 israeli cinema posters: found 188 used 8
-more posters: looked up 1 in use 239
+more posters: looked up 0 in use 239
 studio parts: archive crew credits placed 12
-trailers: looked up by name 2
-trailers: known 333 matched 150
+trailers: looked up by name 0
+trailers: known 338 matched 150
 freetv error HTTP Error 403: Forbidden
 freetv error HTTP Error 403: Forbidden
 freetv: dubbed titles 63
