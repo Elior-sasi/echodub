@@ -92,24 +92,19 @@ posters: 2983
   joined: אנגרי בירדס - הסרט 3 2026 <- אנגרי בירדס 3 2026
 joined duplicate titles: 57
 company names dropped from credits 192
-israeli cinema posters: found 145 used 8
+israeli cinema posters: found 187 used 8
 more posters: looked up 0 in use 239
 studio parts: archive crew credits placed 12
-trailers search error Disney Israel HTTP Error 429: Too Many Requests
-trailers search error Disney Channel Israel HTTP Error 429: Too Many Requests
-trailers search error Disney Junior Israel HTTP Error 429: Too Many Requests
-trailers search error Tulip Entertainment HTTP Error 429: Too Many Requests
-trailers search error Filmhouse Israel HTTP Error 429: Too Many Requests
-trailers search error Filmhouse Israel HTTP Error 429: Too Many Requests
-trailers search error Filmhouse Israel HTTP Error 429: Too Many Requests
-trailers search error Filmhouse Israel HTTP Error 429: Too Many Requests
-trailers search error Filmhouse Israel HTTP Error 429: Too Many Requests
-trailers search error Filmhouse Israel HTTP Error 429: Too Many Requests
-trailers search error Red Cape HTTP Error 429: Too Many Requests
-trailers search error סרטי נחשון HTTP Error 429: Too Many Requests
-trailers search error Netflix Israel HTTP Error 429: Too Many Requests
+trailers feed error Disney Israel HTTP Error 503: Service Unavailable
+trailers feed error Disney Channel Israel HTTP Error 503: Service Unavailable
+trailers feed error Disney Junior Israel HTTP Error 503: Service Unavailable
+trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
+trailers feed error Red Cape HTTP Error 503: Service Unavailable
+trailers feed error סרטי נחשון HTTP Error 503: Service Unavailable
 trailers: looked up by name 0
-trailers: known 330 matched 149
+trailers: known 331 matched 150
+freetv error HTTP Error 403: Forbidden
+freetv error HTTP Error 403: Forbidden
 freetv: dubbed titles 63
 yes matched 58 of 62
 FREE TV matched 57 of 63
