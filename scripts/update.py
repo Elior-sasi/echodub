@@ -143,6 +143,10 @@ def note_he(raw):
     o = re.fullmatch(r'(?:from\s+)?eps?\.?\s*(\d+)\s*(?:onwards?|on|and on|\+|-\s*present|-\s*)', t, re.I)
     if o:  # a voice that took over from an episode on ("ep. 46 onwards": בורוטו, נארוטו, מיטסקי)
         return 'מפרק ' + o.group(1)
+    se = re.fullmatch(r'seasons?\.?\s*([\d\s,\-–]+)', t, re.I)
+    if se:  # "(seasons 1-2)" / "(season 3)"
+        v = se.group(1).replace('–', '-').strip()
+        return ('עונות ' if re.search(r'[-,]', v) else 'עונה ') + v
     e = re.fullmatch(r'eps?\.?\s*([\d\s,\-–]+)', t, re.I)
     if e:
         return 'פרקים ' + e.group(1).replace('–', '-').strip()
@@ -150,7 +154,7 @@ def note_he(raw):
         return t
     return next((he for pat, he in NOTE_HE if re.search(pat, t, re.I)), '')
 
-DUBDB_PV = 9
+DUBDB_PV = 10
 NAME_HE = {}  # "eran mor" -> "ערן מור", from {{native name|Eran Mor|he|ערן מור}} on every page  # raise when the page parser changes, so every page is read again
 
 def parse_dubdb(title, w):
@@ -200,14 +204,41 @@ def parse_dubdb(title, w):
         more = [info.get(f'recording_studio{i}', '') for i in range(2, 6) if info.get(f'recording_studio{i}')]
         if more and studio:
             prod['studio'] = ', '.join(dict.fromkeys([studio] + more))
+    # a section split again into tabs ("===[[Zoom Toon]] (seasons 3-4)===" <tabber> "|-|NDG Studios (season 3)=" ...
+    # "|-|Videofilm International (season 4)="): each tab is a part of its own (אחיות: KIDZ / Zoom Toon NDG / Zoom Toon Videofilm)
+    H = [(m.start(), i) for i, m in enumerate(heads)]
+    if heads and '<tabber>' in w:
+        parts2, H2 = [], []
+        for i, m in enumerate(heads):
+            end = heads[i + 1].start() if i + 1 < len(heads) else end_at
+            tabs = list(re.finditer(r'^\|-\|\s*([^=\n]+?)\s*=\s*$', w[m.start():end], re.M))
+            if not tabs:  # beside tabbed sections, a plain one is a channel too (KIDZ); its studio comes from its credits
+                bp = prod['parts'][i]
+                H2.append((m.start(), len(parts2))); parts2.append({'channel': bp.get('channel') or bp.get('studio', ''), 'studio': '', 'eps': bp.get('eps', '')}); continue
+            base_p = prod['parts'][i]
+            for t in tabs:
+                nm = re.sub(r'\[\[(?:[^\]|]*\|)?([^\]]*)\]\]', r'\1', t.group(1)).strip()
+                mm = re.match(r'^(.*?)\s*\(([^)]*)\)\s*$', nm)
+                tab_studio, tab_note = (mm.group(1).strip(), note_he('{{note|(' + mm.group(2) + ')}}')) if mm else (nm, '')
+                ch = base_p.get('channel') or (base_p.get('studio') if base_p.get('studio') and base_p.get('studio') != tab_studio else '')
+                H2.append((m.start() + t.start(), len(parts2)))
+                parts2.append({'channel': ch, 'studio': tab_studio, 'eps': tab_note or base_p.get('eps', '')})
+        prod['parts'], H = parts2, H2
+        # a part with no studio of its own: the infobox's recording studio no other part has (אחיות: KIDZ = DubiDub Studios)
+        allst = [x for x in [info.get('recording_studio', '')] + [info.get(f'recording_studio{i}', '') for i in range(2, 6)] if x]
+        free = [x for x in allst if x not in {q.get('studio') for q in parts2}]
+        empty = [q for q in parts2 if not q.get('studio')]
+        if len(free) == 1 and len(empty) == 1:
+            empty[0]['studio'] = free[0]
+        prod['studio'] = ', '.join(dict.fromkeys(x['studio'] for x in parts2 if x.get('studio')))
     for i in range(2, 6):
         if info.get(f'channel{i}'):
             prod['platform'] = ', '.join(x for x in (prod['platform'], info[f'channel{i}']) if x)
     crews = [m.start() for m in re.finditer(r'\{\{crew list/start\}\}', w)]
     def part_of(pos):
         k = None
-        for i, m in enumerate(heads):
-            if m.start() < pos:
+        for at, i in H:
+            if at < pos:
                 k = i
         return k
     pending = None
@@ -221,7 +252,7 @@ def parse_dubdb(title, w):
         sub = body.split('|', 1)[0].strip()
         params = split_params(body)
         part = part_of(pos)
-        start = heads[part].start() if part is not None else 0
+        start = max([at for at, i in H if i == part] or [0]) if part is not None else 0
         in_crew = any(start < c < pos for c in crews)
         add = (lambda r: prod['cr'].append(r + [part])) if part is not None else prod['cr'].append
         if sub == 'character':
@@ -263,8 +294,11 @@ def parse_dubdb(title, w):
             pairs = list(zip(roles, names)) if len(roles) == len(names) and not plural else [(r, n) for r in roles for n in names]
             for r, n in pairs:
                 rl = r.lower()
-                if 'studio' in rl and 'manag' not in rl:
-                    continue  # a studio's name, not a person
+                if ('studio' in rl or 'production' in rl and 'manag' not in rl and 'producer' not in rl) and 'manag' not in rl:
+                    # a studio's name, not a person - but it tells a part with no studio yet which studio dubbed it (אחיות: KIDZ = DubiDub)
+                    if part is not None and part < len(prod.get('parts') or []) and not prod['parts'][part].get('studio') and not re.search('[\u0590-\u05FF]', n):
+                        prod['parts'][part]['studio'] = n
+                    continue
                 kind = next((k for key, k in CREW_MAP if key in rl), 'other')
                 he = next((v for key, v in CREW_HE if key in rl), '')
                 if not he and not re.search(r'[a-zA-Z]', r):
