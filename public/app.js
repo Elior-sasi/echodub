@@ -250,9 +250,12 @@ function home(){
 
 // one show dubbed by two studios: each studio's episodes with its own crew and voices
 function partsBlock(p){if(!p.parts||p.parts.length<2)return"";const sub=f=>({...p,cr:p.cr.filter(f)}),h3=x=>x.replace(/<h2/g,"<h3").replace(/<\/h2>/g,"</h3>");
- const one=(q,title,i)=>`<section class="card stack part" aria-labelledby="part-${i}"><h2 id="part-${i}">${title}</h2>${h3(crewBlock(q,CREW_TOP)+crewBlock(q,VOICE)+crewBlock(q,["music"]))}</section>`;
+ const one=(q,title,i)=>`<section class="card stack part" data-part="${i}"${typeof i==="number"&&i>0?" hidden":""} aria-labelledby="part-${i}"><h2 id="part-${i}">${title}</h2>${h3(crewBlock(q,CREW_TOP)+crewBlock(q,VOICE)+crewBlock(q,["music"]))}</section>`;
  const rest=sub(c=>c[3]==null);
- return p.parts.map((x,i)=>one(sub(c=>c[3]===i),`${x.channel?`גרסת ${esc(x.channel)}${x.studio?` <span class="muted" style="font-weight:400;font-size:.95rem">· </span>`:""}`:""}${x.studio?`<a href="/s/${encodeURIComponent(x.studio)}">${esc(x.studio)}</a>`:""}${x.eps?` <span class="muted" style="font-weight:400;font-size:.95rem">· ${esc(x.eps)}</span>`:""}`,i)).join("")+(rest.cr.length?one(rest,"קרדיטים נוספים","x"):"")}
+ /* part switcher, design א (Elior 23.12): one button per studio / season, the same look as the dub version switcher; one part shown at a time */
+ const pb=x=>{const top=x.eps||x.channel||x.studio||"",sm=[x.eps?x.channel:"",x.studio&&x.studio!==top?x.studio:""].filter(Boolean).join(" · ");return `<b><bdi dir="auto">${esc(top)}</bdi></b>${sm?`<small><bdi dir="auto">${esc(sm)}</bdi></small>`:""}`};
+ const nav=`<nav class="vsw psw" aria-label="חלקי הדיבוב">${p.parts.map((x,i)=>`<button type="button" data-psw="${i}" aria-pressed="${i===0}">${pb(x)}</button>`).join("")}</nav>`;
+ return nav+p.parts.map((x,i)=>one(sub(c=>c[3]===i),`${x.channel?`גרסת ${esc(x.channel)}${x.studio?` <span class="muted" style="font-weight:400;font-size:.95rem">· </span>`:""}`:""}${x.studio?`<a href="/s/${encodeURIComponent(x.studio)}">${esc(x.studio)}</a>`:""}${x.eps?` <span class="muted" style="font-weight:400;font-size:.95rem">· ${esc(x.eps)}</span>`:""}`,i)).join("")+(rest.cr.length?one(rest,"קרדיטים נוספים","x"):"")}
 /* groups credited like people (a fan community that translated): shown as text, with no page of their own */
 const NOT_PERSON=new Set(["דרגון בול ישראל"]);
 /* placeholders and studios that a source listed as if they were people */
@@ -349,7 +352,8 @@ function castUpd(sec){const m=sec.querySelector(".seg [aria-pressed=true]")?.dat
   for(const li of ul.children){const ok=q?li.dataset.q.includes(q):(open||!li.classList.contains("xtra"));li.hidden=!ok;if(on&&ok)hits++}}
  for(const b of sec.querySelectorAll(".cl-all")){const ul=sec.querySelector(`.cl[data-mode="${b.dataset.mode}"]`);b.hidden=b.dataset.mode!==m||!!q||ul.dataset.open==="1"}
  const no=sec.querySelector(".cl-none");if(no)no.hidden=hits>0}
-document.addEventListener("click",e=>{const t=e.target.closest(".cast .seg button,.cl-all,.cr-x,.cr-mo");if(!t)return;
+document.addEventListener("click",e=>{const ps=e.target.closest("[data-psw]");if(ps){const nav=ps.parentElement;nav.querySelectorAll("[data-psw]").forEach(b=>b.setAttribute("aria-pressed",b===ps));let el=nav.nextElementSibling;while(el&&el.classList.contains("part")){if(el.dataset.part!=="x")el.hidden=el.dataset.part!==ps.dataset.psw;el=el.nextElementSibling}return}
+ const t=e.target.closest(".cast .seg button,.cl-all,.cr-x,.cr-mo");if(!t)return;
  if(t.classList.contains("cr-mo")){const li=t.closest("li"),o=t.getAttribute("aria-expanded")!=="true";t.setAttribute("aria-expanded",o);li.querySelectorAll(".cr-more").forEach(x=>x.hidden=!o);t.firstChild.textContent=o?"פחות ":`עוד ${li.querySelectorAll(".cr-more").length} דמויות `;return}const sec=t.closest(".cast");
  if(t.classList.contains("cr-x")){const li=t.closest("li"),p=li.querySelector(".cr-all"),o=t.getAttribute("aria-expanded")!=="true";t.setAttribute("aria-expanded",o);p.hidden=!o;li.classList.toggle("open",o);return}
  if(t.dataset.cm){for(const b of t.parentElement.children)b.setAttribute("aria-pressed",b===t)}else{sec.querySelector(`.cl[data-mode="${t.dataset.mode}"]`).dataset.open="1"}
