@@ -440,3 +440,7 @@ ul.cl .cr-m{grid-template-columns:64px minmax(0,1fr) minmax(0,1fr) auto}
 ul.cl .cr-m>.chi{justify-self:end}
 ul.cl .cr-m.by-ch{grid-template-columns:96px minmax(0,1fr) minmax(0,1fr)}
 ul.cl .cr-m.by-ch .cr-v .av{width:48px!important;height:48px!important}
+/* a stat box with one channel / studio / distributor: the whole box (logo included) opens its page; no image preview on long-press */
+dl.stats>div:has(>dd>.st-l:only-child){position:relative}
+dl.stats>div:has(>dd>.st-l:only-child) .st-l a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.logo img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
