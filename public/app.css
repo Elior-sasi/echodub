@@ -404,9 +404,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* desktop: bigger title poster (Elior 23.12) */
 @media (min-width:701px){.hero .zoom .pst,.hero>.pst{width:240px!important;border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.55)}}
 /* voice-actor page with a photo: bigger photo beside the name, orange ring (Elior 23.12, design ב) */
-.hero:has(>.zoom img.av) .zoom img.av{width:132px!important;height:132px!important;border:3px solid var(--or)}
+.hero:has(>.zoom img.av) .zoom img.av{width:var(--avs,132px)!important;height:var(--avs,132px)!important;border:3px solid var(--or)}
 @media(max-width:599px){
- .hero:has(>.zoom img.av){display:grid!important;grid-template-columns:132px 1fr;column-gap:16px;align-items:center}
+ .hero:has(>.zoom img.av){display:grid!important;grid-template-columns:var(--avs) minmax(0,1fr);column-gap:16px;align-items:center}
  .hero:has(>.zoom img.av)>.zoom{grid-column:1;grid-row:1/3;order:0!important;align-self:center!important}
  .hero:has(>.zoom img.av) h1,.hero:has(>.zoom img.av) .chips{grid-column:2}
  .hero:has(>.zoom img.av)>div>*:not(h1):not(.chips){grid-column:1/-1}}
@@ -453,10 +453,10 @@ dl.stats>div:has(>dd>.st-l:only-child) .st-l a::after{content:"";position:absolu
  .hero:has(>.zoom img.av)>.zoom{grid-row:1/5!important;align-self:start!important}
  .hero:has(>.zoom img.av)>div>.share{grid-column:2!important;justify-self:start;width:auto!important}}
 /* voice-actor page without a photo: the same layout as with one (role icon beside the name) */
-.hero:has(>.av-i)>.av-i{width:132px!important;height:132px!important}
+.hero:has(>.av-i)>.av-i{width:var(--avs,132px)!important;height:var(--avs,132px)!important}
 .hero:has(>.av-i)>.av-i svg{width:56px;height:56px}
 @media(max-width:599px){
- .hero:has(>.av-i){display:grid!important;grid-template-columns:132px 1fr;column-gap:16px;align-items:start!important;row-gap:10px}
+ .hero:has(>.av-i){display:grid!important;grid-template-columns:var(--avs) minmax(0,1fr);column-gap:16px;align-items:start!important;row-gap:10px}
  .hero:has(>.av-i)>.av-i{grid-column:1;grid-row:1/5;order:0!important;align-self:start!important}
  .hero:has(>.av-i) h1,.hero:has(>.av-i) .chips,.hero:has(>.av-i)>div>.share{grid-column:2!important}
  .hero:has(>.av-i)>div>.share{justify-self:start;width:auto!important}
@@ -469,3 +469,5 @@ dl.stats>div:has(>dd>.st-l:only-child) .st-l a::after{content:"";position:absolu
 .op-l .op-b b{font-weight:600}
 .op-l .op-b[aria-pressed="true"]::after{content:"מתנגן";margin-inline-start:auto;font-size:.85rem;color:var(--mu)}
 .op-l .op-b>span{align-items:flex-start;text-align:start;flex:1;min-width:0}
+/* voice-actor photo shrinks on narrow phones (Display Zoom / 320px) so the name keeps one line (Elior 23.12, שירז אלישע) */
+@media(max-width:599px){.hero{--avs:clamp(88px,calc(100vw - 258px),132px)}.hero:has(>.av-i)>.av-i svg{width:calc(var(--avs)*.42);height:calc(var(--avs)*.42)}}
