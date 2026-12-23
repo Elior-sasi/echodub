@@ -506,3 +506,6 @@ section.part[hidden]{display:none}
 .vsw::-webkit-scrollbar{display:none}
 .vsw>a,.vsw>button{flex:1 1 0;min-width:0;max-width:220px}
 .nw{white-space:nowrap}
+/* links without underlines (Elior 23.12); the underline comes back on hover and keyboard focus */
+a,a.chl{text-decoration:none}
+a:hover,a:focus-visible,a.chl:hover,a.chl:focus-visible{text-decoration:underline;text-underline-offset:3px}
