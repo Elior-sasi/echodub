@@ -14,7 +14,7 @@ Sources (each optional; a failing source never breaks the others):
 
 Run: python scripts/update.py [--only dubdb,edb] [--limit N]
 """
-import json, re, os, sys, time, html, urllib.parse, urllib.request, argparse, datetime
+import json, re, os, sys, time, html, urllib.parse, urllib.request, argparse, datetime, hashlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, 'data', 'cache')
@@ -2406,6 +2406,37 @@ def drop_empty_twins(prods):
         keep.append(p)
     prods[:] = keep
 
+SOURCE_LABEL = {'dubdb': 'המאגר הקהילתי', 'edb': 'אידיבי', 'seret': 'סרט', 'movieland': 'מובילנד', 'wiki': 'ויקיפדיה', 'hotcinema': 'הוט סינמה', 'cartoons': 'המצוירים'}
+
+
+def source_health(found, ran, failed):
+    # per source: how many titles it gives, when a title new to it last appeared, when it last ran fine.
+    # Written to public/source-health.json; the weekly quality report and the admin page warn when a source goes quiet.
+    path = os.path.join(ROOT, 'public', 'source-health.json')
+    try:
+        old = json.load(open(path, encoding='utf-8'))
+    except Exception:
+        old = {}
+    today = datetime.datetime.utcnow().strftime('%Y-%m-%d')
+    by_label = {lab: n for n, lab in SOURCE_LABEL.items()}
+    out = {}
+    for label, items in found:
+        name = by_label.get(label, label)
+        keys = sorted({hashlib.sha1(f"{(it.get('title') or '').strip()}|{it.get('y1') or ''}".encode()).hexdigest()[:8] for it in items})
+        o = old.get(name, {})
+        seen = set(o.get('keys', []))
+        new = [k for k in keys if k not in seen]
+        out[name] = {
+            'label': label,
+            'titles': len(keys),
+            'last_new': today if (new and seen) or not o.get('last_new') else o.get('last_new'),
+            'last_ok': today if name in ran and name not in failed else o.get('last_ok', ''),
+            'failed': name in failed,
+            'keys': sorted(seen | set(keys)),
+        }
+    json.dump(out, open(path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--only', default='')
@@ -2414,6 +2445,7 @@ def main():
     base = json.load(open(os.path.join(ROOT, 'data', 'base.json'), encoding='utf-8'))
     KNOWN.update(c[0] for p in base['prods'] for c in p['cr'] if c[1] in ('cast', 'guest'))
     found = []
+    failed = set()
     names = [x for x in a.only.split(',') if x] or list(SOURCES)
     for name in names:
         try:
@@ -2422,6 +2454,7 @@ def main():
             found.append((label, items))
         except Exception as e:
             log(f'{name}: FAILED {type(e).__name__}: {e}')
+            failed.add(name)
             items = [v['prod'] for v in load_cache(name).values() if isinstance(v, dict) and v.get('prod')]
             if items:  # keep what was collected before (some sites are read from Elior's own computer)
                 log(f'{name}: using {len(items)} saved titles')
@@ -2432,6 +2465,7 @@ def main():
             c = load_cache(name)
             label = {'dubdb': 'המאגר הקהילתי', 'edb': 'אידיבי', 'seret': 'סרט', 'movieland': 'מובילנד', 'wiki': 'ויקיפדיה', 'hotcinema': 'הוט סינמה', 'cartoons': 'המצוירים'}[name]
             found.append((label, [v['prod'] for v in c.values() if v.get('prod')]))
+    source_health(found, set(names), failed)
     # movieland's "שחקנים" line names the original (English) cast even on dubbed films' pages, so its credits are not used
     for label, items in found:
         if label == 'מובילנד':

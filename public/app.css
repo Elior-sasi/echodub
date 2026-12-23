@@ -353,3 +353,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 .avs.n2>:nth-child(1){top:0;inset-inline-start:0}.avs.n2>:nth-child(2){bottom:0;inset-inline-end:0;top:auto}
 .avs>*{background-color:var(--sf2,#232633)}
+
+.qsrc{width:100%;border-collapse:collapse;margin-top:8px;font-size:.95rem}.qsrc th,.qsrc td{text-align:start;padding:6px 4px;border-bottom:1px solid var(--ln2,#2a2d36)}.qsrc thead th{color:var(--mu);font-weight:500}
+.qsrc td{white-space:nowrap}

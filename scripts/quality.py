@@ -161,8 +161,22 @@ for ok, L in far.items():
         for n, y, p in L:
             add('year', n + '|' + ok, f"{n}: \"{p['title']}\" משנת {p.get('y1')}, והקרדיט הבא רק ב-{y}", [{'t': n, 'n': n}, {'t': f"{p['title']} ({p.get('y1')})", 'p': p['slug']}])
 
-order = {'dup_title': 0, 'dup_name': 1, 'role': 2, 'year': 3}
+# 5. a source that went quiet: no title new to it for two months, or it failed on the last nightly run
+try:
+    SH = json.load(open(os.path.join(ROOT, 'public/source-health.json'), encoding='utf-8'))
+except Exception:
+    SH = {}
+for name, h in SH.items():
+    last = h.get('last_new') or ''
+    days = (datetime.date.today() - datetime.date.fromisoformat(last)).days if last else 999
+    if h.get('failed'):
+        add('source', name + '|failed|' + (h.get('last_ok') or ''), f"המקור \"{h.get('label', name)}\" נכשל בעדכון האחרון" + (f" (עבד לאחרונה ב-{h['last_ok']})" if h.get('last_ok') else ''), [])
+    elif days >= 60:
+        add('source', name + '|quiet|' + last, f"מהמקור \"{h.get('label', name)}\" לא הגיע כותר חדש כבר {days} ימים (מאז {last})", [])
+
+order = {'source': -1, 'dup_title': 0, 'dup_name': 1, 'role': 2, 'year': 3}
 items.sort(key=lambda x: order[x['kind']])
-out = {'date': datetime.date.today().isoformat(), 'items': items}
+out_sources = {n: {k: v for k, v in h.items() if k != 'keys'} for n, h in SH.items()}
+out = {'date': datetime.date.today().isoformat(), 'items': items, 'sources': out_sources}
 json.dump(out, open(os.path.join(ROOT, 'public/quality.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print({k: sum(1 for i in items if i['kind'] == k) for k in order}, len(items))
