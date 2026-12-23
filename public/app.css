@@ -383,16 +383,17 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .dist-en{display:block;font-size:.85em;margin-top:2px}
 
 /* title page on phones: the poster across the whole width, the title sitting on its lower edge (Elior 23.12) */
-@media (max-width:700px){
- .hero.has-bg{overflow:hidden}
- .hero.has-bg>.hero-bg{display:none!important}
- .hero.has-bg>.zoom{order:0!important;align-self:stretch!important;margin:-18px -18px 0!important;width:auto!important;position:relative;overflow:hidden;padding:22px 0 30px;border-radius:0;background:#000}
- .hero.has-bg>.zoom::before{content:"";position:absolute;inset:-40px;background:var(--pbg) center/cover;filter:blur(28px) brightness(.55)}
- .hero.has-bg>.zoom::after{content:"";position:absolute;inset:auto 0 0;height:60px;background:linear-gradient(transparent,var(--sf))}
- .hero.has-bg .zoom .pst{position:relative;z-index:1;display:block;width:68vw!important;max-width:320px;height:auto;max-height:none;margin:0 auto;object-fit:contain;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
- .hero.has-bg>div>h1{order:1;margin-top:6px;position:relative;font-size:2.1rem}
- .hero.has-bg>div>.orig{order:2}
- .hero.has-bg>div>.chips{order:3}
+/* title page on phones (Elior 23.12, layout ג): the whole poster beside the name */
+@media(max-width:599px){
+ .hero.has-bg{display:grid!important;grid-template-columns:40% minmax(0,1fr);column-gap:14px;align-items:start}
+ .hero.has-bg>.zoom{grid-column:1;grid-row:1/6;margin:0!important;align-self:start!important}
+ .hero.has-bg .zoom .pst{width:100%!important;max-width:none;height:auto;max-height:none;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+ .hero.has-bg>div>.chips,.hero.has-bg>div>h1,.hero.has-bg>div>.orig,.hero.has-bg>div>.share{grid-column:2!important;min-width:0}
+ .hero.has-bg>div>.chips{order:1!important;align-self:start}
+ .hero.has-bg>div>h1{order:2!important;font-size:1.45rem;line-height:1.25;margin:0;text-wrap:balance}
+ .hero.has-bg>div>.orig{order:3!important}
+ .hero.has-bg>div>.share{order:4!important;justify-self:start;width:auto!important}
+ .hero.has-bg>div>*:not(h1):not(.chips):not(.orig):not(.share){grid-column:1/-1}}
 }
 
 /* search: a line icon for a channel / studio without a logo (was an emoji) */
