@@ -350,3 +350,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .avs>* svg{width:14px;height:14px}
 .nms{display:flex;flex-wrap:wrap;column-gap:.35em;row-gap:2px;align-items:baseline}
 .nms>span{white-space:nowrap}
+
+.avs.n2>:nth-child(1){top:0;inset-inline-start:0}.avs.n2>:nth-child(2){bottom:0;inset-inline-end:0;top:auto}
+.avs>*{background-color:var(--sf2,#232633)}
