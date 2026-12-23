@@ -368,3 +368,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* Hebrew episode names */
 .eps{padding:4px 14px 12px}.eps-l{list-style:none;margin:0;padding:0}.eps-l li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln,#2a2d36)}.eps-n{color:var(--mu);min-width:2.6em;flex:none;font-variant-numeric:tabular-nums}.eps-all{margin-top:8px}
+
+.row .rch{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top;flex:none;background:var(--card,#20232b);border:2px solid var(--ln)}
