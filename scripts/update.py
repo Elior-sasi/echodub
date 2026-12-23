@@ -654,7 +654,7 @@ def src_movieland(limit):
                     'cr': cr, 'url': f'https://movieland.co.il/movie/{mid}', 'premiere': f'{prem.group(3)}-{prem.group(2)}-{prem.group(1)}' if prem else ''}
             # the page's tall poster (the wide images are stills)
             for m in re.finditer(r'(/cache/w_(\d+),h_(\d+),mode_crop/[^"\'\s)]+)', h):
-                if int(m.group(3)) > int(m.group(2)):
+                if int(m.group(3)) > int(m.group(2)) and re.search(r'\.(?:jpe?g|png|webp)$', m.group(1), re.I):  # "…/mode_crop/images" with no file = movieland's grey "no picture" box
                     prod['poster_il'] = 'https://movieland.co.il' + urllib.parse.quote(m.group(1), safe='/,_.-%'); break
         cache[mid] = {'at': time.time(), 'prod': prod, 'pv': 2}
         save_cache('movieland', cache)
