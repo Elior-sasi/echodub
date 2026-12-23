@@ -386,9 +386,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:700px){
  .hero.has-bg{border:0;background:none;padding:0;overflow:visible}
  .hero.has-bg>.hero-bg{display:none!important}
- .hero.has-bg>.zoom,.hero.has-bg>.pst{order:0!important;align-self:stretch!important;margin-inline:calc(50% - 50vw)!important;width:100vw!important}
- .hero.has-bg .zoom .pst,.hero.has-bg>.pst{width:100vw!important;max-width:none;height:440px;max-height:none;object-fit:cover;object-position:top;border-radius:0;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}
- .hero.has-bg>div>h1{order:1;margin-top:-64px;position:relative;font-size:2.1rem;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+ .hero.has-bg>.zoom{order:0!important;align-self:stretch!important;margin-inline:calc(50% - 50vw)!important;width:100vw!important;position:relative;overflow:hidden;padding:22px 0 30px;border-radius:0;background:#000}
+ .hero.has-bg>.zoom::before{content:"";position:absolute;inset:-40px;background:var(--pbg) center/cover;filter:blur(28px) brightness(.55)}
+ .hero.has-bg>.zoom::after{content:"";position:absolute;inset:auto 0 0;height:60px;background:linear-gradient(transparent,var(--bg))}
+ .hero.has-bg .zoom .pst{position:relative;z-index:1;display:block;width:68vw!important;max-width:320px;height:auto;max-height:none;margin:0 auto;object-fit:contain;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+ .hero.has-bg>div>h1{order:1;margin-top:6px;position:relative;font-size:2.1rem}
  .hero.has-bg>div>.orig{order:2}
  .hero.has-bg>div>.chips{order:3}
 }
