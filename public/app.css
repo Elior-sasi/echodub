@@ -535,3 +535,6 @@ section.part .rows .row{padding-inline:0}
 section.part .sec{gap:4px}
 /* birthday: the photo already has its orange ring, so no second ring around it (Elior 23.12) */
 .hero.bday .zoom img.av{box-shadow:none}
+
+/* several voices for one character: the character name lines up under the names, not at the row's edge */
+ul.cl .cr-t:has(>.nmsC)>.cr-r{padding-inline-start:42px}
