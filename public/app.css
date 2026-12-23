@@ -533,3 +533,5 @@ section.part h3{font-size:1.05rem;margin:6px 0 2px}
 section.part .rows{border:0;background:none;padding:0}
 section.part .rows .row{padding-inline:0}
 section.part .sec{gap:4px}
+/* birthday: the photo already has its orange ring, so no second ring around it (Elior 23.12) */
+.hero.bday .zoom img.av{box-shadow:none}
