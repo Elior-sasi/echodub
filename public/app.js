@@ -724,7 +724,7 @@ function admin(prm){
    box.innerHTML=L.length?L.map(p=>`<button type="button" class="row sug-row" role="listitem" data-id="${p.id}"><span class="l"><span class="t">${esc(p.title)}</span><span class="s">${[p.y1,p.kind,p.studio].filter(Boolean).map(esc).join(" · ")}</span></span></button>`).join(""):'<p class="muted">אין כותר כזה במאגר.</p>'};
   $("#ed-q").addEventListener("input",()=>{if(cur&&$("#ed-q").value!==cur.title){$("#ed").hidden=true;cur=null}edSug()});
   $("#ed-sug").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;pick(+b.dataset.id);$("#ed-q").value=cur?cur.title:"";$("#ed-sug").innerHTML="";$("#ed-t").focus&&$("#ed").scrollIntoView({block:"start"})});
-  if(prm&&prm.get("edit"))pick(+prm.get("edit")),$("#ed-q").value=cur?cur.title:"";
+  if(prm&&prm.get("edit"))READY.then(()=>{pick(+prm.get("edit"));$("#ed-q").value=cur?cur.title:"";/* came from a title page: its edit form first, not under the reports and photo tools */const sec=$("#ed-q").closest("section");if(sec&&sec.parentElement){const first=sec.parentElement.querySelector(":scope > section");if(first&&first!==sec)sec.parentElement.insertBefore(sec,first)}requestAnimationFrame(()=>{sec&&sec.scrollIntoView({block:"start"});const h=sec&&sec.querySelector("h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}})});
   // merging two names of one person
   const allN=()=>[...new Set([...people.keys(),...Object.keys(MERGE)])].sort((a,b)=>a.localeCompare(b,"he"));
   const hookSug=(inp,box,done)=>{const run=()=>{const q=tkey(inp.value),L0=allN();if(q.length<2||L0.includes(inp.value)){box.innerHTML="";done();return}
