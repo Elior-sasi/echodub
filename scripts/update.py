@@ -2042,6 +2042,39 @@ def he_role(role):
             segs.append(seg)
     return ' / '.join(segs)
 
+def dub_years(prods, found):
+    """The community dub wiki's "release" is the year the HEBREW version came out (סיילור מון: 2011, not 1992),
+    so a title it matches gets that as its dub year (dubY) - the year a voice actor's credit there counts from."""
+    wy = {}
+    for label, items in found:
+        if label != 'המאגר הקהילתי':
+            continue
+        for it in items:
+            if it and it.get('title') and it.get('y1'):
+                for t in [it['title'], it.get('title_other') or '']:
+                    if t:
+                        wy.setdefault(tkey(t), set()).add(int(it['y1']))
+    same = {}
+    for p in prods:
+        same.setdefault(tkey(p['title']), []).append(p)
+    n = 0
+    for p in prods:
+        if p.get('dubY'):
+            continue
+        ys = set()
+        for t in [p['title']] + list(p.get('aka') or []):
+            ys |= wy.get(tkey(t), set())
+        y1 = int(p.get('y1') or 0)
+        ys = sorted(y for y in ys if y >= y1)
+        if not ys:
+            continue
+        if len(same.get(tkey(p['title']), [])) > 1 or len(ys) > 1:
+            ys = [y for y in ys if abs(y - y1) <= 1]  # several dubs of one name: only the one at this title's own year
+            if len(ys) != 1:
+                continue
+        p['dubY'] = ys[0]; n += 1
+    log('dub years from the wiki:', n)
+
 def compact(base):
     """Smaller file for phones: each name stored once, credits as [name#, kind#, role], no source lists (not shown)."""
     names = sorted({r[0] for p in base['prods'] for r in p['cr']})
@@ -2528,6 +2561,10 @@ def main():
         base['life'] = person_dates(base['prods'])
     except Exception as e:
         log('birth dates FAILED', e)
+    try:
+        dub_years(base['prods'], found)
+    except Exception as e:
+        log('dub years FAILED', e)
     for p in base['prods']:
         p.pop('_my', None)
     json.dump(compact(base), open(os.path.join(ROOT, 'public', 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
