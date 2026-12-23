@@ -478,3 +478,9 @@ dl.stats>div:has(>dd>.st-l:only-child) .st-l a::after{content:"";position:absolu
 @media(max-width:380px){
  .hero.has-bg{padding:14px!important}
  .hero.has-bg>div>h1{font-size:1.3rem}}
+/* a voice's other characters, opened with ⌄: one line each, its picture on the same side as the row's big one (Elior 23.12) */
+ul.cl ul.cr-all{list-style:none;margin:0;padding:4px 0 12px;padding-inline-start:76px;display:grid;gap:8px;line-height:1.4}
+ul.cl ul.cr-all>li{display:flex;align-items:center;gap:12px;min-height:56px;font-weight:600;color:var(--tx)}
+ul.cl ul.cr-all>li>span:last-child{flex:1;min-width:0;order:-1}
+ul.cl ul.cr-all .chs{width:56px;height:56px;flex:none;border-radius:12px;object-fit:cover;object-position:top;background:var(--deep,#111)}
+ul.cl ul.cr-all .chs0{display:block;background:transparent}
