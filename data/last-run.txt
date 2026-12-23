@@ -95,6 +95,19 @@ company names dropped from credits 192
 israeli cinema posters: found 145 used 8
 more posters: looked up 0 in use 239
 studio parts: archive crew credits placed 12
+trailers search error Disney Israel HTTP Error 429: Too Many Requests
+trailers search error Disney Channel Israel HTTP Error 429: Too Many Requests
+trailers search error Disney Junior Israel HTTP Error 429: Too Many Requests
+trailers search error Tulip Entertainment HTTP Error 429: Too Many Requests
+trailers search error Filmhouse Israel HTTP Error 429: Too Many Requests
+trailers search error Filmhouse Israel HTTP Error 429: Too Many Requests
+trailers search error Filmhouse Israel HTTP Error 429: Too Many Requests
+trailers search error Filmhouse Israel HTTP Error 429: Too Many Requests
+trailers search error Filmhouse Israel HTTP Error 429: Too Many Requests
+trailers search error Filmhouse Israel HTTP Error 429: Too Many Requests
+trailers search error Red Cape HTTP Error 429: Too Many Requests
+trailers search error סרטי נחשון HTTP Error 429: Too Many Requests
+trailers search error Netflix Israel HTTP Error 429: Too Many Requests
 trailers: looked up by name 0
 trailers: known 330 matched 149
 freetv: dubbed titles 63
