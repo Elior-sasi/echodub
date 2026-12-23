@@ -314,7 +314,7 @@ function castSec(p,k,L){const KL=k==="guest"&&p.kind!=="סדרה"?"קולות נ
  /* several voices for the very same character (e.g. three for שיאצו): one row, all names, one character picture */
  const GENR=/^(דמויות שונות|קולות רקע|קולות נוספים|קול נוסף|שונים)$/,G=[],gi=new Map();
  /* "דויד (דיבור)" + "דויד (שירה)": one character, each voice keeps its part beside the name */
- const VQ=/\s*\((דיבור|שירה|שירים)\)\s*$/,VN=new Map();
+ const VQ=/\s*\((דיבור|שירה|שירים|(?:פרק|פרקים|עונה|עונות)\s[^)]*)\)\s*$/,VN=new Map();
  /* voices whose first character is the same share one row; their other characters get a row of their own */const F1=new Map();for(const c of L){const R=splitR(String(c[2]||"").replace(VQ,""));if(R[0]&&!GENR.test(R[0])){const k=R[0];F1.has(k)||F1.set(k,new Set());F1.get(k).add(c[0])}}
  const LL=[];for(const c of L){const r0=String(c[2]||"").trim(),R=splitR(r0.replace(VQ,""));if(R.length>1&&!GENR.test(R[0])&&(F1.get(R[0])||new Set()).size>1){LL.push([c[0],c[1],R[0]]);LL.push([c[0],c[1],R.slice(1).join(" / ")])}else LL.push(c)}
  for(const c of LL){const r0=String(c[2]||"").trim(),q=r0.match(VQ),r=q?r0.replace(VQ,""):r0;if(q)VN.set(c[0]+"|"+r,q[1]);if(r&&!GENR.test(r)&&gi.has(r)){const g=G[gi.get(r)][0];if(!g.includes(c[0]))g.push(c[0])}else{if(r&&!GENR.test(r))gi.set(r,G.length);G.push([[c[0]],r])}}
