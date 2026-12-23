@@ -471,3 +471,10 @@ dl.stats>div:has(>dd>.st-l:only-child) .st-l a::after{content:"";position:absolu
 .op-l .op-b>span{align-items:flex-start;text-align:start;flex:1;min-width:0}
 /* voice-actor photo shrinks on narrow phones (Display Zoom / 320px) so the name keeps one line (Elior 23.12, שירז אלישע) */
 @media(max-width:599px){.hero{--avs:clamp(88px,calc(100vw - 258px),132px)}.hero:has(>.av-i)>.av-i svg{width:calc(var(--avs)*.42);height:calc(var(--avs)*.42)}}
+/* title page on narrow phones: the name gets more room - smaller poster column, tighter gaps, no balanced wrapping (Elior 23.12) */
+@media(max-width:599px){
+ .hero.has-bg{grid-template-columns:clamp(92px,34%,150px) minmax(0,1fr);column-gap:12px}
+ .hero.has-bg>div>h1{text-wrap:wrap}}
+@media(max-width:380px){
+ .hero.has-bg{padding:14px!important}
+ .hero.has-bg>div>h1{font-size:1.3rem}}
