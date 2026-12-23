@@ -151,6 +151,7 @@ export default async function handler(req, res) {
       const f = {};
       if ('platform' in fields) f.platform = t(fields.platform, 200);
       if ('studio' in fields) f.studio = t(fields.studio, 120);
+      if ('dist' in fields) f.dist = t(fields.dist, 120);
       if ('trailer' in fields) f.trailer = /^[\w-]{11}$/.test(String(fields.trailer || '')) ? fields.trailer : '';
       if ('kind' in fields) f.kind = ['סרט', 'סדרה', 'תוכנית', 'אחר'].includes(fields.kind) ? fields.kind : '';
       // a TMDB poster approved from the review queue, or a suggestion turned down
