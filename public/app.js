@@ -726,8 +726,35 @@ function admin(prm){
    ecSave("remove",{name:c[0],kind:c[1],role:c[2]||"",...(c[3]!=null&&c[3]!==""?{part:+c[3]}:{})},()=>{cur.cr=cur.cr.filter(x=>x!==c)})});
   // reports from the "missing credit" form: approve (adds the credit to the title) or reject; both close the report
   let RP=[];
+  /* credits read from a recording by Recut: the OCR lines turned into credit rows to check (kind, name, character) */
+  const CR_K={director:/בימוי/,music:/שיר|שירה|מוזיק|מילים|לחן/,other:/תרגום|תרגם|הפקה|ניהול|הקלט|מיקס|עריכ|סאונד|טכנא|אולפן|עיבוד/,cast:/קולות|מדבב|משתתפ|בהשתתפות|שחקני|קול/};
+  const crKindOf=t=>{for(const k of["director","music","other","cast"])if(CR_K[k].test(t))return k;return""};
+  const crKnown=n=>people.has(MERGE[n]||n);
+  const crParse=(lines,p)=>{const rows=[];let ctx="",ctxT="";
+   const push=(name,kind,role)=>{name=String(name||"").replace(/^[\s.:,-]+|[\s.:,-]+$/g,"").trim();role=String(role||"").replace(/^[\s.:,-]+|[\s.:,-]+$/g,"").trim();if(name.length<2)return;name=MERGE[name]||name;
+    /* already in the title with this kind of credit (any character spelling): not ticked, its role shown */const was=p&&p.cr.find(c=>c[0]===name&&(c[1]===(kind||"cast")||(c[1]==="guest"&&(kind||"cast")==="cast")));rows.push({name,kind:kind||"cast",role,on:crKnown(name)&&!was,have:was?(was[2]?"כבר באתר: "+was[2]:"כבר באתר"):""})};
+   for(const l of lines){if(/^(ה?גרסה העברית|גרסה עברית|דיבוב( לעברית)?|הגרסה המדובבת)$/.test(l))continue;
+    const m=l.match(/^([^:]{2,30}):\s*(.*)$/);
+    if(m&&crKindOf(m[1])){const k=crKindOf(m[1]);if(!m[2]){ctx=k;ctxT=m[1];continue}for(const v of m[2].split(/\s*[,،]\s*|\s+\/\s+/))push(v,k,k==="other"||k==="music"?m[1]:"");continue}
+    const d=l.split(/\s+[-–—]\s+|\s*\.{2,}\s*|\s*…\s*/);
+    if(d.length===2){const[a,b]=d;crKnown(a)&&!crKnown(b)?push(a,ctx==="cast"||!ctx?"cast":ctx,b):push(b,ctx==="cast"||!ctx?"cast":ctx,a);continue}
+    if(!m&&l.split(" ").length<=3&&crKindOf(l)){ctx=crKindOf(l);ctxT=l;continue}
+    if(ctx)for(const v of l.split(/\s*[,،]\s*/))push(v,ctx,ctx==="other"||ctx==="music"?ctxT:"");}
+   return rows};
+  const CR_OPT=[["cast","דיבוב"],["guest","דיבוב אורח"],["director","בימוי דיבוב"],["producer","הפקת דיבוב"],["music","מוזיקה ושירה"],["other","תפקיד נוסף"]];
+  const crCard=(r,i)=>{const p=(r.year&&rpProd(r.title+" ("+r.year+")"))||P.filter(x=>x.title===r.title&&x.cr.length).sort((a,b)=>(b.y1||0)-(a.y1||0))[0]||P.find(x=>x.title===r.title),rows=r.rows=r.rows||crParse(r.lines,p);
+   return `<article class="row" style="flex-direction:column;align-items:stretch;gap:8px" aria-labelledby="rp-${i}"><h3 id="rp-${i}" style="margin:0;font-size:1.05rem">קרדיטים מהקלטה: ${esc(r.title)}${r.ep?" · "+esc(r.ep):""}</h3>
+    <label>כותר<input data-tt="${i}" list="rp-titles" value="${esc(p?p.title+(p.y1?" ("+p.y1+")":""):r.title)}"></label>
+    <p class="muted" style="margin:0">${p?"נמצא באתר: "+esc(p.title)+(p.y1?" · "+p.y1:""):"הכותר לא נמצא באתר בשם הזה"}. מסומנים רק אנשים שכבר באתר ושעוד אין להם את הקרדיט הזה. כדאי לבדוק כל שורה - הטקסט נקרא מהמסך ועלול להכיל טעויות.</p>
+    <fieldset style="border:0;padding:0;margin:0"><legend class="vh">קרדיטים לאישור</legend>${rows.map((x,j)=>`<div class="chips" style="gap:6px;align-items:end;border-top:1px solid var(--ln2,#2a2d36);padding-top:8px">
+     <label class="chk" style="min-width:44px"><input type="checkbox" data-cron="${i}:${j}" ${x.on?"checked":""} aria-label="להוסיף את ${esc(x.name)}"></label>
+     <label style="flex:2;min-width:130px">שם<input data-crn="${i}:${j}" list="rp-names" value="${esc(x.name)}"></label>
+     <label style="flex:1;min-width:150px">סוג<select data-crk="${i}:${j}">${CR_OPT.map(([v,t])=>`<option value="${v}"${v===x.kind?" selected":""}>${t}</option>`).join("")}</select></label>
+     <label style="flex:2;min-width:130px">דמות או פירוט<input data-crr="${i}:${j}" value="${esc(x.role)}"></label>${x.have?`<span class="muted" style="flex-basis:100%">${esc(x.have)}</span>`:""}</div>`).join("")||'<p class="muted">לא זוהו קרדיטים בשורות.</p>'}</fieldset>
+    <details><summary>הטקסט כפי שנקרא מהמסך</summary><p style="white-space:pre-line;margin:6px 0 0">${esc(r.lines.join("\n"))}</p></details>
+    <div class="chips"><button type="button" class="btn pri" data-crok="${i}">הוספת המסומנים</button><button type="button" class="btn" data-no="${i}">דחייה</button></div></article>`};
   const rpDraw=()=>{const box=$("#rp-list");if(!RP.length){box.innerHTML='<p class="muted">אין דיווחים פתוחים.</p>';return}
-   box.innerHTML=RP.map((r,i)=>{const p=(r.prod!==""&&P[+r.prod]&&P[+r.prod].title===r.title?P[+r.prod]:null)||P.find(x=>x.title===r.title);
+   box.innerHTML=RP.map((r,i)=>{if(Array.isArray(r.lines))return crCard(r,i);const p=(r.prod!==""&&P[+r.prod]&&P[+r.prod].title===r.title?P[+r.prod]:null)||P.find(x=>x.title===r.title);
     return `<article class="row" style="flex-direction:column;align-items:stretch;gap:8px" aria-labelledby="rp-${i}"><h3 id="rp-${i}" style="margin:0;font-size:1.05rem">${esc(r.name)} ב${esc(r.title)}</h3><div class="chips" style="gap:8px"><label style="flex:1">שם<input data-nm="${i}" list="rp-names" value="${esc(r.name)}"></label><label style="flex:1">כותר<input data-tt="${i}" list="rp-titles" value="${esc(p?p.title+(p.y1?" ("+p.y1+")":""):r.title)}"></label></div>
     <p class="muted" style="margin:0">${p?"נמצא באתר: "+esc(p.title)+(p.y1?" · "+p.y1:""):"הכותר לא נמצא באתר בשם הזה"}${r.note?"<br>הערה: "+esc(r.note):""}${r.mail?`<br>מייל לתשובה: <a href="mailto:${esc(r.mail)}" dir="ltr">${esc(r.mail)}</a>`:""}${r.url?`<br><a href="${esc(r.url)}" target="_blank" rel="noopener" dir="ltr">${esc(r.url)}</a>`:""}</p>
     ${true?`<div class="chips" style="gap:8px"><label style="flex:1">תפקיד<select data-k="${i}"><option value="cast">דיבוב</option><option value="guest">דיבוב אורח</option><option value="director">בימוי דיבוב</option><option value="producer">הפקת דיבוב</option><option value="music">מוזיקה ושירה</option><option value="other">תפקיד נוסף</option></select></label>
@@ -769,6 +796,13 @@ function admin(prm){
   $("#rp-new").addEventListener("submit",async e=>{e.preventDefault();const t=$("#rpn-t").value.trim(),n=$("#rpn-n").value.trim(),st=$("#rp-st");if(!t||!n){st.textContent="צריך כותר ושם.";(t?$("#rpn-n"):$("#rpn-t")).focus();return}const p=rpProd(t);
    try{st.textContent="שומר...";await call({action:"reportNew",title:p?p.title:t,name:n,role:$("#rpn-r").value.trim(),url:$("#rpn-u").value.trim(),note:$("#rpn-o").value.trim(),prod:p?String(P.indexOf(p)):""});e.target.reset();st.textContent="הדיווח נשמר.";rpLoad()}catch(c){if(c===401){login();return}st.textContent="השמירה נכשלה. נסו שוב."}});
   const rpLoad=async()=>{try{const j=await call({action:"reports"});RP=j.reports||[];$("#rp-n").textContent=RP.length?`(${RP.length} פתוחים)`:"";rpDraw()}catch(c){if(c===401){login();return}$("#rp-list").innerHTML='<p class="muted">לא הצלחנו לטעון את הדיווחים.</p>'}};
+  $("#rp-list").addEventListener("click",async e=>{const b=e.target.closest("[data-crok]");if(!b)return;const idx=+b.dataset.crok,r=RP[idx],st=$("#rp-st");
+   const p=rpProd($(`[data-tt="${idx}"]`).value.trim());if(!p){st.textContent="הכותר לא נמצא באתר. בחרו כותר מהרשימה.";$(`[data-tt="${idx}"]`).focus();return}
+   const items=r.rows.map((x,j)=>({on:$(`[data-cron="${idx}:${j}"]`).checked,name:$(`[data-crn="${idx}:${j}"]`).value.trim(),kind:$(`[data-crk="${idx}:${j}"]`).value,role:$(`[data-crr="${idx}:${j}"]`).value.trim()})).filter(x=>x.on&&x.name).map(x=>({key:p.okey,credit:{name:MERGE[x.name]||x.name,kind:x.kind,role:x.role}}));
+   if(!items.length){st.textContent="לא סומן אף קרדיט.";return}
+   try{st.textContent="מוסיף...";const res=await call({action:"creditMany",items});for(const it of items){const c=it.credit;if(!p.cr.some(x=>crSame(x,[c.name,c.kind,c.role])))p.cr.push([c.name,c.kind,c.role])}
+    await call({action:"reportDone",n:r.n,ok:true});RP.splice(idx,1);rpDraw();$("#rp-n").textContent=RP.length?`(${RP.length} פתוחים)`:"";st.textContent=`נוספו ${res.n||items.length} קרדיטים ל${p.title}. באתר זה יופיע תוך דקה-שתיים.`}
+   catch(c){if(c===401){login();return}st.textContent="ההוספה נכשלה. נסו שוב."}});
   $("#rp-list").addEventListener("click",async e=>{const ok=e.target.closest("[data-ok]"),no=e.target.closest("[data-no]");if(!ok&&!no)return;
    const i=+(ok||no).dataset.ok||+(ok||no).dataset.no||0,idx=ok?+ok.dataset.ok:+no.dataset.no,r=RP[idx],st=$("#rp-st");
    try{if(ok){const tv=$(`[data-tt="${idx}"]`).value.trim(),p=rpProd(tv)||((r.prod!==""&&P[+r.prod]&&P[+r.prod].title===r.title?P[+r.prod]:null)||P.find(x=>x.title===r.title));if(!p){st.textContent="הכותר לא נמצא באתר. בחרו כותר מהרשימה.";$(`[data-tt="${idx}"]`).focus();return}
