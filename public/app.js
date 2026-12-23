@@ -315,7 +315,7 @@ function castSec(p,k,L){const KL=k==="guest"&&p.kind!=="סדרה"?"קולות נ
  const GENR=/^(דמויות שונות|קולות רקע|קולות נוספים|קול נוסף|שונים)$/,G=[],gi=new Map();
  /* "דויד (דיבור)" + "דויד (שירה)": one character, each voice keeps its part beside the name */
  const VQ=/\s*\((דיבור|שירה|שירים)\)\s*$/,VN=new Map();
- for(const c of L){const r0=String(c[2]||"").trim(),q=r0.match(VQ),r=q?r0.replace(VQ,""):r0;if(q)VN.set(c[0]+"|"+r,q[1]);if(r&&!GENR.test(r)&&gi.has(r))G[gi.get(r)][0].push(c[0]);else{if(r&&!GENR.test(r))gi.set(r,G.length);G.push([[c[0]],r])}}
+ for(const c of L){const r0=String(c[2]||"").trim(),q=r0.match(VQ),r=q?r0.replace(VQ,""):r0;if(q)VN.set(c[0]+"|"+r,q[1]);if(r&&!GENR.test(r)&&gi.has(r)){const g=G[gi.get(r)][0];if(!g.includes(c[0]))g.push(c[0])}else{if(r&&!GENR.test(r))gi.set(r,G.length);G.push([[c[0]],r])}}
  const avs=N=>{/* several voices: one photo (the first who has one, else the icon) and a small "+N" badge - stacked circles looked messy */const W=N.filter(n=>PH[n]);return N.length<2?av(N[0]):`<span class="avs1" aria-hidden="true">${av(W[0]||N[0])}<span class="avn" dir="ltr">+${N.length-1}</span></span>`};
  const nmLinks=(N,r)=>N.map((n,i)=>{const q=r!=null&&({"דיבור":"דיבוב"}[VN.get(n+"|"+r)]||VN.get(n+"|"+r));return `<span><a class="nm" href="${nl(n)}">${esc(n)}</a>${q?` <span class="muted">(${q})</span>`:""}${i<N.length-1?",":""}</span>`}).join(" ");
  const actorRow=([N,role],i)=>{const R=splitR(role).sort((a,b)=>GENR.test(a)-GENR.test(b)),/* named characters first, "דמויות שונות" last; two fit on the line, an expander only from three */ci=chImg(p,R[0]||"")||chImgKey(chKeyOf(R[0]||""),N[0],p,R[0]),many=R.length>2,who=N.join(", ");
