@@ -463,3 +463,9 @@ dl.stats>div:has(>dd>.st-l:only-child) .st-l a::after{content:"";position:absolu
  .hero:has(>.av-i)>div>*:not(h1):not(.chips):not(.share){grid-column:1/-1}
  .hero:has(>.av-i) h1{font-size:clamp(1.35rem,6.4vw,1.75rem);line-height:1.2;text-wrap:balance}
  .hero:has(>.av-i) .chips{display:flex;flex-wrap:wrap;gap:6px}}
+/* openings list: plain rows (the global button look made them centred boxes) */
+.op-l .op-b{justify-content:flex-start;background:none;border:0;border-radius:10px;box-shadow:none;min-height:64px;padding:10px 6px;text-align:start;font-weight:400}
+.op-l .op-b[aria-pressed="true"]{background:rgba(255,255,255,.06)}
+.op-l .op-b b{font-weight:600}
+.op-l .op-b[aria-pressed="true"]::after{content:"מתנגן";margin-inline-start:auto;font-size:.85rem;color:var(--mu)}
+.op-l .op-b>span{align-items:flex-start;text-align:start;flex:1;min-width:0}
