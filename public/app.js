@@ -267,7 +267,8 @@ const PL_CIN=/קולנוע|cinema/i,PL_STR=/vod|נטפליקס|netflix|disney\+|
 const platList=p=>{const L=(p.platform||"").split(/\s*,\s*/).filter(Boolean);if(p.kind==="סרט"&&p.premiere&&!L.some(x=>PL_CIN.test(x)))L.unshift("קולנוע");return L};
 const platBox=p=>{const L=platList(p);if(!L.length)return"";const cin=L.filter(x=>PL_CIN.test(x)),str=L.filter(x=>!PL_CIN.test(x)&&PL_STR.test(x)),tv=L.filter(x=>!PL_CIN.test(x)&&!PL_STR.test(x));
  const pr=p.now_premiere||p.premiere||"",inCin=cin.length&&(isOut(p)||(pr&&(Date.now()-new Date(pr))/864e5<=120));
- const [t,xs]=inCin||(!str.length&&!tv.length)?["הקרנה",cin]:str.length?["צפייה",str]:["שידור",tv];const v=xs.join(", ");
+ /* a series that started on a TV channel in the last year airs there now (Elior 24.12: Winx 2026 is ערוץ הילדים's, not FreeTV's) */const tvNow=tv.length&&p.kind!=="סרט"&&pr&&(Date.now()-new Date(pr))/864e5<=365;
+ const [t,xs]=inCin||(!str.length&&!tv.length)?["הקרנה",cin]:tvNow||!str.length?["שידור",tv]:["צפייה",str];const v=xs.join(", ");
  /* one channel or service: its logo beside it, like the studio box */
  const one=xs.length===1&&LOGO[xs[0]];
  return`<div${one?' class="wide st1"':v.length>18||xs.some(x=>LOGO[x])?' class="wide"':""}><dt>${t}</dt><dd>${one?`<span class="st-l">${logo(xs[0])}<a href="${tvl(xs[0])}"><bdi dir="auto">${esc(xs[0])}</bdi></a></span>`:xs.some(x=>LOGO[x])?xs.map(x=>`<span class="st-l">${logo(x)}<a href="${tvl(x)}"><bdi dir="auto">${esc(x)}</bdi></a></span>`).join(""):xs.map(x=>`<a href="${tvl(x)}"><bdi dir="auto">${esc(x)}</bdi></a>`).join(", ")}</dd></div>`};/* several channels: each with its logo, one per line like the studios (Elior 23.12) */
