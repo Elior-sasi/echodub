@@ -451,3 +451,14 @@ dl.stats>div:has(>dd>.st-l:only-child) .st-l a::after{content:"";position:absolu
  .hero:has(>.zoom img.av){align-items:start!important;row-gap:10px}
  .hero:has(>.zoom img.av)>.zoom{grid-row:1/5!important;align-self:start!important}
  .hero:has(>.zoom img.av)>div>.share{grid-column:2!important;justify-self:start;width:auto!important}}
+/* voice-actor page without a photo: the same layout as with one (role icon beside the name) */
+.hero:has(>.av-i)>.av-i{width:132px!important;height:132px!important}
+.hero:has(>.av-i)>.av-i svg{width:56px;height:56px}
+@media(max-width:599px){
+ .hero:has(>.av-i){display:grid!important;grid-template-columns:132px 1fr;column-gap:16px;align-items:start!important;row-gap:10px}
+ .hero:has(>.av-i)>.av-i{grid-column:1;grid-row:1/5;order:0!important;align-self:start!important}
+ .hero:has(>.av-i) h1,.hero:has(>.av-i) .chips,.hero:has(>.av-i)>div>.share{grid-column:2!important}
+ .hero:has(>.av-i)>div>.share{justify-self:start;width:auto!important}
+ .hero:has(>.av-i)>div>*:not(h1):not(.chips):not(.share){grid-column:1/-1}
+ .hero:has(>.av-i) h1{font-size:clamp(1.35rem,6.4vw,1.75rem);line-height:1.2;text-wrap:balance}
+ .hero:has(>.av-i) .chips{display:flex;flex-wrap:wrap;gap:6px}}
