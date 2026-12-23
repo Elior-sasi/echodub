@@ -133279,7 +133279,7 @@
 }
 },
 "ויק הויקינג": {
-"rev": 796443,
+"rev": 2621306,
 "pv": 8,
 "prod": {
 "title": "ויק הויקינג",
@@ -133383,7 +133383,7 @@
 ],
 "premiere": "",
 "title_other": "",
-"img_file": "Vic the Viking - logo (Hebrew).png",
+"img_file": "Vic the Viking - Title Card (Hebrew).png",
 "char_files": {
 "ויק": "Vic (Vic the Viking).png",
 "קפטן האלוואר": "Captain Halvar (Vic the Viking).png",
@@ -195785,7 +195785,7 @@
 }
 },
 "מפלצת של מלון": {
-"rev": 2394111,
+"rev": 2621337,
 "pv": 8,
 "prod": {
 "title": "מפלצת של מלון",
@@ -219177,7 +219177,7 @@
 }
 },
 "סוניק הסרט 4": {
-"rev": 2607480,
+"rev": 2621198,
 "pv": 8,
 "prod": {
 "title": "סוניק הסרט 4",
@@ -249545,7 +249545,7 @@
 }
 },
 "פיניאס ופרב": {
-"rev": 2597905,
+"rev": 2621362,
 "pv": 8,
 "prod": {
 "title": "פיניאס ופרב",
@@ -249745,13 +249745,19 @@
 [
 "מולי שולמן",
 "cast",
-"ד\"ר זאהיר",
+"ד\"ר זהיר",
 0
 ],
 [
 "מולי שולמן",
 "cast",
 "רודני",
+0
+],
+[
+"מולי שולמן",
+"cast",
+"סוומפי מארש",
 0
 ],
 [
@@ -249806,6 +249812,12 @@
 "גילן שחף",
 "cast",
 "ג'רמי-2",
+0
+],
+[
+"גילן שחף",
+"cast",
+"דן פוונמיר",
 0
 ],
 [
@@ -250199,6 +250211,12 @@
 1
 ],
 [
+"מולי שולמן",
+"cast",
+"רוג'ר דופנשמירץ",
+1
+],
+[
 "גלעד קלטר",
 "cast",
 "רוג'ר דופנשמירץ",
@@ -250319,6 +250337,12 @@
 1
 ],
 [
+"ערן מור",
+"cast",
+"סנטה קלאוס",
+1
+],
+[
 "אלי לולאי",
 "guest",
 "",
@@ -250344,6 +250368,12 @@
 ],
 [
 "מאיה לבני",
+"guest",
+"",
+1
+],
+[
+"ערן מור",
 "guest",
 "",
 1
@@ -250624,6 +250654,9 @@
 "בטי ג'ו-פלין": "Betty Jo Flynn (Phineas and Ferb).png",
 "לורנס פלטשר": "Lawrence Fletcher (Phineas and Ferb).png",
 "לורנס-2": "Lawrence-2 (Phineas and Ferb the Movie Across the 2nd Dimension).png",
+"ד\"ר זהיר": "Dr. Diminutive (Phineas and Ferb).png",
+"רודני": "Aloyse von Roddenstein (Phineas and Ferb).png",
+"סוומפי מארש": "Jeff \"Swampy\" Marsh (Phineas and Ferb).png",
 "איזבלה גרסיה-שפירו": "Isabella Garcia-Shapiro (Phineas and Ferb).png",
 "איזבלה-2": "Isabella-2 (Phineas and Ferb the Movie Across the 2nd Dimension).png",
 "ביופורד ואן-סטום": "Buford van Stomm (Phineas and Ferb).png",
@@ -250632,6 +250665,7 @@
 "דני": "Danny (Phineas and Ferb).png",
 "ביופורד-2": "Buford-2 (Phineas and Ferb the Movie Across the 2nd Dimension).png",
 "ג'רמי-2": "Jeremy-2 (Phineas and Ferb the Movie Across the 2nd Dimension).png",
+"דן פוונמיר": "Dan Povenmire (Phineas and Ferb).png",
 "ג'נגו": "Django Brown (Phineas and Ferb).png",
 "סטייסי היראנו": "Stacy Hirano (Phineas and Ferb).png",
 "וונסה דופנשמירץ": "Vanessa Doofenshmirtz (Phineas and Ferb).png",
@@ -250654,7 +250688,8 @@
 "דינק ווינקרסון": "Dink Winkerson (Phineas and Ferb).png",
 "מונטי": "Monty Monogram (Phineas and Ferb).png",
 "מורה נהיגה": "Brian (Phineas and Ferb).png",
-"דוקטור שמאי": "Dr. Shamai (Phineas and Ferb).png"
+"דוקטור שמאי": "Dr. Shamai (Phineas and Ferb).png",
+"סנטה קלאוס": "Pirate Santa (Phineas and Ferb).png"
 },
 "url": "https://dubdb.fandom.com/wiki/%D7%A4%D7%99%D7%A0%D7%99%D7%90%D7%A1_%D7%95%D7%A4%D7%A8%D7%91"
 }
