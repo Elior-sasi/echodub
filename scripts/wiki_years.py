@@ -38,8 +38,8 @@ for i in range(0, len(names), 50):
             h = re.match(r'^=+\s*(.*?)\s*=+\s*$', line)
             if h:
                 sec = clean(h.group(1)); continue
-            if not line.startswith(('*', '|', '#')):
-                continue
+            if not line.startswith(('*', '|', '#')) or not re.search('דיבוב|מדבב|קול', sec):
+                continue  # only the dubbing list: a stage play of the same name has its own year
             t = clean(line.lstrip('*#| '))
             ys = YR.findall(t)
             if not ys:
