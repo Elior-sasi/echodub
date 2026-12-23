@@ -377,3 +377,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .op-b img{width:96px;height:54px;border-radius:8px;object-fit:cover;flex:none;background:#20232b}
 .op-b span{display:flex;flex-direction:column;gap:2px}.op-b[aria-pressed="true"]{background:rgba(255,255,255,.06)}
 .op-b:focus-visible{outline:3px solid var(--ac,#f28c3a);outline-offset:2px}
+
+.trailer.tall{aspect-ratio:9/16;max-width:min(360px,100%);margin-inline:auto}
