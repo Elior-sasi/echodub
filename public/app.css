@@ -379,3 +379,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .op-b:focus-visible{outline:3px solid var(--ac,#f28c3a);outline-offset:2px}
 
 .trailer.tall{aspect-ratio:9/16;max-width:min(360px,100%);margin-inline:auto}
+
+.dist-en{display:block;font-size:.85em;margin-top:2px}
