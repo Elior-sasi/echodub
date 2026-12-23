@@ -23,6 +23,7 @@ def main():
     seen = st['seen']; seen_names = set() if fill else set(seen.values())
     d = json.load(open('public/data.json')); N = d['names']; K = d['kinds']
     ov = json.load(open('public/overrides.json')); ca = json.load(open('public/charauto.json'))
+    pk = json.load(open('public/charpick.json'))
     # titles the nightly update renames (TITLE_SPELL in update.py): pictures named by the old title still match
     import ast
     src = open('scripts/update.py', encoding='utf-8').read()
@@ -71,8 +72,10 @@ def main():
         out = f'charimgs/{hashlib.md5(fid.encode()).hexdigest()[:12]}.jpg'
         im.save('public/' + out, quality=85)
         ca.setdefault(k, {})[key] = RAW + out
+        pk.setdefault(k, {})[key] = out  # charpick.json survives the nightly rebuild of charauto.json
         seen[fid] = fn; added.append(fn)
     json.dump(ca, open('public/charauto.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(pk, open('public/charpick.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump(st, open(STATE, 'w'), ensure_ascii=False)
     print(json.dumps({'added': len(added), 'no_title': notitle, 'character_guessed': guessed, 'download_failed': bad}, ensure_ascii=False, indent=1))
 
