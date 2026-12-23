@@ -356,3 +356,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 .qsrc{width:100%;border-collapse:collapse;margin-top:8px;font-size:.95rem}.qsrc th,.qsrc td{text-align:start;padding:6px 4px;border-bottom:1px solid var(--ln2,#2a2d36)}.qsrc thead th{color:var(--mu);font-weight:500}
 .qsrc td{white-space:nowrap}
+/* birthday: the confetti lives under everything in the card (its own layer, below the content's), so boxes and words stay clean */
+.hero.bday{isolation:isolate}.hero.bday>.confetti{z-index:-1}.hero.bday dl.stats div{position:relative;z-index:1}
