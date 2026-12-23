@@ -501,3 +501,8 @@ ul.cl .cr-mo[aria-expanded=true] span{display:inline-block;transform:rotate(180d
 .vsw button:focus-visible{outline:3px solid var(--or,#ff9a3d);outline-offset:2px}
 .psw{margin:0}
 section.part[hidden]{display:none}
+/* switchers in one row (Elior 23.12): buttons share the width, their text wraps inside; many buttons scroll sideways */
+.vsw{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.vsw::-webkit-scrollbar{display:none}
+.vsw>a,.vsw>button{flex:1 1 0;min-width:0;max-width:220px}
+.nw{white-space:nowrap}
