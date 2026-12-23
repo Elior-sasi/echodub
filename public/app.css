@@ -361,3 +361,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* several voices for one character: one photo + "+N" */
 .avs1{position:relative;display:block;flex:none}.avs1 .avn{position:absolute;bottom:-4px;inset-inline-start:-4px;min-width:24px;height:24px;padding:0 5px;border-radius:12px;background:var(--or);color:#111;font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--sf)}
+
+/* several voices for one character (design ג): a small photo beside each name */
+.nmsC{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.lnC{display:flex;align-items:center;gap:8px}.lnC>.av,.lnC>span.av{width:34px!important;height:34px!important;min-width:34px;font-size:15px;flex:none}.lnC>.av svg{width:16px;height:16px}
+.by-ch .lnC{flex-direction:row-reverse}.by-ch .nmsC{align-items:flex-end}
