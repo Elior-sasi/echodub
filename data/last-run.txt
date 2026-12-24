@@ -1,5 +1,5 @@
 dubdb: pages in category 1675
-dubdb: changed pages 2
+dubdb: changed pages 0
 dubdb: posters to resolve 0
 dubdb: english-hebrew name pairs 3563
 dubdb: 1638 titles with data
@@ -31,7 +31,7 @@ dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הנסיך הקטן 2015 The Little Prince
 dropped empty twin מולאן 1998 Mulan
 animation check: not animation on TMDB 11
-posters: 2997
+posters: 2998
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: אג'י באג'י 2015 <- אג'י באג'י 2015
   joined: אלוויןןן!!! והצ'יפמאנקס 2015 <- אלוויןןן!!! והצ'יפמאנקס 2015
@@ -92,7 +92,7 @@ posters: 2997
 joined duplicate titles: 57
 company names dropped from credits 115
 israeli cinema posters: found 190 used 9
-more posters: looked up 0 in use 238
+more posters: looked up 1 in use 238
 studio parts: archive crew credits placed 14
 trailers: looked up by name 0
 trailers: known 350 matched 158
@@ -107,4 +107,4 @@ character pictures from the dub wiki 16110
 character pictures: asked 0 titles with pictures 1852 pictures 19655
 birth dates for 990 people
 dub years from the wiki: 1538
-merged: +400 titles, +22516 credits, total 3966 titles
+merged: +400 titles, +22516 credits, total 3967 titles
