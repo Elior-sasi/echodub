@@ -2641,6 +2641,11 @@ def main():
         for c in p.get('credits') or p.get('cr') or []:
             if isinstance(c, list) and len(c) > 2 and isinstance(c[2], str) and ('{' in c[2] or '}' in c[2]):
                 c[2] = role_tidy(c[2])
+    try:
+        from songs import split_songs
+        log('song names moved to music:', split_songs(base['prods'], pt))
+    except Exception as e:
+        log('songs FAILED', e)
     json.dump(compact(base), open(os.path.join(ROOT, 'public', 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     log(f'merged: +{ap_} titles, +{ac_} credits, total {len(base["prods"])} titles')
     open(os.path.join(ROOT, 'data', 'last-run.txt'), 'w', encoding='utf-8').write('\n'.join(LOG) + '\n')

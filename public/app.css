@@ -611,3 +611,6 @@ dl.stats>div:not(.st1) .st-l .logo{width:60px;height:60px;padding:5px;border-rad
  ul.cl .cr-nm~ul.cr-all .chs{width:108px;height:108px}
  ul.cl .cr-nm~.cr-mo{margin-inline-start:68px}
 }
+/* songs: a note instead of the microphone, and a song's name is not broken in the middle when it fits a line */
+.av-n{background:#2b2440;color:#c7b0ff}
+.sg-n{display:inline-block;max-width:100%}

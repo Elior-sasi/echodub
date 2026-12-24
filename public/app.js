@@ -362,10 +362,15 @@ function character(raw){const [n0,f0]=raw.split("/"),L0=CHN.get(tkey(n0));if(!L0
  <section class="sec"><h2>לאורך השנים</h2><div class="rows">${tl.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${[dy(p)?ltr(String(dy(p))):"",e.L.filter(x=>x.p===p).map(x=>esc(x.n)).join(", ")].filter(Boolean).join(" · ")}</span></div></div></div>`).join("")}</div></section></div>`,nm)}
 /* crew order inside a section: the head of the job first (מפיק ראשי, then producers, then production management) */
 const CREW_RANK=r=>/^מפיק(ה)?( ראשי| ראשית)?$|^מפיק\/ת ראשי\/ת$/.test(r)&&/ראשי/.test(r)?0:!r?1:/^הפקה בפועל/.test(r)?2:/^(ניהול|מנהל|מנהלת) הפקה/.test(r)?3:/^(עוזר|עוזרת) הפקה/.test(r)?4:5;
+/* the songs a person performed ('"כוח קסם" / "קסם"') read as a list of songs, not as character names (Elior 24.12) */
+function songParts(t){const T=String(t||"").split(/\s+\/\s+/),q=T.filter(x=>/^".*"$/.test(x));return q.length?[T.filter(x=>!/^".*"$/.test(x)),q]:null}
+function songsT(t){const s=songParts(t);return s?[...s[0],(s[1].length>1?"שירים: ":"השיר ")+s[1].join(", ")].join(", "):t}
+function songsH(t){const s=songParts(t);return s?esc([...s[0],s[1].length>1?"שירים:":"השיר"].join(", "))+" "+s[1].map((x,i)=>`<span class="sg-n">${esc(x)}${i<s[1].length-1?",":""}</span>`).join(" "):esc(t)}
+const NOTE='<span class="av av-i av-n" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>';
 function crewBlock(p,kinds){return kinds.map(k=>{const L=p.cr.filter(c=>c[1]===k).map((c,i)=>[c,i]).sort((a,b)=>(k==="producer"?CREW_RANK(a[0][2]||"")-CREW_RANK(b[0][2]||""):0)||a[1]-b[1]).map(x=>x[0]);if(!L.length)return"";
  if(VOICE.includes(k))return castSec(p,k,L);
  /* crew with photos (Elior 24.12): photo (or the clapper) beside the name and the job */
- return `<section class="sec" id="k-${k}"><h2>${KIND[k]}</h2><div class="rows">${L.map(c=>`<div class="row"><div class="rowl">${NOT_PERSON.has(c[0])?`<span class="av av-i av-c" aria-hidden="true"></span>`:av(c[0])}<div class="l">${NOT_PERSON.has(c[0])?`<span class="t">${esc(c[0])}</span>`:`<a class="t" href="${nl(c[0])}">${esc(c[0])}</a>`}${c[2]?`<span class="s">${esc(c[2])}</span>`:""}</div></div></div>`).join("")}</div></section>`}).join("")}
+ return `<section class="sec" id="k-${k}"><h2>${KIND[k]}</h2><div class="rows">${L.map(c=>`<div class="row"><div class="rowl">${NOT_PERSON.has(c[0])?`<span class="av av-i av-c" aria-hidden="true"></span>`:k==="music"&&!PH[c[0]]?NOTE:av(c[0])}<div class="l">${NOT_PERSON.has(c[0])?`<span class="t">${esc(c[0])}</span>`:`<a class="t" href="${nl(c[0])}">${esc(c[0])}</a>`}${c[2]?`<span class="s">${k==="music"?songsH(c[2]):esc(c[2])}</span>`:""}</div></div></div>`).join("")}</div></section>`}).join("")}
 /* voices on a title page: one row per voice (voice on the right, main character on the left, the rest folds open),
    or one row per character; a search box and "show all" once the list is long */
 const CAST_N=8;
@@ -454,7 +459,7 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  const top=[...co].sort((a,b)=>b[1]-a[1]).slice(0,8).filter(t=>t[1]>1);
  const dirs=new Map();for(const x of voice){for(const c of x.p.cr){if(c[1]==="director"&&c[0]!==name)dirs.set(c[0],(dirs.get(c[0])||0)+1)}}
  const topD=[...dirs].sort((a,b)=>b[1]-a[1]).slice(0,4).filter(t=>t[1]>1);
- const roleTags=[crew.some(x=>x.k==="director")?"בימוי דיבוב":"",voice.length?"דיבוב":"",crew.some(x=>x.k!=="music"&&/תרגום/.test(x.r||""))?"תרגום":"",crew.some(x=>x.k==="producer")?"הפקת דיבוב":"",crew.some(x=>x.k==="music")?(crew.filter(x=>x.k==="music").every(x=>/שירה|ביצוע|שיר /.test(x.r||"שירה"))?"שירה":"מוזיקה"):""].filter(Boolean);
+ const roleTags=[crew.some(x=>x.k==="director")?"בימוי דיבוב":"",voice.length?"דיבוב":"",crew.some(x=>x.k!=="music"&&/תרגום/.test(x.r||""))?"תרגום":"",crew.some(x=>x.k==="producer")?"הפקת דיבוב":"",crew.some(x=>x.k==="music")?(crew.filter(x=>x.k==="music").every(x=>/שירה|ביצוע|שיר |^"/.test(x.r||"שירה"))?"שירה":"מוזיקה"):""].filter(Boolean);
  render(`<div class="stack">
  <nav class="crumb" aria-label="מיקום">${voice.length?`<a href="/voices">מדבבים</a>`:`<a href="/directors">צוות</a>`}</nav>
  <section class="card hero${bd?" bday":""}">${bd?confetti():""}${av(name,1)}<div style="flex:1;min-width:0"><div class="chips">${withJobs(roleTags,voice,crew).map(t=>`<span class="chip role">${t}</span>`).join("")}</div><h1>${esc(name)}</h1>${akaOf(name).length?`<p class="orig" style="margin:2px 0 0">${akaOf(name).length>1?"כינויים":"כינוי"}: ${akaOf(name).map(esc).join(", ")}</p>`:""}${bd?`<p class="bd-tag"><span aria-hidden="true">🎂</span> יום הולדת ${ltr(bd)} היום</p>`:""}${shareBtn(name+" - קרדיטים בדיבוב")}${(()=>{try{return localStorage.getItem("ed-admin")}catch(e){return null}})()?`<a class="btn" style="align-self:flex-start;margin-top:8px" href="/admin?photo=${encodeURIComponent(name)}">${PH[name]?"החלפת התמונה":"הוספת תמונה"}</a>`:""}
@@ -469,7 +474,7 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
   return `<section class="sec"><h2>${h}</h2><div class="rows">${[...g].map(([p,labs])=>`<div class="row"><div class="l"><span class="t">${prodLink(p)}</span><span class="s">${esc(labs.join(", "))}${labs.length&&dy(p)?" · ":""}${dy(p)||""}</span></div></div>`).join("")}</div></section>`};
  const song=crew.filter(x=>x.k==="music"),work=crew.filter(x=>x.k!=="music");
  return block("בצוות הדיבוב",work,x=>x.k==="other"&&x.r?x.r:KIND[x.k]+(x.r&&x.k!=="director"?" · "+x.r:""))
-  +block("מוזיקה ושירה",song,x=>(x.r||"").replace(/\s*\((?:ביצוע|שירה)\)\s*/g," ").trim()||"שירה")})()}
+  +block("מוזיקה ושירה",song,x=>songsT((x.r||"").replace(/\s*\((?:ביצוע|שירה)\)\s*/g," ").trim())||"שירה")})()}
  </div><aside class="stack" aria-label="קשרים">
  ${top.length?`<section class="sec"><h2>עבדו יחד</h2><div class="rows">${top.map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${c===1?"הפקה משותפת אחת":c===2?"שתי הפקות משותפות":c+" הפקות משותפות"}</span></div>`).join("")}</div></section>`:""}
  ${topD.length?`<section class="sec"><h2>בבימוי של</h2><div class="rows">${topD.map(([n,c])=>`<div class="row"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s muted">${nP(c)}</span></div>`).join("")}</div></section>`:""}
