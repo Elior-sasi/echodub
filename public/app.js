@@ -321,7 +321,8 @@ function character(raw){const [n0,f0]=raw.split("/"),L0=CHN.get(tkey(n0));if(!L0
 const CREW_RANK=r=>/^מפיק(ה)?( ראשי| ראשית)?$|^מפיק\/ת ראשי\/ת$/.test(r)&&/ראשי/.test(r)?0:!r?1:/^הפקה בפועל/.test(r)?2:/^(ניהול|מנהל|מנהלת) הפקה/.test(r)?3:/^(עוזר|עוזרת) הפקה/.test(r)?4:5;
 function crewBlock(p,kinds){return kinds.map(k=>{const L=p.cr.filter(c=>c[1]===k).map((c,i)=>[c,i]).sort((a,b)=>(k==="producer"?CREW_RANK(a[0][2]||"")-CREW_RANK(b[0][2]||""):0)||a[1]-b[1]).map(x=>x[0]);if(!L.length)return"";
  if(VOICE.includes(k))return castSec(p,k,L);
- return `<section class="sec" id="k-${k}"><h2>${KIND[k]}</h2><div class="rows">${L.map(c=>`<div class="row"><div class="l">${NOT_PERSON.has(c[0])?`<span class="t">${esc(c[0])}</span>`:`<a class="t" href="${nl(c[0])}">${esc(c[0])}</a>`}${c[2]?`<span class="s">${esc(c[2])}</span>`:""}</div></div>`).join("")}</div></section>`}).join("")}
+ /* crew with photos (Elior 24.12): photo (or the clapper) beside the name and the job */
+ return `<section class="sec" id="k-${k}"><h2>${KIND[k]}</h2><div class="rows">${L.map(c=>`<div class="row"><div class="rowl">${NOT_PERSON.has(c[0])?`<span class="av av-i av-c" aria-hidden="true"></span>`:av(c[0])}<div class="l">${NOT_PERSON.has(c[0])?`<span class="t">${esc(c[0])}</span>`:`<a class="t" href="${nl(c[0])}">${esc(c[0])}</a>`}${c[2]?`<span class="s">${esc(c[2])}</span>`:""}</div></div></div>`).join("")}</div></section>`}).join("")}
 /* voices on a title page: one row per voice (voice on the right, main character on the left, the rest folds open),
    or one row per character; a search box and "show all" once the list is long */
 const CAST_N=8;
