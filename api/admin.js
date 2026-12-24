@@ -204,7 +204,7 @@ export default async function handler(req, res) {
       const all = cur ? JSON.parse(Buffer.from(cur.content, 'base64').toString('utf8') || '{}') : {};
       for (const [key, f, replace] of ready) {
         // the poster and hand-added/removed credits have their own buttons, so a details save keeps them
-        const keepPoster = all[key] && (all[key].poster || all[key].add || all[key].del || all[key].tposter || all[key].pcno || all[key].genres || all[key].noposter) ? Object.fromEntries(['poster', 'add', 'del', 'tposter', 'pcno', 'genres', 'noposter'].filter(k => all[key][k]).map(k => [k, all[key][k]])) : null;
+        const keepPoster = all[key] && (all[key].poster || all[key].add || all[key].del || all[key].tposter || all[key].pcno || all[key].genres || all[key].noposter || all[key].top) ? Object.fromEntries(['poster', 'add', 'del', 'tposter', 'pcno', 'genres', 'noposter', 'top'].filter(k => all[key][k]).map(k => [k, all[key][k]])) : null;
         if (f === false) { if (keepPoster) all[key] = keepPoster; else delete all[key]; }
         else all[key] = replace ? Object.assign(f, keepPoster || {}) : Object.assign(all[key] || {}, f);
       }
