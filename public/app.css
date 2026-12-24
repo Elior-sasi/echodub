@@ -538,3 +538,7 @@ section.part .sec{gap:4px}
 
 /* several voices for one character: the character name lines up under the names, not at the row's edge */
 ul.cl .cr-t:has(>.nmsC)>.cr-r{padding-inline-start:42px}
+
+/* each original name on its own line ("Dragon Ball Super" / "ドラゴンボール超"); Japanese doesn't break inside a word */
+.orig .on{display:block;text-align:right}.hero .orig{font-size:.92em}.orig .on[lang="ja"]{word-break:keep-all;overflow-wrap:anywhere}
+.hero .orig .on[lang="ja"]{font-size:.82em}
