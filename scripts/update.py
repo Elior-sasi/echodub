@@ -23,6 +23,24 @@ UA = 'Mozilla/5.0 (compatible; EchodubBot/1.0; +https://github.com/Elior-sasi/ec
 LOG = []
 KNOWN = set()
 
+
+def role_tidy(r):
+    # wiki template leftovers like "הקלטה / אולפני זזה}})}}" or "1-8}} / 9}}"
+    r = re.sub(r'[{}]+', '', r)
+    parts = []
+    for x in r.split(' / '):
+        x = x.strip()
+        while x.endswith(')') and x.count(')') > x.count('('):
+            x = x[:-1].rstrip()
+        x = x.strip('"').strip()
+        if re.fullmatch(r'\d+', x):
+            x = 'עונה ' + x
+        elif re.fullmatch(r'\d+-\d+', x):
+            x = 'עונות ' + x
+        if x:
+            parts.append(x)
+    return ' / '.join(parts)
+
 def log(*a):
     s = ' '.join(str(x) for x in a)
     print(s, flush=True)
@@ -2620,6 +2638,9 @@ def main():
         log('dub years FAILED', e)
     for p in base['prods']:
         p.pop('_my', None)
+        for c in p.get('credits') or p.get('cr') or []:
+            if isinstance(c, list) and len(c) > 2 and isinstance(c[2], str) and ('{' in c[2] or '}' in c[2]):
+                c[2] = role_tidy(c[2])
     json.dump(compact(base), open(os.path.join(ROOT, 'public', 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     log(f'merged: +{ap_} titles, +{ac_} credits, total {len(base["prods"])} titles')
     open(os.path.join(ROOT, 'data', 'last-run.txt'), 'w', encoding='utf-8').write('\n'.join(LOG) + '\n')
