@@ -16,7 +16,8 @@ function go(h){if(h.startsWith("#"))h=h.slice(1);history.pushState(null,"",h);ro
 /* a filter on the same page (year chips): stay where the reader is, no fade, focus stays on the chosen chip */
 let KEEP=null,LOADED=false;
 /* live files from GitHub: the browser may reuse a copy up to 5 minutes old (GitHub itself caches 5 minutes); the admin page always asks for the newest */
-const FRESH=()=>onAdmin()?Date.now():Math.floor(Date.now()/300000);
+const MINE=(()=>{try{return !!localStorage.getItem("ed-admin")}catch(e){return false}})();/* the site's owner, on a device signed in to the admin page: sees his changes right away on the site too (Elior 24.12) */
+const FRESH=()=>MINE||onAdmin()?Date.now():Math.floor(Date.now()/300000);
 /* data that arrives later (photos, logos, character pictures) redraws the page where the reader is */
 function reRoute(){const r=document.querySelector(".yrs");KEEP={y:scrollY,sl:r?r.scrollLeft:0};route()}
 function goKeep(h){const r=document.querySelector(".yrs");KEEP={y:scrollY,sl:r?r.scrollLeft:0,f:1};history.replaceState(null,"",h);route()}
@@ -770,7 +771,7 @@ function admin(prm){
    if(!people.has(n)&&form.dataset.newName!==n){form.dataset.newName=n;st.textContent=`"${n}" עוד לא מופיע באתר. אם זה מדבב חדש, לחצו שוב על "העלאה לאתר" והתמונה תישמר בשם הזה ותופיע כשיתווספו לו קרדיטים.`;return}
    if(!cr.img){st.textContent="צריך לבחור תמונה.";return}
    st.textContent="מעלה...";const data=output();
-   try{await call({action:"upload",name:n,image:data});PH[n]=data;await panel();$("#ups").textContent="התמונה של "+n+" נשמרה, והיא מופיעה ברשימה למטה. באתר עצמו היא תופיע תוך דקה-שתיים.";$("#ups").scrollIntoView({block:"center"})}
+   try{await call({action:"upload",name:n,image:data});PH[n]=data;await panel();$("#ups").textContent="התמונה של "+n+" נשמרה. אצלך היא תופיע באתר אחרי רענון הדף, ואצל הגולשים תוך כ-10 דקות.";$("#ups").scrollIntoView({block:"center"})}
    catch(c){if(c===401){login();return}st.textContent=c===503?"חסר מפתח GitHub ב-Vercel.":"ההעלאה נכשלה. נסו שוב."}});
   document.querySelectorAll("[data-del]").forEach(bt=>bt.addEventListener("click",async()=>{const n=bt.dataset.del,st=$("#dls");
    if(!confirm("להסיר את התמונה של "+n+"?"))return;st.textContent="מסיר...";
