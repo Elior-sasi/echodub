@@ -44,6 +44,8 @@ def main():
         return k, out
     added, notitle, guessed, bad = [], [], [], []
     for fid, fn in lst.items():
+        if fid in st.get('rejected', {}):  # reported as a bad picture (24.12.2026); a new upload under the same name is taken
+            continue
         if (fid in seen and not fill) or fn in seen_names or '|' in fn:
             continue
         b = re.sub(r'\.\w+$', '', fn); parts = b.split(' - '); cands = []; ch = ''

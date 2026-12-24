@@ -2363,7 +2363,7 @@ def char_pictures(prods, limit=500):
         try:
             pk = json.load(open(os.path.join(ROOT, 'public', 'charpick.json'), encoding='utf-8'))
             for t, v in pk.items():
-                out.setdefault(t, {}).update({k: 'https://raw.githubusercontent.com/Elior-sasi/echodub/main/public/' + u for k, u in v.items()})
+                out.setdefault(t, {}).update({k: u if u.startswith('http') else 'https://raw.githubusercontent.com/Elior-sasi/echodub/main/public/' + u for k, u in v.items()})
         except Exception as e:
             log('charpick', e)
         log('character pictures from the dub wiki', n)
