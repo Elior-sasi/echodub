@@ -584,3 +584,6 @@ dl.stats>div:not(.st1) .st-l .logo{width:60px;height:60px;padding:5px;border-rad
 .hero .chips:has(>.chip.role){display:flex;flex-wrap:wrap;gap:6px}
 .hero .chips>.chip.role{white-space:nowrap;width:auto;flex:none}
 @media(max-width:599px){.hero .chips>.chip.role{padding:4px 10px!important;font-size:.8125rem!important;min-height:0!important;line-height:1.4}}
+/* parts of a title: each stays together when there is room, and wraps inside itself when there isn't */
+.row .t .tp,h1 .tp{display:inline-block;max-width:100%;text-decoration:inherit}
+.rows.pgrid .t .tp{display:inline}/* poster grids keep the fewest lines */
