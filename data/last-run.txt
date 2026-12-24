@@ -19,11 +19,11 @@ cartoons: series 479 to read 0
 cartoons: 66 titles with data
 english names given in hebrew: 1020
 english names matched to hebrew by sound: 61
-tmdb: details filled for 289
+tmdb: details filled for 296
 poster suggestions for review: 75
 official names from the wiki + TMDB: 7
 tmdb: streaming services added for 250
-tmdb: looked up 0
+tmdb: looked up 21
 dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הדרדסים 1981 The Smurfs
 dropped empty twin סמי הכבאי 1987 Sam Tân
@@ -31,7 +31,7 @@ dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הנסיך הקטן 2015 The Little Prince
 dropped empty twin מולאן 1998 Mulan
 animation check: not animation on TMDB 11
-posters: 2989
+posters: 2997
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: אג'י באג'י 2015 <- אג'י באג'י 2015
   joined: אלוויןןן!!! והצ'יפמאנקס 2015 <- אלוויןןן!!! והצ'יפמאנקס 2015
@@ -91,21 +91,11 @@ posters: 2989
   joined: אנגרי בירדס - הסרט 3 2026 <- אנגרי בירדס 3 2026
 joined duplicate titles: 57
 company names dropped from credits 115
-israeli cinema posters: found 194 used 9
-more posters: looked up 0 in use 237
+israeli cinema posters: found 190 used 9
+more posters: looked up 13 in use 238
 studio parts: archive crew credits placed 14
-trailers feed error Disney Israel HTTP Error 503: Service Unavailable
-trailers feed error Disney Channel Israel HTTP Error 503: Service Unavailable
-trailers feed error Disney Junior Israel HTTP Error 503: Service Unavailable
-trailers feed error Tulip Entertainment HTTP Error 503: Service Unavailable
-trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
-trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
-trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
-trailers feed error Red Cape HTTP Error 503: Service Unavailable
-trailers feed error סרטי נחשון HTTP Error 503: Service Unavailable
-trailers feed error Netflix Israel HTTP Error 503: Service Unavailable
 trailers: looked up by name 0
-trailers: known 348 matched 157
+trailers: known 349 matched 157
 freetv error HTTP Error 403: Forbidden
 freetv error HTTP Error 403: Forbidden
 freetv: dubbed titles 63
@@ -115,6 +105,6 @@ FREE TV matched 57 of 63
 joined duplicate titles: 1
 character pictures from the dub wiki 16128
 character pictures: asked 0 titles with pictures 1852 pictures 19673
-birth dates for 960 people
+birth dates for 990 people
 dub years from the wiki: 1539
-merged: +401 titles, +22523 credits, total 3947 titles
+merged: +401 titles, +22523 credits, total 3966 titles
