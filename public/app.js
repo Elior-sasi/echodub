@@ -750,7 +750,7 @@ function admin(prm){
   // credits of the picked title: list with a trash button each, and a form to add one
   const KN={cast:"דיבוב",guest:"דיבוב אורח",director:"בימוי דיבוב",producer:"הפקת דיבוב",music:"מוזיקה ושירה",other:"תפקיד נוסף"};
   const ecParts=()=>{const ps=cur&&cur.parts&&cur.parts.length>1?cur.parts:null;$("#ec-pl").hidden=!ps;$("#ec-p").innerHTML=ps?ps.map((x,i)=>`<option value="${i}">${esc([x.channel,x.studio].filter(Boolean).join(" · "))}</option>`).join(""):""};
-  const ecList=()=>{const L=cur.cr;$("#ec-list").innerHTML=L.length?L.map((c,i)=>`<div class="row"><div class="l"><span class="t">${esc(c[0])}</span><span class="s">${esc(KN[c[1]]||c[1])}${c[2]?" · "+esc(c[2]):""}</span></div><button type="button" class="btn icon-del" data-i="${i}" aria-label="הסרת ${esc(c[0])} (${esc(KN[c[1]]||c[1])}${c[2]?" - "+esc(c[2]):""})"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button></div>`).join(""):'<p class="muted">אין עדיין קרדיטים לכותר הזה.</p>'};
+  const ecList=()=>{const L=cur.cr;$("#ec-list").innerHTML=L.length?L.map((c,i)=>`<div class="row"><div class="l"><span class="t">${esc(c[0])}</span><span class="s">${esc(KN[c[1]]||c[1])}${c[2]?" · "+esc(c[2]):""}</span></div><span class="ec-bt"><button type="button" class="btn icon-ed" data-e="${i}" aria-label="עריכת ${esc(c[0])} (${esc(KN[c[1]]||c[1])}${c[2]?" - "+esc(c[2]):""})"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><button type="button" class="btn icon-del" data-i="${i}" aria-label="הסרת ${esc(c[0])} (${esc(KN[c[1]]||c[1])}${c[2]?" - "+esc(c[2]):""})"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button></span></div>`).join(""):'<p class="muted">אין עדיין קרדיטים לכותר הזה.</p>'};
   $("#ec-k").addEventListener("change",()=>{const v=$("#ec-k").value;$("#ec-rl").firstChild.textContent=v==="cast"||v==="guest"?"דמות":"פירוט (לא חובה)";$("#ec-r").placeholder=v==="cast"||v==="guest"?"למשל: גוקו":v==="other"?"למשל: תרגום":""});
   hookSug($("#ec-n"),$("#ec-ns"),()=>{});
   const ecSave=async(op,credit,done)=>{const st=$("#ec-st");st.textContent=op==="add"?"מוסיף...":"מסיר...";
@@ -762,7 +762,18 @@ function admin(prm){
    const ps=!$("#ec-pl").hidden,part=ps?+$("#ec-p").value:null,credit={name:MERGE[name]||name,kind,role,...(ps?{part}:{})};
    if(cur.cr.some(c=>crSame(c,[credit.name,kind,role,...(ps?[part]:[])]))){$("#ec-st").textContent="הקרדיט הזה כבר קיים.";return}
    ecSave("add",credit,()=>{cur.cr.push(ps?[credit.name,kind,role,part]:[credit.name,kind,role]);applyCr(cur,{});$("#ec-n").value="";$("#ec-r").value="";$("#ec-ns").innerHTML=""})});
-  $("#ec-list").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;const c=cur.cr[+b.dataset.i];if(!c||!confirm("להסיר את "+c[0]+" מהכותר?"))return;
+  $("#ec-list").addEventListener("click",async e=>{
+   /* edit in place (Elior 24.12: no more delete + add again to fix a name or a role) */
+   const eb=e.target.closest("[data-e]");if(eb){const c=cur.cr[+eb.dataset.e];if(!c)return;const row=eb.closest(".row");
+    row.innerHTML=`<form class="stack ec-edf" style="flex:1"><label>שם<input name="n" value="${esc(c[0])}" autocomplete="off" spellcheck="false"></label><label>תפקיד<select name="k">${["cast","guest","director","producer","music","other"].map(k=>`<option value="${k}"${k===c[1]?" selected":""}>${esc(KN[k]||k)}</option>`).join("")}</select></label><label>${c[1]==="cast"||c[1]==="guest"?"דמות":"פירוט"}<input name="r" value="${esc(c[2]||"")}"></label><div class="chips"><button class="btn pri" type="submit">שמירה</button><button class="btn" type="button" data-cx>ביטול</button></div></form>`;
+    const f=row.querySelector("form");f.n.focus();f.querySelector("[data-cx]").onclick=()=>ecList();
+    f.onsubmit=async ev=>{ev.preventDefault();const st=$("#ec-st"),name=f.n.value.trim().replace(/\s+/g," "),kind=f.k.value,role=f.r.value.trim();if(!name){f.n.focus();return}
+     const hasP=c[3]!=null&&c[3]!=="",old={name:c[0],kind:c[1],role:c[2]||"",...(hasP?{part:+c[3]}:{})},nw={name:MERGE[name]||name,kind,role,...(hasP?{part:+c[3]}:{})};
+     if(old.name===nw.name&&old.kind===nw.kind&&old.role===nw.role){ecList();return}
+     st.textContent="שומר...";try{await call({action:"credit",op:"remove",key:cur.okey,credit:old});await call({action:"credit",op:"add",key:cur.okey,credit:nw});
+      const j=cur.cr.indexOf(c);cur.cr[j]=hasP?[nw.name,kind,role,c[3]]:[nw.name,kind,role];applyCr(cur,{});ecList();st.textContent="נשמר: "+nw.name+". באתר זה יופיע תוך דקה-שתיים."}
+     catch(x){if(x===401){login();return}st.textContent="השמירה נכשלה. נסו שוב."}};return}
+   const b=e.target.closest("[data-i]");if(!b)return;const c=cur.cr[+b.dataset.i];if(!c||!confirm("להסיר את "+c[0]+" מהכותר?"))return;
    ecSave("remove",{name:c[0],kind:c[1],role:c[2]||"",...(c[3]!=null&&c[3]!==""?{part:+c[3]}:{})},()=>{cur.cr=cur.cr.filter(x=>x!==c)})});
   // reports from the "missing credit" form: approve (adds the credit to the title) or reject; both close the report
   let RP=[];
