@@ -26,6 +26,30 @@ export default async function handler(req, res) {
   }
   if (b.action === 'check') return res.status(200).json({ ok: true });
 
+  if (b.action === 'views') {
+    // page views from Vercel Web Analytics (read only; VERCEL_TOKEN never leaves the server)
+    const vt = process.env.VERCEL_TOKEN, project = { echodub: 'echodub', assaf: 'assaf-dgani' }[b.site];
+    if (!project) return res.status(400).json({ error: 'site' });
+    if (!vt) return res.status(503).json({ error: 'no vercel token' });
+    const day = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10), now = new Date().toISOString();
+    const q = async (by, from, limit) => {
+      const u = new URL('https://api.vercel.com/v1/query/web-analytics/visits/aggregate');
+      for (const [k, v] of Object.entries({ slug: 'elior-sasi', projectId: project, by, since: day(from), until: now, limit })) u.searchParams.set(k, v);
+      const r = await fetch(u, { headers: { Authorization: 'Bearer ' + vt } });
+      if (!r.ok) { const t = await r.json().catch(() => ({})); const e = new Error((t.error && (t.error.message || t.error.code)) || 'vercel ' + r.status); e.status = r.status; throw e; }
+      return (await r.json()).data || [];
+    };
+    try {
+      const top = (L, k) => L.map(x => [String(x[k] || ''), +x.pageviews || 0]);
+      const [d, p7, p30, r7, r30] = await Promise.all([q('day', 29, 100), q('requestPath', 6, 12), q('requestPath', 29, 12), q('referrerHostname', 6, 8), q('referrerHostname', 29, 8)]);
+      const by = Object.fromEntries(d.map(x => [String(x.timestamp).slice(0, 10), [+x.pageviews || 0, +x.visitors || 0]]));
+      return res.status(200).json({ ok: true, days: Array.from({ length: 30 }, (_, i) => [day(29 - i), ...(by[day(29 - i)] || [0, 0])]),
+        pages: { 7: top(p7, 'requestPath'), 30: top(p30, 'requestPath') }, refs: { 7: top(r7, 'referrerHostname'), 30: top(r30, 'referrerHostname') } });
+    } catch (e) {
+      return res.status(502).json({ error: String(e.message || e), vercel: e.status || 0 });
+    }
+  }
+
   const token = process.env.GH_TOKEN;
   if (!token) return res.status(503).json({ error: 'no github token' });
   const gh = async (path, method = 'GET', body) => {

@@ -70,6 +70,31 @@ function knownFor(name,voice){const out=[],seen=new Set(),bad=/^\s*קריינ|^\
  for(const x of order){if(out.length>=10)break;const im=x=>chImg(x.p,x.r)||chImgKey(chKeyOf(x.r),name,x.p,x.r)||gim.get(idn(x));if(seen.has(x.p.id))continue;{const j=out.findIndex(o=>tkey(ch(o))===tkey(ch(x)));if(j>=0){const o=out[j],gn=sup;if((!im(o)&&im(x))||(!!im(o)===!!im(x)&&gn(x)>gn(o))){seen.add(x.p.id);out[j]=x}continue}}if(out.some(o=>fr1(o.p)===fr1(x.p)&&im(o)&&im(o)===im(x)))continue;seen.add(x.p.id);out.push(x)}
  if(out.length<3)return"";return `<section class="sec" aria-labelledby="kf"><h2 id="kf">דמויות בולטות</h2><ul class="kf">${out.map(x=>`<li><a href="${pl(x.p.id)}"><img src="${esc(chImg(x.p,x.r)||chImgKey(chKeyOf(x.r),name,x.p,x.r)||gim.get(idn(x))||x.p.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span class="kf-r">${esc(x.r.split("/")[0].trim()).replace(/ - /g,"\u00a0- ")}</span><span class="kf-t">${esc(x.p.title).replace(/ - /g,"\u00a0- ")}</span></a></li>`).join("")}</ul></section>`}
 function isOut(p){const t=new Date().toISOString().slice(0,10),pr=p.now_premiere||p.premiere;return pr?pr>t:(p.y1||0)>+t.slice(0,4)}
+/* admin: visits from Vercel Web Analytics - a summary, and the full report under "עוד נתונים" */
+function viewsCard(pw){const box=$("#vw"),st=$("#vw-st"),got={};let site="echodub",span=7,open=false;
+ const num=n=>n.toLocaleString("he-IL"),WD=["א","ב","ג","ד","ה","ו","ש"],WDL=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+ const PG={echodub:{"/":"עמוד הבית","/new":"חדש בדיבוב","/browse":"עיון וסינון","/voices":"מדבבים","/directors":"צוות","/about":"אודות","/search":"חיפוש"},assaf:{"/":"עמוד הבית","/shows":"הצגות","/dubbing":"דיבובים","/video":"וידאו","/about":"אודות"}};
+ const page=u=>{let x=u;try{x=decodeURIComponent(u)}catch(e){}x=x.replace(/(.)\/$/,"$1");if(PG[site][x])return PG[site][x];const g=x.split("/").slice(1);if(site==="echodub"&&g[0]==="p"){const p=SLUG.get(g[1]);if(p)return p.title+(p.y1?" ("+p.y1+")":"")}if(site==="echodub"&&g[0]==="n")return NBY.get(g.slice(1).join("/"))||g.slice(1).join("/").replace(/-/g," ");return x};
+ const ref=h=>!h?"כניסה ישירה":/(^|\.)google\./.test(h)?"גוגל":/facebook\.com$|^fb\./.test(h)?"פייסבוק":/instagram\.com$/.test(h)?"אינסטגרם":/whatsapp/.test(h)?"וואטסאפ":/echodub\.org$/.test(h)?(site==="echodub"?"":"אקודאב"):/^(t\.co|x\.com|twitter\.com)$/.test(h)?"X (טוויטר)":h;
+ const merge=(L,f)=>{const m=new Map();for(const [k,v] of L){if(k==="Others")continue;const t=f(k);if(t)m.set(t,(m.get(t)||0)+v)}return [...m].sort((a,b)=>b[1]-a[1])};
+ const list=(t,L)=>{if(!L.length)return "";const mx=L[0][1]||1;return `<div><h3 class="vw-h">${t}</h3><ol class="vw-l">${L.map(([n,v])=>`<li><span><bdi>${esc(n)}</bdi></span><b>${num(v)}<span class="sr"> צפיות</span></b><i aria-hidden="true" style="width:${Math.max(2,v/mx*100)}%"></i></li>`).join("")}</ol></div>`};
+ const sum=(D,n,k)=>D.slice(-n).reduce((a,d)=>a+d[k],0);
+ const draw=()=>{const v=got[site];if(!v)return;const D=v.days;
+  const top=merge(v.pages[7],page),days=D.slice(-span),mx=Math.max(1,...days.map(d=>d[1]));
+  box.innerHTML=`<div class="vw-n">${[["היום",1],["7 ימים",7],["30 יום",30]].map(([t,n])=>`<div><span>${t}</span><b>${num(sum(D,n,1))}</b><span>${num(sum(D,n,2))} מבקרים</span></div>`).join("")}</div>
+  ${sum(D,30,1)?`${open?"":list("הכי נצפים השבוע",top.slice(0,3))}
+  <button type="button" class="btn" id="vw-more" aria-expanded="${open}" aria-controls="vw-full">${open?"פחות נתונים":"עוד נתונים"}</button>
+  <div id="vw-full" class="stack"${open?"":" hidden"}>
+   <div role="group" aria-label="תקופה" class="chips" id="vw-span">${[7,30].map(n=>`<button type="button" class="chip" data-n="${n}" aria-pressed="${n===span}">${n===7?"7 ימים":"30 יום"}</button>`).join("")}</div>
+   <div><h3 class="vw-h">צפיות לפי יום</h3><ul class="vw-b${span===30?" m":""}">${days.map((d,i)=>{const w=new Date(d[0]+"T12:00:00Z").getUTCDay(),dt=+d[0].slice(8)+"."+ +d[0].slice(5,7);return `<li${i===days.length-1?' class="t"':""}><span class="sr">יום ${WDL[w]} ${dt}: ${num(d[1])} צפיות</span><b aria-hidden="true">${span===7?num(d[1]):""}</b><i aria-hidden="true" style="height:${Math.round(d[1]/mx*110)}px"></i><span aria-hidden="true">${span===7?WD[w]:(days.length-1-i)%7===0?ltr(dt):""}</span></li>`}).join("")}</ul></div>
+   ${list(site==="echodub"?"העמודים הכי נצפים":"עמודים",merge(v.pages[span],page).slice(0,10))}${list("מאיפה הגיעו",merge(v.refs[span],ref))}</div>`:'<p class="muted" style="margin:0">עוד לא נספרו צפיות.</p>'}`;
+  const m=$("#vw-more");if(m)m.addEventListener("click",()=>{open=!open;draw();$("#vw-more").focus()});
+  box.querySelectorAll("#vw-span button").forEach(b=>b.addEventListener("click",()=>{span=+b.dataset.n;draw();box.querySelector(`#vw-span [data-n="${span}"]`).focus()}))};
+ const load=async()=>{const s=site;if(got[s]){st.textContent="";return draw()}box.innerHTML="";st.textContent="טוען צפיות...";
+  try{const r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":encodeURIComponent(pw)},body:JSON.stringify({action:"views",site:s})}),j=await r.json().catch(()=>({}));
+   if(!r.ok){if(s===site)st.textContent=j.error==="no vercel token"?"כדי לראות כאן צפיות צריך לשמור ב-Vercel מפתח בשם VERCEL_TOKEN.":j.vercel===401||j.vercel===403?"המפתח של Vercel לא תקין או שפג תוקפו.":"לא הצלחנו לקבל את הצפיות מ-Vercel"+(j.error?" ("+j.error+")":"")+".";return}
+   got[s]=j;if(s===site){st.textContent="";draw()}}catch(e){if(s===site)st.textContent="לא הצלחנו להגיע לשרת. רעננו את הדף ונסו שוב."}};
+ document.querySelectorAll("#vw-site button").forEach(b=>b.addEventListener("click",()=>{site=b.dataset.s;document.querySelectorAll("#vw-site button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));load()}));load()}
 function soonTx(p){/* "בקרוב - 25.12"; the year only when it is not this year, no date when none is known */const pr=p.now_premiere||p.premiere||"";if(!/^\d{4}-\d\d-\d\d/.test(pr))return "בקרוב";const y=pr.slice(0,4);return "בקרוב - "+ltr(+pr.slice(8,10)+"."+ +pr.slice(5,7)+(y===String(new Date().getFullYear())?"":"."+y))}
 function soon(){return P.filter(p=>isOut(p)).sort((a,b)=>(a.premiere||"9999").localeCompare(b.premiere||"9999"))}
 /* the newest of the streaming arrivals (yes, FREE TV) in the last month: [service, date] */
@@ -562,6 +587,9 @@ function admin(prm){
    catch(c){st.textContent=c===401?"הסיסמה שגויה.":c===503?"עוד לא הוגדרה סיסמה לאתר ב-Vercel.":typeof c==="number"?"השרת החזיר שגיאה "+c+". נסו שוב בעוד רגע.":"לא הצלחנו להגיע לשרת ("+(c&&c.message||c)+"). רעננו את הדף ונסו שוב."}})};
  const panel=async()=>{if(!P||!people.size){render('<div class="stack"><h1>ניהול האתר</h1><p class="muted" role="status">טוען את רשימת המדבבים...</p></div>',"ניהול");await READY}const names=[...people.keys()].sort((a,b)=>a.localeCompare(b,"he"));const have=Object.keys(PH).sort((a,b)=>a.localeCompare(b,"he"));
   render(`<div class="stack"><h1>ניהול האתר</h1>
+  <section class="card stack" aria-labelledby="vw-h"><h2 id="vw-h">צפיות באתר</h2>
+   <div role="group" aria-label="איזה אתר" class="chips" id="vw-site"><button type="button" class="chip" data-s="echodub" aria-pressed="true">אקודאב</button><button type="button" class="chip" data-s="assaf" aria-pressed="false">אסף דגני</button></div>
+   <div id="vw" class="stack"></div><p id="vw-st" role="status" class="muted" style="margin:0"></p></section>
   <section class="card stack" aria-labelledby="rp-h"><h2 id="rp-h">דיווחים מהאתר <span id="rp-n" class="muted" style="font-size:.95rem;font-weight:400"></span></h2>
    <p class="muted" style="margin:0">קרדיטים שגולשים שלחו. אפשר לתקן כל שדה לפני ההוספה. "הוספה" מוסיפה את הקרדיט לכותר וסוגרת את הדיווח, ו"דחייה" רק סוגרת.</p>
    <div id="rp-list" class="stack"><p class="muted">טוען...</p></div><p id="rp-st" role="status" class="muted"></p>
@@ -673,6 +701,7 @@ function admin(prm){
   <p id="dls" role="status" class="muted"></p></section>
   <p class="muted">תמונה חדשה מופיעה באתר תוך דקה-שתיים.</p>
   <button class="btn" id="out">יציאה</button></div>`,"ניהול");
+  viewsCard(pw);
   const cr={img:null,cx:0,cy:0,side:0};const cv=$("#crop-c"),cz=$("#crop-z");
   const fullSide=()=>Math.max(cr.img.width,cr.img.height),maxSide=()=>Math.min(cr.img.width,cr.img.height),minSide=()=>Math.max(40,Math.min(cr.img.width,cr.img.height)/10);
   const clamp=()=>{cr.side=Math.min(maxSide(),Math.max(minSide(),cr.side)); // the circle stays inside the photo, so no empty cornersconst fit=(v,len)=>cr.side<=len?Math.min(len-cr.side/2,Math.max(cr.side/2,v)):len/2;cr.cx=fit(cr.cx,cr.img.width);cr.cy=fit(cr.cy,cr.img.height);
