@@ -1,9 +1,9 @@
 dubdb: pages in category 1675
-dubdb: changed pages 2
-dubdb: posters to resolve 1
+dubdb: changed pages 0
+dubdb: posters to resolve 0
 dubdb: english-hebrew name pairs 3563
 dubdb: 1638 titles with data
-edb: titles known 107 to check 4
+edb: titles known 107 to check 0
 edb: 22 titles with data
 seret list error https://www.seret.co.il/movies/movies.asp?type=premiere HTTP Error 403: Forbidden
 seret list error https://www.seret.co.il/movies/index.asp HTTP Error 403: Forbidden
@@ -23,7 +23,7 @@ tmdb: details filled for 289
 poster suggestions for review: 75
 official names from the wiki + TMDB: 7
 tmdb: streaming services added for 250
-tmdb: looked up 2
+tmdb: looked up 0
 dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הדרדסים 1981 The Smurfs
 dropped empty twin סמי הכבאי 1987 Sam Tân
@@ -92,7 +92,7 @@ posters: 2989
 joined duplicate titles: 57
 company names dropped from credits 115
 israeli cinema posters: found 194 used 9
-more posters: looked up 1 in use 237
+more posters: looked up 0 in use 237
 studio parts: archive crew credits placed 14
 trailers feed error Disney Israel HTTP Error 503: Service Unavailable
 trailers feed error Disney Channel Israel HTTP Error 503: Service Unavailable
@@ -104,7 +104,7 @@ trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
 trailers feed error Red Cape HTTP Error 503: Service Unavailable
 trailers feed error סרטי נחשון HTTP Error 503: Service Unavailable
 trailers feed error Netflix Israel HTTP Error 503: Service Unavailable
-trailers: looked up by name 1
+trailers: looked up by name 0
 trailers: known 348 matched 157
 freetv error HTTP Error 403: Forbidden
 freetv error HTTP Error 403: Forbidden
