@@ -568,3 +568,8 @@ dl.stats>div:not(.st1) .st-l{gap:12px}
 dl.stats dd:has(>.st-l+.st-l){align-items:stretch}
 dl.stats dd:has(>.st-l+.st-l) .st-l{display:flex;justify-content:space-between;flex-direction:row-reverse;width:100%}
 dl.stats>div:not(.st1) .st-l .logo{width:60px;height:60px;padding:5px;border-radius:12px}
+/* a poster / photo opened by a tap gets focus back without the orange ring */
+.zoom.nofv:focus{outline:none;box-shadow:none}
+/* grid cards: long years / service names wrap inside the card instead of running over the next one (Elior 24.12) */
+.rows.pgrid .l{min-width:0;overflow:hidden}
+.rows.pgrid .s{overflow-wrap:anywhere}
