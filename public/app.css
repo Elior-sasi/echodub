@@ -567,3 +567,4 @@ dl.stats>div:not(.st1) .st-l{gap:12px}
 /* several channels / studios: logo on the left like the single-studio box, names lined up on the right (Elior 24.12) */
 dl.stats dd:has(>.st-l+.st-l){align-items:stretch}
 dl.stats dd:has(>.st-l+.st-l) .st-l{display:flex;justify-content:space-between;flex-direction:row-reverse;width:100%}
+dl.stats>div:not(.st1) .st-l .logo{width:60px;height:60px;padding:5px;border-radius:12px}
