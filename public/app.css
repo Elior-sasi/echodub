@@ -542,3 +542,9 @@ ul.cl .cr-t:has(>.nmsC)>.cr-r{padding-inline-start:42px}
 /* each original name on its own line ("Dragon Ball Super" / "ドラゴンボール超"); Japanese doesn't break inside a word */
 .orig .on{display:block;text-align:right}.hero .orig{font-size:.92em}.orig .on[lang="ja"]{word-break:keep-all;overflow-wrap:anywhere}
 .hero .orig .on[lang="ja"]{font-size:.82em}
+
+/* design ח2 (Elior 24.12): the voice's name on a small pill above the row, the character's name alone beside the pictures */
+ul.cl .cr-nm{display:inline-block;max-width:100%;background:rgba(138,180,255,.12);border-radius:99px;padding:3px 12px;margin:0 0 6px;font-size:.95rem;line-height:1.35}
+ul.cl .cr-nm a.nm{color:#8ab4ff}
+ul.cl .cr-nm .muted{font-size:.85em}
+ul.cl .cr-nm+.cr-m .cr-r{font-weight:700}
