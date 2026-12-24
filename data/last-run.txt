@@ -1,5 +1,5 @@
 dubdb: pages in category 1674
-dubdb: changed pages 1674
+dubdb: changed pages 1
 dubdb: posters to resolve 0
 dubdb: english-hebrew name pairs 3563
 dubdb: 1637 titles with data
@@ -20,10 +20,10 @@ cartoons: 66 titles with data
 english names given in hebrew: 1020
 english names matched to hebrew by sound: 61
 tmdb: details filled for 289
-poster suggestions for review: 74
+poster suggestions for review: 75
 official names from the wiki + TMDB: 7
 tmdb: streaming services added for 250
-tmdb: looked up 0
+tmdb: looked up 3
 dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הדרדסים 1981 The Smurfs
 dropped empty twin סמי הכבאי 1987 Sam Tân
@@ -92,10 +92,16 @@ posters: 2988
 joined duplicate titles: 57
 company names dropped from credits 115
 israeli cinema posters: found 194 used 9
-more posters: looked up 0 in use 237
+more posters: looked up 2 in use 237
 studio parts: archive crew credits placed 14
+trailers feed error Disney Channel Israel HTTP Error 503: Service Unavailable
+trailers feed error Disney Junior Israel HTTP Error 503: Service Unavailable
+trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
+trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
+trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
+trailers feed error סרטי נחשון HTTP Error 503: Service Unavailable
 trailers: looked up by name 0
-trailers: known 344 matched 155
+trailers: known 346 matched 156
 freetv error HTTP Error 403: Forbidden
 freetv error HTTP Error 403: Forbidden
 freetv: dubbed titles 63
@@ -105,6 +111,6 @@ FREE TV matched 57 of 63
 joined duplicate titles: 1
 character pictures from the dub wiki 16128
 character pictures: asked 0 titles with pictures 1852 pictures 19673
-birth dates for 958 people
+birth dates for 960 people
 dub years from the wiki: 1538
-merged: +400 titles, +22507 credits, total 3945 titles
+merged: +400 titles, +22507 credits, total 3946 titles
