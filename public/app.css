@@ -587,3 +587,22 @@ dl.stats>div:not(.st1) .st-l .logo{width:60px;height:60px;padding:5px;border-rad
 /* parts of a title: each stays together when there is room, and wraps inside itself when there isn't */
 .row .t .tp,h1 .tp{display:inline-block;max-width:100%;text-decoration:inherit}
 .rows.pgrid .t .tp{display:inline}/* poster grids keep the fewest lines */
+/* cast rows on phones: the name sits close to its picture, and the pictures fill the space (option ב, Elior 24.12) */
+@media(max-width:699px){
+ ul.cl li.cr:has(>.cr-nm){padding-block:14px!important}
+ ul.cl .cr-nm+.cr-m:not(.by-ch){padding:0!important}
+ ul.cl .cr-nm+.cr-m:not(.by-ch)>.av{width:84px!important;height:84px!important}
+ ul.cl .cr-nm+.cr-m:not(.by-ch)>.av-i svg{width:42px;height:42px}
+ ul.cl .cr-nm+.cr-m:not(.by-ch) .cr-r{font-size:1rem}
+ ul.cl .cr-nm+.cr-m:not(.by-ch)>.chi{width:112px!important;height:112px!important}
+ ul.cl .cr-nm~ul.cr-all{padding-block:10px 0;padding-inline-start:94px}
+ ul.cl .cr-nm~ul.cr-all .chs{width:112px;height:112px}
+ ul.cl .cr-nm~.cr-mo{margin-block:10px 0;margin-inline-start:94px}
+}
+@media(max-width:359px){
+ ul.cl .cr-nm+.cr-m:not(.by-ch)>.av{width:64px!important;height:64px!important}
+ ul.cl .cr-nm+.cr-m:not(.by-ch)>.chi{width:84px!important;height:84px!important}
+ ul.cl .cr-nm~ul.cr-all{padding-inline-start:74px}
+ ul.cl .cr-nm~ul.cr-all .chs{width:84px;height:84px}
+ ul.cl .cr-nm~.cr-mo{margin-inline-start:74px}
+}
