@@ -548,3 +548,5 @@ ul.cl .cr-nm{display:inline-block;max-width:100%;background:rgba(138,180,255,.12
 ul.cl .cr-nm a.nm{color:#8ab4ff}
 ul.cl .cr-nm .muted{font-size:.85em}
 ul.cl .cr-nm+.cr-m .cr-r{font-weight:700}
+/* the logo keeps its colours after a tap: iPhone keeps :hover on the last tapped link, and a:hover painted "אקו" blue */
+.brand:hover,.brand:active,.brand:focus{color:var(--tx)}
