@@ -561,3 +561,6 @@ ul.cl .cr-nm+.cr-m .cr-r{font-weight:700}
  ul.cl .chi{width:96px!important;height:96px!important}
  ul.cl ul.cr-all .chs{width:96px;height:96px}
  ul.cl ul.cr-all{padding-inline-start:62px}}
+/* several channels / studios in one box: bigger logo tiles (Elior 24.12) */
+dl.stats>div:not(.st1) .st-l .logo{width:52px;height:52px;padding:4px;border-radius:12px}
+dl.stats>div:not(.st1) .st-l{gap:12px}
