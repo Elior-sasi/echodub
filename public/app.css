@@ -556,3 +556,8 @@ ul.cl .cr-nm+.cr-m .cr-r{font-weight:700}
 .st-tx .orig[dir="ltr"]{text-align:right}
 /* poster grids: the whole name, in as few lines as possible (Elior 24.12) - no cut, a little smaller and tighter */
 .rows.pgrid .t{display:block;-webkit-line-clamp:none;overflow:visible;font-size:.92em;line-height:1.25;text-wrap:pretty}
+/* cast rows on narrow phones: the voice's name is on the pill above (ח2), so the character pictures get back their design-ג size (Elior 24.12) */
+@media(max-width:400px){
+ ul.cl .chi{width:96px!important;height:96px!important}
+ ul.cl ul.cr-all .chs{width:96px;height:96px}
+ ul.cl ul.cr-all{padding-inline-start:62px}}
