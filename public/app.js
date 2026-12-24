@@ -306,7 +306,7 @@ const NOT_PERSON=new Set(["דרגון בול ישראל"]);
 const vodOne=v=>v&&/vod/i.test(v)?[...new Set(String(v).split(/\s*,\s*/).map(x=>/vod/i.test(x)?"VOD":x))].join(", "):v;
 // where to watch it now: one box. A film still in cinemas (premiere in the last 4 months, or not out yet) shows the cinema;
 // otherwise streaming/VOD wins over TV channels, and TV channels over an old cinema run
-const PL_CIN=/קולנוע|cinema/i,PL_STR=/vod|נטפליקס|netflix|disney\+|דיסני\+|hbo|max\b|sting|apple tv|prime|אמזון|paramount|free ?tv|youtube|יוטיוב|cellcom|סלקום|partner|פרטנר|walla|וואלה/i;
+const PL_CIN=/קולנוע|cinema/i,PL_STR=/vod|נטפליקס|netflix|disney\+|דיסני\+|hbo|max\b|sting|apple tv|prime|אמזון|paramount|free ?tv|youtube|יוטיוב|cellcom|סלקום|partner|פרטנר|walla|וואלה|youkid|a\+ kids|brainpop/i;
 const platList=p=>{const L=(p.platform||"").split(/\s*,\s*/).filter(Boolean);if(p.kind==="סרט"&&p.premiere&&!L.some(x=>PL_CIN.test(x)||/^(נטפליקס|Netflix)$/i.test(x)))L.unshift("קולנוע");/* a Netflix film's premiere date is its Netflix date, not a cinema one (Elior 24.12: "אחיות שכאלה"); Disney+ / VOD films mostly came to cinemas first */return L};
 const platBox=p=>{const L=platList(p);if(!L.length)return"";const cin=L.filter(x=>PL_CIN.test(x)),str=L.filter(x=>!PL_CIN.test(x)&&PL_STR.test(x)),tv=L.filter(x=>!PL_CIN.test(x)&&!PL_STR.test(x));
  const pr=p.now_premiere||p.premiere||"",inCin=cin.length&&(isOut(p)||(pr&&(Date.now()-new Date(pr))/864e5<=120));
