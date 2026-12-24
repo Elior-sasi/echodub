@@ -554,3 +554,5 @@ ul.cl .cr-nm+.cr-m .cr-r{font-weight:700}
 #ec-list .ec-bt{display:flex;gap:8px;margin-inline-start:auto;flex:none}
 /* the English name under a studio / distributor name lines up with it on the right */
 .st-tx .orig[dir="ltr"]{text-align:right}
+/* poster grids: the whole name, in as few lines as possible (Elior 24.12) - no cut, a little smaller and tighter */
+.rows.pgrid .t{display:block;-webkit-line-clamp:none;overflow:visible;font-size:.92em;line-height:1.25;text-wrap:pretty}
