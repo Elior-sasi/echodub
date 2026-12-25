@@ -519,6 +519,34 @@ def israeli_posters(prods):
         p['poster'] = u; p['poster_he'] = True; n += 1
     log('israeli cinema posters: found', len(found), 'used', n)
 
+def now_showing(prods):
+    """Dubbed films on Yes Planet's and Cinema City's "now showing" lists count as in cinemas now, like Hot Cinema's
+    (Elior 25.12: a film still showing at another chain left the "עכשיו בדיבוב" shelf with Hot Cinema)."""
+    def k(t):
+        t = re.sub(r'\s*[-–(]*\s*מדובב(?:\s+לעברית)?\s*\)?\s*$', '', t or '')
+        return tkey(re.sub(r'[:\s-]*(?:ה)?סרט$', '', t.strip()))
+    names, today = set(), datetime.datetime.utcnow().strftime('%Y-%m-%d')
+    try:
+        until = (datetime.datetime.utcnow() + datetime.timedelta(days=400)).strftime('%Y-%m-%d')
+        js = json.loads(get(f'https://www.planetcinema.co.il/il/data-api-service/v1/quickbook/10100/films/until/{until}?attr=&lang=he_IL', 'utf-8'))
+        for f in (js.get('body') or {}).get('films', []):
+            if 'he' in ((f.get('languages') or {}).get('dubbed') or []) and (f.get('releaseDate') or '9')[:10] <= today:
+                names.add(k(f.get('name')))
+    except Exception as e:
+        log('planet now error', e)
+    try:
+        h = html.unescape(get('https://www.cinema-city.co.il/', 'utf-8'))
+        for t in re.findall(r'__now-\d+":\{"label":"([^"]+?)\s*-?\s*מדובב"', h):
+            names.add(k(t))
+    except Exception as e:
+        log('cinema city now error', e)
+    names.discard('')
+    n, now_y = 0, datetime.datetime.utcnow().year
+    for p in prods:
+        if p.get('kind') == 'סרט' and (p.get('y1') or 0) >= now_y - 1 and k(p['title']) in names and not p.get('now'):
+            p['now'] = True; n += 1
+    log('now showing (Planet, Cinema City):', len(names), 'dubbed, marked', n, sorted(names))
+
 # ---------------------------------------------------------------- United King (unitedking.co.il)
 def united_king(prods):
     """United King's site lists its own films and Filmhouse's (1,300+), each with a Hebrew poster, the Israeli
@@ -2668,6 +2696,10 @@ def main():
         add_trailers(base['prods'])
     except Exception as e:
         log('trailers FAILED', e)
+    try:
+        now_showing(base['prods'])
+    except Exception as e:
+        log('now showing FAILED', e)
     try:
         united_king(base['prods'])
     except Exception as e:
