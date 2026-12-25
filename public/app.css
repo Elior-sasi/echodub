@@ -591,10 +591,10 @@ dl.stats>div:not(.st1) .st-l .logo{width:60px;height:60px;padding:5px;border-rad
 @media(max-width:699px){
  ul.cl li.cr:has(>.cr-nm){padding-block:14px!important}
  ul.cl .cr-nm+.cr-m:not(.by-ch){padding:0!important}
- ul.cl .cr-nm+.cr-m:not(.by-ch)>.av{width:84px!important;height:84px!important}
+ ul.cl .cr-nm+.cr-m:not(.by-ch)>.av{width:46px!important;height:46px!important}
  ul.cl .cr-nm+.cr-m:not(.by-ch)>.av-i svg{width:42px;height:42px}
  ul.cl .cr-nm+.cr-m:not(.by-ch) .cr-r{font-size:1rem}
- ul.cl .cr-nm+.cr-m:not(.by-ch)>.chi{width:112px!important;height:112px!important}
+ ul.cl .cr-nm+.cr-m:not(.by-ch)>.chi{width:78px!important;height:78px!important}
  ul.cl .cr-nm~ul.cr-all{padding-block:10px 0;padding-inline-start:94px}
  ul.cl .cr-nm~ul.cr-all .chs{width:112px;height:112px}
  ul.cl .cr-nm~.cr-mo{margin-block:10px 0;margin-inline-start:94px}
@@ -603,9 +603,9 @@ dl.stats>div:not(.st1) .st-l .logo{width:60px;height:60px;padding:5px;border-rad
 @media(max-width:359px){
  ul.cl .cr-nm+.cr-m:not(.by-ch){gap:8px}
  ul.cl .cr-nm+.cr-m:not(.by-ch) .cr-r .nw{white-space:normal}
- ul.cl .cr-nm+.cr-m:not(.by-ch)>.av{width:68px!important;height:68px!important}
+ ul.cl .cr-nm+.cr-m:not(.by-ch)>.av{width:46px!important;height:46px!important}
  ul.cl .cr-nm+.cr-m:not(.by-ch)>.av-i svg{width:34px;height:34px}
- ul.cl .cr-nm+.cr-m:not(.by-ch)>.chi{width:100px!important;height:100px!important}
+ ul.cl .cr-nm+.cr-m:not(.by-ch)>.chi{width:78px!important;height:78px!important}
  ul.cl .cr-nm~ul.cr-all{padding-inline-start:76px}
  ul.cl .cr-nm~ul.cr-all>li{gap:8px}
  ul.cl .cr-nm~ul.cr-all .chs{width:100px;height:100px}
@@ -615,11 +615,11 @@ dl.stats>div:not(.st1) .st-l .logo{width:60px;height:60px;padding:5px;border-rad
 .av-n{background:#2b2440;color:#c7b0ff}
 .sg-n{display:inline-block;max-width:100%}
 /* cast rows (ח2): a bit smaller pictures so the character's name fits on one line (Elior 25.12, "NEW") */
-ul.cl .cr-nm+.cr-m:not(.by-ch)>.chi{width:96px!important;height:96px!important}
-ul.cl .cr-nm+.cr-m:not(.by-ch)>.av{width:60px!important;height:60px!important}
+ul.cl .cr-nm+.cr-m:not(.by-ch)>.chi{width:78px!important;height:78px!important}
+ul.cl .cr-nm+.cr-m:not(.by-ch)>.av{width:46px!important;height:46px!important}
 ul.cl .cr-nm+.cr-m:not(.by-ch)>.av-i svg{width:30px;height:30px}
 /* narrow screens (iPhone Display Zoom ~320px): smaller pictures so the character's name stays on one line (Elior 25.12) */
 @media(max-width:359px){
- ul.cl .cr-nm+.cr-m:not(.by-ch)>.chi{width:72px!important;height:72px!important}
- ul.cl .cr-nm+.cr-m:not(.by-ch)>.av{width:44px!important;height:44px!important}
- ul.cl .cr-nm+.cr-m:not(.by-ch)>.av-i svg{width:22px;height:22px}}
+ ul.cl .cr-nm+.cr-m:not(.by-ch)>.chi{width:78px!important;height:78px!important}
+ ul.cl .cr-nm+.cr-m:not(.by-ch)>.av{width:46px!important;height:46px!important}
+ ul.cl .cr-nm+.cr-m:not(.by-ch)>.av-i svg{width:23px;height:23px}}
