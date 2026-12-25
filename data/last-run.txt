@@ -1,9 +1,9 @@
-dubdb: pages in category 1675
-dubdb: changed pages 1
-dubdb: posters to resolve 0
-dubdb: english-hebrew name pairs 3563
-dubdb: 1638 titles with data
-edb: titles known 107 to check 0
+dubdb: pages in category 1676
+dubdb: changed pages 13
+dubdb: posters to resolve 2
+dubdb: english-hebrew name pairs 3567
+dubdb: 1639 titles with data
+edb: titles known 116 to check 9
 edb: 22 titles with data
 seret list error https://www.seret.co.il/movies/movies.asp?type=premiere HTTP Error 403: Forbidden
 seret list error https://www.seret.co.il/movies/index.asp HTTP Error 403: Forbidden
@@ -23,7 +23,7 @@ tmdb: details filled for 296
 poster suggestions for review: 75
 official names from the wiki + TMDB: 7
 tmdb: streaming services added for 249
-tmdb: looked up 4
+tmdb: looked up 0
 dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הדרדסים 1981 The Smurfs
 dropped empty twin סמי הכבאי 1987 Sam Tân
@@ -91,9 +91,16 @@ posters: 3002
   joined: אנגרי בירדס - הסרט 3 2026 <- אנגרי בירדס 3 2026
 joined duplicate titles: 57
 company names dropped from credits 115
-israeli cinema posters: found 190 used 9
-more posters: looked up 1 in use 239
+israeli cinema posters: found 189 used 9
+more posters: looked up 0 in use 239
 studio parts: archive crew credits placed 14
+trailers feed error Disney Channel Israel HTTP Error 503: Service Unavailable
+trailers feed error Disney Junior Israel HTTP Error 503: Service Unavailable
+trailers feed error Tulip Entertainment HTTP Error 503: Service Unavailable
+trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
+trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
+trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
+trailers feed error Netflix Israel HTTP Error 503: Service Unavailable
 trailers: looked up by name 0
 trailers: known 350 matched 158
 freetv error HTTP Error 403: Forbidden
@@ -103,8 +110,9 @@ yes matched 61 of 66
 FREE TV matched 57 of 63
   joined: קרוקודייל לייל 2022 <- קרוקודייל לייל 2022
 joined duplicate titles: 1
-character pictures from the dub wiki 16110
-character pictures: asked 0 titles with pictures 1852 pictures 19655
+character pictures from the dub wiki 16147
+character pictures: asked 0 titles with pictures 1855 pictures 19734
 birth dates for 991 people
-dub years from the wiki: 1538
-merged: +400 titles, +22516 credits, total 3971 titles
+dub years from the wiki: 1539
+song names moved to music: 231
+merged: +400 titles, +22547 credits, total 3971 titles
