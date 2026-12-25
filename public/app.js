@@ -311,7 +311,9 @@ const vodOne=v=>v&&/vod/i.test(v)?[...new Set(String(v).split(/\s*,\s*/).map(x=>
 // where to watch it now: one box. A film still in cinemas (premiere in the last 4 months, or not out yet) shows the cinema;
 // otherwise streaming/VOD wins over TV channels, and TV channels over an old cinema run
 const PL_CIN=/קולנוע|cinema/i,PL_STR=/vod|נטפליקס|netflix|disney\+|דיסני\+|hbo|max\b|sting|apple tv|prime|אמזון|paramount|free ?tv|youtube|יוטיוב|cellcom|סלקום|partner|פרטנר|walla|וואלה|youkid|a\+ kids|brainpop/i;
-const platList=p=>{const L=(p.platform||"").split(/\s*,\s*/).filter(Boolean);if(p.kind==="סרט"&&p.premiere&&!L.some(x=>PL_CIN.test(x)||/^(נטפליקס|Netflix)$/i.test(x)))L.unshift("קולנוע");/* a Netflix film's premiere date is its Netflix date, not a cinema one (Elior 24.12: "אחיות שכאלה"); Disney+ / VOD films mostly came to cinemas first */return L};
+/* platforms where a film's premiere is its own (TV channels, Zoom Toon, Netflix, YouKid…): no cinema run is assumed (Elior 25.12: ברבי במפצח האגוזים on Zoom Toon showed "קולנוע") */
+const PL_NOCIN=/^(נטפליקס|netflix|zoom ?toon|youkid|youtube|יוטיוב|partner tv|free ?tv|sting\+|ערוץ.*|ניק.*|ניקולודיאון|teennick|הופ!|לולי|דיסני ג'וניור|ג'טיקס|yes.*|hot|כאן.*|חינוכית.*|cartoon network|קרטון נטוורק)$/i;
+const platList=p=>{const L=(p.platform||"").split(/\s*,\s*/).filter(Boolean);if(p.kind==="סרט"&&p.premiere&&!L.some(x=>PL_CIN.test(x))&&!(L.length&&L.every(x=>PL_NOCIN.test(x))))L.unshift("קולנוע");/* a Netflix film's premiere date is its Netflix date, not a cinema one (Elior 24.12: "אחיות שכאלה"); Disney+ / VOD films mostly came to cinemas first */return L};
 const platBox=p=>{const L=platList(p);if(!L.length)return"";const cin=L.filter(x=>PL_CIN.test(x)),str=L.filter(x=>!PL_CIN.test(x)&&PL_STR.test(x)),tv=L.filter(x=>!PL_CIN.test(x)&&!PL_STR.test(x));
  const pr=p.now_premiere||p.premiere||"",inCin=cin.length&&(isOut(p)||(pr&&(Date.now()-new Date(pr))/864e5<=120));
  /* a series that started on a TV channel in the last year airs there now (Elior 24.12: Winx 2026 is ערוץ הילדים's, not FreeTV's) */const tvNow=tv.length&&p.kind!=="סרט"&&pr&&(Date.now()-new Date(pr))/864e5<=365;
