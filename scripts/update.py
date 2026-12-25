@@ -528,10 +528,24 @@ def now_showing(prods):
     names, today = set(), datetime.datetime.utcnow().strftime('%Y-%m-%d')
     try:
         until = (datetime.datetime.utcnow() + datetime.timedelta(days=400)).strftime('%Y-%m-%d')
-        js = json.loads(get(f'https://www.planetcinema.co.il/il/data-api-service/v1/quickbook/10100/films/until/{until}?attr=&lang=he_IL', 'utf-8'))
-        for f in (js.get('body') or {}).get('films', []):
-            if 'he' in ((f.get('languages') or {}).get('dubbed') or []) and (f.get('releaseDate') or '9')[:10] <= today:
-                names.add(k(f.get('name')))
+        B = 'https://www.planetcinema.co.il/il/data-api-service/v1/quickbook/10100'
+        js = json.loads(get(f'{B}/films/until/{until}?attr=&lang=he_IL', 'utf-8'))
+        dub = {f['id']: f.get('name') for f in (js.get('body') or {}).get('films', [])
+               if 'he' in ((f.get('languages') or {}).get('dubbed') or []) and (f.get('releaseDate') or '9')[:10] <= today}
+        # a film still on the list for one Saturday-morning show is not "showing now" (Elior 25.12: "צעצוע של סיפור 5"):
+        # it needs screenings on at least 3 of the next 7 days
+        cins = [c['id'] for c in json.loads(get(f'{B}/cinemas/with-event/until/{until}?attr=&lang=he_IL', 'utf-8'))['body']['cinemas']]
+        days = {}
+        for i in range(7):
+            d = (datetime.datetime.utcnow() + datetime.timedelta(days=i)).strftime('%Y-%m-%d')
+            for c in cins:
+                b = json.loads(get(f'{B}/film-events/in-cinema/{c}/at-date/{d}?attr=&lang=he_IL', 'utf-8', delay=0.2))['body']
+                for e in b.get('events', []):
+                    if e.get('filmId') in dub:
+                        days.setdefault(e['filmId'], set()).add(d)
+        for fid, nm in dub.items():
+            if len(days.get(fid, ())) >= 3:
+                names.add(k(nm))
     except Exception as e:
         log('planet now error', e)
     try:
