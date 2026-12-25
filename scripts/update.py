@@ -10,6 +10,7 @@ Sources (each optional; a failing source never breaks the others):
   seret     - Seret.co.il movie pages of dubbed versions
   wiki      - Hebrew Wikipedia articles with a "מדבבים" section
   hotcinema - Hot Cinema dubbed movie pages (title, year, premiere only)
+  unitedking - United King's film pages (its own and Filmhouse's films): Hebrew poster, release date, trailer
   cartoons  - cartoons.co.il (עולם המצוירים) series pages, "מדובבים" cards
 
 Run: python scripts/update.py [--only dubdb,edb] [--limit N]
@@ -517,6 +518,66 @@ def israeli_posters(prods):
             continue
         p['poster'] = u; p['poster_he'] = True; n += 1
     log('israeli cinema posters: found', len(found), 'used', n)
+
+# ---------------------------------------------------------------- United King (unitedking.co.il)
+def united_king(prods):
+    """United King's site lists its own films and Filmhouse's (1,300+), each with a Hebrew poster, the Israeli
+    release date and the official trailer - no dub credits, so it only fills films already here (Elior 25.12)."""
+    cache = load_cache('unitedking')
+    def k(t):
+        return tkey(re.sub(r'\s*[-–(]*\s*מדובב(?:\s+לעברית)?\s*\)?\s*$', '', t or ''))
+    films = {}
+    for q in prods:
+        if q.get('kind') in ('סרט', None, ''):
+            films.setdefault(k(q['title']), []).append(q)
+    items = []
+    for pg in range(1, 30):
+        try:
+            L = json.loads(get(f'https://unitedking.co.il/wp-json/wp/v2/movie?per_page=100&page={pg}&_fields=id,title,link,modified', 'utf-8', delay=0.5))
+        except Exception as e:
+            if pg == 1:
+                log('united king list error', e)
+            break
+        if not L:
+            break
+        items += L
+        if len(L) < 100:
+            break
+    if not items:  # site down: use what was read before
+        items = [{'id': int(i), 'title': {'rendered': v.get('t', '')}, 'link': v.get('u', ''), 'modified': v.get('m', '')} for i, v in cache.items()]
+    read = n_po = n_pr = n_tr = 0
+    for it in items:
+        t = html.unescape(it['title']['rendered']).strip()
+        L = films.get(k(t))
+        if not L:
+            continue
+        i, c = str(it['id']), cache.get(str(it['id']), {})
+        if c.get('m') != it.get('modified') or 'd' not in c:
+            try:
+                h = get(it['link'], 'utf-8', delay=0.5)
+            except Exception as e:
+                log('united king page error', t, e); continue
+            read += 1
+            po = re.search(r'<img src="(https://unitedking\.co\.il/wp-content/uploads/[^"]+)" class="movie-poster-img wp-post-image', h)
+            d = re.search(r'תאריך יציאה:\s*</strong>\s*<span>\s*(\d{1,2})/(\d{1,2})/(\d{4})', h)
+            yt = re.search(r'youtube(?:-nocookie)?\.com/embed/([\w-]{11})', h)
+            c = {'t': t, 'u': it['link'], 'm': it.get('modified'), 'po': po.group(1) if po else '',
+                 'd': f'{d.group(3)}-{int(d.group(2)):02d}-{int(d.group(1)):02d}' if d else '', 'yt': yt.group(1) if yt else ''}
+            cache[i] = c
+        dy = int(c['d'][:4]) if c.get('d') else None
+        # the release date tells same-name films apart ("פינוקיו" 1940 vs 2026)
+        hits = [q for q in L if dy and q.get('y1') and abs(q['y1'] - dy) <= 1] or ([] if dy or len(L) > 1 else L)
+        for q in hits:
+            if c.get('d') and not q.get('premiere'):
+                q['premiere'] = c['d']; n_pr += 1
+            cur = q.get('poster') or ''
+            hebrew = q.get('poster_he') or 'hotcinema' in cur or 'edb.co.il' in cur or 'Hebrew' in cur or 'wikipedia' in cur
+            if c.get('po') and not (cur and hebrew):
+                q['poster'] = c['po']; q['poster_he'] = True; n_po += 1
+            if c.get('yt') and not q.get('trailer'):
+                q['trailer'] = {'id': c['yt'], 'ch': 'יונייטד קינג'}; n_tr += 1
+    save_cache('unitedking', cache)
+    log('united king: films', len(items), 'pages read', read, 'posters', n_po, 'premieres', n_pr, 'trailers', n_tr)
 
 # ---------------------------------------------------------------- cartoons.co.il (עולם המצוירים)
 def src_cartoons(limit):
@@ -1453,7 +1514,7 @@ CHANNEL = {'netflix': 'נטפליקס', 'hop!': 'הופ!', 'arutz hayeladim': '�
            'channel 6': 'ערוץ הילדים', 'channel 1': 'ערוץ 1', 'channel 10': 'ערוץ 10', 'experimental channel 2': 'ערוץ 2 הניסיוני',
            'kan educational': 'כאן חינוכית', 'educational 23': 'חינוכית 23', 'jetix': "ג'טיקס", 'nick jr. (israel)': "ניק ג'וניור",
            "ג'וניור": "ערוץ ג'וניור", 'hop! israeli childhood': 'הופ! ילדות ישראלית', 'hot vod': 'HOT VOD', 'free tv': 'FreeTV',
-           'disney+ (global)': 'Disney+', 'kan box': 'כאן BOX', 'fox kids': 'פוקס קידס'}
+           'disney+ (global)': 'Disney+', 'kan box': 'כאן BOX', 'fox kids': 'פוקס קידס', 'yoyo': 'יויו'}
 
 def norm_channel(t):
     t = re.sub(r'<!--.*$|-->', '', t).replace('׳', "'").strip(' -')
@@ -2607,6 +2668,10 @@ def main():
         add_trailers(base['prods'])
     except Exception as e:
         log('trailers FAILED', e)
+    try:
+        united_king(base['prods'])
+    except Exception as e:
+        log('united king FAILED', e)
     try:
         freetv_vod()
     except Exception as e:
