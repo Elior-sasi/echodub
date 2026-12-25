@@ -2646,6 +2646,11 @@ def main():
         log('song names moved to music:', split_songs(base['prods'], pt))
     except Exception as e:
         log('songs FAILED', e)
+    try:
+        import manual_titles
+        log('titles set by hand:', manual_titles.apply(base['prods'], lambda n, k, r, i: [n, k, r, None] + ([i] if i is not None else [])))
+    except Exception as e:
+        log('manual titles FAILED', e)
     json.dump(compact(base), open(os.path.join(ROOT, 'public', 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     log(f'merged: +{ap_} titles, +{ac_} credits, total {len(base["prods"])} titles')
     open(os.path.join(ROOT, 'data', 'last-run.txt'), 'w', encoding='utf-8').write('\n'.join(LOG) + '\n')
