@@ -26,7 +26,7 @@
 <nav class="main" aria-label="ניווט ראשי במחשב">
 <a href="/">בית</a><a href="/browse">עיון וסינון</a><a href="/new">חדש בדיבוב</a><a href="/voices">מדבבים</a><a href="/directors">צוות</a><a href="/about">אודות</a>
 </nav>
-<form class="search" role="search" onsubmit="event.preventDefault();go('/search?q='+encodeURIComponent(q.value.trim()))">
+<form class="search" role="search" onsubmit="event.preventDefault();if(q.value.trim())go('/search?q='+encodeURIComponent(q.value.trim()));else q.blur()">
 <label for="q">חיפוש כותר, שם או דמות</label>
 <input id="q" type="search" autocomplete="off" placeholder="חיפוש כותר, שם או דמות" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
 <ul id="sug" role="listbox" aria-label="הצעות" hidden></ul><span id="sug-st" class="sr" role="status"></span>
