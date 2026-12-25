@@ -14,12 +14,19 @@ def apply(prods, row):
     for key, m in load().items():
         t, y = key.rsplit('|', 1)
         c = [p for p in prods if p['title'] == t and (not y or not p.get('y1') or abs(p['y1'] - int(y)) <= 1)]
-        if not c:
+        if m.get('new'):  # a title no source has: added whole; one that a source brings later wins
+            if c:
+                continue
+            p = {'cr': [], 'id': len(prods), 'dubY': int(y)}
+            prods.append(p)
+        elif not c:
             continue
-        p = max(c, key=lambda p: len(p['cr']))
+        else:
+            p = max(c, key=lambda p: len(p['cr']))
         p.update(m.get('set') or {})
-        p['parts'] = [{k: v for k, v in x.items() if k != 'cr'} for x in m['parts']]
-        p['cr'] = [row(*r, i) for i, x in enumerate(m['parts']) for r in x['cr']] + [row(*r, None) for r in m.get('rest') or []]
+        if m.get('parts'):
+            p['parts'] = [{k: v for k, v in x.items() if k != 'cr'} for x in m['parts']]
+        p['cr'] = [row(*r, i) for i, x in enumerate(m.get('parts') or []) for r in x['cr']] + [row(*r, None) for r in m.get('rest') or []]
         n += 1
     return n
 
