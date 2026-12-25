@@ -614,3 +614,7 @@ dl.stats>div:not(.st1) .st-l .logo{width:60px;height:60px;padding:5px;border-rad
 /* songs: a note instead of the microphone, and a song's name is not broken in the middle when it fits a line */
 .av-n{background:#2b2440;color:#c7b0ff}
 .sg-n{display:inline-block;max-width:100%}
+/* cast rows (ח2): a bit smaller pictures so the character's name fits on one line (Elior 25.12, "NEW") */
+ul.cl .cr-nm+.cr-m:not(.by-ch)>.chi{width:96px!important;height:96px!important}
+ul.cl .cr-nm+.cr-m:not(.by-ch)>.av{width:60px!important;height:60px!important}
+ul.cl .cr-nm+.cr-m:not(.by-ch)>.av-i svg{width:30px;height:30px}
