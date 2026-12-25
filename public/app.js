@@ -1123,3 +1123,12 @@ function voices(prm){const az=prm.get("v")==="az",cnt=new Map();
   else if(!k&&!az){$("#vl").innerHTML=L.sort((a,b)=>b[1]-a[1]).slice(0,60).map(card).join("")}
   else document.querySelectorAll("#vl [data-n]").forEach(e=>e.hidden=!!k&&!tkey(e.dataset.n).includes(k));
   const n=az?document.querySelectorAll("#vl [data-n]:not([hidden])").length:$("#vl").children.length;$("#vq-st").textContent=k?`${n} תוצאות`:""})}
+/* phone keyboard: the suggestions list fits the part of the screen above the keyboard and scrolls, and the logo row
+   steps aside while typing so more suggestions show (Elior 25.12: only the first one showed above the keyboard) */
+(()=>{const inp=document.getElementById("q"),box=document.getElementById("sug"),vv=window.visualViewport;if(!inp||!box)return;
+ const fit=()=>{if(!vv){box.style.maxHeight="";return}const top=box.getBoundingClientRect().top;const h=vv.height+vv.offsetTop-top-10;box.style.maxHeight=Math.max(120,h)+"px"};
+ const narrow=()=>matchMedia("(max-width:700px)").matches;
+ inp.addEventListener("focus",()=>{if(narrow()){document.body.classList.add("qf");scrollTo(0,0)}requestAnimationFrame(fit)});
+ inp.addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement!==inp)document.body.classList.remove("qf")},200));
+ if(vv){vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit)}
+ new MutationObserver(()=>{if(!box.hidden)fit()}).observe(box,{attributes:true,attributeFilter:["hidden"],childList:true})})();
