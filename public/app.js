@@ -57,7 +57,10 @@ function today(){
  if(!L.length)return"";
  return `<section class="card today" aria-labelledby="td"><div style="min-width:0;flex:1"><p class="today-k">יום הולדת היום · ${d.getDate()}.${d.getMonth()+1}</p><h2 id="td" class="sr">ימי הולדת היום</h2>
  <ul class="td-l bd">${L.map(([n,a])=>`<li>${av(n,0)}<span><a href="${nl(n)}">${esc(n)}</a><span class="muted"> · יום הולדת ${ltr(a)}</span></span></li>`).join("")}</ul></div></section>`}
-function trailerBlock(p){if(!p.trailer)return"";const id=String(p.trailer.id||p.trailer).replace(/[^\w-]/g,"").slice(0,11);if(id.length!==11)return"";
+function trailerBlock(p){if(!p.trailer)return"";const raw=String(p.trailer.id||p.trailer),vm=raw.match(/^(?:vimeo:|https?:\/\/(?:www\.)?vimeo\.com\/)(\d{5,12})/);
+ /* a dubbed trailer uploaded to the site's own Vimeo (Elior 25.12) */
+ if(vm)return `<section class="sec" aria-labelledby="tr-h"><h2 id="tr-h">טריילר</h2><div class="trailer" id="tr-box"><iframe src="https://player.vimeo.com/video/${vm[1]}?dnt=1&title=0&byline=0&portrait=0" title="טריילר: ${esc(p.title)}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></section>`;
+ const id=raw.replace(/[^\w-]/g,"").slice(0,11);if(id.length!==11)return"";
  return `<section class="sec" aria-labelledby="tr-h"><h2 id="tr-h">טריילר</h2><div class="trailer" id="tr-box"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&hl=he&cc_load_policy=0" title="טריילר: ${esc(p.title)}${p.trailer.ch?" - מהערוץ של "+esc(p.trailer.ch):""}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></section>`}
 /* openings: YouTube (official channels), Vimeo or a Drive file; one = a big player, several = the first big + rows that swap into it */
 let OPS={};
