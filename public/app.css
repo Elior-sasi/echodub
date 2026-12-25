@@ -634,3 +634,11 @@ ul.cl .cr-nm+.cr-m:not(.by-ch)>.av-i svg{width:30px;height:30px}
  ul.cl .cr-nm~ul.cr-all>li{gap:8px}
  ul.cl .cr-nm~ul.cr-all .chs{width:78px;height:78px}
  ul.cl .cr-nm~.cr-mo{margin-inline-start:54px}}
+/* wide logos: a wider tile, same height (Elior 25.12) */
+.logo.wd{width:44px}
+.logo.big.wd{width:144px}.logo.big.wd2{width:170px}
+.st-hero .logo.big.wd{width:128px}.st-hero .logo.big.wd2{width:150px}
+.stats .st1:has(.logo.wd){padding-inline-end:120px}
+.stats .st1 .st-l .logo.wd{width:96px}
+dl.stats>div:not(.st1) .st-l .logo.wd{width:90px}
+@media(max-width:359px){.st-hero .logo.big.wd,.st-hero .logo.big.wd2{width:108px}}
