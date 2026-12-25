@@ -642,3 +642,4 @@ ul.cl .cr-nm+.cr-m:not(.by-ch)>.av-i svg{width:30px;height:30px}
 .stats .st1 .st-l .logo{width:90px;height:60px;padding:4px}
 dl.stats>div:not(.st1) .st-l .logo{width:90px;height:60px;padding:4px}
 @media(max-width:359px){.st-hero .logo.big{width:105px;height:70px}}
+@media(max-width:359px){.stats .st1{padding-inline-end:104px}.stats .st1 .st-l .logo{width:81px;height:54px;inset-inline-end:12px}}
