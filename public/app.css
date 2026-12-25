@@ -634,11 +634,11 @@ ul.cl .cr-nm+.cr-m:not(.by-ch)>.av-i svg{width:30px;height:30px}
  ul.cl .cr-nm~ul.cr-all>li{gap:8px}
  ul.cl .cr-nm~ul.cr-all .chs{width:78px;height:78px}
  ul.cl .cr-nm~.cr-mo{margin-inline-start:54px}}
-/* wide logos: a wider tile, same height (Elior 25.12) */
-.logo.wd{width:44px}
-.logo.big.wd{width:144px}.logo.big.wd2{width:170px}
-.st-hero .logo.big.wd{width:128px}.st-hero .logo.big.wd2{width:150px}
-.stats .st1:has(.logo.wd){padding-inline-end:120px}
-.stats .st1 .st-l .logo.wd{width:96px}
-dl.stats>div:not(.st1) .st-l .logo.wd{width:90px}
-@media(max-width:359px){.st-hero .logo.big.wd,.st-hero .logo.big.wd2{width:108px}}
+/* every logo tile is one 3:2 rectangle, studios and channels alike, so wide logos are not tiny (Elior 25.12, option ג) */
+.logo{width:45px;height:30px}
+.logo.big{width:144px;height:96px;padding:8px}
+.st-hero .logo.big{width:120px;height:80px;padding:6px}
+.stats .st1{padding-inline-end:118px}
+.stats .st1 .st-l .logo{width:90px;height:60px;padding:4px}
+dl.stats>div:not(.st1) .st-l .logo{width:90px;height:60px;padding:4px}
+@media(max-width:359px){.st-hero .logo.big{width:105px;height:70px}}

@@ -1121,5 +1121,3 @@ function voices(prm){const az=prm.get("v")==="az",cnt=new Map();
   else if(!k&&!az){$("#vl").innerHTML=L.sort((a,b)=>b[1]-a[1]).slice(0,60).map(card).join("")}
   else document.querySelectorAll("#vl [data-n]").forEach(e=>e.hidden=!!k&&!tkey(e.dataset.n).includes(k));
   const n=az?document.querySelectorAll("#vl [data-n]:not([hidden])").length:$("#vl").children.length;$("#vq-st").textContent=k?`${n} תוצאות`:""})}
-/* wide logos get a wider tile instead of shrinking inside a square one (Elior 25.12: Tomitoot was tiny) */
-document.addEventListener("load",e=>{const i=e.target;if(i.tagName!=="IMG")return;const s=i.parentElement;if(!s||!s.classList.contains("logo"))return;const r=i.naturalWidth/i.naturalHeight;s.classList.toggle("wd",r>=1.5);s.classList.toggle("wd2",r>=2.6)},true);
