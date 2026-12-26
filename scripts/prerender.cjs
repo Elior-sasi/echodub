@@ -86,7 +86,10 @@ const shell = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
 const LOADING = '<div class="wrap" id="view"><div class="skel" role="status"><span class="sr">טוען את המאגר...</span><div class="sk-card" aria-hidden="true"><div class="sk sk-p"></div><div class="sk-col"><div class="sk sk-t"></div><div class="sk sk-l"></div><div class="sk sk-l2"></div></div></div><div class="sk sk-row" aria-hidden="true"></div><div class="sk sk-row" aria-hidden="true"></div><div class="sk sk-row s2" aria-hidden="true"></div></div></div>';
 if (!shell.includes(LOADING) || !shell.includes('<title>')) throw new Error('index.html changed; update prerender');
 
-function page(url, title, desc, body, img, type, ld) {
+// share picture (design A, Elior 26.12): made by /api/og from the details given here; a picture set by hand ("ogimage") wins
+const num = n => Number(n).toLocaleString('he-IL');
+const ogUrl = o => o.hand || `${SITE}/api/og?` + new URLSearchParams(Object.entries({ h: o.h, k: o.k || '', s: o.s || '', i: o.i || '', r: o.r ? '1' : '' }).filter(([, v]) => v)).toString();
+function page(url, title, desc, body, img, type, ld, og) {
   const head = [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(desc)}">`,
@@ -97,11 +100,16 @@ function page(url, title, desc, body, img, type, ld) {
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(desc)}">`,
     `<meta property="og:url" content="${SITE}${url}">`,
-    `<meta property="og:image" content="${esc(img || SITE + '/og.jpg')}">`,
-    `<meta name="twitter:card" content="${img ? 'summary' : 'summary_large_image'}">`,
+    `<meta property="og:image" content="${esc(og ? ogUrl(og) : SITE + '/og.jpg')}">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${esc(title)}">`,
+    `<meta name="twitter:description" content="${esc(desc)}">`,
+    `<meta name="twitter:image" content="${esc(og ? ogUrl(og) : SITE + '/og.jpg')}">`,
     ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : '',
   ].filter(Boolean).join('\n');
-  return shell.replace(/<meta (?:property="og:[^"]+"|name="twitter:card")[^>]*>\n?/g, '').replace(/<meta name="description"[^>]*>\n?/, '').replace(/<title>[^<]*<\/title>/, head)
+  return shell.replace(/<meta (?:property="og:[^"]+"|name="twitter:[^"]+")[^>]*>\n?/g, '').replace(/<meta name="description"[^>]*>\n?/, '').replace(/<title>[^<]*<\/title>/, head)
     .replace(LOADING, `<div class="wrap" id="view">${body}</div>`);
 }
 function write(rel, html) {
@@ -140,7 +148,11 @@ for (const p of shown) {
     ...(p.studio ? { productionCompany: p.studio.split(', ').map(x => ({ '@type': 'Organization', name: x })) } : {}),
     ...(dir.length ? { director: dir.map(x => ({ '@type': 'Person', name: x, url: SITE + nl(x) })) } : {}),
     ...(voices.length ? { actor: voices.filter(c => !NOT_PERSON.has(c[0])).slice(0, 60).map(c => ({ '@type': 'PerformanceRole', roleName: c[2] || undefined, actor: { '@type': 'Person', name: c[0], url: SITE + nl(c[0]) } })) } : {}) };
-  write('p/' + p.slug, page(pl(p), t, desc, body, p.poster, p.kind === 'סרט' ? 'video.movie' : p.kind === 'סדרה' ? 'video.tv_show' : 'website', ld));
+  const nv = new Set(voices.map(c => c[0])).size;
+  const og = { hand: (OV[p.title + '|' + (p.y1 || '')] || {}).ogimage, h: p.title, i: p.poster,
+    k: [p.kind && p.kind !== 'אחר' ? p.kind : '', y, (p.platform || '').split(', ')[0]].filter(Boolean).join(' · '),
+    s: [nv ? (nv === 1 ? 'מדבב אחד' : `${num(nv)} מדבבים`) : '', dir.length ? `בימוי דיבוב: ${dir[0]}` : ''].filter(Boolean).join(' · ') };
+  write('p/' + p.slug, page(pl(p), t, desc, body, p.poster, p.kind === 'סרט' ? 'video.movie' : p.kind === 'סדרה' ? 'video.tv_show' : 'website', ld, og));
 }
 
 // a page per person
@@ -158,7 +170,11 @@ for (const [n, L] of people) {
   const pimg = PHOTOS[n] ? 'https://raw.githubusercontent.com/Elior-sasi/echodub/main/public/' + PHOTOS[n].replace(/^\//, '') : null;
   const pld = { '@context': 'https://schema.org', '@type': 'Person', name: n, url: SITE + nl(n), ...(pimg ? { image: pimg } : {}),
     jobTitle: roles.join(', '), performerIn: list.slice(0, 40).map(([p]) => ({ '@type': p.kind === 'סרט' ? 'Movie' : p.kind === 'סדרה' ? 'TVSeries' : 'CreativeWork', name: p.title, url: SITE + pl(p) })) };
-  write('n/' + NSL.get(n), page(nl(n), t, desc, body, pimg, 'profile', pld));  // the voice actor's own photo in link previews  // the voice actor's own photo in link previews
+  const JOB = { cast: 'דיבוב', guest: 'דיבוב', director: 'בימוי דיבוב', producer: 'הפקת דיבוב', music: 'מוזיקה ושירה', other: 'צוות הדיבוב' };
+  const chars = new Set(L.filter(x => (x.k === 'cast' || x.k === 'guest') && x.r).map(x => x.r)).size;
+  const og = { h: n, i: pimg, r: !!pimg, k: [...new Set(L.map(x => JOB[x.k]).filter(Boolean))].slice(0, 2).join(' · '),
+    s: [list.length === 1 ? 'הפקה אחת' : `${num(list.length)} הפקות`, chars > 1 ? `${num(chars)} דמויות` : ''].filter(Boolean).join(' · ') };
+  write('n/' + NSL.get(n), page(nl(n), t, desc, body, pimg, 'profile', pld, og));  // the person's share picture: design A with the round photo
 }
 
 // sitemap

@@ -41,5 +41,12 @@
       "permanent": true
     }
   ],
-  "ignoreCommand": "sh scripts/vercel-ignore.sh"
+  "ignoreCommand": "sh scripts/vercel-ignore.sh",
+  "functions": {
+    "api/og.js": {
+      "includeFiles": "api/_og/**",
+      "memory": 1024,
+      "maxDuration": 15
+    }
+  }
 }
