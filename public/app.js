@@ -279,7 +279,8 @@ function notFound(seg){
  <div class="chips">${raw?`<a class="btn pri" href="/search?q=${encodeURIComponent(raw)}">חיפוש: <bdi>${esc(raw)}</bdi></a>`:""}<a class="btn" href="/">חזרה לדף הבית</a></div></div>`,"הדף לא נמצא")
 }
 
-function newList(){return P.filter(p=>p.cr.length&&((p.y1||0)>=2025||(p.y2||0)>=2025||(p.ongoing&&(p.y1||0)>=2023))).sort((a,b)=>Math.max(b.y1||0,b.y2||0)-Math.max(a.y1||0,a.y2||0)||b.cr.length-a.cr.length)}
+/* not out yet = in "בקרוב בדיבוב", not here (Elior 26.12) */const notYet=p=>{const t=new Date().toISOString().slice(0,10);return p.premiere?String(p.premiere)>t:(p.y1||0)>+t.slice(0,4)};
+function newList(){return P.filter(p=>p.cr.length&&!notYet(p)&&((p.y1||0)>=2025||(p.y2||0)>=2025||(p.ongoing&&(p.y1||0)>=2023))).sort((a,b)=>Math.max(b.y1||0,b.y2||0)-Math.max(a.y1||0,a.y2||0)||b.cr.length-a.cr.length)}
 function home(){
  const withCr=P.filter(p=>p.cr.length).length;const nw=newList().slice(0,8);
  render(`<div class="stack">
