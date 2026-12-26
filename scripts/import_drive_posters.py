@@ -64,10 +64,13 @@ def main():
     best = {}
     for fid, v in lst.items():
         fn, mt = (v.get('name', ''), v.get('modifiedTime', '')) if isinstance(v, dict) else (v, '')
-        mm = NAME.match(fn.strip())
-        if not mm:
-            continue  # no "(year)": not part of the rule
-        key = (nz(mm.group(1)), int(mm.group(2)))
+        if isinstance(v, dict) and v.get('okey'):  # matched to a title by hand (an older file named without a year)
+            key = ('=' + v['okey'], 0)
+        else:
+            mm = NAME.match(fn.strip())
+            if not mm:
+                continue  # no "(year)": not part of the rule
+            key = (nz(mm.group(1)), int(mm.group(2)))
         if key not in best or mt > best[key][2]:
             best[key] = (fid, fn, mt)
 
@@ -77,7 +80,7 @@ def main():
     for (n, y), (fid, fn, mt) in sorted(best.items(), key=lambda x: x[1][1]):
         if seen.get(fid) == (mt or True):
             continue
-        hits = {k for k, yy in byname.get(n, []) if yy == y}
+        hits = {n[1:]} if n.startswith('=') else {k for k, yy in byname.get(n, []) if yy == y}
         if not hits:
             nomatch.append(fn); continue
         if len(hits) > 1:
