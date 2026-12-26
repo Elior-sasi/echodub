@@ -280,7 +280,9 @@ function notFound(seg){
 }
 
 /* not out yet = in "בקרוב בדיבוב", not here (Elior 26.12) */const notYet=p=>{if(p.now)return false/* already in cinemas (early screenings) before its premiere date: out */;const t=new Date().toISOString().slice(0,10);return p.premiere?String(p.premiere)>t:(p.y1||0)>+t.slice(0,4)};
-function newList(){return P.filter(p=>p.cr.length&&!notYet(p)&&((p.y1||0)>=2025||(p.y2||0)>=2025||(p.ongoing&&(p.y1||0)>=2023))).sort((a,b)=>Math.max(b.y1||0,b.y2||0)-Math.max(a.y1||0,a.y2||0)||b.cr.length-a.cr.length)}
+/* newest first: latest year, then the exact date where one is known (premiere), so a December premiere comes before an earlier one of the same year (Elior 26.12) */
+function newerFirst(a,b){return Math.max(b.y2||0,b.y1||0)-Math.max(a.y2||0,a.y1||0)||String(b.now_premiere||b.premiere||"").localeCompare(String(a.now_premiere||a.premiere||""))||(b.y1||0)-(a.y1||0)||a.title.localeCompare(b.title,"he")}
+function newList(){return P.filter(p=>p.cr.length&&!notYet(p)&&((p.y1||0)>=2025||(p.y2||0)>=2025||(p.ongoing&&(p.y1||0)>=2023))).sort(newerFirst)}
 function home(){
  const withCr=P.filter(p=>p.cr.length).length;const nw=newList().slice(0,8);
  render(`<div class="stack">
@@ -499,7 +501,7 @@ function compare(base){const vs=(byBase.get(tkey(base))||[]).slice().sort((a,b)=
  <tbody>${rows.map(([k,cols])=>`<tr><th scope="row">${esc(k)}</th>${cols.map(ns=>`<td>${ns.length?ns.map(n=>`<a href="${nl(n)}">${esc(n)}</a>`).join("<br>"):'<span class="muted">-</span>'}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`,"השוואה - "+base)
 }
 
-function studio(s){if(!studios.has(s)&&STHE[s])s=STHE[s];const L0=studios.get(s);if(!L0)throw 0;/* newest first */const L=[...L0].sort((a,b)=>Math.max(b.y2||0,b.y1||0)-Math.max(a.y2||0,a.y1||0)||(b.y1||0)-(a.y1||0)||a.title.localeCompare(b.title,"he"));
+function studio(s){if(!studios.has(s)&&STHE[s])s=STHE[s];const L0=studios.get(s);if(!L0)throw 0;/* newest first */const L=[...L0].sort(newerFirst);
  const ppl=new Map();L.forEach(p=>p.cr.forEach(c=>{if(VOICE.includes(c[1]))ppl.set(c[0],(ppl.get(c[0])||0)+1)}));
  render(`<div class="stack"><section class="card st-hero">${logo(s,1)}<div class="st-tx"><h1><bdi>${esc(s)}</bdi></h1>${STEN[s]?`<p class="orig" lang="en" dir="ltr" style="margin:2px 0 0">${esc(STEN[s])}</p>`:""}<p class="muted">אולפן דיבוב · ${L.length.toLocaleString("he-IL")} הפקות</p></div></section>
  <section class="sec"><h2>הפקות</h2><div class="rows pgrid">${L.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div></div>`).join("")}</div></section>
@@ -508,13 +510,13 @@ function studio(s){if(!studios.has(s)&&STHE[s])s=STHE[s];const L0=studios.get(s)
 
 // a distributor (who brought the title to Israel - not the dubbing studio): its titles, newest first, logo like a studio's
 const dl=x=>"/d/"+encodeURIComponent(x);
-function distPage(s){const L=P.filter(p=>p&&p.dist===s).sort((a,b)=>Math.max(b.y2||0,b.y1||0)-Math.max(a.y2||0,a.y1||0)||a.title.localeCompare(b.title,"he"));if(!L.length)throw 0;const en=(L.find(p=>p.distEn)||{}).distEn;
+function distPage(s){const L=P.filter(p=>p&&p.dist===s).sort(newerFirst);if(!L.length)throw 0;const en=(L.find(p=>p.distEn)||{}).distEn;
  render(`<div class="stack"><section class="card st-hero">${logo(s,1)}<div class="st-tx"><h1><bdi>${esc(s)}</bdi></h1>${en?`<p class="orig" lang="en" dir="ltr" style="margin:2px 0 0">${esc(en)}</p>`:""}<p class="muted">חברת הפצה · ${nP(L.length)}</p></div></section>
  <section class="sec"><h2>הפקות</h2><div class="rows pgrid">${L.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div></div>`).join("")}</div></section></div>`,s)}
 const tvl=x=>"/tv/"+encodeURIComponent(x);
 const chanOf=p=>[...new Set([...platList(p),...(p.channels||[]).map(vodOne)].filter(Boolean))];
 let CHX=null;const chanIndex=()=>{if(!CHX){const m=new Map();for(const p of P)if(p.cr.length)for(const c of chanOf(p))m.set(c,(m.get(c)||0)+1);CHX=[...m].sort((a,b)=>b[1]-a[1])}return CHX};
-function chanPage(raw){const s=decodeURIComponent(raw);const L=P.filter(p=>p.cr.length&&chanOf(p).includes(s)).sort((a,b)=>Math.max(b.y2||0,b.y1||0)-Math.max(a.y2||0,a.y1||0)||(b.y1||0)-(a.y1||0)||a.title.localeCompare(b.title,"he"));if(!L.length)throw 0;
+function chanPage(raw){const s=decodeURIComponent(raw);const L=P.filter(p=>p.cr.length&&chanOf(p).includes(s)).sort(newerFirst);if(!L.length)throw 0;
  const ys=L.map(p=>p.y1).filter(Boolean),y0=ys.length?Math.min(...ys):0,y1=Math.max(0,...L.map(p=>p.y2||p.y1||0)),kinds=new Map();L.forEach(p=>kinds.set(p.kind,(kinds.get(p.kind)||0)+1));
  const decOf=p=>p.y1?Math.floor(p.y1/10)*10:0,dec=[...new Set(L.map(decOf).filter(Boolean))].sort((a,b)=>b-a),what=PL_CIN.test(s)?"הקרנה בקולנוע":PL_STR.test(s)?"שירות צפייה":"ערוץ שידור";
  const KN={"סדרה":"סדרות","סרט":"סרטים"};
@@ -1138,9 +1140,14 @@ function voices(prm){const az=prm.get("v")==="az",cnt=new Map();
    (Elior 25.12: the poster popped in a moment after the page) */
 document.addEventListener("load",e=>{const i=e.target;if(i.tagName!=="IMG"||!i.dataset.hi)return;const u=i.dataset.hi;delete i.dataset.hi;const b=new Image();b.referrerPolicy="no-referrer";b.onload=()=>{i.src=u};b.src=u},true);
 
-/* a trailer / opening playing on the page pauses once it is scrolled out of view (Elior 26.12); it doesn't start again by itself */
-(()=>{if(!("IntersectionObserver" in window))return;const seen=new WeakSet();
- const pause=f=>{try{const w=f.contentWindow;if(!w)return;if(/youtube/.test(f.src))w.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"*");else if(/vimeo/.test(f.src))w.postMessage(JSON.stringify({method:"pause"}),"*")}catch(e){}};
- const io=new IntersectionObserver(es=>{for(const e of es)if(e.intersectionRatio<.3)pause(e.target)},{threshold:[0,.3]});
- const scan=()=>document.querySelectorAll(".trailer iframe").forEach(f=>{if(!seen.has(f)){seen.add(f);io.observe(f)}});
+/* a trailer / opening playing on the page pauses once it is scrolled out of view (Elior 26.12); it doesn't start again by itself.
+   Through each player's own library (YouTube IFrame API, Vimeo player.js), loaded only when a page has such a video */
+(()=>{if(!("IntersectionObserver" in window))return;const P=new WeakMap(),seen=new WeakSet(),lib={};
+ const load=(k,src,ready)=>lib[k]||(lib[k]=new Promise(res=>{if(ready())return res();if(k==="yt"){const o=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{o&&o();res()}}const s=document.createElement("script");s.src=src;s.async=true;if(k!=="yt")s.onload=()=>res();document.head.appendChild(s)}));
+ const hook=f=>{if(P.has(f))return P.get(f);let pr=null;
+  if(/youtube/.test(f.src))pr=load("yt","https://www.youtube.com/iframe_api",()=>window.YT&&YT.Player).then(()=>new Promise(r=>{const pl=new YT.Player(f,{events:{onReady:()=>r(()=>pl.pauseVideo())}})}));
+  else if(/vimeo/.test(f.src))pr=load("vm","https://player.vimeo.com/api/player.js",()=>window.Vimeo&&Vimeo.Player).then(()=>{const pl=new Vimeo.Player(f);return()=>pl.pause().catch(()=>{})});
+  if(pr)P.set(f,pr.catch(()=>null));return P.get(f)};
+ const io=new IntersectionObserver(es=>{for(const e of es){const f=e.target;if(e.intersectionRatio>=.3){hook(f)}else if(P.has(f))P.get(f).then(pause=>pause&&pause())}},{threshold:[0,.3]});
+ const scan=()=>{if(!document||!document.querySelectorAll)return;document.querySelectorAll(".trailer iframe").forEach(f=>{if(!seen.has(f)){seen.add(f);io.observe(f)}})};
  new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});scan()})();
