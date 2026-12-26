@@ -189,7 +189,7 @@ function suggest(){const inp=$("#q"),box=$("#sug");if(!inp||!box||!P)return;let 
  box.addEventListener("click",e=>{const o=e.target.closest("[role=option]");if(!o)return;const u=o.dataset.u;close();inp.blur();go(u)});
  inp.addEventListener("blur",()=>setTimeout(close,150));
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden)close()})}
-function crN(n){return n===1?"קרדיט אחד":num(n)+" קרדיטים"}
+function crN(n){return n===1?"קרדיט אחד":n.toLocaleString("he-IL")+" קרדיטים"}
 function fixDir(root){const he=/[\u0590-\u05FF]/,la=/[A-Za-z]/;
  root.querySelectorAll("a,dd,.t,.s,.tag,.rl,.chip,h1,h2,p,span,bdi").forEach(el=>{if(el.children.length)return;const t=el.textContent;if(la.test(t)&&!he.test(t))el.dir="auto"});
  root.querySelectorAll("option").forEach(o=>{if(/[A-Za-z]/.test(o.textContent)&&!/[\u0590-\u05FF]/.test(o.textContent))o.textContent="\u200E"+o.textContent+"\u200E"})}
@@ -263,7 +263,7 @@ function route(){
 }
 /* a broken link: guess what was meant from the words in the address */
 /* "הפקה אחת", "שתי הפקות", "5 הפקות" */
-const nP=n=>n===1?"הפקה אחת":n===2?"שתי הפקות":num(n)+" הפקות";
+const nP=n=>n===1?"הפקה אחת":n===2?"שתי הפקות":n.toLocaleString("he-IL")+" הפקות";
 /* when a streaming service started in Israel: its page counts years from then, not from the oldest dub it carries */
 const PL_START={"Disney+":2022,"HBO Max":2026,"נטפליקס":2016,"Amazon Prime Video":2016};
 function notFound(seg){
@@ -471,7 +471,7 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  render(`<div class="stack">
  <nav class="crumb" aria-label="מיקום">${voice.length?`<a href="/voices">מדבבים</a>`:`<a href="/directors">צוות</a>`}</nav>
  <section class="card hero${bd?" bday":""}">${bd?confetti():""}${av(name,1)}<div style="flex:1;min-width:0"><div class="chips">${withJobs(roleTags,voice,crew).map(t=>`<span class="chip role">${t}</span>`).join("")}</div><h1>${esc(name)}</h1>${akaOf(name).length?`<p class="orig" style="margin:2px 0 0">${akaOf(name).length>1?"כינויים":"כינוי"}: ${akaOf(name).map(esc).join(", ")}</p>`:""}${bd?`<p class="bd-tag"><span aria-hidden="true">🎂</span> יום הולדת ${ltr(bd)} היום</p>`:""}${shareBtn(name+" - קרדיטים בדיבוב")}${(()=>{try{return localStorage.getItem("ed-admin")}catch(e){return null}})()?`<a class="btn" style="align-self:flex-start;margin-top:8px" href="/admin?photo=${encodeURIComponent(name)}">${PH[name]?"החלפת התמונה":"הוספת תמונה"}</a>`:""}
- <dl class="stats">${(()=>{const L=lifeOf(name);if(!L||!L[0])return"";/* age in years between two ISO dates */const age=(b,e)=>{const B=new Date(b),E=e?new Date(e):new Date();let n=E.getFullYear()-B.getFullYear();if(E.getMonth()<B.getMonth()||(E.getMonth()===B.getMonth()&&E.getDate()<B.getDate()))n--;return n};const full=/^\d{4}-\d\d-\d\d$/.test(L[0]);return `<div class="wide top"><dt>תאריך לידה</dt><dd>${ltr(fmtDate(L[0]))}${!L[1]&&full?` <span class="muted">(${age(L[0])})</span>`:""}</dd></div>`+(L[1]?`<div class="wide top"><dt>תאריך פטירה</dt><dd>${ltr(fmtDate(L[1]))}${full&&/^\d{4}-\d\d-\d\d$/.test(L[1])?` <span class="muted">(בגיל ${age(L[0],L[1])})</span>`:""}</dd></div>`:"")})()}${voice.length?`<div><dt>דיבוב</dt><dd>${nP(prodsV.size)}</dd></div>${chars.size?`<div><dt>דמויות</dt><dd>${ltr(num(chars.size))}</dd></div>`:""}`:""}${crew.length?`<div><dt>צוות</dt><dd>${nP(new Set(crew.map(x=>x.p)).size)}</dd></div>`:""}${first?`<div class="wide"><dt>תחילת פעילות</dt><dd>${ltr(fy(first))}</dd></div>`:""}</dl></div></section>
+ <dl class="stats">${(()=>{const L=lifeOf(name);if(!L||!L[0])return"";/* age in years between two ISO dates */const age=(b,e)=>{const B=new Date(b),E=e?new Date(e):new Date();let n=E.getFullYear()-B.getFullYear();if(E.getMonth()<B.getMonth()||(E.getMonth()===B.getMonth()&&E.getDate()<B.getDate()))n--;return n};const full=/^\d{4}-\d\d-\d\d$/.test(L[0]);return `<div class="wide top"><dt>תאריך לידה</dt><dd>${ltr(fmtDate(L[0]))}${!L[1]&&full?` <span class="muted">(${age(L[0])})</span>`:""}</dd></div>`+(L[1]?`<div class="wide top"><dt>תאריך פטירה</dt><dd>${ltr(fmtDate(L[1]))}${full&&/^\d{4}-\d\d-\d\d$/.test(L[1])?` <span class="muted">(בגיל ${age(L[0],L[1])})</span>`:""}</dd></div>`:"")})()}${voice.length?`<div><dt>דיבוב</dt><dd>${nP(prodsV.size)}</dd></div>${chars.size?`<div><dt>דמויות</dt><dd>${ltr(chars.size.toLocaleString("he-IL"))}</dd></div>`:""}`:""}${crew.length?`<div><dt>צוות</dt><dd>${nP(new Set(crew.map(x=>x.p)).size)}</dd></div>`:""}${first?`<div class="wide"><dt>תחילת פעילות</dt><dd>${ltr(fy(first))}</dd></div>`:""}</dl></div></section>
  ${(PFACTS[name]||[]).length?`<section class="sec" aria-labelledby="pf-h"><h2 id="pf-h">בעולם הדיבוב</h2><ul class="facts">${PFACTS[name].map(f=>`<li>${esc(f)}</li>`).join("")}</ul></section>`:""}
  ${knownFor(name,voice)}
  <div class="two"><div class="stack">
@@ -500,7 +500,7 @@ function compare(base){const vs=(byBase.get(tkey(base))||[]).slice().sort((a,b)=
 
 function studio(s){if(!studios.has(s)&&STHE[s])s=STHE[s];const L0=studios.get(s);if(!L0)throw 0;/* newest first */const L=[...L0].sort((a,b)=>Math.max(b.y2||0,b.y1||0)-Math.max(a.y2||0,a.y1||0)||(b.y1||0)-(a.y1||0)||a.title.localeCompare(b.title,"he"));
  const ppl=new Map();L.forEach(p=>p.cr.forEach(c=>{if(VOICE.includes(c[1]))ppl.set(c[0],(ppl.get(c[0])||0)+1)}));
- render(`<div class="stack"><section class="card st-hero">${logo(s,1)}<div class="st-tx"><h1><bdi>${esc(s)}</bdi></h1>${STEN[s]?`<p class="orig" lang="en" dir="ltr" style="margin:2px 0 0">${esc(STEN[s])}</p>`:""}<p class="muted">אולפן דיבוב · ${num(L.length)} הפקות</p></div></section>
+ render(`<div class="stack"><section class="card st-hero">${logo(s,1)}<div class="st-tx"><h1><bdi>${esc(s)}</bdi></h1>${STEN[s]?`<p class="orig" lang="en" dir="ltr" style="margin:2px 0 0">${esc(STEN[s])}</p>`:""}<p class="muted">אולפן דיבוב · ${L.length.toLocaleString("he-IL")} הפקות</p></div></section>
  <section class="sec"><h2>הפקות</h2><div class="rows pgrid">${L.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div></div>`).join("")}</div></section>
  <section class="sec"><h2>מדבבים באולפן</h2><div class="chips">${[...ppl].sort((a,b)=>b[1]-a[1]).slice(0,40).map(([n])=>`<a class="chip" href="${nl(n)}">${esc(n)}</a>`).join("")}</div></section></div>`,s)
 }
@@ -517,7 +517,7 @@ function chanPage(raw){const s=decodeURIComponent(raw);const L=P.filter(p=>p.cr.
  const ys=L.map(p=>p.y1).filter(Boolean),y0=ys.length?Math.min(...ys):0,y1=Math.max(0,...L.map(p=>p.y2||p.y1||0)),kinds=new Map();L.forEach(p=>kinds.set(p.kind,(kinds.get(p.kind)||0)+1));
  const decOf=p=>p.y1?Math.floor(p.y1/10)*10:0,dec=[...new Set(L.map(decOf).filter(Boolean))].sort((a,b)=>b-a),what=PL_CIN.test(s)?"הקרנה בקולנוע":PL_STR.test(s)?"שירות צפייה":"ערוץ שידור";
  const KN={"סדרה":"סדרות","סרט":"סרטים"};
- render(`<div class="stack"><section class="card st-hero">${LOGO[s]?logo(s,1):PL_CIN.test(s)?`<span class="tv-ph" aria-hidden="true"><svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 11l-.6-3.2a1 1 0 0 1 .8-1.2l13.8-2.5a1 1 0 0 1 1.2.8L19.6 7 4 11z"/><path d="M8.5 6.2l2 3.6M13 5.4l2 3.6"/></svg></span>`:`<span class="tv-ph" aria-hidden="true">${esc(s.replace(/^ערוץ\s+/,"").slice(0,2))}</span>`}<div class="st-tx"><h1><bdi>${esc(s)}</bdi></h1>${STEN[s]?`<p class="orig" lang="en" dir="ltr" style="margin:2px 0 0">${esc(STEN[s])}</p>`:""}<p class="muted">${what} · ${num(L.length)} כותרים מדובבים${y0?`<br>${(a=>ltr(a===y1?a:a+"-"+y1))(Math.max(y0,PL_START[s]||0))}`:""}</p></div></section>
+ render(`<div class="stack"><section class="card st-hero">${LOGO[s]?logo(s,1):PL_CIN.test(s)?`<span class="tv-ph" aria-hidden="true"><svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 11l-.6-3.2a1 1 0 0 1 .8-1.2l13.8-2.5a1 1 0 0 1 1.2.8L19.6 7 4 11z"/><path d="M8.5 6.2l2 3.6M13 5.4l2 3.6"/></svg></span>`:`<span class="tv-ph" aria-hidden="true">${esc(s.replace(/^ערוץ\s+/,"").slice(0,2))}</span>`}<div class="st-tx"><h1><bdi>${esc(s)}</bdi></h1>${STEN[s]?`<p class="orig" lang="en" dir="ltr" style="margin:2px 0 0">${esc(STEN[s])}</p>`:""}<p class="muted">${what} · ${L.length.toLocaleString("he-IL")} כותרים מדובבים${y0?`<br>${(a=>ltr(a===y1?a:a+"-"+y1))(Math.max(y0,PL_START[s]||0))}`:""}</p></div></section>
  <dl class="stats">${[...kinds].sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div><dt>${KN[k]||"אחר"}</dt><dd>${n}</dd></div>`).join("")}</dl>
  ${dec.length>1?`<nav class="chips jump yrs tv-dec" aria-label="סינון לפי עשור"><button type="button" class="chip on" aria-pressed="true" data-dec="">הכול</button>${dec.map(d=>`<button type="button" class="chip" aria-pressed="false" data-dec="${d}">${(m=>ltr(m===d?String(d):d+"-"+m))(Math.max(...L.filter(p=>decOf(p)===d).map(p=>p.y1)))}</button>`).join("")}</nav>`:""}
  <section class="sec"><h2>כותרים</h2><div class="rows tv-rows pgrid">${L.map(p=>`<div class="row" data-dec="${decOf(p)}"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div></div>`).join("")}</div></section></div>`,s)}
@@ -975,7 +975,7 @@ function admin(prm){
   $("#bl-go").addEventListener("click",async()=>{const L=BL.filter(x=>x.on&&x.p&&!x.sug),st=$("#bl-st");if(!L.length)return;st.textContent="מוסיף...";
     try{const r=await call({action:"creditMany",items:L.map(x=>({key:x.p.okey,credit:{name:x.name,kind:x.kind,role:x.role}}))});
       for(const x of L)if(!x.p.cr.some(c=>crSame(c,[x.name,x.kind,x.role])))x.p.cr.push([x.name,x.kind,x.role]);
-      st.textContent=`נוספו ${num(L.length)} קרדיטים. באתר הם יופיעו תוך כמה דקות.`;$("#bl-in").value="";BL=[];$("#bl-res").innerHTML="";$("#bl-go").hidden=true}
+      st.textContent=`נוספו ${L.length.toLocaleString("he-IL")} קרדיטים. באתר הם יופיעו תוך כמה דקות.`;$("#bl-in").value="";BL=[];$("#bl-res").innerHTML="";$("#bl-go").hidden=true}
     catch(c){if(c===401){login();return}st.textContent="ההוספה נכשלה. נסו שוב."}});
   // several photos at once: each framed on the face automatically, then a name for each and one upload
   const faceLoad=async()=>{if(!FD){const v=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs");
