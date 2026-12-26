@@ -896,7 +896,9 @@ def src_hotcinema(limit):
         save_cache('hotcinema', cache)
     except Exception as e:
         log('hotcinema error', e)
-    return [v['prod'] for v in cache.values() if v.get('prod')], 'הוט סינמה'
+    # "סינמה נוסטלגיה - אלאדין 1992" is an old dub screened again, not a new dub (Elior 26.12)
+    RERUN = re.compile(r'^(?:סינמה\s*נוסטלגיה|נוסטלגיה|הקרנה חוזרת|הקרנה מיוחדת)\b')
+    return [v['prod'] for v in cache.values() if v.get('prod') and not RERUN.search(v['prod'].get('title') or '')], 'הוט סינמה'
 
 def tmdb_queries(p):
     qs = []
