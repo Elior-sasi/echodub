@@ -3,7 +3,7 @@ dubdb: changed pages 0
 dubdb: posters to resolve 0
 dubdb: english-hebrew name pairs 3579
 dubdb: 1641 titles with data
-edb: titles known 124 to check 0
+edb: titles known 124 to check 102
 edb: 22 titles with data
 seret list error https://www.seret.co.il/movies/movies.asp?type=premiere HTTP Error 403: Forbidden
 seret list error https://www.seret.co.il/movies/index.asp HTTP Error 403: Forbidden
@@ -23,7 +23,7 @@ tmdb: details filled for 293
 poster suggestions for review: 75
 official names from the wiki + TMDB: 7
 tmdb: streaming services added for 249
-tmdb: looked up 2
+tmdb: looked up 3
 dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הדרדסים 1981 The Smurfs
 dropped empty twin סמי הכבאי 1987 Sam Tân
@@ -31,7 +31,7 @@ dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הנסיך הקטן 2015 The Little Prince
 dropped empty twin מולאן 1998 Mulan
 animation check: not animation on TMDB 11
-posters: 3005
+posters: 3006
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: אג'י באג'י 2015 <- אג'י באג'י 2015
   joined: אלוויןןן!!! והצ'יפמאנקס 2015 <- אלוויןןן!!! והצ'יפמאנקס 2015
@@ -92,10 +92,10 @@ posters: 3005
 joined duplicate titles: 57
 company names dropped from credits 116
 israeli cinema posters: found 185 used 9
-more posters: looked up 1 in use 239
+more posters: looked up 0 in use 239
 studio parts: archive crew credits placed 14
 trailers: looked up by name 0
-trailers: known 355 matched 158
+trailers: known 356 matched 159
 now showing (Planet, Cinema City): 6 dubbed, marked 0 ['אנגריבירדס3', 'אנגריבירדסהסרט3', 'האיהנעלם', 'הקסעולםמכושף', 'הקרבעלהבית', 'חתולתעלול']
 united king: films 1351 pages read 0 posters 0 premieres 22 trailers 38
 freetv error HTTP Error 403: Forbidden
@@ -111,4 +111,4 @@ birth dates for 991 people
 dub years from the wiki: 1540
 song names moved to music: 231
 titles set by hand: 14
-merged: +399 titles, +22651 credits, total 3994 titles
+merged: +399 titles, +22651 credits, total 3995 titles
