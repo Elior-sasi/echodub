@@ -189,7 +189,7 @@ function suggest(){const inp=$("#q"),box=$("#sug");if(!inp||!box||!P)return;let 
  box.addEventListener("click",e=>{const o=e.target.closest("[role=option]");if(!o)return;const u=o.dataset.u;close();inp.blur();go(u)});
  inp.addEventListener("blur",()=>setTimeout(close,150));
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden)close()})}
-function crN(n){return n===1?"קרדיט אחד":n+" קרדיטים"}
+function crN(n){return n===1?"קרדיט אחד":num(n)+" קרדיטים"}
 function fixDir(root){const he=/[\u0590-\u05FF]/,la=/[A-Za-z]/;
  root.querySelectorAll("a,dd,.t,.s,.tag,.rl,.chip,h1,h2,p,span,bdi").forEach(el=>{if(el.children.length)return;const t=el.textContent;if(la.test(t)&&!he.test(t))el.dir="auto"});
  root.querySelectorAll("option").forEach(o=>{if(/[A-Za-z]/.test(o.textContent)&&!/[\u0590-\u05FF]/.test(o.textContent))o.textContent="\u200E"+o.textContent+"\u200E"})}
