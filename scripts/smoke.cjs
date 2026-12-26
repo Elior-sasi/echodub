@@ -56,8 +56,9 @@ async function page(route) {
     const el = w.document.querySelector('#view h1');
     if (el && el.textContent.trim()) { h1 = el.textContent.trim(); break; }
   }
+  const got = errs.slice();  // errors after the window is closed are the fake browser's, not the site's
   w.close();
-  return { h1, errs };
+  return { h1, errs: got };
 }
 
 (async () => {
