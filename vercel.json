@@ -1,6 +1,6 @@
 {
   "outputDirectory": "public",
-  "buildCommand": "node scripts/prerender.cjs",
+  "buildCommand": "node scripts/smoke.cjs && node scripts/prerender.cjs",
   "framework": null,
   "rewrites": [
     {
