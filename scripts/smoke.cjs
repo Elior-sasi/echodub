@@ -54,7 +54,7 @@ async function page(route) {
   for (let i = 0; i < 60; i++) {  // up to 6 s for the data to load and the page to draw
     await new Promise(r => setTimeout(r, 100));
     const el = w.document.querySelector('#view h1');
-    if (el && el.textContent.trim()) { h1 = el.textContent.trim(); break; }
+    if (el && el.textContent.trim()) { h1 = el.textContent.trim(); const body = w.document.querySelector('#view').textContent; const leak = body.match(/\/\*[^]{0,60}|[^]{0,60}\*\//); if (leak) errs.push('code comment shown on the page: ' + leak[0].replace(/\s+/g, ' ')); break; }
   }
   const got = errs.slice();  // errors after the window is closed are the fake browser's, not the site's
   w.close();
