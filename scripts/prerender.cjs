@@ -171,7 +171,7 @@ for (const [n, L] of people) {
   const pld = { '@context': 'https://schema.org', '@type': 'Person', name: n, url: SITE + nl(n), ...(pimg ? { image: pimg } : {}),
     jobTitle: roles.join(', '), performerIn: list.slice(0, 40).map(([p]) => ({ '@type': p.kind === 'סרט' ? 'Movie' : p.kind === 'סדרה' ? 'TVSeries' : 'CreativeWork', name: p.title, url: SITE + pl(p) })) };
   const JOB = { cast: 'דיבוב', guest: 'דיבוב', director: 'בימוי דיבוב', producer: 'הפקת דיבוב', music: 'מוזיקה ושירה', other: 'צוות הדיבוב' };
-  const chars = new Set(L.filter(x => (x.k === 'cast' || x.k === 'guest') && x.r).map(x => x.r)).size;
+  const chars = new Set(L.filter(x => (x.k === 'cast' || x.k === 'guest') && x.r).flatMap(x => x.r.split('/').map(r => r.trim()).filter(r => r && r !== 'דמויות שונות').map(r => x.p.title + '|' + (x.p.y1 || '') + '|' + r))).size;  // counted like the site
   const og = { h: n, i: pimg, r: !!pimg, k: [...new Set(L.map(x => JOB[x.k]).filter(Boolean))].slice(0, 2).join(' · '),
     s: [list.length === 1 ? 'הפקה אחת' : `${num(list.length)} הפקות`, chars > 1 ? `${num(chars)} דמויות` : ''].filter(Boolean).join(' · ') };
   write('n/' + NSL.get(n), page(nl(n), t, desc, body, pimg, 'profile', pld, og));  // the person's share picture: design A with the round photo
