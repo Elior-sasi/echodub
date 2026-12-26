@@ -892,7 +892,9 @@ def src_hotcinema(limit):
             save_cache('hotcinema', cache)
         for mid, v in cache.items():
             if v.get('prod'):
-                v['prod']['now'] = mid in showing  # on the cinema's front page right now
+                # on the cinema's front page right now - which also lists films still to come, so only once the premiere has passed
+                pr = v['prod'].get('premiere') or ''
+                v['prod']['now'] = mid in showing and (not pr or pr <= time.strftime('%Y-%m-%d'))
         save_cache('hotcinema', cache)
     except Exception as e:
         log('hotcinema error', e)
