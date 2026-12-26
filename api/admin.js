@@ -61,6 +61,17 @@ export default async function handler(req, res) {
     if (!r.ok) throw new Error(path + ' ' + r.status);
     return r.json();
   };
+  // hand uploads and edits are listed in public/manual-lock.json; automatic imports (Drive, Vimeo) never replace them (Elior 26.12)
+  const lock = async (type, key, value) => {
+    try {
+      const cur = await gh('/contents/public/manual-lock.json?ref=main');
+      const all = cur ? JSON.parse(Buffer.from(cur.content, 'base64').toString('utf8') || '{}') : {};
+      all[type] = all[type] || {};
+      if (value == null) delete all[type][key]; else all[type][key] = value;
+      await gh('/contents/public/manual-lock.json', 'PUT', { message: `נעילה ידנית: ${type} ${String(key).split('|')[0]}`, branch: 'main',
+        content: Buffer.from(JSON.stringify(all, null, 1)).toString('base64'), ...(cur ? { sha: cur.sha } : {}) });
+    } catch (e) {}
+  };
   const unseal = s => { try { if (!s) return ''; const buf = Buffer.from(s.trim(), 'base64'), key = crypto.createHash('sha256').update('echodub-mail:' + process.env.GH_TOKEN).digest(); const dc = crypto.createDecipheriv('aes-256-gcm', key, buf.subarray(0, 12)); dc.setAuthTag(buf.subarray(12, 28)); return Buffer.concat([dc.update(buf.subarray(28)), dc.final()]).toString('utf8'); } catch (e) { return ''; } };
   if (b.action === 'reports') {
     // open "missing credit" reports sent from the site (GitHub issues labelled דיווח)
@@ -209,6 +220,7 @@ export default async function handler(req, res) {
         else all[key] = replace ? Object.assign(f, keepPoster || {}) : Object.assign(all[key] || {}, f);
       }
       const what = ready.length === 1 ? ready[0][0].split('|')[0] : `${ready.length} כותרים`;
+      for (const [key, f] of ready) if (f && 'trailer' in f) await lock('trailer', key, f.trailer || null);
       await gh('/contents/public/overrides.json', 'PUT', { message: `עריכת פרטי כותר: ${what}`, branch: 'main',
         content: Buffer.from(JSON.stringify(all, null, 0)).toString('base64'), ...(cur ? { sha: cur.sha } : {}) });
       return res.status(200).json({ ok: true, n: ready.length });
@@ -292,6 +304,7 @@ export default async function handler(req, res) {
       if (b.action === 'charimg') list[ch] = `charimgs/${cid}.jpg?v=${Date.now().toString(36)}`; else delete list[ch];
       await gh('/contents/public/charimgs.json', 'PUT', { message: 'עדכון תמונות הדמויות', branch: 'main',
         content: Buffer.from(JSON.stringify(list, null, 0)).toString('base64'), ...(idx ? { sha: idx.sha } : {}) });
+      await lock('charimg', ch, list[ch] || null);
       return res.status(200).json({ ok: true, img: list[ch] || null });
     } catch (e) {
       return res.status(502).json({ error: String(e.message || e) });
@@ -345,6 +358,7 @@ export default async function handler(req, res) {
       else if (all[key]) { delete all[key].poster; if (!Object.keys(all[key]).length) delete all[key]; }
       await gh('/contents/public/overrides.json', 'PUT', { message: `כרזה: ${key.split('|')[0]}`, branch: 'main',
         content: Buffer.from(JSON.stringify(all, null, 0)).toString('base64'), ...(cur ? { sha: cur.sha } : {}) });
+      await lock('poster', key, b.action === 'poster' ? all[key].poster : null);
       return res.status(200).json({ ok: true, poster: all[key] && all[key].poster });
     } catch (e) {
       return res.status(502).json({ error: String(e.message || e) });
@@ -373,6 +387,7 @@ export default async function handler(req, res) {
     else delete list[name];
     await gh('/contents/public/photos.json', 'PUT', { message: 'עדכון רשימת התמונות', branch: 'main',
       content: Buffer.from(JSON.stringify(list, null, 0)).toString('base64'), ...(idx ? { sha: idx.sha } : {}) });
+    await lock('photo', name, list[name] || null);
     return res.status(200).json({ ok: true });
   } catch (e) {
     return res.status(502).json({ error: String(e.message || e) });

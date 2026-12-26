@@ -44,6 +44,10 @@ def main():
     seen = st.setdefault('seen', {})
     d = json.load(open('public/data.json'))
     ov = json.load(open('public/overrides.json'))
+    try:
+        locked = json.load(open('public/manual-lock.json')).get('poster', {})
+    except FileNotFoundError:
+        locked = {}
     src = open('scripts/update.py', encoding='utf-8').read()
     m = re.search(r'^TITLE_SPELL\s*=\s*(\{.*?\})\s*$', src, re.S | re.M)
     spell = ast.literal_eval(m.group(1)) if m else {}
@@ -69,6 +73,7 @@ def main():
 
     added, nomatch, twice, bad = [], [], [], []
     kept = 0
+    skipped = []
     for (n, y), (fid, fn, mt) in sorted(best.items(), key=lambda x: x[1][1]):
         if seen.get(fid) == (mt or True):
             continue
@@ -78,6 +83,9 @@ def main():
         if len(hits) > 1:
             twice.append(f'{fn} -> {" / ".join(sorted(hits))}'); continue
         okey = hits.pop()
+        if okey in locked:  # uploaded by hand in the admin page: never replaced automatically
+            skipped.append(f'{fn} -> {okey} (נעול ידנית)')
+            seen[fid] = mt or True; continue
         try:
             raw = urllib.request.urlopen(urllib.request.Request(
                 f'https://drive.usercontent.google.com/download?id={fid}&export=download',
@@ -102,7 +110,7 @@ def main():
 
     json.dump(ov, open('public/overrides.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump(st, open(STATE, 'w'), ensure_ascii=False, indent=1)
-    print(json.dumps({'kept_same': kept, 'added': added, 'no_title': nomatch, 'two_titles': twice, 'bad': bad}, ensure_ascii=False, indent=1))
+    print(json.dumps({'kept_same': kept, 'added': added, 'no_title': nomatch, 'two_titles': twice, 'bad': bad, 'locked': skipped}, ensure_ascii=False, indent=1))
 
 
 if __name__ == '__main__':
