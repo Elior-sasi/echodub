@@ -647,5 +647,5 @@ dl.stats>div:not(.st1) .st-l .logo{width:90px;height:60px;padding:4px}
 @media(max-width:700px){body.qf header.top .brand{display:none}body.qf header.top .bar{padding-top:6px}}
 #sug li{min-height:44px;padding:6px 10px}
 /* title-page info cells (Muse QA 26.12): a cell with a logo needs two columns on wide screens, or its name is squeezed to one letter a line; a cell marked for a logo that has none keeps no room for it */
-@media(min-width:600px){dl.stats>.st1:has(.logo){grid-column:span 2}}
+@media(min-width:600px){dl.stats>div:has(.logo){grid-column:span 2}}
 .stats .st1:not(:has(.logo)){padding-inline-end:10px;min-height:0}
