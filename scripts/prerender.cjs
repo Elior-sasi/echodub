@@ -97,10 +97,11 @@ function page(url, title, desc, body, img, type, ld) {
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(desc)}">`,
     `<meta property="og:url" content="${SITE}${url}">`,
-    img ? `<meta property="og:image" content="${esc(img)}">` : '',
+    `<meta property="og:image" content="${esc(img || SITE + '/og.jpg')}">`,
+    `<meta name="twitter:card" content="${img ? 'summary' : 'summary_large_image'}">`,
     ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : '',
   ].filter(Boolean).join('\n');
-  return shell.replace(/<meta name="description"[^>]*>\n?/, '').replace(/<title>[^<]*<\/title>/, head)
+  return shell.replace(/<meta (?:property="og:[^"]+"|name="twitter:card")[^>]*>\n?/g, '').replace(/<meta name="description"[^>]*>\n?/, '').replace(/<title>[^<]*<\/title>/, head)
     .replace(LOADING, `<div class="wrap" id="view">${body}</div>`);
 }
 function write(rel, html) {
