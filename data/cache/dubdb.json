@@ -34891,7 +34891,7 @@
 }
 },
 "בובספוג מכנסמרובע": {
-"rev": 2596255,
+"rev": 2625364,
 "pv": 10,
 "prod": {
 "title": "בובספוג מכנסמרובע",
@@ -35610,7 +35610,7 @@
 [
 "יוסי סגל",
 "cast",
-"ג'נקינס הזקן סבא נחמן (2004)"
+"ג'נקינס הזקן סבא נחמן"
 ],
 [
 "'מירון אהרונוביץ",
@@ -39289,7 +39289,7 @@
 }
 },
 "בוטן וחמוצניק": {
-"rev": 2256016,
+"rev": 2626049,
 "pv": 10,
 "prod": {
 "title": "בוטן וחמוצניק",
@@ -52981,7 +52981,7 @@
 }
 },
 "ברבי: הכי טוב בשתיים": {
-"rev": 2314461,
+"rev": 2625768,
 "pv": 10,
 "prod": {
 "title": "ברבי: הכי טוב בשתיים",
@@ -53598,7 +53598,7 @@
 }
 },
 "ברבי: מגע של קסם": {
-"rev": 2329562,
+"rev": 2625769,
 "pv": 10,
 "prod": {
 "title": "ברבי: מגע של קסם",
@@ -86094,7 +86094,7 @@
 }
 },
 "האי הנעלם": {
-"rev": 2422903,
+"rev": 2626788,
 "pv": 10,
 "prod": {
 "title": "האי הנעלם",
@@ -86184,6 +86184,11 @@
 "גליה קורקט",
 "cast",
 "זיפי פיית השיקויים"
+],
+[
+"מיתר ג'וני",
+"cast",
+"ריינלדו"
 ],
 [
 "לין כהן",
@@ -86293,7 +86298,8 @@
 "מר לופז": "Mr. Lopez (Forgotten Island).png",
 "ג'יין": "Jane Molina (Forgotten Island).png",
 "מני": "Manny Molina (Forgotten Island).png",
-"זיפי פיית השיקויים": "Zippy the Potion Fairy (Forgotten Island).png"
+"זיפי פיית השיקויים": "Zippy the Potion Fairy (Forgotten Island).png",
+"ריינלדו": "Reynaldo.webp"
 },
 "url": "https://dubdb.fandom.com/wiki/%D7%94%D7%90%D7%99_%D7%94%D7%A0%D7%A2%D7%9C%D7%9D"
 }
@@ -86793,7 +86799,7 @@
 }
 },
 "הארי פוטר": {
-"rev": 2591751,
+"rev": 2625534,
 "pv": 10,
 "prod": {
 "title": "הארי פוטר",
@@ -86820,6 +86826,11 @@
 "הרמיוני גריינג'ר"
 ],
 [
+"אליעזר וייס",
+"cast",
+"רובאוס האגריד"
+],
+[
 "יהויכין פרידלנדר",
 "cast",
 "אלבוס דמבלדור"
@@ -86830,9 +86841,59 @@
 "מינרווה מקגונגל"
 ],
 [
+"נועם טל",
+"cast",
+"פרסי ויזלי"
+],
+[
+"דניאל מגון",
+"cast",
+"פרד ויזלי"
+],
+[
+"יהונתן מגון",
+"cast",
+"ג'ורג' ויזלי"
+],
+[
 "עומרי רוזנצוויג",
 "cast",
 "קווירינוס קווירל"
+],
+[
+"אסף דגני",
+"cast",
+"ורנון דרסלי"
+],
+[
+"מאיה בר שלום",
+"cast",
+"פטוניה דרסלי"
+],
+[
+"עידו קטורזה",
+"cast",
+"דאדלי דארסלי"
+],
+[
+"נעמה שלום-עמיאל",
+"cast",
+"שרה גריינג'ר"
+],
+[
+"צחי כהן",
+"cast",
+"טים גריינג'ר"
+],
+[
+"שרון שחל",
+"cast",
+"מולי ויזלי"
+],
+[
+"יונתן רמתי",
+"cast",
+"פירס פולקיס"
 ],
 [
 "גל אדלשטיין",
@@ -86840,9 +86901,139 @@
 "דראקו מאלפוי"
 ],
 [
-"עידו קטורזה",
+"תמיר גינזבורג",
 "cast",
-"דאדלי דארסלי"
+"סוורוס סנייפ"
+],
+[
+"ניר רון",
+"cast",
+"גאריק אוליבנדר"
+],
+[
+"ליאנה שחר",
+"cast",
+"לבנדר בראון"
+],
+[
+"בן נחום",
+"cast",
+"שיימוס פיניגן"
+],
+[
+"גדי לוי",
+"cast",
+"לוציוס מאלפוי"
+],
+[
+"אלי לולאי",
+"cast",
+"גריפוק"
+],
+[
+"אוהד שחר",
+"cast",
+"מצנפת המיון"
+],
+[
+"עדי ארד",
+"cast",
+"הילדה"
+],
+[
+"יובל גרבש",
+"cast",
+"Gringotts Goblin Clerk"
+],
+[
+"אלונה אלכסנדר",
+"cast",
+"The Fat Lady Portrait"
+],
+[
+"איוונה רינגל",
+"cast",
+"פרוואטי פאטיל"
+],
+[
+"ליעד הרטמן",
+"cast",
+"גרגורי גויל"
+],
+[
+"רענן רוזנבאום",
+"cast",
+"Nearly Headless Nick"
+],
+[
+"אפי בן ישראל",
+"cast",
+"Trolley Witch"
+],
+[
+"ליעד קטרוזה",
+"cast",
+"מרקוס פלינט"
+],
+[
+"יובל גרבש",
+"guest",
+""
+],
+[
+"אלי לולאי",
+"guest",
+""
+],
+[
+"אוהד שחר",
+"guest",
+""
+],
+[
+"הראל הלוי",
+"guest",
+""
+],
+[
+"ליעד הרטמן",
+"guest",
+""
+],
+[
+"ענבל פרומר",
+"guest",
+""
+],
+[
+"איתמר שטורך",
+"guest",
+""
+],
+[
+"נועה אמיר",
+"guest",
+""
+],
+[
+"גל שלהב אהרונוביץ'",
+"guest",
+""
+],
+[
+"נועה אופיר",
+"guest",
+""
+],
+[
+"אפרת אולמן",
+"producer",
+""
+],
+[
+"גליה הרטמן",
+"producer",
+"ניהול הפקה"
 ],
 [
 "נועה אופיר",
@@ -86853,6 +87044,16 @@
 "גיא זיידמן",
 "other",
 "תרגום"
+],
+[
+"רחלי גליקמן",
+"other",
+"ייעוץ לשוני"
+],
+[
+"דודו זהר",
+"other",
+"מיקס"
 ]
 ],
 "premiere": "2026-12-25",
@@ -86862,11 +87063,36 @@
 "הארי פוטר": "Harry Potter (Harry Potter and the Philosopher’s Stone, TV series).png",
 "רון וויזלי": "Ron Weasley (Harry Potter and the Philosopher’s Stone, TV series).png",
 "הרמיוני גריינג'ר": "Hermione Granger (Harry Potter and the Philosopher’s Stone, TV series).png",
+"רובאוס האגריד": "Rubeus Hagrid (Harry Potter and the Philosopher’s Stone, TV series).png",
 "אלבוס דמבלדור": "Albus Dumbledore (Harry Potter, TV series).png",
 "מינרווה מקגונגל": "Minerva McGonagall (Harry Potter, TV series).png",
+"פרסי ויזלי": "Percy Weasley (Harry Potter and the Philosophers Stone, TV series).png",
+"פרד ויזלי": "Fred Weasley (Harry Potter and the Philosophers Stone, TV series).png",
+"ג'ורג' ויזלי": "George Weasley (Harry Potter and the Philosophers Stone, TV series).png",
 "קווירינוס קווירל": "Quirinus Quirrell (Harry Potter, TV series).png",
+"ורנון דרסלי": "Vernon Dursley (Harry Potter, TV series).png",
+"פטוניה דרסלי": "Petunia Dursley (Harry Potter, TV series).png",
+"דאדלי דארסלי": "Dudley Dursley (Harry Potter, TV series).png",
+"שרה גריינג'ר": "Sarah Granger (Harry Potter, TV series).png",
+"טים גריינג'ר": "Tim Granger (Harry Potter, TV series).png",
+"מולי ויזלי": "Molly Weasley (Harry Potter, TV series).png",
+"פירס פולקיס": "Piers Polkiss (Harry Potter, TV series).png",
 "דראקו מאלפוי": "Draco Malfoy (Harry Potter, TV series).png",
-"דאדלי דארסלי": "Dudley Dursley (Harry Potter, TV series).png"
+"סוורוס סנייפ": "Severus Snape (Harry Potter, TV series).png",
+"גאריק אוליבנדר": "Garrick Ollivander (Harry Potter, TV series).png",
+"לבנדר בראון": "Lavender Brown (Harry Potter, TV series).png",
+"שיימוס פיניגן": "Seamus Finnigan (Harry Potter, TV series).png",
+"לוציוס מאלפוי": "Lucius Malfoy (Harry Potter, TV series).png",
+"גריפוק": "Griphook (Harry Potter, TV series).png",
+"מצנפת המיון": "Sorting Hat (Harry Potter, TV series).png",
+"הילדה": "Hilda (Harry Potter, TV series).png",
+"Gringotts Goblin Clerk": "Gringotts Goblin Clerk (Harry Potter, TV series).png",
+"The Fat Lady Portrait": "The Fat Lady Portrait (Harry Potter, TV series).png",
+"פרוואטי פאטיל": "Parvati Patil (Harry Potter, TV series).png",
+"גרגורי גויל": "Gregory Goyle (Harry Potter, TV series).png",
+"Nearly Headless Nick": "Nearly Headless Nick (Harry Potter, TV series).png",
+"Trolley Witch": "Trolley Witch (Harry Potter, TV series).png",
+"מרקוס פלינט": "Marcus Flint (Harry Potter, TV series).png"
 },
 "url": "https://dubdb.fandom.com/wiki/%D7%94%D7%90%D7%A8%D7%99_%D7%A4%D7%95%D7%98%D7%A8"
 }
@@ -126630,7 +126856,7 @@
 }
 },
 "הרפתקאות קארלי": {
-"rev": 2609719,
+"rev": 2625265,
 "pv": 10,
 "prod": {
 "title": "הרפתקאות קארלי",
@@ -126667,6 +126893,11 @@
 "דילן"
 ],
 [
+"נעה קשפיצקי",
+"cast",
+"מגי"
+],
+[
 "גדי לוי",
 "cast",
 "זאג"
@@ -126683,11 +126914,6 @@
 ],
 [
 "שירלי לילו",
-"guest",
-""
-],
-[
-"נעה קשפיצקי",
 "guest",
 ""
 ],
@@ -126740,6 +126966,7 @@
 "בובי": "彭飞 (赵琳的探险日记).png",
 "מורגן": "孟孟 (赵琳的探险日记).png",
 "דילן": "大勇 (赵琳的探险日记).png",
+"מגי": "美琪 (赵琳的探险日记).png",
 "זאג": "赵诚 (赵琳的探险日记).png"
 },
 "url": "https://dubdb.fandom.com/wiki/%D7%94%D7%A8%D7%A4%D7%AA%D7%A7%D7%90%D7%95%D7%AA_%D7%A7%D7%90%D7%A8%D7%9C%D7%99"
@@ -211964,7 +212191,7 @@
 }
 },
 "נינג'גו (WildBrain)": {
-"rev": 2588055,
+"rev": 2625906,
 "pv": 10,
 "prod": {
 "title": "נינג'גו",
@@ -212074,6 +212301,16 @@
 "גדי לוי",
 "cast",
 "אזא ד'ור"
+],
+[
+"גדי לוי",
+"cast",
+"קורגאן"
+],
+[
+"גדי לוי",
+"cast",
+"מורט"
 ],
 [
 "גדי לוי",
@@ -212261,6 +212498,16 @@
 "ססיל פאנטאם (עונה 4)"
 ],
 [
+"אורנה כץ",
+"cast",
+"גייל גוסיפ (עונה 1)"
+],
+[
+"סיון תם",
+"cast",
+"גייל גוסיפ (עונות 4-5)"
+],
+[
 "הדר שחף-מעיין",
 "cast",
 "נלסון"
@@ -212319,6 +212566,51 @@
 "שמואלי גבע",
 "cast",
 "פלאנדר"
+],
+[
+"הדר שחף-מעיין",
+"cast",
+"סורלה"
+],
+[
+"הדר שחף-מעיין",
+"cast",
+"מורטסה"
+],
+[
+"מיה אלון",
+"cast",
+"רייסר שבע רייסר סבן / בלייזי ה. ספיד"
+],
+[
+"סיון תם",
+"cast",
+"רייסר שבע רייסר סבן / בלייזי ה. ספיד"
+],
+[
+"שרון שחל",
+"cast",
+"העלמה דמינור (עונה 4)"
+],
+[
+"ספיר דרמון",
+"cast",
+"העלמה דמינור (עונה 5)"
+],
+[
+"אליעזר וייס",
+"cast",
+"גריפ"
+],
+[
+"אליעזר וייס",
+"cast",
+"גלוטינוס"
+],
+[
+"יובל בינדר",
+"cast",
+"ויני"
 ]
 ],
 "premiere": "",
@@ -212340,6 +212632,8 @@
 "גרמפיקס": "Grimfax (Ninjago).png",
 "אוקינו": "Okino (Ninjago).png",
 "אזא ד'ור": "Hazza D'ur (Ninjago).png",
+"קורגאן": "Korgran (Ninjago).png",
+"מורט": "Murt (Ninjago).png",
 "מאמאטוס": "Mammatus (Ninjago).png",
 "טים טאוואצ'י": "Twitchy Tim (Ninjago).png",
 "רונין": "Ronin (Ninjago).png",
@@ -212367,13 +212661,21 @@
 "האדון העליון": "Overlord (Ninjago).png",
 "קלאץ' פאוורס": "Clutch Powers (Ninjago).png",
 "ססיל פאנטאם": "Cecil Putnam (Ninjago).png",
+"גייל גוסיפ": "Gayle Gossip (Ninjago).png",
 "נלסון": "Nelson (Ninjago).png",
 "אנטוניה": "Antonia (Ninjago).png",
 "פיוג'י דאב פוג'י דאב": "Fugi-Dove (Ninjago).png",
 "אקיטה": "Akita (Ninjago).png",
 "הנסיכה ואניה": "Vania (Ninjago).png",
 "קאטארו": "Kataru (Ninjago).png",
-"פלאנדר": "Plundar (Ninjago).png"
+"פלאנדר": "Plundar (Ninjago).png",
+"סורלה": "Sorla (Ninjago).png",
+"מורטסה": "Murtessa (Ninjago).png",
+"רייסר שבע רייסר סבן / בלייזי ה. ספיד": "Racer 7 (Ninjago).png",
+"העלמה דמינור": "Miss Demeanor (Ninjago).png",
+"גריפ": "Gripe (Ninjago).png",
+"גלוטינוס": "Glutinous (Ninjago).png",
+"ויני": "Vinny (Ninjago).png"
 },
 "url": "https://dubdb.fandom.com/wiki/%D7%A0%D7%99%D7%A0%D7%92%27%D7%92%D7%95_%28WildBrain%29"
 }
@@ -243000,7 +243302,7 @@
 }
 },
 "פוקימון: מסעות": {
-"rev": 2372240,
+"rev": 2625772,
 "pv": 10,
 "prod": {
 "title": "פוקימון: מסעות",
@@ -244203,7 +244505,7 @@
 }
 },
 "פוקימון אופקים: הסדרה": {
-"rev": 2577113,
+"rev": 2625771,
 "pv": 10,
 "prod": {
 "title": "פוקימון אופקים: הסדרה",
@@ -247890,7 +248192,7 @@
 }
 },
 "פיניאס ופרב": {
-"rev": 2624094,
+"rev": 2626405,
 "pv": 10,
 "prod": {
 "title": "פיניאס ופרב",
@@ -248112,6 +248414,12 @@
 0
 ],
 [
+"מולי שולמן",
+"cast",
+"הארי הצבוע",
+0
+],
+[
 "מיכל מוכתר",
 "cast",
 "איזבלה גרסיה-שפירו (עונות 1-2)",
@@ -248304,7 +248612,151 @@
 0
 ],
 [
+"סער בדישי",
+"cast",
+"פרופסור פרנטיסיס",
+0
+],
+[
 "יורם יוספסברג",
+"guest",
+"",
+0
+],
+[
+"לירון לב",
+"cast",
+"איירון מן",
+0
+],
+[
+"אמנון וולף",
+"cast",
+"האלק",
+0
+],
+[
+"מולי שולמן",
+"cast",
+"ת'ור",
+0
+],
+[
+"יהונתן מגון",
+"cast",
+"ספיידרמן",
+0
+],
+[
+"אלדד פריבס",
+"cast",
+"רד סקאל",
+0
+],
+[
+"אלדד פריבס",
+"cast",
+"גורדון",
+0
+],
+[
+"ערן מור",
+"cast",
+"מודוק",
+0
+],
+[
+"שחר ישי",
+"cast",
+"ונום",
+0
+],
+[
+"צביקה פורמן",
+"cast",
+"המצליף",
+0
+],
+[
+"אלי לולאי",
+"cast",
+"ניק פיורי",
+0
+],
+[
+"יורם יוספסברג",
+"cast",
+"סטן לי",
+0
+],
+[
+"גלעד קלטר",
+"cast",
+"ויני",
+0
+],
+[
+"הדר שחף",
+"cast",
+"אישה זקנה",
+0
+],
+[
+"גילן שחף",
+"cast",
+"לוק סקוויקר",
+0
+],
+[
+"הדר שחף",
+"cast",
+"הנסיכה ליאה",
+0
+],
+[
+"גלעד קלטר",
+"cast",
+"האן סולו",
+0
+],
+[
+"גלעד קלטר",
+"cast",
+"דוד אוון",
+0
+],
+[
+"ערן מור",
+"cast",
+"סי-טריפיאו",
+0
+],
+[
+"יורם יוספסברג",
+"cast",
+"דארת' ויידר",
+0
+],
+[
+"יורם יוספסברג",
+"cast",
+"מפקח",
+0
+],
+[
+"יורם יוספסברג",
+"cast",
+"פרוקינס",
+0
+],
+[
+"גיא רושיניאק",
+"cast",
+"באלטו",
+0
+],
+[
+"גיא רושיניאק",
 "guest",
 "",
 0
@@ -248604,13 +249056,25 @@
 1
 ],
 [
-"מולי שולמן תומר שביט",
+"מולי שולמן",
 "cast",
 "לורנס פלטשר",
 1
 ],
 [
-"מולי שולמן תומר שביט",
+"תומר שביט",
+"cast",
+"לורנס פלטשר",
+1
+],
+[
+"מולי שולמן",
+"cast",
+"דינק ווינקרסון",
+1
+],
+[
+"תומר שביט",
 "cast",
 "דינק ווינקרסון",
 1
@@ -249019,6 +249483,7 @@
 "לורנס-2": "Lawrence-2 (Phineas and Ferb the Movie Across the 2nd Dimension).png",
 "ד\"ר זהיר": "Dr. Diminutive (Phineas and Ferb).png",
 "רודני": "Aloyse von Roddenstein (Phineas and Ferb).png",
+"הארי הצבוע": "Harry the Hyena (Phineas and Ferb).png",
 "איזבלה גרסיה-שפירו": "Isabella Garcia-Shapiro (Phineas and Ferb).png",
 "איזבלה-2": "Isabella-2 (Phineas and Ferb the Movie Across the 2nd Dimension).png",
 "ביופורד ואן-סטום": "Buford van Stomm (Phineas and Ferb).png",
@@ -249046,6 +249511,22 @@
 "מונטי מונוגרם": "Monty Monogram (Phineas and Ferb).png",
 "דן פוונמיר": "Dan Povenmire (Phineas and Ferb).png",
 "סוומפי מארש": "Jeff \"Swampy\" Marsh (Phineas and Ferb).png",
+"פרופסור פרנטיסיס": "Professor Parenthesis (Phineas and Ferb).png",
+"איירון מן": "Iron Man (Phineas and Ferb).png",
+"האלק": "Hulk (Phineas and Ferb).png",
+"ת'ור": "Thor (Phineas and Ferb).png",
+"ספיידרמן": "Spider-Man (Phineas and Ferb).png",
+"רד סקאל": "Red Skull (Phineas and Ferb).png",
+"מודוק": "M.O.D.O.K (Phineas and Ferb).png",
+"ונום": "Venom (Phineas and Ferb).png",
+"המצליף": "Whiplash (Phineas and Ferb).png",
+"ניק פיורי": "Nick Fury (Phineas and Ferb).png",
+"סטן לי": "Stan Lee (Phineas and Ferb).png",
+"לוק סקוויקר": "Luke Skywalker (Phineas and Ferb).png",
+"הנסיכה ליאה": "Princess Leia (Phineas and Ferb).png",
+"האן סולו": "Han Solo (Phineas and Ferb).png",
+"סי-טריפיאו": "C-3PO (Phineas and Ferb).png",
+"דארת' ויידר": "Darth Vader (Phineas and Ferb).png",
 "סמנתה": "Samantha Sweetwater (Phineas and Ferb).png",
 "קארל": "Carl Karl (Phineas and Ferb).png",
 "דינק ווינקרסון": "Dink Winkerson (Phineas and Ferb).png",
@@ -251825,7 +252306,7 @@
 }
 },
 "פלונטר - רפונזל יוצאת להרפתקה": {
-"rev": 2539396,
+"rev": 2625045,
 "pv": 10,
 "prod": {
 "title": "פלונטר - רפונזל יוצאת להרפתקה",
@@ -293723,6 +294204,33 @@
 "המלכה": "Королева (Принцесса и Дракон).jpg"
 },
 "url": "https://dubdb.fandom.com/wiki/%D7%94%D7%A0%D7%A1%D7%99%D7%9B%D7%94_%D7%95%D7%94%D7%93%D7%A8%D7%A7%D7%95%D7%9F"
+}
+},
+"אני עוד אראה לך": {
+"rev": 2627471,
+"pv": 10,
+"prod": {
+"title": "אני עוד אראה לך",
+"orig": "Ну, погоди!",
+"y1": null,
+"y2": null,
+"studio": "Dub Studios",
+"platform": "",
+"kind": "סדרה",
+"cr": [
+[
+"ניקו בר",
+"cast",
+"Volk"
+]
+],
+"premiere": "",
+"title_other": "",
+"img_file": "Ну, погоди! - title card (Hebrew).png",
+"char_files": {
+"Volk": "Волк (Ну, погоди!).png"
+},
+"url": "https://dubdb.fandom.com/wiki/%D7%90%D7%A0%D7%99_%D7%A2%D7%95%D7%93_%D7%90%D7%A8%D7%90%D7%94_%D7%9C%D7%9A"
 }
 }
 }
