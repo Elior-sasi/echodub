@@ -19,10 +19,11 @@ jobs:
           TMDB_KEY: ${{ secrets.TMDB_KEY }}
       - run: test -f data/cache/ishim_years.json && python scripts/build_cryears.py || true
       - run: python scripts/build_report.py || true  # the build report (duplicates, combined labels, Drive gaps)
+      - run: node scripts/build_feed.cjs || true  # what changed, for the follow page
       - name: Save changes
         run: |
           git config user.name "echodub-bot"
           git config user.email "echodub-bot@users.noreply.github.com"
-          git add public/data.json public/poster-cands.json public/charauto.json data/cache data/last-run.txt data/anim-check.json public/source-health.json public/cryears.json public/openings.json public/build-report.json
+          git add public/data.json public/poster-cands.json public/charauto.json data/cache data/last-run.txt data/anim-check.json public/source-health.json public/cryears.json public/openings.json public/build-report.json public/feed.json data/feed-snap.json
           git diff --cached --quiet || git commit -m "עדכון נתונים $(date -u +%F)"
           for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; sleep $((i*5)); done

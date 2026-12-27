@@ -24,6 +24,7 @@ jobs:
         run: |
           git config user.name "echodub-bot"
           git config user.email "echodub-bot@users.noreply.github.com"
-          git add public/openings.json public/opthumbs
+          node scripts/build_feed.cjs || true
+          git add public/openings.json public/opthumbs public/feed.json data/feed-snap.json
           git diff --cached --quiet || git commit -m "פתיחים חדשים מ-R2"
           for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; sleep $((i*5)); done

@@ -280,6 +280,7 @@ function route(){
  if(seg[0]==="voices")return voices(prm);if(seg[0]==="directors")return directors();
  if(seg[0]==="about")return about();
  if(seg[0]==="accessibility"||seg[0]==="privacy"||seg[0]==="terms")return legal(seg[0]);
+ if(seg[0]==="follow")return follow(prm);
  if(seg[0]==="fix")return fix(prm);
  if(seg[0]==="admin")return admin(prm);
  }catch(e){console.error(e)}
@@ -463,7 +464,7 @@ function prod(id){const p=P[id];if(!p)throw 0;
  render(`<div class="stack">
  <nav class="crumb" aria-label="מיקום"><a href="/browse?type=${encodeURIComponent(p.kind)}">${p.kind==="סרט"?"סרטים":p.kind==="סדרה"?"סדרות":"כותרים"}</a>${p.y1?" › "+p.y1:""}</nav>
  <section class="card hero has-bg">${heroBg(p)}${pst(p)}<div style="flex:1;min-width:0"><div class="chips"><span class="chip on">${esc(p.kind==="אחר"?"כותר":p.kind)}</span>${isOut(p)?`<span class="chip">${soonTx(p)}</span>`:""}</div>
- <h1>${(t=>t.startsWith("<span")?`<span role="text">${t}</span>`:t)(titleH(p.title))}</h1>${p.orig?`<p class="muted orig" style="margin:0">${p.orig.split(/\s+\/\s+/).map(x=>`<bdi dir="auto" class="on"${/[\u3040-\u30ff\u4e00-\u9fff]/.test(x)?' lang="ja"'+(x.length<=9?' style="white-space:nowrap"':""):""}>${esc(x)}</bdi>`).join("")}</p>`:""}${(p.aka||[]).length?`<p class="muted" style="margin:0">נקרא גם: ${p.aka.map(esc).join(", ")}</p>`:""}${shareBtn(p.title+(p.y1?" ("+p.y1+")":"")+" - מי דיבב בעברית")}
+ <div class="h1f"><h1>${(t=>t.startsWith("<span")?`<span role="text">${t}</span>`:t)(titleH(p.title))}</h1>${folBtn("t",p.okey,p.title)}</div>${p.orig?`<p class="muted orig" style="margin:0">${p.orig.split(/\s+\/\s+/).map(x=>`<bdi dir="auto" class="on"${/[\u3040-\u30ff\u4e00-\u9fff]/.test(x)?' lang="ja"'+(x.length<=9?' style="white-space:nowrap"':""):""}>${esc(x)}</bdi>`).join("")}</p>`:""}${(p.aka||[]).length?`<p class="muted" style="margin:0">נקרא גם: ${p.aka.map(esc).join(", ")}</p>`:""}${shareBtn(p.title+(p.y1?" ("+p.y1+")":"")+" - מי דיבב בעברית")}
  ${vers.length?(()=>{/* dub version switcher, design א (Elior 23.12): every Hebrew dub of this show, year + where it aired; the current one marked */const L=[p,...vers].sort((a,b)=>(a.y1||0)-(b.y1||0)),sub=v=>v.variant&&!/^(?:דיבוב עברי|דיבוב לעברית|סדרה|סרט|(?:19|20)\d\d)$/.test(v.variant)&&v.variant!==v.kind?v.variant:String(v.platform||(v.channels||[])[0]||v.studio||"").split(", ")[0];return `<nav class="vsw" aria-label="גרסאות דיבוב">${L.map(v=>`<a href="${pl(v.id)}"${v===p?' aria-current="page"':""}><b>${v.y1?ltr(v.y1):"ללא שנה"}</b>${sub(v)?`<small><bdi dir="auto">${esc(sub(v))}</bdi></small>`:""}</a>`).join("")}</nav>`})():""}<dl class="stats">${yrs(p)?`<div><dt>${p.ongoing||p.y2&&p.y2!==p.y1?"שנים":"שנה"}</dt><dd>${yrsH(p)}</dd></div>`:""}${p.rerelease?`<div><dt>הקרנה מחודשת</dt><dd>${ltr(p.rerelease)}</dd></div>`:""}${platBox(p)}${p.studio?`<div class="${p.studio.length>10||(!p.studio.includes(", ")&&LOGO[p.studio])?"wide":""}${!p.studio.includes(", ")&&LOGO[p.studio]?" st1":""}"><dt>${p.studio.includes(", ")?"אולפנים":"אולפן"}</dt><dd>${p.studio.split(", ").map(x=>`<span class="st-l">${logo(x)}<a href="/s/${encodeURIComponent(x)}">${esc(x)}</a></span>`).join(" ")}</dd></div>`:""}${p.dist?`<div class="wide st1"><dt>הפצה</dt><dd><span class="st-l">${logo(p.dist)}<a href="${dl(p.dist)}"><bdi dir="auto">${esc(p.dist)}</bdi></a></span></dd></div>`:""}${p.eps?`<div><dt>פרקים</dt><dd>${esc(p.eps)}</dd></div>`:p.kind==="סרט"&&p.len?`<div><dt>אורך</dt><dd>${esc(p.len)}</dd></div>`:""}</dl>
  ${p.plot?`<p style="margin:12px 0 0">${esc(p.plot).replace(/[^\s-]+(?:-[^\s-]+)+/g,w=>`<span class="nw">${w}</span>`)/* "יקרת-ערך" is not split at its hyphen */}</p>`:""}</div></section>
  ${jumpNav(p,vers.length,hasCrew)}
@@ -497,7 +498,7 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  const roleTags=[crew.some(x=>x.k==="director")?"בימוי דיבוב":"",voice.length?"דיבוב":"",crew.some(x=>x.k!=="music"&&/תרגום/.test(x.r||""))?"תרגום":"",crew.some(x=>x.k==="producer")?"הפקת דיבוב":"",crew.some(x=>x.k==="music")?(crew.filter(x=>x.k==="music").every(x=>/שירה|ביצוע|שיר |^"/.test(x.r||"שירה"))?"שירה":"מוזיקה"):""].filter(Boolean);
  render(`<div class="stack">
  <nav class="crumb" aria-label="מיקום">${voice.length?`<a href="/voices">מדבבים</a>`:`<a href="/directors">צוות</a>`}</nav>
- <section class="card hero${bd?" bday":""}">${bd?confetti():""}${av(name,1)}<div style="flex:1;min-width:0"><div class="chips">${withJobs(roleTags,voice,crew).map(t=>`<span class="chip role">${t}</span>`).join("")}</div><h1>${esc(name)}</h1>${akaOf(name).length?`<p class="orig" style="margin:2px 0 0">${akaOf(name).length>1?"כינויים":"כינוי"}: ${akaOf(name).map(esc).join(", ")}</p>`:""}${bd?`<p class="bd-tag"><span aria-hidden="true">🎂</span> יום הולדת ${ltr(bd)} היום</p>`:""}${shareBtn(name+" - קרדיטים בדיבוב")}${(()=>{try{return localStorage.getItem("ed-admin")}catch(e){return null}})()?`<a class="btn" style="align-self:flex-start;margin-top:8px" href="/admin?photo=${encodeURIComponent(name)}">${PH[name]?"החלפת התמונה":"הוספת תמונה"}</a>`:""}
+ <section class="card hero${bd?" bday":""}">${bd?confetti():""}${av(name,1)}<div style="flex:1;min-width:0"><div class="chips">${withJobs(roleTags,voice,crew).map(t=>`<span class="chip role">${t}</span>`).join("")}</div><div class="h1f"><h1>${esc(name)}</h1>${folBtn("n",name)}</div>${akaOf(name).length?`<p class="orig" style="margin:2px 0 0">${akaOf(name).length>1?"כינויים":"כינוי"}: ${akaOf(name).map(esc).join(", ")}</p>`:""}${bd?`<p class="bd-tag"><span aria-hidden="true">🎂</span> יום הולדת ${ltr(bd)} היום</p>`:""}${shareBtn(name+" - קרדיטים בדיבוב")}${(()=>{try{return localStorage.getItem("ed-admin")}catch(e){return null}})()?`<a class="btn" style="align-self:flex-start;margin-top:8px" href="/admin?photo=${encodeURIComponent(name)}">${PH[name]?"החלפת התמונה":"הוספת תמונה"}</a>`:""}
  <dl class="stats">${(()=>{const L=lifeOf(name);if(!L||!L[0])return"";/* age in years between two ISO dates */const age=(b,e)=>{const B=new Date(b),E=e?new Date(e):new Date();let n=E.getFullYear()-B.getFullYear();if(E.getMonth()<B.getMonth()||(E.getMonth()===B.getMonth()&&E.getDate()<B.getDate()))n--;return n};const full=/^\d{4}-\d\d-\d\d$/.test(L[0]);return `<div class="wide top"><dt>תאריך לידה</dt><dd>${ltr(fmtDate(L[0]))}${!L[1]&&full?` <span class="muted">(${age(L[0])})</span>`:""}</dd></div>`+(L[1]?`<div class="wide top"><dt>תאריך פטירה</dt><dd>${ltr(fmtDate(L[1]))}${full&&/^\d{4}-\d\d-\d\d$/.test(L[1])?` <span class="muted">(בגיל ${age(L[0],L[1])})</span>`:""}</dd></div>`:"")})()}${voice.length?`<div><dt>דיבוב</dt><dd>${nP(prodsV.size)}</dd></div>${chars.size?`<div><dt>דמויות</dt><dd>${ltr(chars.size.toLocaleString("he-IL"))}</dd></div>`:""}`:""}${crew.length?`<div><dt>צוות</dt><dd>${nP(new Set(crew.map(x=>x.p)).size)}</dd></div>`:""}${first?`<div class="wide"><dt>תחילת פעילות</dt><dd>${ltr(fy(first))}</dd></div>`:""}</dl></div></section>
  ${(PFACTS[name]||[]).length?`<section class="sec" aria-labelledby="pf-h"><h2 id="pf-h">בעולם הדיבוב</h2><ul class="facts">${PFACTS[name].map(f=>`<li>${esc(f)}</li>`).join("")}</ul></section>`:""}
  ${knownFor(name,voice)}
@@ -1261,3 +1262,43 @@ function legal(kind){const upd="27 בדצמבר 2026";const L={
  <h2>שינויים</h2><p>ייתכן שנעדכן את התנאים מדי פעם. הנוסח העדכני תמיד יופיע בדף הזה.</p>
  <p class="muted">עודכן ב-${upd}.</p>`]};
  const [t,b]=L[kind];render(`<div class="stack legal"><h1>${t}</h1><section class="card stack">${b}</section></div>`,t)}
+
+/* Follow (Elior 27.12, design ב+ג): a bell beside a voice's / title's name; the header's bell opens "המעקב שלי"
+   with what changed on the site (public/feed.json, built by scripts/build_feed.cjs). Kept on this device (localStorage "ed-follow");
+   Google sign-in, e-mail and phone alerts come later. */
+const FOL={get(){try{return JSON.parse(localStorage.getItem("ed-follow"))||{n:{},t:{},seen:""}}catch(e){return{n:{},t:{},seen:""}}},
+ set(o){try{localStorage.setItem("ed-follow",JSON.stringify(o))}catch(e){}},
+ has(k,id){const o=FOL.get();return !!(o[k]&&o[k][id])},
+ count(){const o=FOL.get();return Object.keys(o.n||{}).length+Object.keys(o.t||{}).length}};
+const BELL=on=>`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="${on?"currentColor":"none"}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>`;
+function folBtn(k,id,label){const on=FOL.has(k,id),nm=label||id;return `<button type="button" class="fol" data-fol="${k}" data-id="${esc(id)}" data-nm="${esc(nm)}" aria-pressed="${on}" aria-label="${on?"במעקב: ":"מעקב אחרי "}${esc(nm)}" title="${on?"במעקב - לחיצה מפסיקה":"לקבל עדכונים"}">${BELL(on)}</button>`}
+let FEED=null,FEEDP=null;
+function feedLoad(){if(FEED)return Promise.resolve(FEED);if(!FEEDP)FEEDP=fetch(RAW+"feed.json?t="+FRESH()).then(r=>r.ok?r.json():{ev:[]}).catch(()=>({ev:[]})).then(f=>(FEED=f));return FEEDP}
+function folEvents(){const o=FOL.get(),ev=(FEED&&FEED.ev)||[];return ev.filter(e=>(e.n&&o.n[e.n]&&e.d>=o.n[e.n].slice(0,10))||(o.t[e.k]&&e.d>=o.t[e.k].slice(0,10)))}
+function folBadge(){const b=document.getElementById("fol-n"),a=document.getElementById("fol-b");if(!b||!a)return;
+ const o=FOL.get(),n=new Set(folEvents().filter(e=>!o.seen||e.d>o.seen.slice(0,10)).map(e=>e.d+e.k)).size;
+ b.textContent=n>9?"9+":n;b.hidden=!n;a.setAttribute("aria-label",n?`המעקב שלי, ${n} עדכונים חדשים`:"המעקב שלי");
+ location.pathname==="/follow"?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")}
+document.addEventListener("click",e=>{const b=e.target.closest(".fol");if(!b)return;const o=FOL.get(),k=b.dataset.fol,id=b.dataset.id,nm=b.dataset.nm;
+ const first=!FOL.count();o[k]=o[k]||{};const on=!o[k][id];if(on)o[k][id]=new Date().toISOString();else delete o[k][id];FOL.set(o);
+ document.querySelectorAll(`.fol[data-fol="${k}"]`).forEach(x=>{if(x.dataset.id!==id)return;x.setAttribute("aria-pressed",on);x.setAttribute("aria-label",(on?"במעקב: ":"מעקב אחרי ")+nm);x.title=on?"במעקב - לחיצה מפסיקה":"לקבל עדכונים";x.innerHTML=BELL(on)});
+ const st=document.getElementById("fol-st");if(st)st.textContent=on?`עכשיו במעקב: ${nm}.`+(first?" העדכונים יופיעו בכפתור מעקב בראש הדף.":""):`המעקב אחרי ${nm} הופסק.`;
+ if(on&&first){const t=b.closest(".h1f");if(t&&!t.nextElementSibling?.classList.contains("fol-tip"))t.insertAdjacentHTML("afterend",`<p class="fol-tip muted">נשמר במכשיר הזה. כל מה שחדש יופיע בכפתור <b>מעקב</b> בראש הדף.</p>`)}
+ if(location.pathname==="/follow"&&!on){const r=b.closest(".row");if(r)r.remove()}
+ folBadge()});
+function follow(prm){const tab=prm.get("tab")==="list"?"list":"up",o=FOL.get(),cnt=FOL.count();
+ const head=`<h1>המעקב שלי</h1><div class="seg fol-seg" role="group" aria-label="תצוגה"><a class="btn" href="/follow" aria-current="${tab==="up"?"page":"false"}">עדכונים</a><a class="btn" href="/follow?tab=list" aria-current="${tab==="list"?"page":"false"}">אחרי מי אני עוקב (${cnt})</a></div>`;
+ const byK=k=>P.find(p=>p.okey===k);
+ if(tab==="list"){const T=Object.keys(o.t).map(byK).filter(Boolean),Nn=Object.keys(o.n).filter(n=>people.has(n));
+  return render(`<div class="stack">${head}${cnt?`<div class="rows">${Nn.map(n=>`<div class="row"><div class="rowl">${av(n)}<div class="l"><a class="t" href="${nl(n)}">${esc(n)}</a><span class="s">מדבב או איש צוות</span></div></div>${folBtn("n",n)}</div>`).join("")}${T.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span></div></div>${folBtn("t",p.okey,p.title)}</div>`).join("")}</div>`:`<p class="muted">עוד לא עוקבים אחרי אף אחד. בדף של מדבב או של כותר יש פעמון ליד השם.</p>`}</div>`,"המעקב שלי")}
+ render(`<div class="stack">${head}<div id="fol-list"><p class="muted">טוען…</p></div></div>`,"המעקב שלי");
+ feedLoad().then(()=>{const box=document.getElementById("fol-list");if(!box)return;const seen=o.seen||"";
+  const g=new Map();for(const e of folEvents()){const id=e.d+"|"+e.k;if(!g.has(id))g.set(id,{d:e.d,k:e.k,ev:[]});g.get(id).ev.push(e)}
+  const L=[...g.values()].sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0).slice(0,150);
+  const ago=d=>{const n=Math.round((Date.parse(new Date().toISOString().slice(0,10))-Date.parse(d))/864e5);return n<=0?"היום":n===1?"אתמול":n===2?"שלשום":n<7?`לפני ${n} ימים`:new Date(d).toLocaleDateString("he-IL",{day:"numeric",month:"long"})};
+  const line=x=>{const cr=x.ev.filter(e=>e.e==="cr"),parts=[];if(x.ev.some(e=>e.e==="tt"))parts.push("כותר חדש באתר");
+   if(cr.length===1){const e=cr[0];parts.push(`קרדיט חדש ל<a href="${nl(e.n)}">${esc(e.n)}</a>${e.r?" - "+esc(e.r):""}`)}else if(cr.length){const nm=[...new Set(cr.map(e=>e.n))];parts.push(nm.length<=3?`קרדיטים חדשים: ${nm.map(n=>`<a href="${nl(n)}">${esc(n)}</a>`).join(", ")}`:`${nm.length} שמות נוספו לקרדיטים`)}
+   if(x.ev.some(e=>e.e==="op"))parts.push("פתיח מדובב עלה");return parts.join(" · ")};
+  box.innerHTML=cnt?(L.length?`<div class="rows">${L.map(x=>{const p=byK(x.k);if(!p)return"";const nw=!seen||x.d>seen.slice(0,10);return `<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="s fol-d">${nw?`<b class="fol-new">חדש</b> · `:""}${ago(x.d)}</span><span class="t">${prodLink(p)}</span><span class="s">${line(x)}</span></div></div></div>`}).join("")}</div>`:`<p class="muted">אין עדכונים חדשים אצל מי שאתם עוקבים אחריו. כשיתווסף משהו, הוא יופיע כאן.</p>`):`<p class="muted">עוד לא עוקבים אחרי אף אחד. בדף של מדבב או של כותר יש פעמון ליד השם - לחיצה עליו מוסיפה אותו לכאן.</p>`;
+  o.seen=new Date().toISOString();FOL.set(o);folBadge()})}
+feedLoad().then(folBadge);addEventListener("popstate",()=>setTimeout(folBadge,50));document.addEventListener("click",e=>{if(e.target.closest("a[href]"))setTimeout(folBadge,80)});

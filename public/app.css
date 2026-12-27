@@ -790,3 +790,15 @@ html.a-light .today-k{color:#A84300}
 p a:not(.btn):not(.chip),.legal li a,.crumb a,footer p a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 html.a-light ul.cl .cr-nm a.nm{color:var(--link)}
 html.a-light p a:not(.btn):not(.chip){color:#0B3FA8}
+
+/* follow (27.12) */
+.h1f{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.h1f h1{margin:0}
+.fol{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--sf2);color:var(--tx);border:1px solid var(--ln2);cursor:pointer}
+.fol[aria-pressed=true]{border:2px solid transparent;background:linear-gradient(var(--sf2),var(--sf2)) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box;color:#FFB070}
+.fol:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.hb-b{position:relative;text-decoration:none}.fol-n{position:absolute;top:-4px;left:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#FF8A3D;color:#111;font:700 .75rem/20px Rubik,sans-serif;text-align:center}
+.fol-tip{margin:6px 0 0;font-size:.9rem}.fol-new{color:#FFB070}.fol-seg{display:flex;gap:8px;flex-wrap:wrap}
+.fol-seg .btn[aria-current=page]{border:2px solid transparent;background:linear-gradient(#1e1a1c,#1e1a1c) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box}
+.row .fol{margin-inline-start:auto}
+html.a-light .fol[aria-pressed=true]{color:#A84300}html.a-light .fol-new{color:#A84300}
+html.a-light .fol-seg .btn[aria-current=page]{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box}
