@@ -703,3 +703,15 @@ nav.tabs a[aria-current=page]{color:var(--tx)}
 .vp-t{font-size:.78rem;white-space:nowrap;flex:none}
 .vp-v{width:64px;flex:0 1 64px;min-width:36px}
 @media(max-width:380px){.vp-v{width:48px}.vp-t{font-size:.72rem}}
+
+/* thinner control bar (Elior 27.12) */
+.vp-c{padding:2px 6px 0}
+.vp-r{height:14px}
+.vp-r::-webkit-slider-runnable-track{height:3px}
+.vp-r::-webkit-slider-thumb{width:12px;height:12px;margin-top:-4.5px}
+.vp-r::-moz-range-thumb{width:12px;height:12px}
+.vp-row button{width:34px;height:34px}
+.vp-row button svg{width:18px;height:18px}
+.vp-t{font-size:.7rem}
+.vp-v{width:56px;flex:0 1 56px}
+.vp-v::-webkit-slider-thumb{width:11px;height:11px;margin-top:-3.5px}
