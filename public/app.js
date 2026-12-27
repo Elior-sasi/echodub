@@ -1303,3 +1303,6 @@ function follow(prm){const tab=prm.get("tab")==="list"?"list":"up",o=FOL.get(),c
   box.innerHTML=cnt?(L.length?`<div class="rows">${L.map(x=>{const p=byK(x.k);if(!p)return"";const nw=!seen||x.d>seen.slice(0,10);return `<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="s fol-d">${nw?`<b class="fol-new">חדש</b> · `:""}${ago(x.d)}</span><span class="t">${prodLink(p)}</span><span class="s">${line(x)}</span></div></div></div>`}).join("")}</div>`:`<p class="muted">אין עדכונים חדשים במה שבמעקב. כשיתווסף משהו, הוא יופיע כאן.</p>`):`<p class="muted">עוד אין כלום במעקב. בדף של מדבב או של כותר יש כפתור "עקוב" - לחיצה עליו מוסיפה אותו לכאן.</p>`;
   o.seen=new Date().toISOString();FOL.set(o);folBadge()})}
 feedLoad().then(folBadge);addEventListener("popstate",()=>setTimeout(folBadge,50));document.addEventListener("click",e=>{if(e.target.closest("a[href]"))setTimeout(folBadge,80)});
+
+/* the accessibility button goes see-through while scrolling and comes back when the page stops (27.12) */
+(function(){const b=document.getElementById("a11y-b");if(!b)return;let t;addEventListener("scroll",()=>{b.classList.add("scr");clearTimeout(t);t=setTimeout(()=>b.classList.remove("scr"),700)},{passive:true})})();

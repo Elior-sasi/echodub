@@ -832,3 +832,9 @@ footer{padding-bottom:84px}
 .op-l .op-b>span{align-items:center;text-align:center}.op-l .op-b b{font-weight:500;font-size:.95rem}.op-l .op-b[aria-pressed="true"] b{font-weight:700}
 .op-l .op-b:focus-visible img{outline:3px solid var(--link);outline-offset:2px}
 html.a-hc .op-l .op-b[aria-pressed="true"] img{border-color:#fff}
+
+/* 27.12: smaller (48px) and see-through while the page scrolls, so it hides less */
+.a11y-fab{width:48px;height:48px;transition:opacity .25s}.a11y-fab svg{width:26px;height:26px}
+.a11y-fab.scr{opacity:.45}.a11y-fab.scr:focus-visible,.a11y-fab.scr:hover{opacity:1}
+@media(prefers-reduced-motion:reduce){.a11y-fab{transition:none}}html.a-still .a11y-fab{transition:none}
+@media(max-width:859px){.a11y-fab{bottom:calc(80px + env(safe-area-inset-bottom));left:12px}}
