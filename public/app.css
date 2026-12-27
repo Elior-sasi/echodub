@@ -716,7 +716,6 @@ nav.tabs a[aria-current=page]{color:var(--tx)}
 .vp-v{width:56px;flex:0 1 56px}
 .vp-v::-webkit-slider-thumb{width:11px;height:11px;margin-top:-3.5px}
 
-/* timeline at the bottom edge, under the buttons (Elior 27.12) */
-.vp-c{display:flex;flex-direction:column;padding:0 6px 2px}
-.vp-c .vp-r{order:2;margin-top:-4px}
-.vp-c .vp-row{order:1}
+/* timeline above the buttons, a little lower - close to them (Elior 27.12) */
+.vp-c{display:flex;flex-direction:column;padding:10px 6px 2px}
+.vp-c .vp-r{margin-bottom:-8px}
