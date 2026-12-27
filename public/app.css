@@ -821,3 +821,14 @@ html.a-hc .a11y-fab{background:#000;border-color:#fff}
 @media print{.a11y-fab{display:none}}
 footer{padding-bottom:84px}
 .fol-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fol-seg .btn{justify-content:center;text-align:center;margin:0}
+
+/* 27.12 (Elior, option 2): the other openings as a strip of stills under the player, scrolled sideways */
+.op-l{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;margin:4px 0 0;scrollbar-width:thin}
+.op-l li{border:0;flex:none;width:clamp(128px,34vw,170px);scroll-snap-align:start}
+.op-l .op-b{flex-direction:column;align-items:stretch;gap:6px;padding:0;min-height:0;width:100%;background:none}
+.op-l .op-b img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:2px solid transparent;display:block}
+.op-l .op-b[aria-pressed="true"]{background:none}.op-l .op-b[aria-pressed="true"] img{border-color:#FF8A3D}
+.op-l .op-b[aria-pressed="true"]::after{content:none}
+.op-l .op-b>span{align-items:center;text-align:center}.op-l .op-b b{font-weight:500;font-size:.95rem}.op-l .op-b[aria-pressed="true"] b{font-weight:700}
+.op-l .op-b:focus-visible img{outline:3px solid var(--link);outline-offset:2px}
+html.a-hc .op-l .op-b[aria-pressed="true"] img{border-color:#fff}
