@@ -17,10 +17,11 @@ jobs:
       - uses: actions/checkout@v4
       - run: git pull --rebase || true
       - run: node scripts/build_feed.cjs
+      - run: node scripts/build_week.cjs
       - name: Save changes
         run: |
           git config user.name "echodub-bot"
           git config user.email "echodub-bot@users.noreply.github.com"
-          git add public/feed.json data/feed-snap.json
+          git add public/feed.json data/feed-snap.json public/week.txt public/week.json
           git diff --cached --quiet || git commit -m "עדכונים למעקב"
           for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; sleep $((i*5)); done
