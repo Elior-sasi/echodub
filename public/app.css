@@ -812,3 +812,11 @@ html.a-hc .btn.fol{background:#fff;color:#000}html.a-hc .btn.fol[aria-pressed=tr
 @media(max-width:859px){header.top .hb{position:static;order:1;margin-inline-start:auto}
  header.top .brand{min-width:0;flex:0 1 auto}header.top .brand small{white-space:normal}
  header.top .bar .search{order:3;flex-basis:100%}}
+
+/* 27.12 (Elior, option 1): accessibility as a round button in the bottom-left corner, above the tab bar; "עוד" gone (its links are in the footer) */
+.a11y-fab{position:fixed;left:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:7;width:56px;height:56px;border-radius:50%;background:#1650C4;color:#fff;border:2px solid #fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.45);cursor:pointer;padding:0}
+.a11y-fab:hover{background:#0C357F}.a11y-fab:focus-visible{outline:3px solid #FFB070;outline-offset:3px}
+@media(max-width:859px){.a11y-fab{bottom:calc(84px + env(safe-area-inset-bottom))}}
+html.a-hc .a11y-fab{background:#000;border-color:#fff}
+@media print{.a11y-fab{display:none}}
+footer{padding-bottom:84px}

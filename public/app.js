@@ -1197,10 +1197,10 @@ function a11ySync(){const a=a11yNow();document.querySelectorAll(".a11y-t").forEa
  dlg.addEventListener("change",e=>{if(e.target.name==="a-fs"){const a=a11yNow();a.fs=+e.target.value;a11ySet(a,["טקסט רגיל","טקסט גדול","טקסט גדול מאוד"][a.fs])}});
  dlg.addEventListener("click",e=>{const t=e.target.closest(".a11y-t");if(!t)return;const a=a11yNow(),k=t.dataset.a;a[k]=a[k]?0:1;if(k==="light"&&a.light)a.hc=a.hc;a11ySet(a,t.textContent+(a[k]?" פעיל":" כבוי"))});
  document.getElementById("a11y-r").addEventListener("click",()=>a11ySet({fs:0},"ההגדרות אופסו"));
- const closeMore=()=>{if(!mn.hidden){mn.hidden=true;mb.setAttribute("aria-expanded","false")}};
- mb.addEventListener("click",e=>{e.stopPropagation();const open=mn.hidden;mn.hidden=!open;mb.setAttribute("aria-expanded",open?"true":"false");if(open){const f=mn.querySelector("a");f&&f.focus()}});
+ const closeMore=()=>{if(mn&&!mn.hidden){mn.hidden=true;mb.setAttribute("aria-expanded","false")}};
+ if(mb)mb.addEventListener("click",e=>{e.stopPropagation();const open=mn.hidden;mn.hidden=!open;mb.setAttribute("aria-expanded",open?"true":"false");if(open){const f=mn.querySelector("a");f&&f.focus()}});
  document.addEventListener("click",e=>{if(!e.target.closest(".hb"))closeMore();else if(e.target.closest(".more a"))closeMore()});
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!mn.hidden){closeMore();mb.focus()}});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&mn&&!mn.hidden){closeMore();mb.focus()}});
  window.closeMore=closeMore;
 })();
 function fixA11y(prm){const from=prm.get("from")||"";
@@ -1231,7 +1231,7 @@ function legal(kind){const upd="27 בדצמבר 2026";const L={
  <li>האתר מתאים את עצמו להגדלת טקסט, ולהגדרות "הפחתת תנועה" ו"הגברת ניגודיות" של הטלפון או המחשב.</li>
  <li>סרטונים לא מתחילים לבד, ונעצרים כשגוללים מהם.</li>
  <li>האתר בנוי לעבודה עם קוראי מסך, ונבדק בדפדפנים Safari ו-Chrome, בטלפון ובמחשב.</li></ul>
- <h2>תפריט הנגישות</h2><p>בראש כל דף יש כפתור "נגישות". אפשר לבחור בו: גודל טקסט, ניגודיות גבוהה, מצב בהיר, קו מתחת לקישורים, גופן קריא, מרווח שורות גדול ועצירת תנועה. הבחירות נשמרות בדפדפן לביקור הבא.</p>
+ <h2>תפריט הנגישות</h2><p>בכל דף יש כפתור נגישות עגול וכחול בפינה השמאלית התחתונה של המסך. אפשר לבחור בו: גודל טקסט, ניגודיות גבוהה, מצב בהיר, קו מתחת לקישורים, גופן קריא, מרווח שורות גדול ועצירת תנועה. הבחירות נשמרות בדפדפן לביקור הבא.</p>
  <h2>מה עוד לא מושלם</h2><ul>
  <li>סרטונים מיוטיוב ומפייסבוק מוצגים בנגן של אותם אתרים, והנגישות שלהם תלויה בהם.</li>
  <li>חלק מהכרזות כוללות טקסט שמופיע רק בתמונה. שם הכותר ופרטיו מופיעים תמיד גם כטקסט בדף.</li>
