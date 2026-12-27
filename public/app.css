@@ -863,3 +863,8 @@ html.a-hc nav.tabs a[aria-current=page] .ni,html.a-hc nav.main a[aria-current=pa
 @media(prefers-reduced-motion:reduce){.chtile{transition:none}.chtile:hover{transform:none}}html.a-still .chtile:hover{transform:none}
 html.a-light .chtile{border-color:var(--ln);box-shadow:0 6px 14px rgba(0,0,0,.12)}
 .chgrid{align-items:start}.chtile{position:relative;overflow:hidden;min-width:0}.chtile img{position:absolute;inset:0;margin:auto;width:auto;height:auto}
+
+/* 27.12: "בכורה: date" on the title header was grey on grey over the poster backdrop - solid and bright now */
+.chip.soon{background:#0B0B0D;color:#fff;font-weight:700;border:2px solid transparent;background:linear-gradient(#0B0B0D,#0B0B0D) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box;opacity:1}
+html.a-light .chip.soon{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box;color:#14161B}
+html.a-hc .chip.soon{background:#000;color:#fff;border:2px solid #fff}
