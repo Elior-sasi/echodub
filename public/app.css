@@ -388,12 +388,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .hero.has-bg{display:grid!important;grid-template-columns:40% minmax(0,1fr);column-gap:14px;align-items:start}
  .hero.has-bg>.zoom{grid-column:1;grid-row:1/6;margin:0!important;align-self:start!important}
  .hero.has-bg .zoom .pst{width:100%!important;max-width:none;height:auto;max-height:none;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
- .hero.has-bg>div>.chips,.hero.has-bg>div>h1,.hero.has-bg>div>.orig,.hero.has-bg>div>.share{grid-column:2!important;min-width:0}
+ .hero.has-bg>div>.chips,.hero.has-bg>div>h1,.hero.has-bg>div>.orig,.hero.has-bg>div>:is(.share,.fol-row){grid-column:2!important;min-width:0}
  .hero.has-bg>div>.chips{order:1!important;align-self:start}
  .hero.has-bg>div>h1{order:2!important;font-size:1.45rem;line-height:1.25;margin:0;text-wrap:balance}
  .hero.has-bg>div>.orig{order:3!important}
- .hero.has-bg>div>.share{order:4!important;justify-self:start;width:auto!important}
- .hero.has-bg>div>*:not(h1):not(.chips):not(.orig):not(.share){grid-column:1/-1}}
+ .hero.has-bg>div>:is(.share,.fol-row){order:4!important;justify-self:start;width:auto!important}
+ .hero.has-bg>div>*:not(h1):not(.chips):not(.orig):not(.share):not(.fol-row){grid-column:1/-1}}
 }
 
 /* search: a line icon for a channel / studio without a logo (was an emoji) */
@@ -451,16 +451,16 @@ dl.stats>div:has(>dd>.st-l:only-child) .st-l a::after{content:"";position:absolu
 @media(max-width:599px){
  .hero:has(>.zoom img.av){align-items:start!important;row-gap:10px}
  .hero:has(>.zoom img.av)>.zoom{grid-row:1/5!important;align-self:start!important}
- .hero:has(>.zoom img.av)>div>.share{grid-column:2!important;justify-self:start;width:auto!important}}
+ .hero:has(>.zoom img.av)>div>:is(.share,.fol-row){grid-column:2!important;justify-self:start;width:auto!important}}
 /* voice-actor page without a photo: the same layout as with one (role icon beside the name) */
 .hero:has(>.av-i)>.av-i{width:var(--avs,132px)!important;height:var(--avs,132px)!important}
 .hero:has(>.av-i)>.av-i svg{width:56px;height:56px}
 @media(max-width:599px){
  .hero:has(>.av-i){display:grid!important;grid-template-columns:var(--avs) minmax(0,1fr);column-gap:16px;align-items:start!important;row-gap:10px}
  .hero:has(>.av-i)>.av-i{grid-column:1;grid-row:1/5;order:0!important;align-self:start!important}
- .hero:has(>.av-i) h1,.hero:has(>.av-i) .chips,.hero:has(>.av-i)>div>.share{grid-column:2!important}
- .hero:has(>.av-i)>div>.share{justify-self:start;width:auto!important}
- .hero:has(>.av-i)>div>*:not(h1):not(.chips):not(.share){grid-column:1/-1}
+ .hero:has(>.av-i) h1,.hero:has(>.av-i) .chips,.hero:has(>.av-i)>div>:is(.share,.fol-row){grid-column:2!important}
+ .hero:has(>.av-i)>div>:is(.share,.fol-row){justify-self:start;width:auto!important}
+ .hero:has(>.av-i)>div>*:not(h1):not(.chips):not(.share):not(.fol-row){grid-column:1/-1}
  .hero:has(>.av-i) h1{font-size:clamp(1.35rem,6.4vw,1.75rem);line-height:1.2;text-wrap:balance}
  .hero:has(>.av-i) .chips{display:flex;flex-wrap:wrap;gap:6px}}
 /* openings list: plain rows (the global button look made them centred boxes) */
@@ -791,14 +791,17 @@ p a:not(.btn):not(.chip),.legal li a,.crumb a,footer p a{text-decoration:underli
 html.a-light ul.cl .cr-nm a.nm{color:var(--link)}
 html.a-light p a:not(.btn):not(.chip){color:#0B3FA8}
 
-/* follow (27.12) */
-.h1f{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.h1f h1{margin:0}
-.fol{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--sf2);color:var(--tx);border:1px solid var(--ln2);cursor:pointer}
-.fol[aria-pressed=true]{border:2px solid transparent;background:linear-gradient(var(--sf2),var(--sf2)) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box;color:#FFB070}
-.fol:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+/* follow (27.12, design 3: a filled "עקוב" in the logo's colours; following = the dark button with ✓) */
+.fol-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.fol-row .share{margin:0}
+.btn.fol{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:linear-gradient(90deg,#FF8A3D,#6FA8FF);border:0;color:#111;font-weight:700;cursor:pointer}
+.btn.fol svg{width:20px;height:20px}
+.btn.fol[aria-pressed=true]{border:2px solid transparent;background:linear-gradient(var(--sf2),var(--sf2)) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box;color:var(--tx);font-weight:500}
+.btn.fol:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 .hb-b{position:relative;text-decoration:none}.fol-n{position:absolute;top:-4px;left:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#FF8A3D;color:#111;font:700 .75rem/20px Rubik,sans-serif;text-align:center}
 .fol-tip{margin:6px 0 0;font-size:.9rem}.fol-new{color:#FFB070}.fol-seg{display:flex;gap:8px;flex-wrap:wrap}
 .fol-seg .btn[aria-current=page]{border:2px solid transparent;background:linear-gradient(#1e1a1c,#1e1a1c) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box}
-.row .fol{margin-inline-start:auto}
-html.a-light .fol[aria-pressed=true]{color:#A84300}html.a-light .fol-new{color:#A84300}
+.row .fol{margin-inline-start:auto;flex:none}
+html.a-light .fol-new{color:#A84300}
+html.a-light .btn.fol[aria-pressed=true]{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box}
 html.a-light .fol-seg .btn[aria-current=page]{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box}
+html.a-hc .btn.fol{background:#fff;color:#000}html.a-hc .btn.fol[aria-pressed=true]{background:#000;color:#fff;border:2px solid #fff}
