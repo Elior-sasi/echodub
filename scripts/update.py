@@ -1465,8 +1465,25 @@ def merge_spellings(prods):
         out = [o for o in out if not (o[1] == 'guest' and not (len(o) > 2 and o[2]) and o[0] in voices)]
         p['cr'] = out
 
+INVIS = re.compile('[\u200b\u200c\u200d\u2060\ufeff\u200e\u200f\u202a-\u202e\u2066-\u2069]')
+def clean_role(r):
+    """Invisible characters out (a zero-width space made "צין-פאו" a different name from the picture's file, Muse 27.12),
+    and a part said twice once ("ג'וליאנה / ג'וליאנה (דיבור)" -> "ג'וליאנה (דיבור)")."""
+    if not r: return r
+    r = re.sub(r'\s+', ' ', INVIS.sub('', r)).strip()
+    parts = [x.strip() for x in r.split(' / ') if x.strip()]
+    def fuller(x):  # "מוניק" said again as "מוניק (2023)": the fuller one, in the first one's place
+        for y in parts:
+            if y != x and y.startswith(x + ' ') and y[len(x) + 1:][:1] in '("': return y
+        return x
+    out = []
+    for x in parts:
+        x = fuller(x)
+        if x not in out: out.append(x)
+    return ' / '.join(out)
+
 def clean_name(n):
-    n = re.sub('[\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]', '', n)  # invisible direction marks make one name look like two
+    n = re.sub('[\u200b\u200c\u200d\u2060\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]', '', n)  # invisible direction marks make one name look like two
     n = re.sub(r'\[https?://\S+\s+([^\]]*)\]', r'\1', n)          # [url Label] -> Label
     n = re.sub(r'\{\{[^}]*\}\}|\{\{|\}\}', '', n)
     n = re.sub(r'\[?https?://\S+', ' ', n).replace('[', ' ').replace(']', ' ').replace('_', ' ')
@@ -2270,6 +2287,7 @@ def compact(base):
             q['poster'] = 't' + q['poster'][len(TMDB_IMG):]
         elif q.get('poster', '').startswith(WIKIA_IMG):
             q['poster'] = 'w' + q['poster'][len(WIKIA_IMG):]
+        p['cr'] = [list(r[:2]) + [clean_role(r[2])] + list(r[3:]) if len(r) > 2 and r[2] else r for r in p['cr']]
         q['cr'] = [[ix[r[0]], kx[r[1]]] + ([r[2] if len(r) > 2 else '', pt(r)] if pt(r) is not None else ([r[2]] if len(r) > 2 and r[2] else [])) for r in p['cr']]
         if not any(pt(r) is not None for r in p['cr']):
             q.pop('parts', None)
