@@ -838,3 +838,17 @@ html.a-hc .op-l .op-b[aria-pressed="true"] img{border-color:#fff}
 .a11y-fab.scr{opacity:.45}.a11y-fab.scr:focus-visible,.a11y-fab.scr:hover{opacity:1}
 @media(prefers-reduced-motion:reduce){.a11y-fab{transition:none}}html.a-still .a11y-fab{transition:none}
 @media(max-width:859px){.a11y-fab{bottom:calc(80px + env(safe-area-inset-bottom));left:12px}}
+
+/* 27.12 (Elior): filled icons in the Disney+ manner - beside each word of the desktop nav, in the phone tab bar */
+nav.main a{gap:8px;font-weight:600;letter-spacing:.02em;color:var(--tx);position:relative}
+nav.main a .ni{flex:none}
+nav.main a[aria-current=page]{background:none}
+nav.main a[aria-current=page]::after{content:"";position:absolute;inset-inline:10px;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,#FF8A3D,#6FA8FF)}
+nav.main a[aria-current=page] .ni{fill:url(#tabg)}
+nav.main .nfol .fol-n{position:static;margin-inline-start:2px}
+nav.tabs .ni{width:26px;height:26px}
+nav.tabs a[aria-current=page] .ni{fill:url(#tabg)}
+nav.tabs a[aria-current=page] span{font-weight:700}
+@media(min-width:860px){header.top .hb{display:none}}
+@media(forced-colors:active){nav.tabs a[aria-current=page] .ni,nav.main a[aria-current=page] .ni{fill:CanvasText}}
+html.a-hc nav.tabs a[aria-current=page] .ni,html.a-hc nav.main a[aria-current=page] .ni{fill:#fff}

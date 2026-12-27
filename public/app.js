@@ -1276,10 +1276,9 @@ function folBtn(k,id,label){const on=FOL.has(k,id),nm=label||id;return `<button 
 let FEED=null,FEEDP=null;
 function feedLoad(){if(FEED)return Promise.resolve(FEED);if(!FEEDP)FEEDP=fetch(RAW+"feed.json?t="+FRESH()).then(r=>r.ok?r.json():{ev:[]}).catch(()=>({ev:[]})).then(f=>(FEED=f));return FEEDP}
 function folEvents(){const o=FOL.get(),ev=(FEED&&FEED.ev)||[];return ev.filter(e=>(e.n&&o.n[e.n]&&e.d>=o.n[e.n].slice(0,10))||(o.t[e.k]&&e.d>=o.t[e.k].slice(0,10)))}
-function folBadge(){const b=document.getElementById("fol-n"),a=document.getElementById("fol-b");if(!b||!a)return;
- const o=FOL.get(),n=new Set(folEvents().filter(e=>!o.seen||e.d>o.seen.slice(0,10)).map(e=>e.d+e.k)).size;
- b.textContent=n>9?"9+":n;b.hidden=!n;a.setAttribute("aria-label",n?`המעקב שלי, ${n} עדכונים חדשים`:"המעקב שלי");
- location.pathname==="/follow"?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")}
+function folBadge(){const o=FOL.get(),n=new Set(folEvents().filter(e=>!o.seen||e.d>o.seen.slice(0,10)).map(e=>e.d+e.k)).size,cur=location.pathname==="/follow";
+ document.querySelectorAll(".fol-n").forEach(b=>{b.textContent=n>9?"9+":n;b.hidden=!n});
+ document.querySelectorAll("#fol-b,.nfol").forEach(a=>{a.setAttribute("aria-label",n?`המעקב שלי, ${n} עדכונים חדשים`:"המעקב שלי");cur?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")})}
 document.addEventListener("click",e=>{const b=e.target.closest(".fol");if(!b)return;const o=FOL.get(),k=b.dataset.fol,id=b.dataset.id,nm=b.dataset.nm;
  const first=!FOL.count();o[k]=o[k]||{};const on=!o[k][id];if(on)o[k][id]=new Date().toISOString();else delete o[k][id];FOL.set(o);
  document.querySelectorAll(`.fol[data-fol="${k}"]`).forEach(x=>{if(x.dataset.id!==id)return;x.setAttribute("aria-pressed",on);x.setAttribute("aria-label",(on?"במעקב: ":"מעקב אחרי ")+nm);x.innerHTML=folIn(on)});
