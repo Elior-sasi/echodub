@@ -79,6 +79,8 @@ def main():
             rep['trailer'].append(f'{name} -> {okey}')
         else:
             L = ops.setdefault(okey, [])
+            if any(o.get('mp4') for o in L):  # the title already has its opening from our own storage (R2) - it replaced Vimeo's
+                continue
             if any(str(o.get('vimeo', '')).endswith(vid) for o in L):
                 continue
             L.append({'vimeo': vid, 'auto': 1})
