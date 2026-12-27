@@ -28,14 +28,14 @@ for p in d["prods"]:
         by.setdefault(norm(t), set()).add(k)
 ops = json.load(open(P("public/openings.json")))
 have = {e.get("mp4") for v in ops.values() for e in (v if isinstance(v, list) else [v])}
-RX = re.compile(r"^(.+?)(?:\s*\((\d{4})\))?(?:\s*\(עונה (\d+)\))?(?:\s*\((\d{4})\))?\s*-\s*(פתיח|שיר סיום) מדובב\.mp4$", re.I)
+RX = re.compile(r"^(.+?)(?:\s*\((\d{4})\))?(?:\s*\(עונה (\d+)\))?(?:\s*\((\d{4})\))?\s*-\s*(פתיח|שיר סיום) מדובב(?:\s+(\d+))?\.mp4$", re.I)
 out = {"opening": [], "ending": [], "no_title": [], "two_titles": [], "bad": []}
 for key in keys:
     m = RX.match(norm(key.split("/")[-1]))
     if not m: continue
     url = PUB + urllib.parse.quote(key)
     if url in have: continue
-    name, year, season, kind = m.group(1), m.group(2) or m.group(4), m.group(3), m.group(5)
+    name, year, season, kind, num = m.group(1), m.group(2) or m.group(4), m.group(3), m.group(5), m.group(6)
     cands = sorted(by.get(norm(name), set()))
     if year: cands = [c for c in cands if c.endswith("|" + year)]
     if not cands: out["no_title"].append(key); continue
@@ -53,17 +53,29 @@ for key in keys:
     L = ops.get(t)
     L = (L if isinstance(L, list) else [L]) if L else []
     if season: e["s"] = int(season)
+    if num and int(num) > 1: e["n"] = int(num)
+    tag = (f" (עונה {season})" if season else "") + (f" {num}" if num else "")
     if kind == "שיר סיום":
-        e["t"] = "שיר סיום" + (f" - עונה {season}" if season else ""); e["end"] = 1; L.append(e); out["ending"].append(t + (f" (עונה {season})" if season else ""))
+        e["end"] = 1; L.append(e); out["ending"].append(t + tag)
     else:
-        L.insert(0, e); out["opening"].append(t + (f" (עונה {season})" if season else ""))
-    # a title's own files come first, openings by season (no season = season 1), then ending songs, then anything else
+        L.insert(0, e); out["opening"].append(t + tag)
+    # this title's own files: openings by season and number, then ending songs; labels made here unless set by hand
     own = [x for x in L if str(x.get("mp4", "")).startswith(PUB)]
-    if any(x.get("s") for x in own):
-        for x in own:
-            if not x.get("end") and not x.get("t"): x["t"] = "פתיח - עונה 1"
-            if not x.get("end") and x.get("s"): x["t"] = f"פתיח - עונה {x['s']}"
-    own.sort(key=lambda x: (1 if x.get("end") else 0, x.get("s") or 1))
+    AUTO = re.compile(r"^(פתיח|שיר סיום)( - עונה \d+)?( \d+| \(\d+\))?$")
+    seasons = any(x.get("s") for x in own)
+    for x in own:
+        if x.get("t") and not AUTO.match(x["t"]): continue
+        base = "שיר סיום" if x.get("end") else "פתיח"
+        many = sum(1 for y in own if bool(y.get("end")) == bool(x.get("end")) and (not seasons or (y.get("s") or 1) == (x.get("s") or 1))) > 1
+        if seasons:
+            x["t"] = f"{base} - עונה {x.get('s') or 1}" + (f" ({x.get('n') or 1})" if many else "")
+        elif many:
+            x["t"] = f"{base} {x.get('n') or 1}"
+        elif x.get("end"):
+            x["t"] = base
+        else:
+            x.pop("t", None)
+    own.sort(key=lambda x: (1 if x.get("end") else 0, x.get("s") or 1, x.get("n") or 1))
     L = own + [x for x in L if x not in own]
     ops[t] = L; have.add(url)
 if out["opening"] or out["ending"]:
