@@ -566,24 +566,33 @@ function newest(){const L=newList();
 
 function browse(prm){
  const type=prm.get("type")||"",dec=prm.get("d")||"",ch=prm.get("ch")||"",only=prm.get("cr")==="1",sort=prm.get("sort")||"new",page=+(prm.get("pg")||1);
- const chans=[...new Set(P.flatMap(p=>p.channels.concat(p.platform&&!p.channels.length?[p.platform]:[])))].filter(Boolean).sort((a,b)=>a.localeCompare(b,"he"));
- let L=P.filter(p=>p.cr.length&&(!type||p.kind===type)&&(!ch||p.channels.includes(ch)||p.platform===ch)&&(!only||p.cr.length)&&(!dec||(p.y1&&String(Math.floor(p.y1/10)*10)===dec)));
+ const chOf=p=>p.channels.length?p.channels:String(p.platform||"").split(/\s*,\s*/).filter(Boolean),chC=new Map();for(const p of P)if(p.cr.length)for(const c of new Set(chOf(p)))chC.set(c,(chC.get(c)||0)+1);const chans=[...chC.keys()].sort((a,b)=>chC.get(b)-chC.get(a)||a.localeCompare(b,"he"))/* most used first (Elior 27.12) */;
+ let L=P.filter(p=>p.cr.length&&(!type||p.kind===type)&&(!ch||chOf(p).includes(ch))&&(!only||p.cr.length)&&(!dec||(p.y1&&String(Math.floor(p.y1/10)*10)===dec)));
  L.sort(sort==="abc"?(a,b)=>a.title.localeCompare(b.title,"he"):sort==="cr"?(a,b)=>b.cr.length-a.cr.length:byNew);
  const per=60,pages=Math.max(1,Math.ceil(L.length/per)),cur=Math.min(page,pages),shown=L.slice((cur-1)*per,cur*per);
  const opt=(v,l,sel)=>`<option value="${esc(v)}"${v===sel?" selected":""}>${esc(l)}</option>`;
  const decs=[...new Set(P.map(p=>p.y1&&Math.floor(p.y1/10)*10).filter(Boolean))].sort((a,b)=>b-a);
- render(`<div class="stack"><h1>עיון וסינון</h1>
- <form class="card filters" id="ff" aria-label="סינון">
- <label>סוג<select name="type">${opt("","הכול",type)}${opt("סרט","סרטים",type)}${opt("סדרה","סדרות",type)}${opt("אחר","ללא פרטים",type)}</select></label>
- <label>עשור<select name="d">${opt("","הכול",dec)}${decs.map(d=>opt(String(d),"שנות ה-"+d,dec)).join("")}</select></label>
- <label>גוף שידור<select name="ch">${opt("","הכול",ch)}${chans.map(c=>opt(c,c,ch)).join("")}</select></label>
- <label>מיון<select name="sort">${opt("new","מהחדש לישן",sort)}${opt("abc","לפי א-ב",sort)}${opt("cr","הכי הרבה קרדיטים",sort)}</select></label>
- </form>
- <p class="muted" role="status">${L.length.toLocaleString("he")} כותרים${pages>1?` · עמוד ${cur} מתוך ${pages}`:""}</p>
+ const TYPES=[["","הכול"],["סרט","סרטים"],["סדרה","סדרות"],["אחר","ללא פרטים"]],SORTS=[["new","מהחדש לישן"],["abc","לפי א-ב"],["cr","הכי הרבה קרדיטים"]];
+ const grp=(nm,leg,L2,sel)=>`<fieldset class="fs-g"><legend>${leg}</legend><div class="fs-o">${L2.map(([v,l])=>`<label><input type="radio" name="${nm}" value="${esc(v)}"${v===sel?" checked":""}><span>${esc(l)}</span></label>`).join("")}</div></fieldset>`;
+ const act=[dec&&"שנות ה-"+dec,ch,sort!=="new"&&(SORTS.find(x=>x[0]===sort)||[])[1]].filter(Boolean),nAct=[dec,ch].filter(Boolean).length+(sort!=="new"?1:0);
+ render(`<div class="stack"><div class="br-top"><h1>עיון וסינון</h1><button type="button" class="btn br-f" id="br-f" aria-haspopup="dialog" aria-controls="br-dlg"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v2H3zm3 6h12v2H6zm4 6h4v2h-4z"/></svg>סינון${nAct?`<b class="br-n" aria-label="${nAct} פעילים">${nAct}</b>`:""}</button></div>
+ <nav class="chips br-ch" aria-label="סוג">${TYPES.map(([v,l])=>`<a class="chip" href="${bq(prm,{type:v,pg:1})}"${v===type?' aria-current="true"':""}>${l}</a>`).join("")}</nav>
+ <p class="muted" role="status">${L.length.toLocaleString("he")} כותרים${act.length?" · "+act.map(esc).join(" · "):""}${pages>1?` · עמוד ${cur} מתוך ${pages}`:""}${act.length?` · <a href="/browse${type?"?type="+encodeURIComponent(type):""}">ניקוי הסינון</a>`:""}</p>
  <div class="rows pgrid">${shown.map(p=>`<div class="row"><div class="rowl">${pst(p,1)}<div class="l"><span class="t">${prodLink(p)}</span><span class="s">${prodSub(p)}</span><span class="s cnt-m">${crN(p.cr.length)}</span></div></div><span class="tag cnt-d">${crN(p.cr.length)}</span></div>`).join("")||'<p class="muted">אין תוצאות.</p>'}</div>
  ${pages>1?`<nav class="chips" aria-label="עמודים">${cur>1?`<a class="btn" href="${bq(prm,{pg:cur-1})}">הקודם</a>`:""}${cur<pages?`<a class="btn" href="${bq(prm,{pg:cur+1})}">הבא</a>`:""}</nav>`:""}
- </div>`,"עיון וסינון");
- $("#ff").addEventListener("change",e=>{const f=new FormData(e.currentTarget);const o={};for(const [k,v] of f)if(v)o[k]=v;go("/browse?"+new URLSearchParams(o))});
+ </div>
+ <dialog id="br-dlg" class="br-dlg" aria-labelledby="br-h"><form id="ff" method="dialog"><div class="br-hd"><h2 id="br-h">סינון</h2><button type="button" class="btn" id="br-x">סגירה</button></div><div class="br-body">
+ ${grp("type","סוג",TYPES,type)}${grp("d","עשור",[["","הכול"],...decs.map(d=>[String(d),"שנות ה-"+d])],dec)}${grp("ch","גוף שידור",[["","הכול"],...chans.map(c=>[c,c])],ch)}${grp("sort","מיון",SORTS,sort)}
+ </div><div class="br-ft"><button type="button" class="btn" id="br-clr">ניקוי</button><button type="submit" class="btn br-go" id="br-go"></button></div></form></dialog>`,"עיון וסינון");
+ const dlg=$("#br-dlg"),f=$("#ff");
+ const cnt=()=>{const o=Object.fromEntries(new FormData(f));return P.filter(p=>p.cr.length&&(!o.type||p.kind===o.type)&&(!o.ch||chOf(p).includes(o.ch))&&(!o.d||(p.y1&&String(Math.floor(p.y1/10)*10)===o.d))).length};
+ const upd=()=>{$("#br-go").textContent="הצגת "+cnt().toLocaleString("he")+" כותרים"};upd();
+ f.addEventListener("change",upd);
+ $("#br-f").addEventListener("click",()=>{dlg.showModal();const c=dlg.querySelector("input:checked");c&&c.focus()});
+ $("#br-x").addEventListener("click",()=>dlg.close());
+ dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+ $("#br-clr").addEventListener("click",()=>{for(const g of["type","d","ch","sort"]){const i=f.querySelector(`input[name="${g}"]`);if(i)i.checked=true}upd()});
+ f.addEventListener("submit",e=>{e.preventDefault();const o={};for(const [k,v] of new FormData(f))if(v&&!(k==="sort"&&v==="new"))o[k]=v;dlg.close();go("/browse?"+new URLSearchParams(o))});
 }
 function bq(prm,ch){const o=Object.fromEntries(prm);Object.assign(o,ch);return "/browse?"+new URLSearchParams(o)}
 
