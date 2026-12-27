@@ -18,7 +18,6 @@ jobs:
         env:
           TMDB_KEY: ${{ secrets.TMDB_KEY }}
       - run: test -f data/cache/ishim_years.json && python scripts/build_cryears.py || true
-      - run: python scripts/vimeo_auto.py || true   # videos on Echodub's Vimeo account go to their title's page
       - run: python scripts/build_report.py || true  # the build report (duplicates, combined labels, Drive gaps)
       - name: Save changes
         run: |
