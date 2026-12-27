@@ -404,7 +404,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* desktop: bigger title poster (Elior 23.12) */
 @media (min-width:701px){.hero .zoom .pst,.hero>.pst{width:240px!important;border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.55)}}
 /* voice-actor page with a photo: bigger photo beside the name, orange ring (Elior 23.12, design ב) */
-.hero:has(>.zoom img.av) .zoom img.av{width:var(--avs,132px)!important;height:var(--avs,132px)!important;border:3px solid var(--or)}
+.hero:has(>.zoom img.av) .zoom img.av{width:var(--avs,132px)!important;height:var(--avs,132px)!important;border:3px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box}
 @media(max-width:599px){
  .hero:has(>.zoom img.av){display:grid!important;grid-template-columns:var(--avs) minmax(0,1fr);column-gap:16px;align-items:center}
  .hero:has(>.zoom img.av)>.zoom{grid-column:1;grid-row:1/3;order:0!important;align-self:center!important}
@@ -681,3 +681,8 @@ dl.stats>div:not(.st1) .st-l .logo{width:90px;height:60px;padding:4px}
 .vp-sp{flex:1}
 .trailer.vp:fullscreen{border-radius:0}
 @media(prefers-reduced-motion:reduce){.trailer.vp::after,.vp-b,.vp-c{transition:none}}
+
+/* the selected tab in the bottom bar in the logo's colours (Elior 27.12) */
+nav.tabs a[aria-current=page] svg{stroke:url(#tabg)}
+nav.tabs a[aria-current=page] span{background:linear-gradient(90deg,#FF8A3D,#6FA8FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(forced-colors:active){nav.tabs a[aria-current=page] span{color:LinkText;background:none}nav.tabs a[aria-current=page] svg{stroke:currentColor}}
