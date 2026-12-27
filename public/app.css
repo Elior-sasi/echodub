@@ -667,6 +667,14 @@ dl.stats>div:not(.st1) .st-l .logo{width:90px;height:60px;padding:4px}
 .vp-r::-moz-range-track{height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
 .vp-r::-moz-range-progress{height:4px;border-radius:2px;background:linear-gradient(90deg,#FF8A3D,#6FA8FF)}
 .vp-r::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff}
+.vp-v{-webkit-appearance:none;appearance:none;width:84px;height:24px;background:transparent;margin:0;border:0;padding:0;box-shadow:none;border-radius:0;min-height:0;cursor:pointer;--p:100%}
+.vp-v[hidden]{display:none}
+.vp-v::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#FF8A3D,#6FA8FF) 0 0/var(--p) 100% no-repeat,#4a4c52}
+.vp-v::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;margin-top:-5px}
+.vp-v::-moz-range-track{height:4px;border-radius:2px;background:#4a4c52}
+.vp-v::-moz-range-progress{height:4px;border-radius:2px;background:linear-gradient(90deg,#FF8A3D,#6FA8FF)}
+.vp-v::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff}
+.vp-v:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .vp-row{display:flex;align-items:center;gap:4px}
 .vp-row button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:#fff;border-radius:8px;cursor:pointer;padding:0}
 .vp-t{font-size:.85rem;color:#ddd;font-variant-numeric:tabular-nums;padding-inline:4px}
