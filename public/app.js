@@ -1309,18 +1309,20 @@ feedLoad().then(folBadge);addEventListener("popstate",()=>setTimeout(folBadge,50
 (function(){const b=document.getElementById("a11y-b");if(!b)return;let t;addEventListener("scroll",()=>{b.classList.add("scr");clearTimeout(t);t=setTimeout(()=>b.classList.remove("scr"),700)},{passive:true})})();
 /* floating tab bar: lens under the current tab, drag across to switch */
 (()=>{const nav=document.querySelector("nav.tabs");if(!nav)return;const L=document.createElement("i");L.className="tb-lens";L.setAttribute("aria-hidden","true");nav.prepend(L);
-const A=()=>[...nav.querySelectorAll("a")];const put=a=>{if(!a){L.style.opacity=0;return}L.style.opacity="";L.style.left=a.offsetLeft+"px";L.style.width=a.offsetWidth+"px"};
+const A=()=>[...nav.querySelectorAll("a")];const put=a=>{if(!a){L.style.opacity=0;return}L.style.opacity="";const g=8,W=nav.clientWidth,l=Math.max(3,a.offsetLeft-g),r=Math.min(W-3,a.offsetLeft+a.offsetWidth+g);L.style.left=l+"px";L.style.width=(r-l)+"px"};
 const sync=()=>{if(!drag)put(A().find(a=>a.getAttribute("aria-current")==="page"))};
 new MutationObserver(sync).observe(nav,{subtree:true,attributes:true,attributeFilter:["aria-current"]});addEventListener("resize",sync);
 requestAnimationFrame(()=>{sync();requestAnimationFrame(()=>nav.classList.add("tb-ready"))});
 let drag=null,hot=null,eat=false;const at=x=>A().find(a=>{const r=a.getBoundingClientRect();return x>=r.left&&x<r.right});
 const setHot=a=>{if(hot===a)return;hot&&hot.classList.remove("tb-hot");hot=a;a&&a.classList.add("tb-hot")};
-nav.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"||e.button)return;drag={x:e.clientX,y:e.clientY,id:e.pointerId,on:false}});
-nav.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;
- if(!drag.on){if(Math.abs(dx)<10)return;if(Math.abs(e.clientY-drag.y)>Math.abs(dx)){drag=null;return}drag.on=true;nav.classList.add("tb-drag");try{nav.setPointerCapture(e.pointerId)}catch(_){}}
- const r=nav.getBoundingClientRect(),w=A()[0].offsetWidth,x=Math.max(r.left+5,Math.min(r.right-5-w,e.clientX-w/2));L.style.left=(x-r.left)+"px";L.style.width=w+"px";setHot(at(e.clientX)||hot)});
-const end=e=>{if(!drag||(e&&e.pointerId!==drag.id))return;const was=drag.on,go=hot;drag=null;nav.classList.remove("tb-drag");setHot(null);
- if(!was)return;eat=true;setTimeout(()=>eat=false,400);if(go&&go.getAttribute("aria-current")!=="page"){put(go);go.click()}else sync()};
-nav.addEventListener("pointerup",end);nav.addEventListener("pointercancel",e=>{if(drag&&drag.on){hot=null}end(e)});
+const xy=e=>{const t=e.touches[0]||e.changedTouches[0];return t?{x:t.clientX,y:t.clientY}:null};
+nav.addEventListener("touchstart",e=>{if(e.touches.length!==1){drag=null;return}const p=xy(e);drag={x:p.x,y:p.y,on:false}},{passive:true});
+nav.addEventListener("touchmove",e=>{if(!drag)return;const p=xy(e),dx=p.x-drag.x;
+ if(!drag.on){if(Math.abs(dx)<8)return;if(Math.abs(p.y-drag.y)>Math.abs(dx)){drag=null;return}drag.on=true;nav.classList.add("tb-drag")}
+ e.preventDefault();const r=nav.getBoundingClientRect(),w=A()[0].offsetWidth+16,x=Math.max(r.left+3,Math.min(r.right-3-w,p.x-w/2));L.style.left=(x-r.left)+"px";L.style.width=w+"px";setHot(at(p.x)||hot)},{passive:false});
+const end=()=>{if(!drag)return;const was=drag.on,go=hot;drag=null;nav.classList.remove("tb-drag");setHot(null);
+ if(!was)return;eat=true;setTimeout(()=>eat=false,500);if(go&&go.getAttribute("aria-current")!=="page"){put(go);go.click()}else sync()};
+nav.addEventListener("touchend",e=>{if(drag&&drag.on)e.preventDefault();end()},{passive:false});
+nav.addEventListener("touchcancel",()=>{hot=null;end()});
 nav.addEventListener("click",e=>{if(eat&&e.isTrusted){e.preventDefault();e.stopPropagation()}},true);
 nav.addEventListener("contextmenu",e=>{if(drag&&drag.on)e.preventDefault()})})();

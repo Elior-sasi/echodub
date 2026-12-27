@@ -890,3 +890,5 @@ html.a-hc .chip.soon{background:#000;color:#fff;border:2px solid #fff}
 @media(max-width:859px) and (prefers-reduced-motion:reduce){nav.tabs .tb-lens,nav.tabs a .ni,nav.tabs a span{transition:none}}
 html.a-still nav.tabs .tb-lens,html.a-still nav.tabs a .ni{transition:none}
 @media(forced-colors:active){nav.tabs .tb-lens{border-color:Highlight;background:Canvas}}
+@media(max-width:859px){nav.tabs{touch-action:none;overscroll-behavior:contain}nav.tabs a{-webkit-user-drag:none}nav.tabs a *{pointer-events:none}}
+@media(max-width:859px){nav.tabs{padding:4px}nav.tabs a{min-height:60px;gap:2px;padding:4px 0 6px}nav.tabs .tb-lens{top:3px;height:calc(100% - 6px);border-radius:30px}nav.tabs.tb-drag .tb-lens{transform:scale(1.08,1.12)}}
