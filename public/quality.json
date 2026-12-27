@@ -1,120 +1,6 @@
 {
-"date": "2026-12-23",
+"date": "2026-12-27",
 "items": [
-{
-"id": "e075d824b0",
-"kind": "dup_title",
-"text": "\"חוות סוסי הפוני\" מופיע פעמיים: 1998 ו-2000",
-"links": [
-{
-"t": "חוות סוסי הפוני (1998)",
-"p": "חוות-סוסי-הפוני-1998"
-},
-{
-"t": "חוות סוסי הפוני (2000)",
-"p": "חוות-סוסי-הפוני-2000"
-}
-],
-"tm": [
-"חוות-סוסי-הפוני-1998",
-"חוות-סוסי-הפוני-2000"
-]
-},
-{
-"id": "0fa0800cac",
-"kind": "dup_title",
-"text": "\"לגו מלחמת הכוכבים: יומני יודה\" מופיע פעמיים: 2013 ו-2014",
-"links": [
-{
-"t": "לגו מלחמת הכוכבים: יומני יודה (2013)",
-"p": "לגו-מלחמת-הכוכבים-יומני-יודה-2013"
-},
-{
-"t": "לגו מלחמת הכוכבים: יומני יודה (2014)",
-"p": "לגו-מלחמת-הכוכבים-יומני-יודה-2014"
-}
-],
-"tm": [
-"לגו-מלחמת-הכוכבים-יומני-יודה-2013",
-"לגו-מלחמת-הכוכבים-יומני-יודה-2014"
-]
-},
-{
-"id": "757e556cb6",
-"kind": "dup_title",
-"text": "\"היידי בת ההרים\" מופיע פעמיים: 2016 ו-2017",
-"links": [
-{
-"t": "היידי בת ההרים (2016)",
-"p": "היידי-בת-ההרים-2016"
-},
-{
-"t": "היידי בת ההרים (2017)",
-"p": "היידי-בת-ההרים-2017"
-}
-],
-"tm": [
-"היידי-בת-ההרים-2016",
-"היידי-בת-ההרים-2017"
-]
-},
-{
-"id": "e34e41f11d",
-"kind": "dup_title",
-"text": "\"יומנו של חנון 2 - רודריק שולט\" מופיע פעמיים: 2022 ו-2024",
-"links": [
-{
-"t": "יומנו של חנון 2 - רודריק שולט (2022)",
-"p": "יומנו-של-חנון-2-רודריק-שולט-2022"
-},
-{
-"t": "יומנו של חנון 2 - רודריק שולט (2024)",
-"p": "יומנו-של-חנון-2-רודריק-שולט-2024"
-}
-],
-"tm": [
-"יומנו-של-חנון-2-רודריק-שולט-2022",
-"יומנו-של-חנון-2-רודריק-שולט-2024"
-]
-},
-{
-"id": "e2292aab5a",
-"kind": "dup_title",
-"text": "\"מטוסים\" מופיע פעמיים: 2013 ו-2015",
-"links": [
-{
-"t": "מטוסים (2013)",
-"p": "מטוסים-2013"
-},
-{
-"t": "מטוסים (2015)",
-"p": "מטוסים-2015"
-}
-],
-"tm": [
-"מטוסים-2013",
-"מטוסים-2015"
-]
-},
-{
-"id": "dbe8ddb1dd",
-"kind": "dup_title",
-"text": "\"המומינים\" מופיע פעמיים: 1990 ו-1990",
-"links": [
-{
-"t": "המומינים (1990)",
-"p": "המומינים-1990"
-},
-{
-"t": "המומינים (1990)",
-"p": "המומינים-1990-2"
-}
-],
-"tm": [
-"המומינים-1990",
-"המומינים-1990-2"
-]
-},
 {
 "id": "014063e74c",
 "kind": "dup_name",
@@ -132,82 +18,6 @@
 "mg": [
 "Phitz Hearn",
 "Phitz Hearne"
-]
-},
-{
-"id": "406f1e5eb3",
-"kind": "dup_name",
-"text": "אולי אותו אדם: \"איירין פרל שאבי\" (1) ו-\"איירין פרל שבי\" (1)",
-"links": [
-{
-"t": "איירין פרל שאבי",
-"n": "איירין פרל שאבי"
-},
-{
-"t": "איירין פרל שבי",
-"n": "איירין פרל שבי"
-}
-],
-"mg": [
-"איירין פרל שאבי",
-"איירין פרל שבי"
-]
-},
-{
-"id": "bea8e14a10",
-"kind": "dup_name",
-"text": "אולי אותו אדם: \"אלי רוז פרל שאבי\" (1) ו-\"אלי רוז פרל שבי\" (1)",
-"links": [
-{
-"t": "אלי רוז פרל שאבי",
-"n": "אלי רוז פרל שאבי"
-},
-{
-"t": "אלי רוז פרל שבי",
-"n": "אלי רוז פרל שבי"
-}
-],
-"mg": [
-"אלי רוז פרל שאבי",
-"אלי רוז פרל שבי"
-]
-},
-{
-"id": "bcd8d93f5c",
-"kind": "dup_name",
-"text": "אולי אותו אדם: \"גד שכטר\" (1) ו-\"גדי שכטר\" (2)",
-"links": [
-{
-"t": "גד שכטר",
-"n": "גד שכטר"
-},
-{
-"t": "גדי שכטר",
-"n": "גדי שכטר"
-}
-],
-"mg": [
-"גד שכטר",
-"גדי שכטר"
-]
-},
-{
-"id": "d78e96a914",
-"kind": "dup_name",
-"text": "אולי אותו אדם: \"טל טולדאנו\" (1) ו-\"טל טולדנו\" (2)",
-"links": [
-{
-"t": "טל טולדאנו",
-"n": "טל טולדאנו"
-},
-{
-"t": "טל טולדנו",
-"n": "טל טולדנו"
-}
-],
-"mg": [
-"טל טולדאנו",
-"טל טולדנו"
 ]
 },
 {
@@ -268,25 +78,6 @@
 ]
 },
 {
-"id": "c316caaabe",
-"kind": "dup_name",
-"text": "אולי אותו אדם: \"לירון אליאדי דרורי\" (4) ו-\"לירון אלידי דרורי\" (57)",
-"links": [
-{
-"t": "לירון אליאדי דרורי",
-"n": "לירון אליאדי דרורי"
-},
-{
-"t": "לירון אלידי דרורי",
-"n": "לירון אלידי דרורי"
-}
-],
-"mg": [
-"לירון אליאדי דרורי",
-"לירון אלידי דרורי"
-]
-},
-{
 "id": "4925cb209a",
 "kind": "dup_name",
 "text": "אולי אותו אדם: \"מיכל מלאכי\" (1) ו-\"מיכל מלכי\" (5)",
@@ -327,7 +118,7 @@
 {
 "id": "66c8f67d03",
 "kind": "dup_name",
-"text": "אולי אותו אדם: \"עדי הלוי\" (13) ו-\"עדי לוי\" (11)",
+"text": "אולי אותו אדם: \"עדי הלוי\" (11) ו-\"עדי לוי\" (11)",
 "links": [
 {
 "t": "עדי הלוי",
@@ -341,25 +132,6 @@
 "mg": [
 "עדי הלוי",
 "עדי לוי"
-]
-},
-{
-"id": "fc0ffd3a6c",
-"kind": "dup_name",
-"text": "אולי אותו אדם: \"רחל אטאס\" (8) ו-\"רחל אטס\" (1)",
-"links": [
-{
-"t": "רחל אטאס",
-"n": "רחל אטאס"
-},
-{
-"t": "רחל אטס",
-"n": "רחל אטס"
-}
-],
-"mg": [
-"רחל אטאס",
-"רחל אטס"
 ]
 },
 {
@@ -516,6 +288,22 @@
 "f": "ספיידרמן",
 "a": "טוני סטארק - איירון מן",
 "b": "טוני סטארק - איירון-מן"
+}
+},
+{
+"id": "f30851b4a7",
+"kind": "role",
+"text": "לירון לב: \"איירון מן\" וגם \"איירון-מן\" (פיניאס)",
+"links": [
+{
+"t": "לירון לב",
+"n": "לירון לב"
+}
+],
+"fix": {
+"f": "פיניאס",
+"a": "איירון מן",
+"b": "איירון-מן"
 }
 },
 {
@@ -679,6 +467,54 @@
 }
 },
 {
+"id": "3d60e7e75c",
+"kind": "role",
+"text": "רונה בקרמן: \"Elita-1\" וגם \"Frenzy\" (רובוטריקים)",
+"links": [
+{
+"t": "רונה בקרמן",
+"n": "רונה בקרמן"
+}
+],
+"fix": {
+"f": "רובוטריקים",
+"a": "Elita-1",
+"b": "Frenzy"
+}
+},
+{
+"id": "8a65b7cd7e",
+"kind": "role",
+"text": "רונה בקרמן: \"Elita-1\" וגם \"Skywarp\" (רובוטריקים)",
+"links": [
+{
+"t": "רונה בקרמן",
+"n": "רונה בקרמן"
+}
+],
+"fix": {
+"f": "רובוטריקים",
+"a": "Elita-1",
+"b": "Skywarp"
+}
+},
+{
+"id": "c579b9fdbb",
+"kind": "role",
+"text": "רונה בקרמן: \"Frenzy\" וגם \"Skywarp\" (רובוטריקים)",
+"links": [
+{
+"t": "רונה בקרמן",
+"n": "רונה בקרמן"
+}
+],
+"fix": {
+"f": "רובוטריקים",
+"a": "Frenzy",
+"b": "Skywarp"
+}
+},
+{
 "id": "c3653ba47c",
 "kind": "role",
 "text": "רונה בקרמן: \"הפיה מארי\" וגם \"הפיה מרי\" (טינקרבל)",
@@ -711,6 +547,38 @@
 }
 },
 {
+"id": "cda3a06e18",
+"kind": "role",
+"text": "ערן מור: \"Assecula\" וגם \"Cheval\" (קלאופטרה)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Assecula",
+"b": "Cheval"
+}
+},
+{
+"id": "11f30231af",
+"kind": "role",
+"text": "ערן מור: \"Bumblebee\" וגם \"Swindle\" (רובוטריקים)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "רובוטריקים",
+"a": "Bumblebee",
+"b": "Swindle"
+}
+},
+{
 "id": "6fdb8e0661",
 "kind": "role",
 "text": "ערן מור: \"באמבלבי\" וגם \"במבלבי\" (רובוטריקים)",
@@ -740,6 +608,598 @@
 "f": "מואנה",
 "a": "מאווי",
 "b": "מאוי"
+}
+},
+{
+"id": "56166e6237",
+"kind": "role",
+"text": "ערן מור: \"Jawg\" וגם \"Major Nixel\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Jawg",
+"b": "Major Nixel"
+}
+},
+{
+"id": "0bfe88d5c3",
+"kind": "role",
+"text": "ערן מור: \"Jawg\" וגם \"Seismo\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Jawg",
+"b": "Seismo"
+}
+},
+{
+"id": "2cdd3aa690",
+"kind": "role",
+"text": "ערן מור: \"Jawg\" וגם \"Shuff\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Jawg",
+"b": "Shuff"
+}
+},
+{
+"id": "a04d237c89",
+"kind": "role",
+"text": "ערן מור: \"Jawg\" וגם \"Slumbo\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Jawg",
+"b": "Slumbo"
+}
+},
+{
+"id": "0aaeb36a8c",
+"kind": "role",
+"text": "ערן מור: \"Jawg\" וגם \"Teslo\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Jawg",
+"b": "Teslo"
+}
+},
+{
+"id": "f64bb41899",
+"kind": "role",
+"text": "ערן מור: \"Jawg\" וגם \"Volectro\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Jawg",
+"b": "Volectro"
+}
+},
+{
+"id": "3e9c26ea48",
+"kind": "role",
+"text": "ערן מור: \"Jawg\" וגם \"Vulk\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Jawg",
+"b": "Vulk"
+}
+},
+{
+"id": "730fda6cf9",
+"kind": "role",
+"text": "ערן מור: \"Jawg\" וגם \"Zorch\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Jawg",
+"b": "Zorch"
+}
+},
+{
+"id": "11a7ccfb8c",
+"kind": "role",
+"text": "ערן מור: \"Major Nixel\" וגם \"Seismo\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Major Nixel",
+"b": "Seismo"
+}
+},
+{
+"id": "0f2d0d0388",
+"kind": "role",
+"text": "ערן מור: \"Major Nixel\" וגם \"Shuff\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Major Nixel",
+"b": "Shuff"
+}
+},
+{
+"id": "607571365e",
+"kind": "role",
+"text": "ערן מור: \"Major Nixel\" וגם \"Slumbo\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Major Nixel",
+"b": "Slumbo"
+}
+},
+{
+"id": "965b044163",
+"kind": "role",
+"text": "ערן מור: \"Major Nixel\" וגם \"Teslo\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Major Nixel",
+"b": "Teslo"
+}
+},
+{
+"id": "20749aa891",
+"kind": "role",
+"text": "ערן מור: \"Major Nixel\" וגם \"Volectro\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Major Nixel",
+"b": "Volectro"
+}
+},
+{
+"id": "f6716fd34c",
+"kind": "role",
+"text": "ערן מור: \"Major Nixel\" וגם \"Vulk\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Major Nixel",
+"b": "Vulk"
+}
+},
+{
+"id": "ca2866a8fa",
+"kind": "role",
+"text": "ערן מור: \"Major Nixel\" וגם \"Zorch\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Major Nixel",
+"b": "Zorch"
+}
+},
+{
+"id": "d8f185b347",
+"kind": "role",
+"text": "ערן מור: \"Seismo\" וגם \"Shuff\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Seismo",
+"b": "Shuff"
+}
+},
+{
+"id": "7eabe8b967",
+"kind": "role",
+"text": "ערן מור: \"Seismo\" וגם \"Slumbo\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Seismo",
+"b": "Slumbo"
+}
+},
+{
+"id": "aa37882ab7",
+"kind": "role",
+"text": "ערן מור: \"Seismo\" וגם \"Teslo\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Seismo",
+"b": "Teslo"
+}
+},
+{
+"id": "780a96b7fa",
+"kind": "role",
+"text": "ערן מור: \"Seismo\" וגם \"Volectro\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Seismo",
+"b": "Volectro"
+}
+},
+{
+"id": "470247bbfd",
+"kind": "role",
+"text": "ערן מור: \"Seismo\" וגם \"Vulk\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Seismo",
+"b": "Vulk"
+}
+},
+{
+"id": "2a9bf2e1fe",
+"kind": "role",
+"text": "ערן מור: \"Seismo\" וגם \"Zorch\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Seismo",
+"b": "Zorch"
+}
+},
+{
+"id": "30431b4c61",
+"kind": "role",
+"text": "ערן מור: \"Shuff\" וגם \"Slumbo\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Shuff",
+"b": "Slumbo"
+}
+},
+{
+"id": "74c52623b0",
+"kind": "role",
+"text": "ערן מור: \"Shuff\" וגם \"Teslo\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Shuff",
+"b": "Teslo"
+}
+},
+{
+"id": "77c590bf6d",
+"kind": "role",
+"text": "ערן מור: \"Shuff\" וגם \"Volectro\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Shuff",
+"b": "Volectro"
+}
+},
+{
+"id": "6c882d26b0",
+"kind": "role",
+"text": "ערן מור: \"Shuff\" וגם \"Vulk\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Shuff",
+"b": "Vulk"
+}
+},
+{
+"id": "541c4a2cf2",
+"kind": "role",
+"text": "ערן מור: \"Shuff\" וגם \"Zorch\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Shuff",
+"b": "Zorch"
+}
+},
+{
+"id": "62d89ac44e",
+"kind": "role",
+"text": "ערן מור: \"Slumbo\" וגם \"Teslo\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Slumbo",
+"b": "Teslo"
+}
+},
+{
+"id": "d7649784dc",
+"kind": "role",
+"text": "ערן מור: \"Slumbo\" וגם \"Volectro\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Slumbo",
+"b": "Volectro"
+}
+},
+{
+"id": "fb4c0d4da3",
+"kind": "role",
+"text": "ערן מור: \"Slumbo\" וגם \"Vulk\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Slumbo",
+"b": "Vulk"
+}
+},
+{
+"id": "6fd9ac7ac7",
+"kind": "role",
+"text": "ערן מור: \"Slumbo\" וגם \"Zorch\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Slumbo",
+"b": "Zorch"
+}
+},
+{
+"id": "17117e2a94",
+"kind": "role",
+"text": "ערן מור: \"Teslo\" וגם \"Volectro\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Teslo",
+"b": "Volectro"
+}
+},
+{
+"id": "7fef3cc4ef",
+"kind": "role",
+"text": "ערן מור: \"Teslo\" וגם \"Vulk\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Teslo",
+"b": "Vulk"
+}
+},
+{
+"id": "1015fa5204",
+"kind": "role",
+"text": "ערן מור: \"Teslo\" וגם \"Zorch\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Teslo",
+"b": "Zorch"
+}
+},
+{
+"id": "d8b1315daf",
+"kind": "role",
+"text": "ערן מור: \"Volectro\" וגם \"Vulk\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Volectro",
+"b": "Vulk"
+}
+},
+{
+"id": "1b156ca3bd",
+"kind": "role",
+"text": "ערן מור: \"Volectro\" וגם \"Zorch\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Volectro",
+"b": "Zorch"
+}
+},
+{
+"id": "ea3c9ad4ec",
+"kind": "role",
+"text": "ערן מור: \"Vulk\" וגם \"Zorch\" (מיקסל)",
+"links": [
+{
+"t": "ערן מור",
+"n": "ערן מור"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Vulk",
+"b": "Zorch"
+}
+},
+{
+"id": "7abd98539e",
+"kind": "role",
+"text": "גילן שחף: \"Garble\" וגם \"Gustave Le Grand\" (הפוני)",
+"links": [
+{
+"t": "גילן שחף",
+"n": "גילן שחף"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Garble",
+"b": "Gustave Le Grand"
 }
 },
 {
@@ -871,6 +1331,1686 @@
 }
 },
 {
+"id": "0d579e63e2",
+"kind": "role",
+"text": "עמי מנדלמן: \"Apple Strudel\" וגם \"Bags Valet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Apple Strudel",
+"b": "Bags Valet"
+}
+},
+{
+"id": "40b3973969",
+"kind": "role",
+"text": "עמי מנדלמן: \"Apple Strudel\" וגם \"Basil\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Apple Strudel",
+"b": "Basil"
+}
+},
+{
+"id": "d91369b33e",
+"kind": "role",
+"text": "עמי מנדלמן: \"Apple Strudel\" וגם \"Chief Thunderhooves\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Apple Strudel",
+"b": "Chief Thunderhooves"
+}
+},
+{
+"id": "ff9556e897",
+"kind": "role",
+"text": "עמי מנדלמן: \"Apple Strudel\" וגם \"Clump\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Apple Strudel",
+"b": "Clump"
+}
+},
+{
+"id": "e0e12a2f75",
+"kind": "role",
+"text": "עמי מנדלמן: \"Apple Strudel\" וגם \"Cratus\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Apple Strudel",
+"b": "Cratus"
+}
+},
+{
+"id": "bcc4627e17",
+"kind": "role",
+"text": "עמי מנדלמן: \"Apple Strudel\" וגם \"Dumb-Bell\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Apple Strudel",
+"b": "Dumb-Bell"
+}
+},
+{
+"id": "6e658fecc6",
+"kind": "role",
+"text": "עמי מנדלמן: \"Apple Strudel\" וגם \"Fancy Pants\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Apple Strudel",
+"b": "Fancy Pants"
+}
+},
+{
+"id": "e2ae9ec242",
+"kind": "role",
+"text": "עמי מנדלמן: \"Apple Strudel\" וגם \"Golden Gavel\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Apple Strudel",
+"b": "Golden Gavel"
+}
+},
+{
+"id": "251ddda968",
+"kind": "role",
+"text": "עמי מנדלמן: \"Apple Strudel\" וגם \"Jim Beam\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Apple Strudel",
+"b": "Jim Beam"
+}
+},
+{
+"id": "47970692fe",
+"kind": "role",
+"text": "עמי מנדלמן: \"Apple Strudel\" וגם \"Mulia Mild\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Apple Strudel",
+"b": "Mulia Mild"
+}
+},
+{
+"id": "b602b2688c",
+"kind": "role",
+"text": "עמי מנדלמן: \"Apple Strudel\" וגם \"Rivet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Apple Strudel",
+"b": "Rivet"
+}
+},
+{
+"id": "e950cd87f4",
+"kind": "role",
+"text": "עמי מנדלמן: \"Apple Strudel\" וגם \"Sand Trap\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Apple Strudel",
+"b": "Sand Trap"
+}
+},
+{
+"id": "238739f955",
+"kind": "role",
+"text": "עמי מנדלמן: \"Apple Strudel\" וגם \"Steven Magnet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Apple Strudel",
+"b": "Steven Magnet"
+}
+},
+{
+"id": "cdf528ea25",
+"kind": "role",
+"text": "עמי מנדלמן: \"Apple Strudel\" וגם \"Zipporwhill's Father\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Apple Strudel",
+"b": "Zipporwhill's Father"
+}
+},
+{
+"id": "292d08f020",
+"kind": "role",
+"text": "עמי מנדלמן: \"Bags Valet\" וגם \"Basil\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Bags Valet",
+"b": "Basil"
+}
+},
+{
+"id": "364c1337e0",
+"kind": "role",
+"text": "עמי מנדלמן: \"Bags Valet\" וגם \"Chief Thunderhooves\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Bags Valet",
+"b": "Chief Thunderhooves"
+}
+},
+{
+"id": "667ddabc43",
+"kind": "role",
+"text": "עמי מנדלמן: \"Bags Valet\" וגם \"Clump\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Bags Valet",
+"b": "Clump"
+}
+},
+{
+"id": "30b59f4787",
+"kind": "role",
+"text": "עמי מנדלמן: \"Bags Valet\" וגם \"Cratus\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Bags Valet",
+"b": "Cratus"
+}
+},
+{
+"id": "de6e80e793",
+"kind": "role",
+"text": "עמי מנדלמן: \"Bags Valet\" וגם \"Dumb-Bell\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Bags Valet",
+"b": "Dumb-Bell"
+}
+},
+{
+"id": "44dafc2df5",
+"kind": "role",
+"text": "עמי מנדלמן: \"Bags Valet\" וגם \"Fancy Pants\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Bags Valet",
+"b": "Fancy Pants"
+}
+},
+{
+"id": "0f2da86429",
+"kind": "role",
+"text": "עמי מנדלמן: \"Bags Valet\" וגם \"Golden Gavel\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Bags Valet",
+"b": "Golden Gavel"
+}
+},
+{
+"id": "eae15ced91",
+"kind": "role",
+"text": "עמי מנדלמן: \"Bags Valet\" וגם \"Jim Beam\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Bags Valet",
+"b": "Jim Beam"
+}
+},
+{
+"id": "d440b5f1d3",
+"kind": "role",
+"text": "עמי מנדלמן: \"Bags Valet\" וגם \"Mulia Mild\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Bags Valet",
+"b": "Mulia Mild"
+}
+},
+{
+"id": "0351c2c550",
+"kind": "role",
+"text": "עמי מנדלמן: \"Bags Valet\" וגם \"Rivet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Bags Valet",
+"b": "Rivet"
+}
+},
+{
+"id": "1c05693ec2",
+"kind": "role",
+"text": "עמי מנדלמן: \"Bags Valet\" וגם \"Sand Trap\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Bags Valet",
+"b": "Sand Trap"
+}
+},
+{
+"id": "d564a05727",
+"kind": "role",
+"text": "עמי מנדלמן: \"Bags Valet\" וגם \"Steven Magnet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Bags Valet",
+"b": "Steven Magnet"
+}
+},
+{
+"id": "5ae83c8402",
+"kind": "role",
+"text": "עמי מנדלמן: \"Bags Valet\" וגם \"Zipporwhill's Father\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Bags Valet",
+"b": "Zipporwhill's Father"
+}
+},
+{
+"id": "20dc0982e5",
+"kind": "role",
+"text": "עמי מנדלמן: \"Basil\" וגם \"Chief Thunderhooves\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Basil",
+"b": "Chief Thunderhooves"
+}
+},
+{
+"id": "78eae0f151",
+"kind": "role",
+"text": "עמי מנדלמן: \"Basil\" וגם \"Clump\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Basil",
+"b": "Clump"
+}
+},
+{
+"id": "879ecd62c0",
+"kind": "role",
+"text": "עמי מנדלמן: \"Basil\" וגם \"Cratus\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Basil",
+"b": "Cratus"
+}
+},
+{
+"id": "92cd167c8e",
+"kind": "role",
+"text": "עמי מנדלמן: \"Basil\" וגם \"Dumb-Bell\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Basil",
+"b": "Dumb-Bell"
+}
+},
+{
+"id": "2836cff02c",
+"kind": "role",
+"text": "עמי מנדלמן: \"Basil\" וגם \"Fancy Pants\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Basil",
+"b": "Fancy Pants"
+}
+},
+{
+"id": "dba221ee52",
+"kind": "role",
+"text": "עמי מנדלמן: \"Basil\" וגם \"Golden Gavel\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Basil",
+"b": "Golden Gavel"
+}
+},
+{
+"id": "8195cecca7",
+"kind": "role",
+"text": "עמי מנדלמן: \"Basil\" וגם \"Jim Beam\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Basil",
+"b": "Jim Beam"
+}
+},
+{
+"id": "d07ec566ce",
+"kind": "role",
+"text": "עמי מנדלמן: \"Basil\" וגם \"Mulia Mild\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Basil",
+"b": "Mulia Mild"
+}
+},
+{
+"id": "ab46e34c86",
+"kind": "role",
+"text": "עמי מנדלמן: \"Basil\" וגם \"Rivet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Basil",
+"b": "Rivet"
+}
+},
+{
+"id": "e88fef4193",
+"kind": "role",
+"text": "עמי מנדלמן: \"Basil\" וגם \"Sand Trap\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Basil",
+"b": "Sand Trap"
+}
+},
+{
+"id": "6aaafa6561",
+"kind": "role",
+"text": "עמי מנדלמן: \"Basil\" וגם \"Steven Magnet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Basil",
+"b": "Steven Magnet"
+}
+},
+{
+"id": "aba091f8fa",
+"kind": "role",
+"text": "עמי מנדלמן: \"Basil\" וגם \"Zipporwhill's Father\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Basil",
+"b": "Zipporwhill's Father"
+}
+},
+{
+"id": "afb5e9f0ac",
+"kind": "role",
+"text": "עמי מנדלמן: \"Chief Thunderhooves\" וגם \"Clump\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Chief Thunderhooves",
+"b": "Clump"
+}
+},
+{
+"id": "03991bf8fc",
+"kind": "role",
+"text": "עמי מנדלמן: \"Chief Thunderhooves\" וגם \"Cratus\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Chief Thunderhooves",
+"b": "Cratus"
+}
+},
+{
+"id": "b8942af938",
+"kind": "role",
+"text": "עמי מנדלמן: \"Chief Thunderhooves\" וגם \"Dumb-Bell\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Chief Thunderhooves",
+"b": "Dumb-Bell"
+}
+},
+{
+"id": "117ea03a90",
+"kind": "role",
+"text": "עמי מנדלמן: \"Chief Thunderhooves\" וגם \"Fancy Pants\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Chief Thunderhooves",
+"b": "Fancy Pants"
+}
+},
+{
+"id": "ef8c4522ec",
+"kind": "role",
+"text": "עמי מנדלמן: \"Chief Thunderhooves\" וגם \"Golden Gavel\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Chief Thunderhooves",
+"b": "Golden Gavel"
+}
+},
+{
+"id": "638805e195",
+"kind": "role",
+"text": "עמי מנדלמן: \"Chief Thunderhooves\" וגם \"Jim Beam\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Chief Thunderhooves",
+"b": "Jim Beam"
+}
+},
+{
+"id": "60451a8f2f",
+"kind": "role",
+"text": "עמי מנדלמן: \"Chief Thunderhooves\" וגם \"Mulia Mild\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Chief Thunderhooves",
+"b": "Mulia Mild"
+}
+},
+{
+"id": "2852e901a5",
+"kind": "role",
+"text": "עמי מנדלמן: \"Chief Thunderhooves\" וגם \"Rivet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Chief Thunderhooves",
+"b": "Rivet"
+}
+},
+{
+"id": "c60d38e646",
+"kind": "role",
+"text": "עמי מנדלמן: \"Chief Thunderhooves\" וגם \"Sand Trap\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Chief Thunderhooves",
+"b": "Sand Trap"
+}
+},
+{
+"id": "933df330cb",
+"kind": "role",
+"text": "עמי מנדלמן: \"Chief Thunderhooves\" וגם \"Steven Magnet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Chief Thunderhooves",
+"b": "Steven Magnet"
+}
+},
+{
+"id": "001c88210e",
+"kind": "role",
+"text": "עמי מנדלמן: \"Chief Thunderhooves\" וגם \"Zipporwhill's Father\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Chief Thunderhooves",
+"b": "Zipporwhill's Father"
+}
+},
+{
+"id": "a6572b8040",
+"kind": "role",
+"text": "עמי מנדלמן: \"Clump\" וגם \"Cratus\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Clump",
+"b": "Cratus"
+}
+},
+{
+"id": "65e89d2375",
+"kind": "role",
+"text": "עמי מנדלמן: \"Clump\" וגם \"Dumb-Bell\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Clump",
+"b": "Dumb-Bell"
+}
+},
+{
+"id": "15b6228a33",
+"kind": "role",
+"text": "עמי מנדלמן: \"Clump\" וגם \"Fancy Pants\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Clump",
+"b": "Fancy Pants"
+}
+},
+{
+"id": "61a671b5fd",
+"kind": "role",
+"text": "עמי מנדלמן: \"Clump\" וגם \"Golden Gavel\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Clump",
+"b": "Golden Gavel"
+}
+},
+{
+"id": "ea1b2ee0a2",
+"kind": "role",
+"text": "עמי מנדלמן: \"Clump\" וגם \"Jim Beam\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Clump",
+"b": "Jim Beam"
+}
+},
+{
+"id": "8b498a415c",
+"kind": "role",
+"text": "עמי מנדלמן: \"Clump\" וגם \"Mulia Mild\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Clump",
+"b": "Mulia Mild"
+}
+},
+{
+"id": "2de69b1fb2",
+"kind": "role",
+"text": "עמי מנדלמן: \"Clump\" וגם \"Rivet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Clump",
+"b": "Rivet"
+}
+},
+{
+"id": "7026d9ae0f",
+"kind": "role",
+"text": "עמי מנדלמן: \"Clump\" וגם \"Sand Trap\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Clump",
+"b": "Sand Trap"
+}
+},
+{
+"id": "b4ce912358",
+"kind": "role",
+"text": "עמי מנדלמן: \"Clump\" וגם \"Steven Magnet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Clump",
+"b": "Steven Magnet"
+}
+},
+{
+"id": "cc535c6701",
+"kind": "role",
+"text": "עמי מנדלמן: \"Clump\" וגם \"Zipporwhill's Father\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Clump",
+"b": "Zipporwhill's Father"
+}
+},
+{
+"id": "31ce09931b",
+"kind": "role",
+"text": "עמי מנדלמן: \"Cratus\" וגם \"Dumb-Bell\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Cratus",
+"b": "Dumb-Bell"
+}
+},
+{
+"id": "6528da6512",
+"kind": "role",
+"text": "עמי מנדלמן: \"Cratus\" וגם \"Fancy Pants\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Cratus",
+"b": "Fancy Pants"
+}
+},
+{
+"id": "9cabf6a39b",
+"kind": "role",
+"text": "עמי מנדלמן: \"Cratus\" וגם \"Golden Gavel\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Cratus",
+"b": "Golden Gavel"
+}
+},
+{
+"id": "2e878542c2",
+"kind": "role",
+"text": "עמי מנדלמן: \"Cratus\" וגם \"Jim Beam\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Cratus",
+"b": "Jim Beam"
+}
+},
+{
+"id": "04cbd08334",
+"kind": "role",
+"text": "עמי מנדלמן: \"Cratus\" וגם \"Mulia Mild\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Cratus",
+"b": "Mulia Mild"
+}
+},
+{
+"id": "fe9dd1f59a",
+"kind": "role",
+"text": "עמי מנדלמן: \"Cratus\" וגם \"Rivet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Cratus",
+"b": "Rivet"
+}
+},
+{
+"id": "7dc8d4d53e",
+"kind": "role",
+"text": "עמי מנדלמן: \"Cratus\" וגם \"Sand Trap\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Cratus",
+"b": "Sand Trap"
+}
+},
+{
+"id": "bf07fbc51e",
+"kind": "role",
+"text": "עמי מנדלמן: \"Cratus\" וגם \"Steven Magnet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Cratus",
+"b": "Steven Magnet"
+}
+},
+{
+"id": "1c5aa6a4d9",
+"kind": "role",
+"text": "עמי מנדלמן: \"Cratus\" וגם \"Zipporwhill's Father\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Cratus",
+"b": "Zipporwhill's Father"
+}
+},
+{
+"id": "7bc8f914fe",
+"kind": "role",
+"text": "עמי מנדלמן: \"Dumb-Bell\" וגם \"Fancy Pants\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Dumb-Bell",
+"b": "Fancy Pants"
+}
+},
+{
+"id": "6e5259b66d",
+"kind": "role",
+"text": "עמי מנדלמן: \"Dumb-Bell\" וגם \"Golden Gavel\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Dumb-Bell",
+"b": "Golden Gavel"
+}
+},
+{
+"id": "f906dd131c",
+"kind": "role",
+"text": "עמי מנדלמן: \"Dumb-Bell\" וגם \"Jim Beam\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Dumb-Bell",
+"b": "Jim Beam"
+}
+},
+{
+"id": "0aa9e3c56a",
+"kind": "role",
+"text": "עמי מנדלמן: \"Dumb-Bell\" וגם \"Mulia Mild\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Dumb-Bell",
+"b": "Mulia Mild"
+}
+},
+{
+"id": "bccce53a8a",
+"kind": "role",
+"text": "עמי מנדלמן: \"Dumb-Bell\" וגם \"Rivet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Dumb-Bell",
+"b": "Rivet"
+}
+},
+{
+"id": "184425cc0d",
+"kind": "role",
+"text": "עמי מנדלמן: \"Dumb-Bell\" וגם \"Sand Trap\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Dumb-Bell",
+"b": "Sand Trap"
+}
+},
+{
+"id": "760fdeeb40",
+"kind": "role",
+"text": "עמי מנדלמן: \"Dumb-Bell\" וגם \"Steven Magnet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Dumb-Bell",
+"b": "Steven Magnet"
+}
+},
+{
+"id": "d50856e482",
+"kind": "role",
+"text": "עמי מנדלמן: \"Dumb-Bell\" וגם \"Zipporwhill's Father\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Dumb-Bell",
+"b": "Zipporwhill's Father"
+}
+},
+{
+"id": "f0ceff2b07",
+"kind": "role",
+"text": "עמי מנדלמן: \"Fancy Pants\" וגם \"Golden Gavel\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Fancy Pants",
+"b": "Golden Gavel"
+}
+},
+{
+"id": "3af22b6222",
+"kind": "role",
+"text": "עמי מנדלמן: \"Fancy Pants\" וגם \"Jim Beam\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Fancy Pants",
+"b": "Jim Beam"
+}
+},
+{
+"id": "db6a1c7ace",
+"kind": "role",
+"text": "עמי מנדלמן: \"Fancy Pants\" וגם \"Mulia Mild\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Fancy Pants",
+"b": "Mulia Mild"
+}
+},
+{
+"id": "306a2d4033",
+"kind": "role",
+"text": "עמי מנדלמן: \"Fancy Pants\" וגם \"Rivet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Fancy Pants",
+"b": "Rivet"
+}
+},
+{
+"id": "2ff6ae4698",
+"kind": "role",
+"text": "עמי מנדלמן: \"Fancy Pants\" וגם \"Sand Trap\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Fancy Pants",
+"b": "Sand Trap"
+}
+},
+{
+"id": "59b10fbccb",
+"kind": "role",
+"text": "עמי מנדלמן: \"Fancy Pants\" וגם \"Steven Magnet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Fancy Pants",
+"b": "Steven Magnet"
+}
+},
+{
+"id": "47585c461e",
+"kind": "role",
+"text": "עמי מנדלמן: \"Fancy Pants\" וגם \"Zipporwhill's Father\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Fancy Pants",
+"b": "Zipporwhill's Father"
+}
+},
+{
+"id": "856873c327",
+"kind": "role",
+"text": "עמי מנדלמן: \"Golden Gavel\" וגם \"Jim Beam\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Golden Gavel",
+"b": "Jim Beam"
+}
+},
+{
+"id": "28bee4b899",
+"kind": "role",
+"text": "עמי מנדלמן: \"Golden Gavel\" וגם \"Mulia Mild\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Golden Gavel",
+"b": "Mulia Mild"
+}
+},
+{
+"id": "5cccfb976b",
+"kind": "role",
+"text": "עמי מנדלמן: \"Golden Gavel\" וגם \"Rivet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Golden Gavel",
+"b": "Rivet"
+}
+},
+{
+"id": "86e1def591",
+"kind": "role",
+"text": "עמי מנדלמן: \"Golden Gavel\" וגם \"Sand Trap\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Golden Gavel",
+"b": "Sand Trap"
+}
+},
+{
+"id": "3cdbdec2ba",
+"kind": "role",
+"text": "עמי מנדלמן: \"Golden Gavel\" וגם \"Steven Magnet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Golden Gavel",
+"b": "Steven Magnet"
+}
+},
+{
+"id": "2e3b589395",
+"kind": "role",
+"text": "עמי מנדלמן: \"Golden Gavel\" וגם \"Zipporwhill's Father\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Golden Gavel",
+"b": "Zipporwhill's Father"
+}
+},
+{
+"id": "f3d392ff7d",
+"kind": "role",
+"text": "עמי מנדלמן: \"Jim Beam\" וגם \"Mulia Mild\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Jim Beam",
+"b": "Mulia Mild"
+}
+},
+{
+"id": "3af435a160",
+"kind": "role",
+"text": "עמי מנדלמן: \"Jim Beam\" וגם \"Rivet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Jim Beam",
+"b": "Rivet"
+}
+},
+{
+"id": "36cc9be34d",
+"kind": "role",
+"text": "עמי מנדלמן: \"Jim Beam\" וגם \"Sand Trap\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Jim Beam",
+"b": "Sand Trap"
+}
+},
+{
+"id": "e060901530",
+"kind": "role",
+"text": "עמי מנדלמן: \"Jim Beam\" וגם \"Steven Magnet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Jim Beam",
+"b": "Steven Magnet"
+}
+},
+{
+"id": "0b037d45c5",
+"kind": "role",
+"text": "עמי מנדלמן: \"Jim Beam\" וגם \"Zipporwhill's Father\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Jim Beam",
+"b": "Zipporwhill's Father"
+}
+},
+{
+"id": "0216cd97b5",
+"kind": "role",
+"text": "עמי מנדלמן: \"Mulia Mild\" וגם \"Rivet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Mulia Mild",
+"b": "Rivet"
+}
+},
+{
+"id": "b739c0d456",
+"kind": "role",
+"text": "עמי מנדלמן: \"Mulia Mild\" וגם \"Sand Trap\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Mulia Mild",
+"b": "Sand Trap"
+}
+},
+{
+"id": "34cc930159",
+"kind": "role",
+"text": "עמי מנדלמן: \"Mulia Mild\" וגם \"Steven Magnet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Mulia Mild",
+"b": "Steven Magnet"
+}
+},
+{
+"id": "f2f709a181",
+"kind": "role",
+"text": "עמי מנדלמן: \"Mulia Mild\" וגם \"Zipporwhill's Father\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Mulia Mild",
+"b": "Zipporwhill's Father"
+}
+},
+{
+"id": "aac17f9949",
+"kind": "role",
+"text": "עמי מנדלמן: \"Rivet\" וגם \"Sand Trap\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Rivet",
+"b": "Sand Trap"
+}
+},
+{
+"id": "55a93b9eb3",
+"kind": "role",
+"text": "עמי מנדלמן: \"Rivet\" וגם \"Steven Magnet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Rivet",
+"b": "Steven Magnet"
+}
+},
+{
+"id": "2e1225c927",
+"kind": "role",
+"text": "עמי מנדלמן: \"Rivet\" וגם \"Zipporwhill's Father\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Rivet",
+"b": "Zipporwhill's Father"
+}
+},
+{
+"id": "af68fcaa16",
+"kind": "role",
+"text": "עמי מנדלמן: \"Sand Trap\" וגם \"Steven Magnet\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Sand Trap",
+"b": "Steven Magnet"
+}
+},
+{
+"id": "f9d5e13192",
+"kind": "role",
+"text": "עמי מנדלמן: \"Sand Trap\" וגם \"Zipporwhill's Father\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Sand Trap",
+"b": "Zipporwhill's Father"
+}
+},
+{
+"id": "20867f6a7c",
+"kind": "role",
+"text": "עמי מנדלמן: \"Steven Magnet\" וגם \"Zipporwhill's Father\" (הפוני)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Steven Magnet",
+"b": "Zipporwhill's Father"
+}
+},
+{
 "id": "04943339fd",
 "kind": "role",
 "text": "עמי מנדלמן: \"ריצ'י קריימן\" וגם \"ריצי' קריימן\" (נערה)",
@@ -884,6 +3024,22 @@
 "f": "נערה",
 "a": "ריצ'י קריימן",
 "b": "ריצי' קריימן"
+}
+},
+{
+"id": "e3cc394f1e",
+"kind": "role",
+"text": "עמי מנדלמן: \"סופר פיראט\" וגם \"סופר-פיראט\" (צעצוע)",
+"links": [
+{
+"t": "עמי מנדלמן",
+"n": "עמי מנדלמן"
+}
+],
+"fix": {
+"f": "צעצוע",
+"a": "סופר פיראט",
+"b": "סופר-פיראט"
 }
 },
 {
@@ -919,6 +3075,22 @@
 }
 },
 {
+"id": "044e61d29a",
+"kind": "role",
+"text": "צביקה פורמן: \"סנטה תולי\" וגם \"סנטה-תולי\" (בית)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "בית",
+"a": "סנטה תולי",
+"b": "סנטה-תולי"
+}
+},
+{
 "id": "f4159d4fe0",
 "kind": "role",
 "text": "צביקה פורמן: \"דב זדון\" וגם \"דוב זדון\" (דובוני)",
@@ -935,6 +3107,38 @@
 }
 },
 {
+"id": "89c8edc8f6",
+"kind": "role",
+"text": "צביקה פורמן: \"סאלאדין\" וגם \"סלאדין\" (מועדון)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מועדון",
+"a": "סאלאדין",
+"b": "סלאדין"
+}
+},
+{
+"id": "5c0409c416",
+"kind": "role",
+"text": "צביקה פורמן: \"סלאדין\" וגם \"סלדין\" (מועדון)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מועדון",
+"a": "סלאדין",
+"b": "סלדין"
+}
+},
+{
 "id": "b18b359892",
 "kind": "role",
 "text": "צביקה פורמן: \"סקובי דו\" וגם \"סקובי-דו\" (סקובי)",
@@ -948,6 +3152,358 @@
 "f": "סקובי",
 "a": "סקובי דו",
 "b": "סקובי-דו"
+}
+},
+{
+"id": "2bac07d26d",
+"kind": "role",
+"text": "צביקה פורמן: \"Balk\" וגם \"Chomly\" (מיקסל)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Balk",
+"b": "Chomly"
+}
+},
+{
+"id": "490742d576",
+"kind": "role",
+"text": "צביקה פורמן: \"Balk\" וגם \"Flain\" (מיקסל)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Balk",
+"b": "Flain"
+}
+},
+{
+"id": "96fd2fe374",
+"kind": "role",
+"text": "צביקה פורמן: \"Balk\" וגם \"Krader\" (מיקסל)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Balk",
+"b": "Krader"
+}
+},
+{
+"id": "b5d83f7638",
+"kind": "role",
+"text": "צביקה פורמן: \"Balk\" וגם \"Lunk\" (מיקסל)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Balk",
+"b": "Lunk"
+}
+},
+{
+"id": "99bf6534fd",
+"kind": "role",
+"text": "צביקה פורמן: \"Balk\" וגם \"Seismo\" (מיקסל)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Balk",
+"b": "Seismo"
+}
+},
+{
+"id": "e906e68d90",
+"kind": "role",
+"text": "צביקה פורמן: \"Balk\" וגם \"Zaptor\" (מיקסל)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Balk",
+"b": "Zaptor"
+}
+},
+{
+"id": "8b68ca71f6",
+"kind": "role",
+"text": "צביקה פורמן: \"Chomly\" וגם \"Flain\" (מיקסל)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Chomly",
+"b": "Flain"
+}
+},
+{
+"id": "e4866e2b70",
+"kind": "role",
+"text": "צביקה פורמן: \"Chomly\" וגם \"Krader\" (מיקסל)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Chomly",
+"b": "Krader"
+}
+},
+{
+"id": "ac3d90f6b4",
+"kind": "role",
+"text": "צביקה פורמן: \"Chomly\" וגם \"Lunk\" (מיקסל)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Chomly",
+"b": "Lunk"
+}
+},
+{
+"id": "b4b30996dc",
+"kind": "role",
+"text": "צביקה פורמן: \"Chomly\" וגם \"Seismo\" (מיקסל)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Chomly",
+"b": "Seismo"
+}
+},
+{
+"id": "8cd9969c10",
+"kind": "role",
+"text": "צביקה פורמן: \"Chomly\" וגם \"Zaptor\" (מיקסל)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Chomly",
+"b": "Zaptor"
+}
+},
+{
+"id": "628ad4696e",
+"kind": "role",
+"text": "צביקה פורמן: \"Flain\" וגם \"Krader\" (מיקסל)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Flain",
+"b": "Krader"
+}
+},
+{
+"id": "75ae480888",
+"kind": "role",
+"text": "צביקה פורמן: \"Flain\" וגם \"Lunk\" (מיקסל)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Flain",
+"b": "Lunk"
+}
+},
+{
+"id": "a7c0096a0f",
+"kind": "role",
+"text": "צביקה פורמן: \"Flain\" וגם \"Seismo\" (מיקסל)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Flain",
+"b": "Seismo"
+}
+},
+{
+"id": "385137c90b",
+"kind": "role",
+"text": "צביקה פורמן: \"Flain\" וגם \"Zaptor\" (מיקסל)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Flain",
+"b": "Zaptor"
+}
+},
+{
+"id": "61fefee545",
+"kind": "role",
+"text": "צביקה פורמן: \"Krader\" וגם \"Lunk\" (מיקסל)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Krader",
+"b": "Lunk"
+}
+},
+{
+"id": "41614693e5",
+"kind": "role",
+"text": "צביקה פורמן: \"Krader\" וגם \"Seismo\" (מיקסל)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Krader",
+"b": "Seismo"
+}
+},
+{
+"id": "cda43d6bbf",
+"kind": "role",
+"text": "צביקה פורמן: \"Krader\" וגם \"Zaptor\" (מיקסל)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Krader",
+"b": "Zaptor"
+}
+},
+{
+"id": "b4707542b8",
+"kind": "role",
+"text": "צביקה פורמן: \"Lunk\" וגם \"Seismo\" (מיקסל)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Lunk",
+"b": "Seismo"
+}
+},
+{
+"id": "1457859ad7",
+"kind": "role",
+"text": "צביקה פורמן: \"Lunk\" וגם \"Zaptor\" (מיקסל)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Lunk",
+"b": "Zaptor"
+}
+},
+{
+"id": "8be68b3d64",
+"kind": "role",
+"text": "צביקה פורמן: \"Seismo\" וגם \"Zaptor\" (מיקסל)",
+"links": [
+{
+"t": "צביקה פורמן",
+"n": "צביקה פורמן"
+}
+],
+"fix": {
+"f": "מיקסל",
+"a": "Seismo",
+"b": "Zaptor"
+}
+},
+{
+"id": "7ce3e68ef1",
+"kind": "role",
+"text": "גיורא קנת: \"קאיו-שין הזקן\" וגם \"קאיושין הזקן\" (דרגון)",
+"links": [
+{
+"t": "גיורא קנת",
+"n": "גיורא קנת"
+}
+],
+"fix": {
+"f": "דרגון",
+"a": "קאיו-שין הזקן",
+"b": "קאיושין הזקן"
 }
 },
 {
@@ -980,6 +3536,22 @@
 "f": "ארתור",
 "a": "דארקוס",
 "b": "דרקוס"
+}
+},
+{
+"id": "8e2d97fce3",
+"kind": "role",
+"text": "שמחה ברבירו: \"Mortimer\" וגם \"Vflurf\" (קלאופטרה)",
+"links": [
+{
+"t": "שמחה ברבירו",
+"n": "שמחה ברבירו"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Mortimer",
+"b": "Vflurf"
 }
 },
 {
@@ -1047,6 +3619,54 @@
 }
 },
 {
+"id": "ca7b932e25",
+"kind": "role",
+"text": "עדי בר לב: \"דאיאנתה\" וגם \"דיאנתה\" (פוקימון)",
+"links": [
+{
+"t": "עדי בר לב",
+"n": "עדי בר לב"
+}
+],
+"fix": {
+"f": "פוקימון",
+"a": "דאיאנתה",
+"b": "דיאנתה"
+}
+},
+{
+"id": "636e177c66",
+"kind": "role",
+"text": "הדר שחף: \"קלרבל\" וגם \"קלרה-בל\" (מיקי)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "מיקי",
+"a": "קלרבל",
+"b": "קלרה-בל"
+}
+},
+{
+"id": "5094877afe",
+"kind": "role",
+"text": "הדר שחף: \"קלרבל\" וגם \"קלרהבל\" (מיקי)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "מיקי",
+"a": "קלרבל",
+"b": "קלרהבל"
+}
+},
+{
 "id": "a7e687482a",
 "kind": "role",
 "text": "הדר שחף: \"קלרה-בל\" וגם \"קלרהבל\" (מיקי)",
@@ -1063,22 +3683,6 @@
 }
 },
 {
-"id": "c88c6f8104",
-"kind": "role",
-"text": "הדר שחף: \"פיניאס 2\" וגם \"פיניאס-2\" (פיניאס)",
-"links": [
-{
-"t": "הדר שחף",
-"n": "הדר שחף"
-}
-],
-"fix": {
-"f": "פיניאס",
-"a": "פיניאס 2",
-"b": "פיניאס-2"
-}
-},
-{
 "id": "3f925e6f1e",
 "kind": "role",
 "text": "הדר שחף: \"לידי קיין\" וגם \"ליידי קיין\" (פלונטר)",
@@ -1092,6 +3696,726 @@
 "f": "פלונטר",
 "a": "לידי קיין",
 "b": "ליידי קיין"
+}
+},
+{
+"id": "142b5c6870",
+"kind": "role",
+"text": "הדר שחף: \"Commodore Winifred\" וגם \"Debbie\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Commodore Winifred",
+"b": "Debbie"
+}
+},
+{
+"id": "25fc25595e",
+"kind": "role",
+"text": "הדר שחף: \"Commodore Winifred\" וגם \"Gurp\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Commodore Winifred",
+"b": "Gurp"
+}
+},
+{
+"id": "8d6fb40d6f",
+"kind": "role",
+"text": "הדר שחף: \"Commodore Winifred\" וגם \"Marigold Heads\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Commodore Winifred",
+"b": "Marigold Heads"
+}
+},
+{
+"id": "77ca452d16",
+"kind": "role",
+"text": "הדר שחף: \"Commodore Winifred\" וגם \"Misti\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Commodore Winifred",
+"b": "Misti"
+}
+},
+{
+"id": "49d365171f",
+"kind": "role",
+"text": "הדר שחף: \"Commodore Winifred\" וגם \"Omnia\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Commodore Winifred",
+"b": "Omnia"
+}
+},
+{
+"id": "00aa027f29",
+"kind": "role",
+"text": "הדר שחף: \"Commodore Winifred\" וגם \"Phoebus\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Commodore Winifred",
+"b": "Phoebus"
+}
+},
+{
+"id": "f140419639",
+"kind": "role",
+"text": "הדר שחף: \"Commodore Winifred\" וגם \"Professor Sitre\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Commodore Winifred",
+"b": "Professor Sitre"
+}
+},
+{
+"id": "3800456a26",
+"kind": "role",
+"text": "הדר שחף: \"Commodore Winifred\" וגם \"Urteko\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Commodore Winifred",
+"b": "Urteko"
+}
+},
+{
+"id": "fa14dd302a",
+"kind": "role",
+"text": "הדר שחף: \"Commodore Winifred\" וגם \"Wodger\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Commodore Winifred",
+"b": "Wodger"
+}
+},
+{
+"id": "e81f5927e5",
+"kind": "role",
+"text": "הדר שחף: \"Debbie\" וגם \"Gurp\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Debbie",
+"b": "Gurp"
+}
+},
+{
+"id": "91cb4b2837",
+"kind": "role",
+"text": "הדר שחף: \"Debbie\" וגם \"Marigold Heads\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Debbie",
+"b": "Marigold Heads"
+}
+},
+{
+"id": "063c4feaaf",
+"kind": "role",
+"text": "הדר שחף: \"Debbie\" וגם \"Misti\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Debbie",
+"b": "Misti"
+}
+},
+{
+"id": "86416376a0",
+"kind": "role",
+"text": "הדר שחף: \"Debbie\" וגם \"Omnia\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Debbie",
+"b": "Omnia"
+}
+},
+{
+"id": "a59ddf2f6a",
+"kind": "role",
+"text": "הדר שחף: \"Debbie\" וגם \"Phoebus\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Debbie",
+"b": "Phoebus"
+}
+},
+{
+"id": "5aa532ddfe",
+"kind": "role",
+"text": "הדר שחף: \"Debbie\" וגם \"Professor Sitre\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Debbie",
+"b": "Professor Sitre"
+}
+},
+{
+"id": "df896a16d5",
+"kind": "role",
+"text": "הדר שחף: \"Debbie\" וגם \"Urteko\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Debbie",
+"b": "Urteko"
+}
+},
+{
+"id": "85e722a11f",
+"kind": "role",
+"text": "הדר שחף: \"Debbie\" וגם \"Wodger\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Debbie",
+"b": "Wodger"
+}
+},
+{
+"id": "06f868a294",
+"kind": "role",
+"text": "הדר שחף: \"Gurp\" וגם \"Marigold Heads\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Gurp",
+"b": "Marigold Heads"
+}
+},
+{
+"id": "8c847cc265",
+"kind": "role",
+"text": "הדר שחף: \"Gurp\" וגם \"Misti\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Gurp",
+"b": "Misti"
+}
+},
+{
+"id": "d39fe240a6",
+"kind": "role",
+"text": "הדר שחף: \"Gurp\" וגם \"Omnia\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Gurp",
+"b": "Omnia"
+}
+},
+{
+"id": "8c45b45a67",
+"kind": "role",
+"text": "הדר שחף: \"Gurp\" וגם \"Phoebus\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Gurp",
+"b": "Phoebus"
+}
+},
+{
+"id": "a4b3fa8572",
+"kind": "role",
+"text": "הדר שחף: \"Gurp\" וגם \"Professor Sitre\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Gurp",
+"b": "Professor Sitre"
+}
+},
+{
+"id": "7726c756d1",
+"kind": "role",
+"text": "הדר שחף: \"Gurp\" וגם \"Urteko\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Gurp",
+"b": "Urteko"
+}
+},
+{
+"id": "5f865e14e5",
+"kind": "role",
+"text": "הדר שחף: \"Gurp\" וגם \"Wodger\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Gurp",
+"b": "Wodger"
+}
+},
+{
+"id": "87b740968b",
+"kind": "role",
+"text": "הדר שחף: \"Marigold Heads\" וגם \"Misti\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Marigold Heads",
+"b": "Misti"
+}
+},
+{
+"id": "26f27fa28d",
+"kind": "role",
+"text": "הדר שחף: \"Marigold Heads\" וגם \"Omnia\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Marigold Heads",
+"b": "Omnia"
+}
+},
+{
+"id": "71548f1def",
+"kind": "role",
+"text": "הדר שחף: \"Marigold Heads\" וגם \"Phoebus\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Marigold Heads",
+"b": "Phoebus"
+}
+},
+{
+"id": "c2ff2ca7a1",
+"kind": "role",
+"text": "הדר שחף: \"Marigold Heads\" וגם \"Professor Sitre\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Marigold Heads",
+"b": "Professor Sitre"
+}
+},
+{
+"id": "b92ed9732b",
+"kind": "role",
+"text": "הדר שחף: \"Marigold Heads\" וגם \"Urteko\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Marigold Heads",
+"b": "Urteko"
+}
+},
+{
+"id": "d3b845faf5",
+"kind": "role",
+"text": "הדר שחף: \"Marigold Heads\" וגם \"Wodger\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Marigold Heads",
+"b": "Wodger"
+}
+},
+{
+"id": "7f14fb3d3b",
+"kind": "role",
+"text": "הדר שחף: \"Misti\" וגם \"Omnia\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Misti",
+"b": "Omnia"
+}
+},
+{
+"id": "a7683567cf",
+"kind": "role",
+"text": "הדר שחף: \"Misti\" וגם \"Phoebus\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Misti",
+"b": "Phoebus"
+}
+},
+{
+"id": "fea8b62329",
+"kind": "role",
+"text": "הדר שחף: \"Misti\" וגם \"Professor Sitre\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Misti",
+"b": "Professor Sitre"
+}
+},
+{
+"id": "7e385f5020",
+"kind": "role",
+"text": "הדר שחף: \"Misti\" וגם \"Urteko\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Misti",
+"b": "Urteko"
+}
+},
+{
+"id": "e001cfd00d",
+"kind": "role",
+"text": "הדר שחף: \"Misti\" וגם \"Wodger\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Misti",
+"b": "Wodger"
+}
+},
+{
+"id": "95bfa0a58f",
+"kind": "role",
+"text": "הדר שחף: \"Omnia\" וגם \"Phoebus\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Omnia",
+"b": "Phoebus"
+}
+},
+{
+"id": "31fdbe578a",
+"kind": "role",
+"text": "הדר שחף: \"Omnia\" וגם \"Professor Sitre\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Omnia",
+"b": "Professor Sitre"
+}
+},
+{
+"id": "19614edbf6",
+"kind": "role",
+"text": "הדר שחף: \"Omnia\" וגם \"Urteko\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Omnia",
+"b": "Urteko"
+}
+},
+{
+"id": "d2a3eb0f9a",
+"kind": "role",
+"text": "הדר שחף: \"Omnia\" וגם \"Wodger\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Omnia",
+"b": "Wodger"
+}
+},
+{
+"id": "1746ace543",
+"kind": "role",
+"text": "הדר שחף: \"Phoebus\" וגם \"Professor Sitre\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Phoebus",
+"b": "Professor Sitre"
+}
+},
+{
+"id": "c69d0d9acc",
+"kind": "role",
+"text": "הדר שחף: \"Phoebus\" וגם \"Urteko\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Phoebus",
+"b": "Urteko"
+}
+},
+{
+"id": "c847d5801c",
+"kind": "role",
+"text": "הדר שחף: \"Phoebus\" וגם \"Wodger\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Phoebus",
+"b": "Wodger"
+}
+},
+{
+"id": "5bc5dc9e75",
+"kind": "role",
+"text": "הדר שחף: \"Professor Sitre\" וגם \"Urteko\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Professor Sitre",
+"b": "Urteko"
+}
+},
+{
+"id": "b8ccbe1da9",
+"kind": "role",
+"text": "הדר שחף: \"Professor Sitre\" וגם \"Wodger\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Professor Sitre",
+"b": "Wodger"
+}
+},
+{
+"id": "ce8445cc68",
+"kind": "role",
+"text": "הדר שחף: \"Urteko\" וגם \"Wodger\" (קלאופטרה)",
+"links": [
+{
+"t": "הדר שחף",
+"n": "הדר שחף"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Urteko",
+"b": "Wodger"
 }
 },
 {
@@ -1223,6 +4547,70 @@
 }
 },
 {
+"id": "60f1b753b6",
+"kind": "role",
+"text": "גלעד קלטר: \"Chostipher\" וגם \"King Ptolemy\" (קלאופטרה)",
+"links": [
+{
+"t": "גלעד קלטר",
+"n": "גלעד קלטר"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Chostipher",
+"b": "King Ptolemy"
+}
+},
+{
+"id": "e58b82c936",
+"kind": "role",
+"text": "גלעד קלטר: \"Chostipher\" וגם \"Medjed\" (קלאופטרה)",
+"links": [
+{
+"t": "גלעד קלטר",
+"n": "גלעד קלטר"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "Chostipher",
+"b": "Medjed"
+}
+},
+{
+"id": "76aeda66ce",
+"kind": "role",
+"text": "גלעד קלטר: \"King Ptolemy\" וגם \"Medjed\" (קלאופטרה)",
+"links": [
+{
+"t": "גלעד קלטר",
+"n": "גלעד קלטר"
+}
+],
+"fix": {
+"f": "קלאופטרה",
+"a": "King Ptolemy",
+"b": "Medjed"
+}
+},
+{
+"id": "c9d6be3578",
+"kind": "role",
+"text": "גלעד קלטר: \"באבידי\" וגם \"ביבידי\" (דרגון)",
+"links": [
+{
+"t": "גלעד קלטר",
+"n": "גלעד קלטר"
+}
+],
+"fix": {
+"f": "דרגון",
+"a": "באבידי",
+"b": "ביבידי"
+}
+},
+{
 "id": "59dfe96167",
 "kind": "role",
 "text": "אריה צ'רנר: \"סטואיק\" וגם \"סטויק\" (הדרקון)",
@@ -1239,19 +4627,19 @@
 }
 },
 {
-"id": "c1b95e620e",
+"id": "c2fa661da2",
 "kind": "role",
-"text": "אריה צ'רנר: \"סטואיק הרחב\" וגם \"סטויק הרחב\" (הדרקון)",
+"text": "מיכה אוזין סליאן: \"נאפא\" וגם \"נאפה\" (דרגון)",
 "links": [
 {
-"t": "אריה צ'רנר",
-"n": "אריה צ'רנר"
+"t": "מיכה אוזין סליאן",
+"n": "מיכה אוזין סליאן"
 }
 ],
 "fix": {
-"f": "הדרקון",
-"a": "סטואיק הרחב",
-"b": "סטויק הרחב"
+"f": "דרגון",
+"a": "נאפא",
+"b": "נאפה"
 }
 },
 {
@@ -1268,6 +4656,102 @@
 "f": "לוני",
 "a": "פפה לה פו",
 "b": "פפה לה פיו"
+}
+},
+{
+"id": "0343e65628",
+"kind": "role",
+"text": "דן שצברג: \"Reginald\" וגם \"Sheriff Silverstar\" (הפוני)",
+"links": [
+{
+"t": "דן שצברג",
+"n": "דן שצברג"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Reginald",
+"b": "Sheriff Silverstar"
+}
+},
+{
+"id": "db20df0d11",
+"kind": "role",
+"text": "דן שצברג: \"Reginald\" וגם \"Silver Shill\" (הפוני)",
+"links": [
+{
+"t": "דן שצברג",
+"n": "דן שצברג"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Reginald",
+"b": "Silver Shill"
+}
+},
+{
+"id": "75fd36c661",
+"kind": "role",
+"text": "דן שצברג: \"Reginald\" וגם \"Uncle Orange\" (הפוני)",
+"links": [
+{
+"t": "דן שצברג",
+"n": "דן שצברג"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Reginald",
+"b": "Uncle Orange"
+}
+},
+{
+"id": "0ba41d18ce",
+"kind": "role",
+"text": "דן שצברג: \"Sheriff Silverstar\" וגם \"Silver Shill\" (הפוני)",
+"links": [
+{
+"t": "דן שצברג",
+"n": "דן שצברג"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Sheriff Silverstar",
+"b": "Silver Shill"
+}
+},
+{
+"id": "0d9e9b9a24",
+"kind": "role",
+"text": "דן שצברג: \"Sheriff Silverstar\" וגם \"Uncle Orange\" (הפוני)",
+"links": [
+{
+"t": "דן שצברג",
+"n": "דן שצברג"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Sheriff Silverstar",
+"b": "Uncle Orange"
+}
+},
+{
+"id": "acc3968c4d",
+"kind": "role",
+"text": "דן שצברג: \"Silver Shill\" וגם \"Uncle Orange\" (הפוני)",
+"links": [
+{
+"t": "דן שצברג",
+"n": "דן שצברג"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Silver Shill",
+"b": "Uncle Orange"
 }
 },
 {
@@ -1319,6 +4803,22 @@
 }
 },
 {
+"id": "d94fa3d914",
+"kind": "role",
+"text": "דן שצברג: \"גאטור\" וגם \"גטור\" (תומס)",
+"links": [
+{
+"t": "דן שצברג",
+"n": "דן שצברג"
+}
+],
+"fix": {
+"f": "תומס",
+"a": "גאטור",
+"b": "גטור"
+}
+},
+{
 "id": "f30e98de24",
 "kind": "role",
 "text": "דן שצברג: \"קראנקי\" וגם \"קרנקי\" (תומס)",
@@ -1364,6 +4864,22 @@
 "f": "נורם",
 "a": "סוקראטס",
 "b": "סוקרטס"
+}
+},
+{
+"id": "e58223aec5",
+"kind": "role",
+"text": "אריאל שמיר זמל: \"פליסיטי האזארד\" וגם \"פליסיטי האזרד\" (מאה)",
+"links": [
+{
+"t": "אריאל שמיר זמל",
+"n": "אריאל שמיר זמל"
+}
+],
+"fix": {
+"f": "מאה",
+"a": "פליסיטי האזארד",
+"b": "פליסיטי האזרד"
 }
 },
 {
@@ -1463,6 +4979,22 @@
 }
 },
 {
+"id": "8a7539ed95",
+"kind": "role",
+"text": "שמעון כהן: \"דרדס צבע\" וגם \"דרדסצבע\" (הדרדסים)",
+"links": [
+{
+"t": "שמעון כהן",
+"n": "שמעון כהן"
+}
+],
+"fix": {
+"f": "הדרדסים",
+"a": "דרדס צבע",
+"b": "דרדסצבע"
+}
+},
+{
 "id": "8e54eb428b",
 "kind": "role",
 "text": "איריס זינגר: \"Julie Clark\" וגם \"Narrator\" (בייבי)",
@@ -1511,22 +5043,6 @@
 }
 },
 {
-"id": "0d9ea51a3b",
-"kind": "role",
-"text": "אלדד פריבס: \"קוויגון ג'ון\" וגם \"קוויגון ג'ין\" (לגו)",
-"links": [
-{
-"t": "אלדד פריבס",
-"n": "אלדד פריבס"
-}
-],
-"fix": {
-"f": "לגו",
-"a": "קוויגון ג'ון",
-"b": "קוויגון ג'ין"
-}
-},
-{
 "id": "06261c923c",
 "kind": "role",
 "text": "אלי לולאי: \"עכבי-קוף\" וגם \"עכביקוף\" (בן)",
@@ -1540,6 +5056,54 @@
 "f": "בן",
 "a": "עכבי-קוף",
 "b": "עכביקוף"
+}
+},
+{
+"id": "d40c2c516b",
+"kind": "role",
+"text": "אלי לולאי: \"סו האן\" וגם \"סו-האן\" (המופלאה)",
+"links": [
+{
+"t": "אלי לולאי",
+"n": "אלי לולאי"
+}
+],
+"fix": {
+"f": "המופלאה",
+"a": "סו האן",
+"b": "סו-האן"
+}
+},
+{
+"id": "04c53b9b79",
+"kind": "role",
+"text": "אלי לולאי: \"תומאס אסטרוק\" וגם \"תומס אסטרוק\" (המופלאה)",
+"links": [
+{
+"t": "אלי לולאי",
+"n": "אלי לולאי"
+}
+],
+"fix": {
+"f": "המופלאה",
+"a": "תומאס אסטרוק",
+"b": "תומס אסטרוק"
+}
+},
+{
+"id": "d12cb5f276",
+"kind": "role",
+"text": "אלי לולאי: \"יורגן וון סטרנגל\" וגם \"יורגן וון-סטרנגל\" (קסם)",
+"links": [
+{
+"t": "אלי לולאי",
+"n": "אלי לולאי"
+}
+],
+"fix": {
+"f": "קסם",
+"a": "יורגן וון סטרנגל",
+"b": "יורגן וון-סטרנגל"
 }
 },
 {
@@ -1639,6 +5203,22 @@
 }
 },
 {
+"id": "a27a1194c5",
+"kind": "role",
+"text": "יורם יוספסברג: \"בלו גריט\" וגם \"בלוגריט\" (מכוניות)",
+"links": [
+{
+"t": "יורם יוספסברג",
+"n": "יורם יוספסברג"
+}
+],
+"fix": {
+"f": "מכוניות",
+"a": "בלו גריט",
+"b": "בלוגריט"
+}
+},
+{
 "id": "f28b3e7e98",
 "kind": "role",
 "text": "יורם יוספסברג: \"ג'ובאני\" וגם \"גיובאני\" (פוקימון)",
@@ -1668,6 +5248,22 @@
 "f": "רובוטריקים",
 "a": "גאלבאטרון",
 "b": "גלבאטרון"
+}
+},
+{
+"id": "84f570f8a8",
+"kind": "role",
+"text": "לורה שופוב: \"קט ים\" וגם \"קט-ים\" (בית)",
+"links": [
+{
+"t": "לורה שופוב",
+"n": "לורה שופוב"
+}
+],
+"fix": {
+"f": "בית",
+"a": "קט ים",
+"b": "קט-ים"
 }
 },
 {
@@ -1735,6 +5331,22 @@
 }
 },
 {
+"id": "1ae56f4561",
+"kind": "role",
+"text": "סער בדישי: \"פרופסור פרנטיסיס\" וגם \"פרופסור פרנטסיס\" (פיניאס)",
+"links": [
+{
+"t": "סער בדישי",
+"n": "סער בדישי"
+}
+],
+"fix": {
+"f": "פיניאס",
+"a": "פרופסור פרנטיסיס",
+"b": "פרופסור פרנטסיס"
+}
+},
+{
 "id": "9785bda083",
 "kind": "role",
 "text": "סער בדישי: \"אבא של ג'יי ג'יי\" וגם \"אבא של ג'ייג'יי\" (קוקומלון)",
@@ -1748,6 +5360,22 @@
 "f": "קוקומלון",
 "a": "אבא של ג'יי ג'יי",
 "b": "אבא של ג'ייג'יי"
+}
+},
+{
+"id": "9f768a5654",
+"kind": "role",
+"text": "שפרירה זכאי: \"אגאתה\" וגם \"אגתה\" (הדרדסים)",
+"links": [
+{
+"t": "שפרירה זכאי",
+"n": "שפרירה זכאי"
+}
+],
+"fix": {
+"f": "הדרדסים",
+"a": "אגאתה",
+"b": "אגתה"
 }
 },
 {
@@ -1945,6 +5573,22 @@
 {
 "id": "005d7ad2b6",
 "kind": "role",
+"text": "אוהד שחר: \"פוגהורן לגהורן\" וגם \"פוגהורן לוגהורן\" (דאפי)",
+"links": [
+{
+"t": "אוהד שחר",
+"n": "אוהד שחר"
+}
+],
+"fix": {
+"f": "דאפי",
+"a": "פוגהורן לגהורן",
+"b": "פוגהורן לוגהורן"
+}
+},
+{
+"id": "005d7ad2b6",
+"kind": "role",
 "text": "אוהד שחר: \"פוגהורן לגהורן\" וגם \"פוגהורן לוגהורן\" (ספייס)",
 "links": [
 {
@@ -2007,6 +5651,1270 @@
 }
 },
 {
+"id": "b785645e7f",
+"kind": "role",
+"text": "דניאל מגון: \"Gizmo\" וגם \"Hayseed Turnip Truck\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Gizmo",
+"b": "Hayseed Turnip Truck"
+}
+},
+{
+"id": "f88763f1dd",
+"kind": "role",
+"text": "דניאל מגון: \"Gizmo\" וגם \"Hoity Toity\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Gizmo",
+"b": "Hoity Toity"
+}
+},
+{
+"id": "d273b3f0ba",
+"kind": "role",
+"text": "דניאל מגון: \"Gizmo\" וגם \"Hoops\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Gizmo",
+"b": "Hoops"
+}
+},
+{
+"id": "d71603e190",
+"kind": "role",
+"text": "דניאל מגון: \"Gizmo\" וגם \"Jet Set\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Gizmo",
+"b": "Jet Set"
+}
+},
+{
+"id": "b19635c2cc",
+"kind": "role",
+"text": "דניאל מגון: \"Gizmo\" וגם \"Match Game\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Gizmo",
+"b": "Match Game"
+}
+},
+{
+"id": "28c9e7af2f",
+"kind": "role",
+"text": "דניאל מגון: \"Gizmo\" וגם \"Parcel Post\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Gizmo",
+"b": "Parcel Post"
+}
+},
+{
+"id": "44f4d132bc",
+"kind": "role",
+"text": "דניאל מגון: \"Gizmo\" וגם \"Pine Breeze\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Gizmo",
+"b": "Pine Breeze"
+}
+},
+{
+"id": "fa046782b9",
+"kind": "role",
+"text": "דניאל מגון: \"Gizmo\" וגם \"Seabreeze\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Gizmo",
+"b": "Seabreeze"
+}
+},
+{
+"id": "d5ed481dc8",
+"kind": "role",
+"text": "דניאל מגון: \"Gizmo\" וגם \"Spear\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Gizmo",
+"b": "Spear"
+}
+},
+{
+"id": "8f2eea1367",
+"kind": "role",
+"text": "דניאל מגון: \"Gizmo\" וגם \"Stellar Eclipse\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Gizmo",
+"b": "Stellar Eclipse"
+}
+},
+{
+"id": "77d3fad177",
+"kind": "role",
+"text": "דניאל מגון: \"Gizmo\" וגם \"Thunderlane\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Gizmo",
+"b": "Thunderlane"
+}
+},
+{
+"id": "1b2b1eee36",
+"kind": "role",
+"text": "דניאל מגון: \"Gizmo\" וגם \"Trenderhoof\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Gizmo",
+"b": "Trenderhoof"
+}
+},
+{
+"id": "0aaf0748e1",
+"kind": "role",
+"text": "דניאל מגון: \"Hayseed Turnip Truck\" וגם \"Hoity Toity\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hayseed Turnip Truck",
+"b": "Hoity Toity"
+}
+},
+{
+"id": "f9309826c6",
+"kind": "role",
+"text": "דניאל מגון: \"Hayseed Turnip Truck\" וגם \"Hoops\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hayseed Turnip Truck",
+"b": "Hoops"
+}
+},
+{
+"id": "78fc0a5498",
+"kind": "role",
+"text": "דניאל מגון: \"Hayseed Turnip Truck\" וגם \"Jet Set\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hayseed Turnip Truck",
+"b": "Jet Set"
+}
+},
+{
+"id": "c34b234826",
+"kind": "role",
+"text": "דניאל מגון: \"Hayseed Turnip Truck\" וגם \"Match Game\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hayseed Turnip Truck",
+"b": "Match Game"
+}
+},
+{
+"id": "c57808d550",
+"kind": "role",
+"text": "דניאל מגון: \"Hayseed Turnip Truck\" וגם \"Parcel Post\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hayseed Turnip Truck",
+"b": "Parcel Post"
+}
+},
+{
+"id": "561346c3c9",
+"kind": "role",
+"text": "דניאל מגון: \"Hayseed Turnip Truck\" וגם \"Pine Breeze\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hayseed Turnip Truck",
+"b": "Pine Breeze"
+}
+},
+{
+"id": "d5f7a229bd",
+"kind": "role",
+"text": "דניאל מגון: \"Hayseed Turnip Truck\" וגם \"Seabreeze\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hayseed Turnip Truck",
+"b": "Seabreeze"
+}
+},
+{
+"id": "2496c72786",
+"kind": "role",
+"text": "דניאל מגון: \"Hayseed Turnip Truck\" וגם \"Spear\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hayseed Turnip Truck",
+"b": "Spear"
+}
+},
+{
+"id": "dfe01d5db1",
+"kind": "role",
+"text": "דניאל מגון: \"Hayseed Turnip Truck\" וגם \"Stellar Eclipse\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hayseed Turnip Truck",
+"b": "Stellar Eclipse"
+}
+},
+{
+"id": "25de5a680c",
+"kind": "role",
+"text": "דניאל מגון: \"Hayseed Turnip Truck\" וגם \"Thunderlane\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hayseed Turnip Truck",
+"b": "Thunderlane"
+}
+},
+{
+"id": "5dc6cb7742",
+"kind": "role",
+"text": "דניאל מגון: \"Hayseed Turnip Truck\" וגם \"Trenderhoof\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hayseed Turnip Truck",
+"b": "Trenderhoof"
+}
+},
+{
+"id": "1521763a33",
+"kind": "role",
+"text": "דניאל מגון: \"Hoity Toity\" וגם \"Hoops\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hoity Toity",
+"b": "Hoops"
+}
+},
+{
+"id": "0040ce0504",
+"kind": "role",
+"text": "דניאל מגון: \"Hoity Toity\" וגם \"Jet Set\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hoity Toity",
+"b": "Jet Set"
+}
+},
+{
+"id": "1542716b81",
+"kind": "role",
+"text": "דניאל מגון: \"Hoity Toity\" וגם \"Match Game\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hoity Toity",
+"b": "Match Game"
+}
+},
+{
+"id": "e407b82455",
+"kind": "role",
+"text": "דניאל מגון: \"Hoity Toity\" וגם \"Parcel Post\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hoity Toity",
+"b": "Parcel Post"
+}
+},
+{
+"id": "ffbb7d7ca7",
+"kind": "role",
+"text": "דניאל מגון: \"Hoity Toity\" וגם \"Pine Breeze\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hoity Toity",
+"b": "Pine Breeze"
+}
+},
+{
+"id": "87975cf249",
+"kind": "role",
+"text": "דניאל מגון: \"Hoity Toity\" וגם \"Seabreeze\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hoity Toity",
+"b": "Seabreeze"
+}
+},
+{
+"id": "db3ce99203",
+"kind": "role",
+"text": "דניאל מגון: \"Hoity Toity\" וגם \"Spear\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hoity Toity",
+"b": "Spear"
+}
+},
+{
+"id": "d7d6b6407e",
+"kind": "role",
+"text": "דניאל מגון: \"Hoity Toity\" וגם \"Stellar Eclipse\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hoity Toity",
+"b": "Stellar Eclipse"
+}
+},
+{
+"id": "076e0f35d4",
+"kind": "role",
+"text": "דניאל מגון: \"Hoity Toity\" וגם \"Thunderlane\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hoity Toity",
+"b": "Thunderlane"
+}
+},
+{
+"id": "5b65d49411",
+"kind": "role",
+"text": "דניאל מגון: \"Hoity Toity\" וגם \"Trenderhoof\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hoity Toity",
+"b": "Trenderhoof"
+}
+},
+{
+"id": "d9f01938ca",
+"kind": "role",
+"text": "דניאל מגון: \"Hoops\" וגם \"Jet Set\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hoops",
+"b": "Jet Set"
+}
+},
+{
+"id": "7fcc267c9e",
+"kind": "role",
+"text": "דניאל מגון: \"Hoops\" וגם \"Match Game\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hoops",
+"b": "Match Game"
+}
+},
+{
+"id": "459fe54ca4",
+"kind": "role",
+"text": "דניאל מגון: \"Hoops\" וגם \"Parcel Post\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hoops",
+"b": "Parcel Post"
+}
+},
+{
+"id": "10323c4fe1",
+"kind": "role",
+"text": "דניאל מגון: \"Hoops\" וגם \"Pine Breeze\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hoops",
+"b": "Pine Breeze"
+}
+},
+{
+"id": "61517755c8",
+"kind": "role",
+"text": "דניאל מגון: \"Hoops\" וגם \"Seabreeze\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hoops",
+"b": "Seabreeze"
+}
+},
+{
+"id": "ae4a18cc60",
+"kind": "role",
+"text": "דניאל מגון: \"Hoops\" וגם \"Spear\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hoops",
+"b": "Spear"
+}
+},
+{
+"id": "e0591baf39",
+"kind": "role",
+"text": "דניאל מגון: \"Hoops\" וגם \"Stellar Eclipse\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hoops",
+"b": "Stellar Eclipse"
+}
+},
+{
+"id": "f5ebdc668f",
+"kind": "role",
+"text": "דניאל מגון: \"Hoops\" וגם \"Thunderlane\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hoops",
+"b": "Thunderlane"
+}
+},
+{
+"id": "900b671450",
+"kind": "role",
+"text": "דניאל מגון: \"Hoops\" וגם \"Trenderhoof\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Hoops",
+"b": "Trenderhoof"
+}
+},
+{
+"id": "4fa3ecc7af",
+"kind": "role",
+"text": "דניאל מגון: \"Jet Set\" וגם \"Match Game\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Jet Set",
+"b": "Match Game"
+}
+},
+{
+"id": "2efc7304d9",
+"kind": "role",
+"text": "דניאל מגון: \"Jet Set\" וגם \"Parcel Post\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Jet Set",
+"b": "Parcel Post"
+}
+},
+{
+"id": "fc1a58866a",
+"kind": "role",
+"text": "דניאל מגון: \"Jet Set\" וגם \"Pine Breeze\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Jet Set",
+"b": "Pine Breeze"
+}
+},
+{
+"id": "8f361ab69f",
+"kind": "role",
+"text": "דניאל מגון: \"Jet Set\" וגם \"Seabreeze\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Jet Set",
+"b": "Seabreeze"
+}
+},
+{
+"id": "73744e7e3a",
+"kind": "role",
+"text": "דניאל מגון: \"Jet Set\" וגם \"Spear\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Jet Set",
+"b": "Spear"
+}
+},
+{
+"id": "823fe76c9e",
+"kind": "role",
+"text": "דניאל מגון: \"Jet Set\" וגם \"Stellar Eclipse\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Jet Set",
+"b": "Stellar Eclipse"
+}
+},
+{
+"id": "5e1e1ea988",
+"kind": "role",
+"text": "דניאל מגון: \"Jet Set\" וגם \"Thunderlane\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Jet Set",
+"b": "Thunderlane"
+}
+},
+{
+"id": "f009bb42f0",
+"kind": "role",
+"text": "דניאל מגון: \"Jet Set\" וגם \"Trenderhoof\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Jet Set",
+"b": "Trenderhoof"
+}
+},
+{
+"id": "4ccefc80d2",
+"kind": "role",
+"text": "דניאל מגון: \"Match Game\" וגם \"Parcel Post\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Match Game",
+"b": "Parcel Post"
+}
+},
+{
+"id": "88f932ad12",
+"kind": "role",
+"text": "דניאל מגון: \"Match Game\" וגם \"Pine Breeze\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Match Game",
+"b": "Pine Breeze"
+}
+},
+{
+"id": "a3bc924a24",
+"kind": "role",
+"text": "דניאל מגון: \"Match Game\" וגם \"Seabreeze\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Match Game",
+"b": "Seabreeze"
+}
+},
+{
+"id": "259b87bd05",
+"kind": "role",
+"text": "דניאל מגון: \"Match Game\" וגם \"Spear\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Match Game",
+"b": "Spear"
+}
+},
+{
+"id": "6c82b8989f",
+"kind": "role",
+"text": "דניאל מגון: \"Match Game\" וגם \"Stellar Eclipse\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Match Game",
+"b": "Stellar Eclipse"
+}
+},
+{
+"id": "ab893f1b74",
+"kind": "role",
+"text": "דניאל מגון: \"Match Game\" וגם \"Thunderlane\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Match Game",
+"b": "Thunderlane"
+}
+},
+{
+"id": "8456af24ed",
+"kind": "role",
+"text": "דניאל מגון: \"Match Game\" וגם \"Trenderhoof\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Match Game",
+"b": "Trenderhoof"
+}
+},
+{
+"id": "901c03bbed",
+"kind": "role",
+"text": "דניאל מגון: \"Parcel Post\" וגם \"Pine Breeze\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Parcel Post",
+"b": "Pine Breeze"
+}
+},
+{
+"id": "a3987ff130",
+"kind": "role",
+"text": "דניאל מגון: \"Parcel Post\" וגם \"Seabreeze\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Parcel Post",
+"b": "Seabreeze"
+}
+},
+{
+"id": "ebaf51e695",
+"kind": "role",
+"text": "דניאל מגון: \"Parcel Post\" וגם \"Spear\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Parcel Post",
+"b": "Spear"
+}
+},
+{
+"id": "1c9cb8ca3e",
+"kind": "role",
+"text": "דניאל מגון: \"Parcel Post\" וגם \"Stellar Eclipse\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Parcel Post",
+"b": "Stellar Eclipse"
+}
+},
+{
+"id": "6cee8a9095",
+"kind": "role",
+"text": "דניאל מגון: \"Parcel Post\" וגם \"Thunderlane\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Parcel Post",
+"b": "Thunderlane"
+}
+},
+{
+"id": "1351130212",
+"kind": "role",
+"text": "דניאל מגון: \"Parcel Post\" וגם \"Trenderhoof\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Parcel Post",
+"b": "Trenderhoof"
+}
+},
+{
+"id": "d8c58f0068",
+"kind": "role",
+"text": "דניאל מגון: \"Pine Breeze\" וגם \"Seabreeze\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Pine Breeze",
+"b": "Seabreeze"
+}
+},
+{
+"id": "5b20dc06ec",
+"kind": "role",
+"text": "דניאל מגון: \"Pine Breeze\" וגם \"Spear\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Pine Breeze",
+"b": "Spear"
+}
+},
+{
+"id": "9497e821f0",
+"kind": "role",
+"text": "דניאל מגון: \"Pine Breeze\" וגם \"Stellar Eclipse\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Pine Breeze",
+"b": "Stellar Eclipse"
+}
+},
+{
+"id": "9f4bfd5f24",
+"kind": "role",
+"text": "דניאל מגון: \"Pine Breeze\" וגם \"Thunderlane\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Pine Breeze",
+"b": "Thunderlane"
+}
+},
+{
+"id": "9430a24a1f",
+"kind": "role",
+"text": "דניאל מגון: \"Pine Breeze\" וגם \"Trenderhoof\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Pine Breeze",
+"b": "Trenderhoof"
+}
+},
+{
+"id": "97dece363e",
+"kind": "role",
+"text": "דניאל מגון: \"Seabreeze\" וגם \"Spear\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Seabreeze",
+"b": "Spear"
+}
+},
+{
+"id": "f76831cda2",
+"kind": "role",
+"text": "דניאל מגון: \"Seabreeze\" וגם \"Stellar Eclipse\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Seabreeze",
+"b": "Stellar Eclipse"
+}
+},
+{
+"id": "9d04a53745",
+"kind": "role",
+"text": "דניאל מגון: \"Seabreeze\" וגם \"Thunderlane\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Seabreeze",
+"b": "Thunderlane"
+}
+},
+{
+"id": "9cdbd4e470",
+"kind": "role",
+"text": "דניאל מגון: \"Seabreeze\" וגם \"Trenderhoof\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Seabreeze",
+"b": "Trenderhoof"
+}
+},
+{
+"id": "89b481534c",
+"kind": "role",
+"text": "דניאל מגון: \"Spear\" וגם \"Stellar Eclipse\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Spear",
+"b": "Stellar Eclipse"
+}
+},
+{
+"id": "6fbca1de9f",
+"kind": "role",
+"text": "דניאל מגון: \"Spear\" וגם \"Thunderlane\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Spear",
+"b": "Thunderlane"
+}
+},
+{
+"id": "21a74f35f9",
+"kind": "role",
+"text": "דניאל מגון: \"Spear\" וגם \"Trenderhoof\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Spear",
+"b": "Trenderhoof"
+}
+},
+{
+"id": "8b775241d7",
+"kind": "role",
+"text": "דניאל מגון: \"Stellar Eclipse\" וגם \"Thunderlane\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Stellar Eclipse",
+"b": "Thunderlane"
+}
+},
+{
+"id": "e96a139100",
+"kind": "role",
+"text": "דניאל מגון: \"Stellar Eclipse\" וגם \"Trenderhoof\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Stellar Eclipse",
+"b": "Trenderhoof"
+}
+},
+{
+"id": "1d557506c4",
+"kind": "role",
+"text": "דניאל מגון: \"Thunderlane\" וגם \"Trenderhoof\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Thunderlane",
+"b": "Trenderhoof"
+}
+},
+{
+"id": "60a6d91f07",
+"kind": "role",
+"text": "דניאל מגון: \"סורין\" וגם \"סורן\" (הפוני)",
+"links": [
+{
+"t": "דניאל מגון",
+"n": "דניאל מגון"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "סורין",
+"b": "סורן"
+}
+},
+{
 "id": "76e09038d6",
 "kind": "role",
 "text": "רמה מסינגר: \"מומין אמא\" וגם \"מומינאמא\" (המומינים)",
@@ -2039,6 +6947,22 @@
 }
 },
 {
+"id": "2457809e41",
+"kind": "role",
+"text": "יובל בינדר: \"סטיץ\" וגם \"סטיץ'\" (לילו)",
+"links": [
+{
+"t": "יובל בינדר",
+"n": "יובל בינדר"
+}
+],
+"fix": {
+"f": "לילו",
+"a": "סטיץ",
+"b": "סטיץ'"
+}
+},
+{
 "id": "c5853f404c",
 "kind": "role",
 "text": "אלונה אלכסנדר: \"אמיל\" וגם \"אמילי\" (המופלאה)",
@@ -2068,6 +6992,54 @@
 "f": "קוקומלון",
 "a": "ג'יי ג'יי",
 "b": "ג'ייג'יי"
+}
+},
+{
+"id": "16e7ffde98",
+"kind": "role",
+"text": "אלונה אלכסנדר: \"Arcee\" וגם \"Hashtag\" (רובוטריקים)",
+"links": [
+{
+"t": "אלונה אלכסנדר",
+"n": "אלונה אלכסנדר"
+}
+],
+"fix": {
+"f": "רובוטריקים",
+"a": "Arcee",
+"b": "Hashtag"
+}
+},
+{
+"id": "386e8a1ac8",
+"kind": "role",
+"text": "אלונה אלכסנדר: \"Arcee\" וגם \"Nova Storm\" (רובוטריקים)",
+"links": [
+{
+"t": "אלונה אלכסנדר",
+"n": "אלונה אלכסנדר"
+}
+],
+"fix": {
+"f": "רובוטריקים",
+"a": "Arcee",
+"b": "Nova Storm"
+}
+},
+{
+"id": "f209a04cca",
+"kind": "role",
+"text": "אלונה אלכסנדר: \"Hashtag\" וגם \"Nova Storm\" (רובוטריקים)",
+"links": [
+{
+"t": "אלונה אלכסנדר",
+"n": "אלונה אלכסנדר"
+}
+],
+"fix": {
+"f": "רובוטריקים",
+"a": "Hashtag",
+"b": "Nova Storm"
 }
 },
 {
@@ -2519,22 +7491,6 @@
 }
 },
 {
-"id": "b019ba2869",
-"kind": "role",
-"text": "אורי זלצמן: \"ג'ק ריאן\" וגם \"ג'ק רייאן\" (ג'ק)",
-"links": [
-{
-"t": "אורי זלצמן",
-"n": "אורי זלצמן"
-}
-],
-"fix": {
-"f": "ג'ק",
-"a": "ג'ק ריאן",
-"b": "ג'ק רייאן"
-}
-},
-{
 "id": "1add13a39d",
 "kind": "role",
 "text": "אורי זלצמן: \"בארני\" וגם \"ברני\" (הדבורה)",
@@ -2647,6 +7603,22 @@
 }
 },
 {
+"id": "bb21220ab9",
+"kind": "role",
+"text": "יהונתן מגון: \"ג'ורג' וויזלי\" וגם \"ג'ורג' ויזלי\" (הארי)",
+"links": [
+{
+"t": "יהונתן מגון",
+"n": "יהונתן מגון"
+}
+],
+"fix": {
+"f": "הארי",
+"a": "ג'ורג' וויזלי",
+"b": "ג'ורג' ויזלי"
+}
+},
+{
 "id": "2410b79753",
 "kind": "role",
 "text": "נועה קשפיצקי: \"קְלוֹדָה\" וגם \"קלודה\" (אלופי)",
@@ -2660,6 +7632,166 @@
 "f": "אלופי",
 "a": "קְלוֹדָה",
 "b": "קלודה"
+}
+},
+{
+"id": "c7345b175a",
+"kind": "role",
+"text": "נועה קשפיצקי: \"Amethyst Star\" וגם \"Cookie Crumbles\" (הפוני)",
+"links": [
+{
+"t": "נועה קשפיצקי",
+"n": "נועה קשפיצקי"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Amethyst Star",
+"b": "Cookie Crumbles"
+}
+},
+{
+"id": "f4f680ffeb",
+"kind": "role",
+"text": "נועה קשפיצקי: \"Amethyst Star\" וגם \"Sapphire Shores\" (הפוני)",
+"links": [
+{
+"t": "נועה קשפיצקי",
+"n": "נועה קשפיצקי"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Amethyst Star",
+"b": "Sapphire Shores"
+}
+},
+{
+"id": "40792f19c9",
+"kind": "role",
+"text": "נועה קשפיצקי: \"Amethyst Star\" וגם \"Twist\" (הפוני)",
+"links": [
+{
+"t": "נועה קשפיצקי",
+"n": "נועה קשפיצקי"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Amethyst Star",
+"b": "Twist"
+}
+},
+{
+"id": "0facc8f10b",
+"kind": "role",
+"text": "נועה קשפיצקי: \"Amethyst Star\" וגם \"Upper Crust\" (הפוני)",
+"links": [
+{
+"t": "נועה קשפיצקי",
+"n": "נועה קשפיצקי"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Amethyst Star",
+"b": "Upper Crust"
+}
+},
+{
+"id": "e1cdba680f",
+"kind": "role",
+"text": "נועה קשפיצקי: \"Cookie Crumbles\" וגם \"Sapphire Shores\" (הפוני)",
+"links": [
+{
+"t": "נועה קשפיצקי",
+"n": "נועה קשפיצקי"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Cookie Crumbles",
+"b": "Sapphire Shores"
+}
+},
+{
+"id": "43603cfd56",
+"kind": "role",
+"text": "נועה קשפיצקי: \"Cookie Crumbles\" וגם \"Twist\" (הפוני)",
+"links": [
+{
+"t": "נועה קשפיצקי",
+"n": "נועה קשפיצקי"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Cookie Crumbles",
+"b": "Twist"
+}
+},
+{
+"id": "1a8a4c2831",
+"kind": "role",
+"text": "נועה קשפיצקי: \"Cookie Crumbles\" וגם \"Upper Crust\" (הפוני)",
+"links": [
+{
+"t": "נועה קשפיצקי",
+"n": "נועה קשפיצקי"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Cookie Crumbles",
+"b": "Upper Crust"
+}
+},
+{
+"id": "475e1d99a3",
+"kind": "role",
+"text": "נועה קשפיצקי: \"Sapphire Shores\" וגם \"Twist\" (הפוני)",
+"links": [
+{
+"t": "נועה קשפיצקי",
+"n": "נועה קשפיצקי"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Sapphire Shores",
+"b": "Twist"
+}
+},
+{
+"id": "0bf32ab455",
+"kind": "role",
+"text": "נועה קשפיצקי: \"Sapphire Shores\" וגם \"Upper Crust\" (הפוני)",
+"links": [
+{
+"t": "נועה קשפיצקי",
+"n": "נועה קשפיצקי"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Sapphire Shores",
+"b": "Upper Crust"
+}
+},
+{
+"id": "95072ed96a",
+"kind": "role",
+"text": "נועה קשפיצקי: \"Twist\" וגם \"Upper Crust\" (הפוני)",
+"links": [
+{
+"t": "נועה קשפיצקי",
+"n": "נועה קשפיצקי"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Twist",
+"b": "Upper Crust"
 }
 },
 {
@@ -2759,6 +7891,38 @@
 }
 },
 {
+"id": "0540dc47f6",
+"kind": "role",
+"text": "עינת אזולאי: \"Teddie Safari\" וגם \"Turf\" (הפוני)",
+"links": [
+{
+"t": "עינת אזולאי",
+"n": "עינת אזולאי"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Teddie Safari",
+"b": "Turf"
+}
+},
+{
+"id": "0cc76aef8f",
+"kind": "role",
+"text": "עינת אזולאי: \"סקוטאלו\" וגם \"סקוטלו\" (הפוני)",
+"links": [
+{
+"t": "עינת אזולאי",
+"n": "עינת אזולאי"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "סקוטאלו",
+"b": "סקוטלו"
+}
+},
+{
 "id": "3da8bc502d",
 "kind": "role",
 "text": "שגית שמיר: \"וונדי\" וגם \"ונדי\" (בוב)",
@@ -2772,6 +7936,22 @@
 "f": "בוב",
 "a": "וונדי",
 "b": "ונדי"
+}
+},
+{
+"id": "97882e56d3",
+"kind": "role",
+"text": "שגית שמיר: \"בת ים סגולה\" וגם \"בת-ים סגולה\" (ברבי)",
+"links": [
+{
+"t": "שגית שמיר",
+"n": "שגית שמיר"
+}
+],
+"fix": {
+"f": "ברבי",
+"a": "בת ים סגולה",
+"b": "בת-ים סגולה"
 }
 },
 {
@@ -2807,6 +7987,38 @@
 }
 },
 {
+"id": "a38e89fb48",
+"kind": "role",
+"text": "עמית יוסוביץ': \"ראיגה\" וגם \"רויגה\" (נארוטו)",
+"links": [
+{
+"t": "עמית יוסוביץ'",
+"n": "עמית יוסוביץ'"
+}
+],
+"fix": {
+"f": "נארוטו",
+"a": "ראיגה",
+"b": "רויגה"
+}
+},
+{
+"id": "d8e398d62a",
+"kind": "role",
+"text": "עמית יוסוביץ': \"ג'ורג'\" וגם \"גורג\" (ברבי)",
+"links": [
+{
+"t": "עמית יוסוביץ'",
+"n": "עמית יוסוביץ'"
+}
+],
+"fix": {
+"f": "ברבי",
+"a": "ג'ורג'",
+"b": "גורג"
+}
+},
+{
 "id": "fe3e229932",
 "kind": "role",
 "text": "עמית יוסוביץ': \"ג'ורג'\" וגם \"גורג'\" (ברבי)",
@@ -2819,6 +8031,22 @@
 "fix": {
 "f": "ברבי",
 "a": "ג'ורג'",
+"b": "גורג'"
+}
+},
+{
+"id": "25c2b4d481",
+"kind": "role",
+"text": "עמית יוסוביץ': \"גורג\" וגם \"גורג'\" (ברבי)",
+"links": [
+{
+"t": "עמית יוסוביץ'",
+"n": "עמית יוסוביץ'"
+}
+],
+"fix": {
+"f": "ברבי",
+"a": "גורג",
 "b": "גורג'"
 }
 },
@@ -2887,6 +8115,22 @@
 }
 },
 {
+"id": "7834a6e5a3",
+"kind": "role",
+"text": "שרית וינו אלעד: \"המוות\" וגם \"ומוות\" (גיירמו)",
+"links": [
+{
+"t": "שרית וינו אלעד",
+"n": "שרית וינו אלעד"
+}
+],
+"fix": {
+"f": "גיירמו",
+"a": "המוות",
+"b": "ומוות"
+}
+},
+{
 "id": "01446b853c",
 "kind": "role",
 "text": "שרית וינו אלעד: \"Julie Clark\" וגם \"Narrator\" (בייבי)",
@@ -2900,6 +8144,22 @@
 "f": "בייבי",
 "a": "Julie Clark",
 "b": "Narrator"
+}
+},
+{
+"id": "34ea95858f",
+"kind": "role",
+"text": "הילה מערבי: \"המלכה\" וגם \"מלכה\" (מייק)",
+"links": [
+{
+"t": "הילה מערבי",
+"n": "הילה מערבי"
+}
+],
+"fix": {
+"f": "מייק",
+"a": "המלכה",
+"b": "מלכה"
 }
 },
 {
@@ -3159,6 +8419,86 @@
 }
 },
 {
+"id": "bc69c958d5",
+"kind": "role",
+"text": "אסף דגני: \"Dr. Meridian\" וגם \"Soundwave\" (רובוטריקים)",
+"links": [
+{
+"t": "אסף דגני",
+"n": "אסף דגני"
+}
+],
+"fix": {
+"f": "רובוטריקים",
+"a": "Dr. Meridian",
+"b": "Soundwave"
+}
+},
+{
+"id": "258aecfd35",
+"kind": "role",
+"text": "אסף דגני: \"Dr. Meridian\" וגם \"Wheeljack\" (רובוטריקים)",
+"links": [
+{
+"t": "אסף דגני",
+"n": "אסף דגני"
+}
+],
+"fix": {
+"f": "רובוטריקים",
+"a": "Dr. Meridian",
+"b": "Wheeljack"
+}
+},
+{
+"id": "d89b1803a6",
+"kind": "role",
+"text": "אסף דגני: \"Mandroid\" וגם \"Soundwave\" (רובוטריקים)",
+"links": [
+{
+"t": "אסף דגני",
+"n": "אסף דגני"
+}
+],
+"fix": {
+"f": "רובוטריקים",
+"a": "Mandroid",
+"b": "Soundwave"
+}
+},
+{
+"id": "b3f5fd88b5",
+"kind": "role",
+"text": "אסף דגני: \"Mandroid\" וגם \"Wheeljack\" (רובוטריקים)",
+"links": [
+{
+"t": "אסף דגני",
+"n": "אסף דגני"
+}
+],
+"fix": {
+"f": "רובוטריקים",
+"a": "Mandroid",
+"b": "Wheeljack"
+}
+},
+{
+"id": "e31f465f90",
+"kind": "role",
+"text": "אסף דגני: \"Soundwave\" וגם \"Wheeljack\" (רובוטריקים)",
+"links": [
+{
+"t": "אסף דגני",
+"n": "אסף דגני"
+}
+],
+"fix": {
+"f": "רובוטריקים",
+"a": "Soundwave",
+"b": "Wheeljack"
+}
+},
+{
 "id": "f150cc3f2c",
 "kind": "role",
 "text": "ניסו שליו: \"בר-ווז\" וגם \"ברווז\" (משוגעגע)",
@@ -3239,6 +8579,358 @@
 }
 },
 {
+"id": "9e2e46a620",
+"kind": "role",
+"text": "דקלה הדר: \"Cloudchaser\" וגם \"Daisy Jo\" (הפוני)",
+"links": [
+{
+"t": "דקלה הדר",
+"n": "דקלה הדר"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Cloudchaser",
+"b": "Daisy Jo"
+}
+},
+{
+"id": "e1eeac5782",
+"kind": "role",
+"text": "דקלה הדר: \"Cloudchaser\" וגם \"Lily Valley\" (הפוני)",
+"links": [
+{
+"t": "דקלה הדר",
+"n": "דקלה הדר"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Cloudchaser",
+"b": "Lily Valley"
+}
+},
+{
+"id": "a62716760f",
+"kind": "role",
+"text": "דקלה הדר: \"Cloudchaser\" וגם \"Little Strongheart\" (הפוני)",
+"links": [
+{
+"t": "דקלה הדר",
+"n": "דקלה הדר"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Cloudchaser",
+"b": "Little Strongheart"
+}
+},
+{
+"id": "b9cc8e40b3",
+"kind": "role",
+"text": "דקלה הדר: \"Cloudchaser\" וגם \"Lotus Blossom\" (הפוני)",
+"links": [
+{
+"t": "דקלה הדר",
+"n": "דקלה הדר"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Cloudchaser",
+"b": "Lotus Blossom"
+}
+},
+{
+"id": "bdd5b408d3",
+"kind": "role",
+"text": "דקלה הדר: \"Cloudchaser\" וגם \"Matilda\" (הפוני)",
+"links": [
+{
+"t": "דקלה הדר",
+"n": "דקלה הדר"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Cloudchaser",
+"b": "Matilda"
+}
+},
+{
+"id": "10d6b61bd8",
+"kind": "role",
+"text": "דקלה הדר: \"Cloudchaser\" וגם \"Shadowbolt Leader\" (הפוני)",
+"links": [
+{
+"t": "דקלה הדר",
+"n": "דקלה הדר"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Cloudchaser",
+"b": "Shadowbolt Leader"
+}
+},
+{
+"id": "db041d824a",
+"kind": "role",
+"text": "דקלה הדר: \"Daisy Jo\" וגם \"Lily Valley\" (הפוני)",
+"links": [
+{
+"t": "דקלה הדר",
+"n": "דקלה הדר"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Daisy Jo",
+"b": "Lily Valley"
+}
+},
+{
+"id": "c28a7d1749",
+"kind": "role",
+"text": "דקלה הדר: \"Daisy Jo\" וגם \"Little Strongheart\" (הפוני)",
+"links": [
+{
+"t": "דקלה הדר",
+"n": "דקלה הדר"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Daisy Jo",
+"b": "Little Strongheart"
+}
+},
+{
+"id": "8fd5984d89",
+"kind": "role",
+"text": "דקלה הדר: \"Daisy Jo\" וגם \"Lotus Blossom\" (הפוני)",
+"links": [
+{
+"t": "דקלה הדר",
+"n": "דקלה הדר"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Daisy Jo",
+"b": "Lotus Blossom"
+}
+},
+{
+"id": "d727e13973",
+"kind": "role",
+"text": "דקלה הדר: \"Daisy Jo\" וגם \"Matilda\" (הפוני)",
+"links": [
+{
+"t": "דקלה הדר",
+"n": "דקלה הדר"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Daisy Jo",
+"b": "Matilda"
+}
+},
+{
+"id": "9e80e8f91f",
+"kind": "role",
+"text": "דקלה הדר: \"Daisy Jo\" וגם \"Shadowbolt Leader\" (הפוני)",
+"links": [
+{
+"t": "דקלה הדר",
+"n": "דקלה הדר"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Daisy Jo",
+"b": "Shadowbolt Leader"
+}
+},
+{
+"id": "84402382a7",
+"kind": "role",
+"text": "דקלה הדר: \"Lily Valley\" וגם \"Little Strongheart\" (הפוני)",
+"links": [
+{
+"t": "דקלה הדר",
+"n": "דקלה הדר"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Lily Valley",
+"b": "Little Strongheart"
+}
+},
+{
+"id": "a44eae1158",
+"kind": "role",
+"text": "דקלה הדר: \"Lily Valley\" וגם \"Lotus Blossom\" (הפוני)",
+"links": [
+{
+"t": "דקלה הדר",
+"n": "דקלה הדר"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Lily Valley",
+"b": "Lotus Blossom"
+}
+},
+{
+"id": "8698d47f76",
+"kind": "role",
+"text": "דקלה הדר: \"Lily Valley\" וגם \"Matilda\" (הפוני)",
+"links": [
+{
+"t": "דקלה הדר",
+"n": "דקלה הדר"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Lily Valley",
+"b": "Matilda"
+}
+},
+{
+"id": "3aa0ed241a",
+"kind": "role",
+"text": "דקלה הדר: \"Lily Valley\" וגם \"Shadowbolt Leader\" (הפוני)",
+"links": [
+{
+"t": "דקלה הדר",
+"n": "דקלה הדר"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Lily Valley",
+"b": "Shadowbolt Leader"
+}
+},
+{
+"id": "7c532c1b57",
+"kind": "role",
+"text": "דקלה הדר: \"Little Strongheart\" וגם \"Lotus Blossom\" (הפוני)",
+"links": [
+{
+"t": "דקלה הדר",
+"n": "דקלה הדר"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Little Strongheart",
+"b": "Lotus Blossom"
+}
+},
+{
+"id": "be5a1f0e84",
+"kind": "role",
+"text": "דקלה הדר: \"Little Strongheart\" וגם \"Matilda\" (הפוני)",
+"links": [
+{
+"t": "דקלה הדר",
+"n": "דקלה הדר"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Little Strongheart",
+"b": "Matilda"
+}
+},
+{
+"id": "60db1d3c0f",
+"kind": "role",
+"text": "דקלה הדר: \"Little Strongheart\" וגם \"Shadowbolt Leader\" (הפוני)",
+"links": [
+{
+"t": "דקלה הדר",
+"n": "דקלה הדר"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Little Strongheart",
+"b": "Shadowbolt Leader"
+}
+},
+{
+"id": "b940e4ac13",
+"kind": "role",
+"text": "דקלה הדר: \"Lotus Blossom\" וגם \"Matilda\" (הפוני)",
+"links": [
+{
+"t": "דקלה הדר",
+"n": "דקלה הדר"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Lotus Blossom",
+"b": "Matilda"
+}
+},
+{
+"id": "86d64e4863",
+"kind": "role",
+"text": "דקלה הדר: \"Lotus Blossom\" וגם \"Shadowbolt Leader\" (הפוני)",
+"links": [
+{
+"t": "דקלה הדר",
+"n": "דקלה הדר"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Lotus Blossom",
+"b": "Shadowbolt Leader"
+}
+},
+{
+"id": "7d7654d59f",
+"kind": "role",
+"text": "דקלה הדר: \"Matilda\" וגם \"Shadowbolt Leader\" (הפוני)",
+"links": [
+{
+"t": "דקלה הדר",
+"n": "דקלה הדר"
+}
+],
+"fix": {
+"f": "הפוני",
+"a": "Matilda",
+"b": "Shadowbolt Leader"
+}
+},
+{
+"id": "797636b86f",
+"kind": "role",
+"text": "חנן רוזן: \"זארבון\" וגם \"זרבון\" (דרגון)",
+"links": [
+{
+"t": "חנן רוזן",
+"n": "חנן רוזן"
+}
+],
+"fix": {
+"f": "דרגון",
+"a": "זארבון",
+"b": "זרבון"
+}
+},
+{
 "id": "1b5bd066b1",
 "kind": "role",
 "text": "יפעת זנדני צפריר: \"ליז ווילסון\" וגם \"ליז וילסון\" (גארפילד)",
@@ -3268,6 +8960,22 @@
 "f": "פוקימון",
 "a": "מיאו",
 "b": "מייאו"
+}
+},
+{
+"id": "450eae84b8",
+"kind": "role",
+"text": "יוני חן: \"דרדס גשש\" וגם \"דרדסגשש\" (הדרדסים)",
+"links": [
+{
+"t": "יוני חן",
+"n": "יוני חן"
+}
+],
+"fix": {
+"f": "הדרדסים",
+"a": "דרדס גשש",
+"b": "דרדסגשש"
 }
 },
 {
@@ -3332,6 +9040,38 @@
 "f": "יוהו",
 "a": "צ'יאו",
 "b": "צ'יהו"
+}
+},
+{
+"id": "df649293fb",
+"kind": "role",
+"text": "מיה בכר: \"טוני\" וגם \"טיני\" (ברבי)",
+"links": [
+{
+"t": "מיה בכר",
+"n": "מיה בכר"
+}
+],
+"fix": {
+"f": "ברבי",
+"a": "טוני",
+"b": "טיני"
+}
+},
+{
+"id": "b397bed5bd",
+"kind": "role",
+"text": "מיה בכר: \"סופיה\" וגם \"סופייה\" (ברבי)",
+"links": [
+{
+"t": "מיה בכר",
+"n": "מיה בכר"
+}
+],
+"fix": {
+"f": "ברבי",
+"a": "סופיה",
+"b": "סופייה"
 }
 },
 {
@@ -3431,6 +9171,22 @@
 }
 },
 {
+"id": "3f190d563a",
+"kind": "role",
+"text": "נטע שחר: \"בת ים ורודה\" וגם \"בת-ים ורודה\" (ברבי)",
+"links": [
+{
+"t": "נטע שחר",
+"n": "נטע שחר"
+}
+],
+"fix": {
+"f": "ברבי",
+"a": "בת ים ורודה",
+"b": "בת-ים ורודה"
+}
+},
+{
 "id": "84b612687c",
 "kind": "role",
 "text": "נטע שחר: \"דולפינה\" וגם \"דלפינה\" (ברבי)",
@@ -3511,22 +9267,6 @@
 }
 },
 {
-"id": "9336d6a95a",
-"kind": "role",
-"text": "ליאור כהן: \"סוטוניוס\" וגם \"סוטניוס\" (נינג'גו)",
-"links": [
-{
-"t": "ליאור כהן",
-"n": "ליאור כהן"
-}
-],
-"fix": {
-"f": "נינג'גו",
-"a": "סוטוניוס",
-"b": "סוטניוס"
-}
-},
-{
 "id": "fbf92138f1",
 "kind": "role",
 "text": "עידן שמי: \"אבא של ג'יי-ג'יי\" וגם \"אבא של ג'ייג'יי\" (קוקומלון)",
@@ -3540,6 +9280,22 @@
 "f": "קוקומלון",
 "a": "אבא של ג'יי-ג'יי",
 "b": "אבא של ג'ייג'יי"
+}
+},
+{
+"id": "558f44aa03",
+"kind": "role",
+"text": "אבי מאיר וענונו: \"בארדוק\" וגם \"ברדוק\" (דרגון)",
+"links": [
+{
+"t": "אבי מאיר וענונו",
+"n": "אבי מאיר וענונו"
+}
+],
+"fix": {
+"f": "דרגון",
+"a": "בארדוק",
+"b": "ברדוק"
 }
 },
 {
@@ -3703,22 +9459,6 @@
 }
 },
 {
-"id": "a114c37b95",
-"kind": "role",
-"text": "שפרה מילשטיין: \"מאדאם קארפ\" וגם \"מדאם קארפ\" (ברבי)",
-"links": [
-{
-"t": "שפרה מילשטיין",
-"n": "שפרה מילשטיין"
-}
-],
-"fix": {
-"f": "ברבי",
-"a": "מאדאם קארפ",
-"b": "מדאם קארפ"
-}
-},
-{
 "id": "e3c0292fa2",
 "kind": "role",
 "text": "רבקה מיכאלי: \"קאלוואי הפרה\" וגם \"קלוואי הפרה\" (מרד)",
@@ -3748,6 +9488,38 @@
 "f": "טרולים",
 "a": "קטני דאימונד",
 "b": "קטני דיימונד"
+}
+},
+{
+"id": "ab36f86e2f",
+"kind": "role",
+"text": "איירין פרל שבי: \"גורות אופוסום\" וגם \"גורת אופוסום\" (רוז)",
+"links": [
+{
+"t": "איירין פרל שבי",
+"n": "איירין פרל שבי"
+}
+],
+"fix": {
+"f": "רוז",
+"a": "גורות אופוסום",
+"b": "גורת אופוסום"
+}
+},
+{
+"id": "93ce6e21f9",
+"kind": "role",
+"text": "אלי רוז פרל שבי: \"גורות אופוסום\" וגם \"גורת אופוסום\" (רוז)",
+"links": [
+{
+"t": "אלי רוז פרל שבי",
+"n": "אלי רוז פרל שבי"
+}
+],
+"fix": {
+"f": "רוז",
+"a": "גורות אופוסום",
+"b": "גורת אופוסום"
 }
 },
 {
@@ -3814,6 +9586,36 @@
 {
 "t": "גארפילד וחברים (1994)",
 "p": "גארפילד-וחברים-1994"
+}
+]
+},
+{
+"id": "5c353bd266",
+"kind": "year",
+"text": "יורם גרוס: \"בעל החלומות\" משנת 1962, והקרדיט הבא רק ב-1995",
+"links": [
+{
+"t": "יורם גרוס",
+"n": "יורם גרוס"
+},
+{
+"t": "בעל החלומות (1962)",
+"p": "בעל-החלומות-1962"
+}
+]
+},
+{
+"id": "e8f2a1775c",
+"kind": "year",
+"text": "אילי גורליצקי: \"בעל החלומות\" משנת 1962, והקרדיט הבא רק ב-1988",
+"links": [
+{
+"t": "אילי גורליצקי",
+"n": "אילי גורליצקי"
+},
+{
+"t": "בעל החלומות (1962)",
+"p": "בעל-החלומות-1962"
 }
 ]
 },
@@ -3938,5 +9740,55 @@
 ]
 }
 ],
-"sources": {}
+"sources": {
+"dubdb": {
+"label": "המאגר הקהילתי",
+"titles": 1637,
+"last_new": "2026-12-26",
+"last_ok": "2026-12-27",
+"failed": false
+},
+"edb": {
+"label": "אידיבי",
+"titles": 22,
+"last_new": "2026-12-23",
+"last_ok": "2026-12-27",
+"failed": false
+},
+"seret": {
+"label": "סרט",
+"titles": 1,
+"last_new": "2026-12-23",
+"last_ok": "2026-12-27",
+"failed": false
+},
+"movieland": {
+"label": "מובילנד",
+"titles": 17,
+"last_new": "2026-12-23",
+"last_ok": "2026-12-27",
+"failed": false
+},
+"wiki": {
+"label": "ויקיפדיה",
+"titles": 3,
+"last_new": "2026-12-23",
+"last_ok": "2026-12-27",
+"failed": false
+},
+"hotcinema": {
+"label": "הוט סינמה",
+"titles": 14,
+"last_new": "2026-12-24",
+"last_ok": "2026-12-27",
+"failed": false
+},
+"cartoons": {
+"label": "המצוירים",
+"titles": 66,
+"last_new": "2026-12-23",
+"last_ok": "2026-12-27",
+"failed": false
+}
+}
 }
