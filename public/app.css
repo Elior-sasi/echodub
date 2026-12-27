@@ -693,3 +693,13 @@ nav.tabs a[aria-current=page]{color:var(--tx)}
 .bd-tag{color:var(--tx);border:2px solid transparent;background:linear-gradient(var(--sf),var(--sf)) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box}
 .hero.bday .bd-tag{background:linear-gradient(var(--sf),var(--sf)) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box}
 @media(forced-colors:active){.svc .chip[aria-pressed=true],.vsw a[aria-current=page],.vsw button[aria-pressed=true],.bd-tag{border-color:Highlight}}
+
+/* compact control bar (Elior 27.12: it wrapped on the phone) */
+.vp-c{padding:6px 8px 2px}
+.vp-r{height:20px}
+.vp-row{gap:2px;flex-wrap:nowrap;min-width:0}
+.vp-row button{width:40px;height:40px;flex:none}
+.vp-row button svg{width:22px;height:22px}
+.vp-t{font-size:.78rem;white-space:nowrap;flex:none}
+.vp-v{width:64px;flex:0 1 64px;min-width:36px}
+@media(max-width:380px){.vp-v{width:48px}.vp-t{font-size:.72rem}}
