@@ -1,14 +1,53 @@
 dubdb: pages in category 1678
-dubdb: changed pages 0
+dubdb: changed pages 6
 dubdb: posters to resolve 0
-dubdb: english-hebrew name pairs 3579
+dubdb: english-hebrew name pairs 3580
 dubdb: 1641 titles with data
-edb: titles known 124 to check 0
+edb: titles known 124 to check 1
 edb: 22 titles with data
 seret list error https://www.seret.co.il/movies/movies.asp?type=premiere HTTP Error 403: Forbidden
 seret list error https://www.seret.co.il/movies/index.asp HTTP Error 403: Forbidden
 seret list error https://www.seret.co.il/ HTTP Error 403: Forbidden
-seret: ids 73 to check 0
+seret: ids 73 to check 39
+seret error 8709 HTTP Error 403: Forbidden
+seret error 8698 HTTP Error 403: Forbidden
+seret error 8697 HTTP Error 403: Forbidden
+seret error 8695 HTTP Error 403: Forbidden
+seret error 8694 HTTP Error 403: Forbidden
+seret error 8692 HTTP Error 403: Forbidden
+seret error 8691 HTTP Error 403: Forbidden
+seret error 8690 HTTP Error 403: Forbidden
+seret error 8689 HTTP Error 403: Forbidden
+seret error 8688 HTTP Error 403: Forbidden
+seret error 8687 HTTP Error 403: Forbidden
+seret error 8686 HTTP Error 403: Forbidden
+seret error 8685 HTTP Error 403: Forbidden
+seret error 8684 HTTP Error 403: Forbidden
+seret error 8683 HTTP Error 403: Forbidden
+seret error 8682 HTTP Error 403: Forbidden
+seret error 8679 HTTP Error 403: Forbidden
+seret error 8678 HTTP Error 403: Forbidden
+seret error 8677 HTTP Error 403: Forbidden
+seret error 8676 HTTP Error 403: Forbidden
+seret error 8675 HTTP Error 403: Forbidden
+seret error 8673 HTTP Error 403: Forbidden
+seret error 8671 HTTP Error 403: Forbidden
+seret error 8670 HTTP Error 403: Forbidden
+seret error 8669 HTTP Error 403: Forbidden
+seret error 8668 HTTP Error 403: Forbidden
+seret error 8667 HTTP Error 403: Forbidden
+seret error 8665 HTTP Error 403: Forbidden
+seret error 8664 HTTP Error 403: Forbidden
+seret error 8663 HTTP Error 403: Forbidden
+seret error 8662 HTTP Error 403: Forbidden
+seret error 8661 HTTP Error 403: Forbidden
+seret error 8660 HTTP Error 403: Forbidden
+seret error 8659 HTTP Error 403: Forbidden
+seret error 8657 HTTP Error 403: Forbidden
+seret error 8656 HTTP Error 403: Forbidden
+seret error 8655 HTTP Error 403: Forbidden
+seret error 8654 HTTP Error 403: Forbidden
+seret error 8653 HTTP Error 403: Forbidden
 seret: 1 titles with data
 movieland list error HTTP Error 403: Forbidden
 movieland: 17 titles with data
@@ -23,7 +62,7 @@ tmdb: details filled for 293
 poster suggestions for review: 75
 official names from the wiki + TMDB: 7
 tmdb: streaming services added for 249
-tmdb: looked up 1
+tmdb: looked up 0
 dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הדרדסים 1981 The Smurfs
 dropped empty twin סמי הכבאי 1987 Sam Tân
@@ -91,24 +130,29 @@ posters: 3007
   joined: אנגרי בירדס - הסרט 3 2026 <- אנגרי בירדס 3 2026
 joined duplicate titles: 57
 company names dropped from credits 116
-israeli cinema posters: found 185 used 9
-more posters: looked up 1 in use 239
+israeli cinema posters: found 150 used 9
+more posters: looked up 0 in use 239
 studio parts: archive crew credits placed 14
+trailers feed error Disney Israel HTTP Error 503: Service Unavailable
+trailers feed error Disney Channel Israel HTTP Error 503: Service Unavailable
+trailers feed error Tulip Entertainment HTTP Error 503: Service Unavailable
+trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
+trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
+trailers feed error סרטי נחשון HTTP Error 503: Service Unavailable
 trailers: looked up by name 0
-trailers: known 356 matched 159
+trailers: known 357 matched 158
 now showing (Planet, Cinema City): 6 dubbed, marked 0 ['אנגריבירדס3', 'אנגריבירדסהסרט3', 'האיהנעלם', 'הקסעולםמכושף', 'הקרבעלהבית', 'חתולתעלול']
-united king: films 1351 pages read 0 posters 0 premieres 22 trailers 38
-freetv error HTTP Error 403: Forbidden
-freetv error HTTP Error 403: Forbidden
+united king list error <urlopen error timed out>
+united king: films 77 pages read 0 posters 0 premieres 22 trailers 39
 freetv: dubbed titles 63
 yes matched 61 of 66
 FREE TV matched 57 of 63
   joined: קרוקודייל לייל 2022 <- קרוקודייל לייל 2022
 joined duplicate titles: 1
-character pictures from the dub wiki 16175
-character pictures: asked 0 titles with pictures 1968 pictures 20328
+character pictures from the dub wiki 16179
+character pictures: asked 0 titles with pictures 1968 pictures 20330
 birth dates for 991 people
 dub years from the wiki: 1540
 song names moved to music: 231
 titles set by hand: 14
-merged: +399 titles, +22651 credits, total 3996 titles
+merged: +399 titles, +22654 credits, total 3996 titles
