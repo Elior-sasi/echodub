@@ -1315,14 +1315,19 @@ new MutationObserver(sync).observe(nav,{subtree:true,attributes:true,attributeFi
 requestAnimationFrame(()=>{sync();requestAnimationFrame(()=>nav.classList.add("tb-ready"))});
 let drag=null,hot=null,eat=false;const at=x=>A().find(a=>{const r=a.getBoundingClientRect();return x>=r.left&&x<r.right});
 const setHot=a=>{if(hot===a)return;hot&&hot.classList.remove("tb-hot");hot=a;a&&a.classList.add("tb-hot")};
-const xy=e=>{const t=e.touches[0]||e.changedTouches[0];return t?{x:t.clientX,y:t.clientY}:null};
-nav.addEventListener("touchstart",e=>{if(e.touches.length!==1){drag=null;return}const p=xy(e);drag={x:p.x,y:p.y,on:false}},{passive:true});
-nav.addEventListener("touchmove",e=>{if(!drag)return;const p=xy(e),dx=p.x-drag.x;
- if(!drag.on){if(Math.abs(dx)<8)return;if(Math.abs(p.y-drag.y)>Math.abs(dx)){drag=null;return}drag.on=true;nav.classList.add("tb-drag")}
- e.preventDefault();const r=nav.getBoundingClientRect(),w=A()[0].offsetWidth+16,x=Math.max(r.left+3,Math.min(r.right-3-w,p.x-w/2));L.style.left=(x-r.left)+"px";L.style.width=w+"px";setHot(at(p.x)||hot)},{passive:false});
-const end=()=>{if(!drag)return;const was=drag.on,go=hot;drag=null;nav.classList.remove("tb-drag");setHot(null);
+const DBG=/[?&]tbdbg/.test(location.search);let dbx=null;const log=m=>{if(!DBG)return;if(!dbx){dbx=document.createElement("pre");dbx.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#000c;color:#0f0;font:12px monospace;max-height:40vh;overflow:auto;margin:0;padding:6px;direction:ltr";document.body.append(dbx)}dbx.textContent=(m+"\n"+dbx.textContent).slice(0,1500)};
+const move=(x,y)=>{if(!drag)return false;const dx=x-drag.x;
+ if(!drag.on){if(Math.abs(dx)<6)return true;if(Math.abs(y-drag.y)>Math.abs(dx)*1.5){log("vertical");drag=null;return false}drag.on=true;nav.classList.add("tb-drag")}
+ const r=nav.getBoundingClientRect(),w=A()[0].offsetWidth+16,l=Math.max(r.left+3,Math.min(r.right-3-w,x-w/2));L.style.left=(l-r.left)+"px";L.style.width=w+"px";setHot(at(x)||hot);return true};
+const end=()=>{if(!drag)return;const was=drag.on,go=hot;log("end on="+was+" go="+(go&&go.getAttribute("href")));drag=null;nav.classList.remove("tb-drag");setHot(null);
  if(!was)return;eat=true;setTimeout(()=>eat=false,500);if(go&&go.getAttribute("aria-current")!=="page"){put(go);go.click()}else sync()};
-nav.addEventListener("touchend",e=>{if(drag&&drag.on)e.preventDefault();end()},{passive:false});
-nav.addEventListener("touchcancel",()=>{hot=null;end()});
+const start=(x,y,k)=>{drag={x,y,on:false,k};log("start "+k+" "+Math.round(x))};
+nav.addEventListener("touchstart",e=>{if(e.touches.length!==1){drag=null;return}const t=e.touches[0];start(t.clientX,t.clientY,"touch")},{passive:true});
+addEventListener("touchmove",e=>{if(!drag||drag.k!=="touch")return;const t=e.touches[0];if(!t)return;if(move(t.clientX,t.clientY)&&e.cancelable)e.preventDefault();log("move "+Math.round(t.clientX)+" c="+e.cancelable)},{passive:false});
+addEventListener("touchend",e=>{if(!drag||drag.k!=="touch")return;if(drag.on&&e.cancelable)e.preventDefault();end()},{passive:false});
+addEventListener("touchcancel",()=>{if(!drag||drag.k!=="touch")return;log("cancel");end()});
+nav.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch"&&e.pointerType!=="pen")return;if(drag)return;start(e.clientX,e.clientY,"ptr")});
+addEventListener("pointermove",e=>{if(drag&&drag.k==="ptr")move(e.clientX,e.clientY)});
+addEventListener("pointerup",()=>{if(drag&&drag.k==="ptr")end()});addEventListener("pointercancel",()=>{if(drag&&drag.k==="ptr"){log("pcancel");end()}});
 nav.addEventListener("click",e=>{if(eat&&e.isTrusted){e.preventDefault();e.stopPropagation()}},true);
 nav.addEventListener("contextmenu",e=>{if(drag&&drag.on)e.preventDefault()})})();
