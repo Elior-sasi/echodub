@@ -1315,7 +1315,7 @@ new MutationObserver(sync).observe(nav,{subtree:true,attributes:true,attributeFi
 requestAnimationFrame(()=>{sync();requestAnimationFrame(()=>nav.classList.add("tb-ready"))});
 let drag=null,hot=null,eat=false;const at=x=>A().find(a=>{const r=a.getBoundingClientRect();return x>=r.left&&x<r.right});
 const setHot=a=>{if(hot===a)return;hot&&hot.classList.remove("tb-hot");hot=a;a&&a.classList.add("tb-hot")};
-const DBG=/[?&]tbdbg/.test(location.search);let dbx=null;const log=m=>{if(!DBG)return;if(!dbx){dbx=document.createElement("pre");dbx.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#000c;color:#0f0;font:12px monospace;max-height:40vh;overflow:auto;margin:0;padding:6px;direction:ltr";document.body.append(dbx)}dbx.textContent=(m+"\n"+dbx.textContent).slice(0,1500)};
+const DBG=/[?&]tbdbg/.test(location.search);let dbx=null;const log=m=>{if(!DBG)return;if(!dbx){dbx=document.createElement("pre");dbx.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#000c;color:#0f0;font:12px monospace;max-height:40vh;overflow:auto;margin:0;padding:6px;direction:ltr";document.body.append(dbx)}dbx.textContent=(m+"\n"+dbx.textContent).slice(0,1500)};log("tb v3 ready - swipe on the bar");
 const move=(x,y)=>{if(!drag)return false;const dx=x-drag.x;
  if(!drag.on){if(Math.abs(dx)<6)return true;if(Math.abs(y-drag.y)>Math.abs(dx)*1.5){log("vertical");drag=null;return false}drag.on=true;nav.classList.add("tb-drag")}
  const r=nav.getBoundingClientRect(),w=A()[0].offsetWidth+16,l=Math.max(r.left+3,Math.min(r.right-3-w,x-w/2));L.style.left=(l-r.left)+"px";L.style.width=w+"px";setHot(at(x)||hot);return true};

@@ -82,7 +82,9 @@ const NSL = new Map(), used = new Set();
 for (const n of people.keys()) { const s = nameSlug(n); let k = s, i = 2; while (used.has(k)) k = s + '-' + i++; used.add(k); NSL.set(n, k); }
 const pl = p => '/p/' + enc(p.slug), nl = n => '/n/' + enc(NSL.get(n));
 
-const shell = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
+const ASSET_V = String(process.env.VERCEL_GIT_COMMIT_SHA || Date.now()).slice(0, 8);  // cache-bust app.js / app.css (iPhone kept old copies)
+const shell = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8').replace(/(href|src)="\/(app\.css|app\.js)(\?v=[^"]*)?"/g, (m, a, f) => `${a}="/${f}?v=${ASSET_V}"`);
+fs.writeFileSync(path.join(PUB, 'index.html'), shell);
 const LOADING = '<div class="wrap" id="view"><div class="skel" role="status"><span class="sr">טוען את המאגר...</span><div class="sk-card" aria-hidden="true"><div class="sk sk-p"></div><div class="sk-col"><div class="sk sk-t"></div><div class="sk sk-l"></div><div class="sk sk-l2"></div></div></div><div class="sk sk-row" aria-hidden="true"></div><div class="sk sk-row" aria-hidden="true"></div><div class="sk sk-row s2" aria-hidden="true"></div></div></div>';
 if (!shell.includes(LOADING) || !shell.includes('<title>')) throw new Error('index.html changed; update prerender');
 
