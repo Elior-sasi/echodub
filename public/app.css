@@ -718,4 +718,75 @@ nav.tabs a[aria-current=page]{color:var(--tx)}
 
 /* timeline above the buttons, a little lower - close to them (Elior 27.12) */
 .vp-c{display:flex;flex-direction:column;padding:10px 6px 2px}
-.vp-c .vp-r{margin-bottom:-8px}
+.vp-c .vp-r{margin-bottom:-2px}
+
+/* ===== header buttons, "עוד" menu, accessibility dialog (Elior 27.12) ===== */
+.hb{position:relative;display:flex;gap:4px;margin-inline-start:auto;flex:none;order:2}
+.hb-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:48px;min-height:48px;padding:2px 4px;background:none;border:0;border-radius:12px;color:var(--tx);font:inherit;font-size:.72rem;cursor:pointer}
+.hb-b:hover{background:var(--sf2)}
+.hb-b:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.hb-b[aria-expanded=true]{background:var(--sf2)}
+.more{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:20;min-width:210px;background:var(--sf);border:1px solid var(--ln2);border-radius:14px;padding:6px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.more[hidden]{display:none}
+.more a{display:block;padding:12px 12px;border-radius:10px;color:var(--tx);text-decoration:none;font-size:1rem}
+.more a:hover,.more a:focus-visible{background:var(--sf2)}
+.more a:focus-visible{outline:3px solid var(--link);outline-offset:-3px}
+#a11y{border:1px solid var(--ln2);border-radius:18px;background:var(--sf);color:var(--tx);padding:0;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+#a11y::backdrop{background:rgba(0,0,0,.6)}
+@media(max-width:600px){#a11y{margin:auto auto 0;width:100%;max-width:100%;border-radius:20px 20px 0 0;border-bottom:0}}
+.a11y-in{padding:16px;display:flex;flex-direction:column;gap:14px}
+.a11y-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.a11y-top h2{margin:0;font-size:1.25rem}
+.a11y-fs{border:0;padding:0;margin:0}
+.a11y-fs legend{font-size:.95rem;color:var(--tx2);margin-bottom:6px;padding:0}
+.a11y-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.a11y-seg label{position:relative}
+.a11y-seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.a11y-seg span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--ln2);border-radius:12px;font-size:.95rem}
+.a11y-seg input:checked+span{border:2px solid transparent;background:linear-gradient(var(--sf),var(--sf)) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box;font-weight:500}
+.a11y-seg input:focus-visible+span{outline:3px solid var(--link);outline-offset:2px}
+.a11y-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.a11y-t{min-height:52px;border:1px solid var(--ln2);border-radius:12px;background:none;color:var(--tx);font:inherit;font-size:.95rem;padding:8px;cursor:pointer;text-align:center}
+.a11y-t[aria-pressed=true]{border:2px solid transparent;background:linear-gradient(var(--sf),var(--sf)) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box;font-weight:500}
+.a11y-t[aria-pressed=true]::before{content:"✓ "}
+.a11y-t:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.a11y-row{margin:0}
+.a11y-links{margin:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.a11y-links a{padding:8px 0}
+footer .flinks{display:flex;flex-wrap:wrap;gap:6px 18px}
+.legal .card h2{font-size:1.15rem;margin:.6em 0 0}
+.legal .card p,.legal .card ul{margin:0;line-height:1.75}
+.legal .card ul{padding-inline-start:1.2em}
+/* the choices */
+html.a-fs1{font-size:112.5%}
+html.a-fs2{font-size:128%}
+html.a-ul a{text-decoration:underline!important;text-underline-offset:3px}
+html.a-font body,html.a-font button,html.a-font input,html.a-font textarea,html.a-font select{font-family:Arial,"Noto Sans Hebrew",Helvetica,sans-serif!important;letter-spacing:.015em}
+html.a-lh body{line-height:1.9}
+html.a-lh p,html.a-lh li,html.a-lh dd{line-height:1.9!important;word-spacing:.08em}
+html.a-still *,html.a-still *::before,html.a-still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.a-hc{--bg:#000;--sf:#000;--sf2:#111;--ln:#fff;--ln2:#fff;--tx:#fff;--tx2:#fff;--mu:#fff;--link:#8fd0ff;--linkh:#cfe9ff}
+html.a-hc .card,html.a-hc .chip,html.a-hc .btn{border-color:#fff!important}
+html.a-hc img{filter:contrast(1.1)}
+@media(forced-colors:active){.a11y-t[aria-pressed=true],.a11y-seg input:checked+span{border:3px solid Highlight}}
+
+@media(max-width:859px){header.top .bar{position:relative}.hb{position:absolute;inset-inline-end:0;top:4px;margin:0}}
+
+/* ===== light mode (Elior 27.12) ===== */
+html.a-light{--bg:#F4F5F7;--sf:#FFFFFF;--sf2:#ECEEF2;--ln:#D7DAE0;--ln2:#B9BEC8;--tx:#14161B;--tx2:#2B2F37;--mu:#4A505B;--link:#1650C4;--linkh:#0C357F;color-scheme:light}
+html.a-light body{background:var(--bg);color:var(--tx)}
+html.a-light.a-hc{--bg:#fff;--sf:#fff;--sf2:#f2f2f2;--ln:#000;--ln2:#000;--tx:#000;--tx2:#000;--mu:#000;--link:#0033aa;--linkh:#001a66}
+html.a-hc.a-light .card,html.a-hc.a-light .chip,html.a-hc.a-light .btn{border-color:#000!important}
+html.a-light .chip.role{background:#E4E7EC;border-color:#B9BEC8;color:var(--tx)}
+html.a-light .seg button[aria-pressed=true]{color:#fff}
+html.a-light .sk{background:linear-gradient(90deg,#e6e8ec 0%,#f1f2f5 50%,#e6e8ec 100%);background-size:200% 100%}
+html.a-light .chi,html.a-light .op-b img{background:#e6e8ec}
+html.a-light .vsw a[aria-current=page],html.a-light .vsw button[aria-pressed=true]{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box}
+html.a-light .logo.dk,html.a-light .sg-lg.dk{background:#1D1F24}
+html.a-light .more{box-shadow:0 10px 30px rgba(0,0,0,.15)}
+html.a-light .today-k{color:#A84300}
+
+/* links inside running text get an underline (WCAG 1.4.1: a link in a sentence must not be told apart by colour alone); menus, cards and lists of names stay without */
+p a:not(.btn):not(.chip),.legal li a,.crumb a,footer p a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+html.a-light ul.cl .cr-nm a.nm{color:var(--link)}
+html.a-light p a:not(.btn):not(.chip){color:#0B3FA8}

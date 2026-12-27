@@ -112,7 +112,7 @@ function isOut(p){const t=new Date().toISOString().slice(0,10),pr=p.now_premiere
 /* admin: visits from Vercel Web Analytics - a summary, and the full report under "עוד נתונים" */
 function viewsCard(pw){const box=$("#vw"),st=$("#vw-st"),got={};let site="echodub",span=7,open=false;
  const num=n=>n.toLocaleString("he-IL"),WD=["א","ב","ג","ד","ה","ו","ש"],WDL=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
- const PG={echodub:{"/":"עמוד הבית","/new":"חדש בדיבוב","/browse":"עיון וסינון","/voices":"מדבבים","/directors":"צוות","/about":"אודות","/search":"חיפוש"},assaf:{"/":"עמוד הבית","/shows":"הצגות","/dubbing":"דיבובים","/video":"וידאו","/about":"אודות"}};
+ const PG={echodub:{"/":"עמוד הבית","/new":"חדש בדיבוב","/browse":"עיון וסינון","/voices":"מדבבים","/directors":"צוות","/about":"אודות","/search":"חיפוש","/accessibility":"הצהרת נגישות","/privacy":"מדיניות פרטיות","/terms":"תנאי שימוש"},assaf:{"/":"עמוד הבית","/shows":"הצגות","/dubbing":"דיבובים","/video":"וידאו","/about":"אודות"}};
  const page=u=>{let x=u;try{x=decodeURIComponent(u)}catch(e){}x=x.replace(/(.)\/$/,"$1");if(PG[site][x])return PG[site][x];const g=x.split("/").slice(1);if(site==="echodub"&&g[0]==="p"){const p=SLUG.get(g[1]);if(p)return p.title+(p.y1?" ("+p.y1+")":"")}if(site==="echodub"&&g[0]==="n")return NBY.get(g.slice(1).join("/"))||g.slice(1).join("/").replace(/-/g," ");return x};
  const ref=h=>!h?"כניסה ישירה":/(^|\.)google\./.test(h)?"גוגל":/facebook\.com$|^fb\./.test(h)?"פייסבוק":/instagram\.com$/.test(h)?"אינסטגרם":/whatsapp/.test(h)?"וואטסאפ":/echodub\.org$/.test(h)?(site==="echodub"?"":"אקודאב"):/^(t\.co|x\.com|twitter\.com)$/.test(h)?"X (טוויטר)":h;
  const merge=(L,f)=>{const m=new Map();for(const [k,v] of L){if(k==="Others")continue;const t=f(k);if(t)m.set(t,(m.get(t)||0)+v)}return [...m].sort((a,b)=>b[1]-a[1])};
@@ -279,6 +279,7 @@ function route(){
  if(seg[0]==="new")return newest();
  if(seg[0]==="voices")return voices(prm);if(seg[0]==="directors")return directors();
  if(seg[0]==="about")return about();
+ if(seg[0]==="accessibility"||seg[0]==="privacy"||seg[0]==="terms")return legal(seg[0]);
  if(seg[0]==="fix")return fix(prm);
  if(seg[0]==="admin")return admin(prm);
  }catch(e){console.error(e)}
@@ -614,6 +615,7 @@ function about(){
  ${FB_URL?`<section class="card stack"><h2 style="margin:0">פניות</h2><p class="muted" style="margin:0">לכל פנייה אחרת, אפשר לכתוב לנו בדף הפייסבוק של אקודאב.</p><a class="btn" href="${esc(FB_URL)}" target="_blank" rel="noopener">לדף הפייסבוק <span class="sr">(נפתח בחלון חדש)</span></a></section>`:""}
  </div>`,"אודות")}
 async function fix(prm){const p=prm.has("p")?P[+prm.get("p")]:null, n=prm.get("n")||"";
+ if(prm.get("a")==="1")return fixA11y(prm);
  render(`<div class="stack"><h1>דיווח על קרדיט חסר או שגוי</h1>
  <form id="fx" class="card stack" novalidate>
  <label>כותר<input id="f-title" name="title" required value="${esc(p?p.title:"")}"></label>
@@ -1174,3 +1176,88 @@ document.addEventListener("load",e=>{const i=e.target;if(i.tagName!=="IMG"||!i.d
  const io=new IntersectionObserver(es=>{for(const e of es){const f=e.target;if(e.intersectionRatio>=.3){hook(f)}else if(P.has(f))P.get(f).then(pause=>pause&&pause())}},{threshold:[0,.3]});
  const scan=()=>{if(!document||!document.querySelectorAll)return;document.querySelectorAll(".trailer iframe,.trailer video").forEach(f=>{if(!seen.has(f)){seen.add(f);io.observe(f)}})};
  new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});scan()})();
+
+/* ===== accessibility menu, "עוד" menu, legal pages (Elior 27.12) ===== */
+const A11Y_KEYS=["hc","light","ul","font","lh","still"];
+function a11yGet(){try{return JSON.parse(localStorage.getItem("ed-a11y")||"null")}catch(e){return null}}
+function a11yNow(){const d=document.documentElement,a={fs:d.classList.contains("a-fs2")?2:d.classList.contains("a-fs1")?1:0};A11Y_KEYS.forEach(k=>{if(d.classList.contains("a-"+k))a[k]=1});return a}
+function a11ySet(a,say){const d=document.documentElement;d.classList.remove("a-fs1","a-fs2");if(a.fs)d.classList.add("a-fs"+a.fs);A11Y_KEYS.forEach(k=>d.classList.toggle("a-"+k,!!a[k]));try{localStorage.setItem("ed-a11y",JSON.stringify(a))}catch(e){}
+ a11ySync();if(say){const st=document.getElementById("a11y-st");if(st)st.textContent=say}
+ if(a.still)document.querySelectorAll("video").forEach(v=>{try{v.pause()}catch(e){}});
+ const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=a.light?"#ffffff":"#16171B"}
+/* apply the saved choices also here: pages built before the menu existed lack the early script */
+(function(){const d=document.documentElement;let a=a11yGet();if(!a)return;if(a.fs&&!d.classList.contains("a-fs"+a.fs))d.classList.add("a-fs"+a.fs);A11Y_KEYS.forEach(k=>{if(a[k])d.classList.add("a-"+k)})})();
+function a11ySync(){const a=a11yNow();document.querySelectorAll(".a11y-t").forEach(b=>b.setAttribute("aria-pressed",a[b.dataset.a]?"true":"false"));document.querySelectorAll('input[name="a-fs"]').forEach(r=>r.checked=+r.value===(a.fs||0))}
+(function(){const dlg=document.getElementById("a11y"),btn=document.getElementById("a11y-b"),mb=document.getElementById("more-b"),mn=document.getElementById("more");if(!dlg||!btn)return;
+ btn.addEventListener("click",()=>{a11ySync();if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");closeMore()});
+ document.getElementById("a11y-x").addEventListener("click",()=>dlg.close());
+ dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();if(e.target.closest(".a11y-links a"))dlg.close()});
+ dlg.addEventListener("close",()=>btn.focus());
+ dlg.addEventListener("change",e=>{if(e.target.name==="a-fs"){const a=a11yNow();a.fs=+e.target.value;a11ySet(a,["טקסט רגיל","טקסט גדול","טקסט גדול מאוד"][a.fs])}});
+ dlg.addEventListener("click",e=>{const t=e.target.closest(".a11y-t");if(!t)return;const a=a11yNow(),k=t.dataset.a;a[k]=a[k]?0:1;if(k==="light"&&a.light)a.hc=a.hc;a11ySet(a,t.textContent+(a[k]?" פעיל":" כבוי"))});
+ document.getElementById("a11y-r").addEventListener("click",()=>a11ySet({fs:0},"ההגדרות אופסו"));
+ const closeMore=()=>{if(!mn.hidden){mn.hidden=true;mb.setAttribute("aria-expanded","false")}};
+ mb.addEventListener("click",e=>{e.stopPropagation();const open=mn.hidden;mn.hidden=!open;mb.setAttribute("aria-expanded",open?"true":"false");if(open){const f=mn.querySelector("a");f&&f.focus()}});
+ document.addEventListener("click",e=>{if(!e.target.closest(".hb"))closeMore();else if(e.target.closest(".more a"))closeMore()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!mn.hidden){closeMore();mb.focus()}});
+ window.closeMore=closeMore;
+})();
+function fixA11y(prm){const from=prm.get("from")||"";
+ render(`<div class="stack"><h1>דיווח על בעיית נגישות</h1>
+ <p class="muted" style="margin:0">נתקלתם בחלק באתר שלא נוח או לא אפשרי להשתמש בו? ספרו לנו ונתקן.</p>
+ <form id="fxa" class="card stack" novalidate>
+ <label>באיזה דף? (כתובת או שם הכותר)<input id="fa-page" name="page" required value="${esc(from)}"></label>
+ <label>מה הבעיה?<textarea id="fa-note" name="note" required></textarea></label>
+ <label>במה השתמשתם? (לא חובה, למשל קורא מסך, מקלדת, הגדלה)<input id="fa-tool" name="tool"></label>
+ <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="vh">
+ <button class="btn pri" type="submit">שליחה</button>
+ <p id="fas" role="status" class="muted"></p></form></div>`,"דיווח על בעיית נגישות");
+ $("#fxa").addEventListener("submit",async e=>{e.preventDefault();const form=e.currentTarget,st=$("#fas");const f=Object.fromEntries(new FormData(form));
+  if(!f.page.trim()||!f.note.trim()){st.textContent="צריך למלא את הדף ואת הבעיה.";(f.page.trim()?$("#fa-note"):$("#fa-page")).focus();return}
+  st.textContent="שולח...";
+  try{const r=await fetch("/api/suggest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:("נגישות: "+f.page).slice(0,200),name:"בעיית נגישות",role:(f.tool||"").slice(0,200),url:"",note:f.note.slice(0,1000),prod:null,site:f.site||""})});
+   if(!r.ok)throw new Error(r.status);form.reset();st.textContent="תודה! הדיווח נשלח, ונטפל בו בהקדם."}
+  catch(err){st.textContent="השליחה נכשלה. נסו שוב מאוחר יותר."}})}
+function legal(kind){const upd="27 בדצמבר 2026";const L={
+ accessibility:["הצהרת נגישות",`<p>אנחנו רוצים שכל אחד ואחת יוכלו להשתמש באקודאב, כולל אנשים עם מוגבלות. האתר נבנה מההתחלה כך שיהיה נגיש, ואנחנו ממשיכים לשפר אותו.</p>
+ <h2>לפי מה הונגש האתר</h2><p>האתר הותאם לפי התקן הישראלי ת"י 5568, המבוסס על הנחיות WCAG, ברמה AA, ולפי תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013.</p>
+ <h2>מה עשינו באתר</h2><ul>
+ <li>מבנה כותרות ואזורים ברור, שקוראי מסך מזהים.</li>
+ <li>תיאור לכל כפתור, תמונה וקישור, כולל תמונות של מדבבים ודמויות.</li>
+ <li>אפשר לנווט בכל האתר במקלדת, עם סימון ברור של המקום הנוכחי, וקישור "דלג לתוכן" בתחילת כל דף.</li>
+ <li>ניגודיות צבעים גבוהה, ומידע שלא מועבר רק בצבע.</li>
+ <li>כפתורים גדולים ונוחים לנגיעה בטלפון.</li>
+ <li>האתר מתאים את עצמו להגדלת טקסט, ולהגדרות "הפחתת תנועה" ו"הגברת ניגודיות" של הטלפון או המחשב.</li>
+ <li>סרטונים לא מתחילים לבד, ונעצרים כשגוללים מהם.</li>
+ <li>האתר בנוי לעבודה עם קוראי מסך, ונבדק בדפדפנים Safari ו-Chrome, בטלפון ובמחשב.</li></ul>
+ <h2>תפריט הנגישות</h2><p>בראש כל דף יש כפתור "נגישות". אפשר לבחור בו: גודל טקסט, ניגודיות גבוהה, מצב בהיר, קו מתחת לקישורים, גופן קריא, מרווח שורות גדול ועצירת תנועה. הבחירות נשמרות בדפדפן לביקור הבא.</p>
+ <h2>מה עוד לא מושלם</h2><ul>
+ <li>סרטונים מיוטיוב, מ-Vimeo ומפייסבוק מוצגים בנגן של אותם אתרים, והנגישות שלהם תלויה בהם.</li>
+ <li>חלק מהכרזות כוללות טקסט שמופיע רק בתמונה. שם הכותר ופרטיו מופיעים תמיד גם כטקסט בדף.</li>
+ <li>אין כתוביות לפתיחים, כי הם שירים מדובבים. מילות השיר עצמן מוגנות בזכויות יוצרים.</li></ul>
+ <p>אם נתקלתם בבעיה, נשמח לדעת ולתקן.</p>
+ <h2>פנייה בנושא נגישות</h2><p>אפשר לפנות אלינו בכל בעיה או הצעה דרך <a href="/fix?a=1">טופס הדיווח על בעיית נגישות</a>. נחזור ונטפל בהקדם.</p>
+ <p class="muted">ההצהרה עודכנה ב-${upd}.</p>`],
+ privacy:["מדיניות פרטיות",`<p>אקודאב הוא מאגר מידע על הדיבוב העברי. אין באתר הרשמה, חשבונות משתמשים או מכירה, ואנחנו אוספים כמה שפחות מידע.</p>
+ <h2>מה נאסף</h2><ul>
+ <li><b>ספירת ביקורים:</b> אנחנו סופרים כמה פעמים נצפה כל דף, דרך שירות הסטטיסטיקה של Vercel, שמארחת את האתר. הספירה בלי עוגיות (cookies), בלי לזהות אתכם, ומילות החיפוש שלכם לא נשמרות.</li>
+ <li><b>טופס הדיווח:</b> מה שכתבתם בטופס (כותר, שם, הערה, קישור) נשמר כדי שנוכל לבדוק ולעדכן את האתר. הטופס לא מבקש שם, טלפון או אימייל שלכם, ולכן אל תכתבו בו פרטים אישיים.</li>
+ <li><b>הגדרות שנשמרות אצלכם:</b> הגדרות הנגישות נשמרות רק בדפדפן שלכם, ולא נשלחות אלינו.</li>
+ <li><b>רישומים טכניים:</b> כמו בכל אתר, שרתי האחסון (Vercel ו-GitHub) רושמים באופן אוטומטי פרטים טכניים כמו כתובת IP וסוג הדפדפן, לצורך תפעול ואבטחה.</li></ul>
+ <h2>תוכן מאתרים אחרים</h2><p>חלק מהסרטונים באתר מוצגים מיוטיוב, מ-Vimeo ומפייסבוק. כשמפעילים אותם, אותם אתרים עשויים לשמור עוגיות ולאסוף מידע לפי המדיניות שלהם. כרזות ותמונות נטענות גם משירותים חיצוניים כמו TMDB.</p>
+ <h2>שימוש במידע</h2><p>אנחנו לא מוכרים מידע, לא משתמשים בו לפרסום ולא מעבירים אותו לאחרים, מלבד שירותי האחסון שהאתר פועל עליהם.</p>
+ <h2>פנייה</h2><p>לכל שאלה או בקשה בנושא פרטיות, כולל בקשה למחוק דיווח ששלחתם, אפשר לכתוב לנו דרך <a href="/fix">טופס הדיווח</a>.</p>
+ <p class="muted">עודכן ב-${upd}.</p>`],
+ terms:["תנאי שימוש",`<p>השימוש באקודאב חינמי ופתוח לכולם. כשאתם משתמשים באתר, אתם מסכימים לתנאים האלה.</p>
+ <h2>המידע באתר</h2><ul>
+ <li>הקרדיטים נאספו ממקורות פומביים, מקרדיטים של ההפקות עצמן ומדיווחים של הגולשים. אנחנו עושים כמיטב יכולתנו לדייק, אבל ייתכנו טעויות או חוסרים, והמידע ניתן כמו שהוא.</li>
+ <li>אם מצאתם טעות, או שאתם מופיעים באתר ורוצים לתקן או להסיר פרט, כתבו לנו ב<a href="/fix">טופס הדיווח</a>.</li></ul>
+ <h2>תמונות, כרזות וסרטונים</h2><p>כרזות, תמונות וסרטונים שייכים לבעלי הזכויות שלהם, ומוצגים כדי לזהות את ההפקות והאנשים. אם אתם בעלי זכויות ורוצים שנסיר משהו, כתבו לנו ונסיר.</p>
+ <h2>שימוש בתוכן</h2><ul>
+ <li>אפשר לשתף קישורים לכל דף באתר.</li>
+ <li>חלק מהנתונים לקוחים מ-The Dubbing Database לפי רישיון CC BY-SA, ושימוש בהם כפוף לאותו רישיון.</li>
+ <li>אין להעתיק את המאגר באופן אוטומטי או במלואו בלי אישור.</li></ul>
+ <h2>קישורים לאתרים אחרים</h2><p>באתר יש קישורים לאתרים ושירותים חיצוניים. איננו אחראים לתוכן שלהם.</p>
+ <h2>שינויים</h2><p>ייתכן שנעדכן את התנאים מדי פעם. הנוסח העדכני תמיד יופיע בדף הזה.</p>
+ <p class="muted">עודכן ב-${upd}.</p>`]};
+ const [t,b]=L[kind];render(`<div class="stack legal"><h1>${t}</h1><section class="card stack">${b}</section></div>`,t)}
