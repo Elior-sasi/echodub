@@ -649,3 +649,14 @@ dl.stats>div:not(.st1) .st-l .logo{width:90px;height:60px;padding:4px}
 /* title-page info cells (Muse QA 26.12): a cell with a logo needs two columns on wide screens, or its name is squeezed to one letter a line; a cell marked for a logo that has none keeps no room for it */
 @media(min-width:600px){dl.stats>div:has(.logo){grid-column:span 2}}
 .stats .st1:not(:has(.logo)){padding-inline-end:10px;min-height:0}
+
+/* our opening player (design 4, Elior 27.12) */
+.trailer.vp{position:relative}
+.trailer.vp video{width:100%;height:100%;display:block;object-fit:contain;background:#000;cursor:pointer}
+.trailer.vp::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25);pointer-events:none;transition:opacity .2s}
+.trailer.vp.playing::after{opacity:0}
+.vp-b{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;background:#14161b;border:3px solid #f08a3c;color:#f08a3c;display:flex;align-items:center;justify-content:center;padding:0 0 0 4px;z-index:1;cursor:pointer;transition:opacity .2s}
+.vp-b:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.trailer.vp.playing .vp-b{opacity:0;pointer-events:none}
+.trailer.vp.playing .vp-b:focus-visible{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.trailer.vp::after,.vp-b{transition:none}}
