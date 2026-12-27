@@ -485,7 +485,7 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  const bd=bdayAge(name);const voice=L.filter(x=>VOICE.includes(x.k)), crew=L.filter(x=>CREW.includes(x.k));
  const prodsV=new Set(voice.map(x=>x.p));
  const chars=new Set();voice.forEach(x=>(x.r||"").split("/").map(s=>s.trim()).filter(s=>s&&s!=="דמויות שונות").forEach(s=>chars.add(x.p.id+"|"+s)));
- const today=new Date().toISOString().slice(0,10),out=x=>(x.p.premiere&&x.p.premiere>today)||(xdy(x,L)||0)>+today.slice(0,4);/* a title not out yet doesn't stretch the years */const fy=x=>cdy(x)||xdy(x,L);/* Elior 24.12: the same year the list groups the credit under (Ishim's per-person year, the dub year, else the title's year) */const first=L.filter(x=>!out(x)&&fy(x)).sort((a,b)=>fy(a)-fy(b)||(a.p.premiere||"9").localeCompare(b.p.premiere||"9")||a.p.title.localeCompare(b.p.title,"he"))[0];
+ const today=new Date().toISOString().slice(0,10),out=x=>(x.p.premiere&&x.p.premiere>today)||(xdy(x,L)||0)>+today.slice(0,4);/* a title not out yet doesn't stretch the years */const fy=x=>cdy(x)||xdy(x,L);/* Elior 24.12: the same year the list groups the credit under (Ishim's per-person year, the dub year, else the title's year) */const BY=+String((lifeOf(name)||[])[0]||"").slice(0,4)||0;/* 27.12: a year from before the person could talk is an older dub of the title, not theirs */const first=L.filter(x=>!out(x)&&fy(x)&&(!BY||fy(x)>=BY+7)).sort((a,b)=>fy(a)-fy(b)||(a.p.premiere||"9").localeCompare(b.p.premiere||"9")||a.p.title.localeCompare(b.p.title,"he"))[0];
  const yf=prm.get("y")||"";const gy=x=>cdy(x)||xdy(x,L);/* group by the year the credit was dubbed */
  const byYear=new Set(voice.map(gy)).size<=8;const decade=y=>y?String(y):"ללא שנה";
  const groups=new Map();
