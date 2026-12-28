@@ -966,7 +966,7 @@ html.a-light .nr-s{background:var(--bg);border-color:var(--line,#ddd)}
 .nr-tag{font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--or);color:#0B0B0D}
 .nr-t .btn{margin-top:6px;white-space:nowrap}
 .nr-d{display:flex;direction:rtl;justify-content:center;gap:2px;margin-top:6px}
-.nr-d button{width:28px;height:28px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.nr-d button{width:28px;height:28px;padding:0;border:0;background:none;color:var(--tx);display:grid;place-items:center;cursor:pointer}
 .nr-d button::before{content:"";width:7px;height:7px;border-radius:4px;background:currentColor;opacity:.4;transition:width .2s}
 .nr-d button[aria-current=true]::before{width:20px;opacity:1}
 @media(prefers-reduced-motion:reduce){.hm-bg,.nr-d button::before{transition:none}}
