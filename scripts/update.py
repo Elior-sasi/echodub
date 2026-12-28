@@ -2348,6 +2348,8 @@ def compact(base):
                     r[2] = re.sub(r'^טכנאית?\s+מיקס$', 'מיקס', r[2])
                     r[2] = re.sub(r'^(?:טכנאית?\s+)?(הקלטה ומיקס|הקלטה)$', r'טכנאי/ת \1', r[2])  # one gender-neutral name for the recording job
                     r[2] = re.sub(r'^טכנאית?(?=\s)', 'טכנאי/ת', r[2])  # "טכנאי סאונד" for a woman too: one neutral name for every technician job
+        if p.get('plot') and len(p['plot']) > 170:
+            p['plot'] = short_plot(p['plot'])  # every plot a line or two (Elior 28.12)
         if p.get('title') in TITLE_FIX:  # the spelling on the show's own logo (the old one stays as an address + search name)
             p['aka'] = list(dict.fromkeys([p['title']] + (p.get('aka') or [])))
             p['title'] = TITLE_FIX[p['title']]
