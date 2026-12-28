@@ -16,15 +16,52 @@ function okPassword(given) {
   return crypto.timingSafeEqual(a, b);
 }
 
+
+// featured characters chosen for a person (Elior 28.12, א+ב): public/kf.json {name: [{t: "title|y1", r: "role"}]}.
+// The admin sets it with the password; a voice actor sets their own with a private link (k = HMAC of the name).
+const kfKey = name => crypto.createHmac('sha256', 'kf:' + (process.env.ADMIN_PASSWORD || '')).update(String(name || '').normalize('NFC')).digest('base64url').slice(0, 22);
+const kfClean = L => Array.isArray(L) ? L.slice(0, 10).map(x => ({ t: String((x && x.t) || '').slice(0, 300), r: String((x && x.r) || '').slice(0, 200) })).filter(x => x.t) : null;
+async function kfWrite(name, list) {
+  const token = process.env.GH_TOKEN;
+  const gh = async (path, method = 'GET', body) => {
+    const r = await fetch('https://api.github.com/repos/' + REPO + path, { method, headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'echodub' }, body: body ? JSON.stringify(body) : undefined });
+    if (r.status === 404 && method === 'GET') return null;
+    if (!r.ok) throw new Error(path + ' ' + r.status);
+    return r.json();
+  };
+  for (let i = 0; i < 3; i++) {
+    const cur = await gh('/contents/public/kf.json?ref=main');
+    const all = cur ? JSON.parse(Buffer.from(cur.content, 'base64').toString('utf8') || '{}') : {};
+    if (list && list.length) all[name] = list; else delete all[name];
+    try {
+      await gh('/contents/public/kf.json', 'PUT', { message: `דמויות בולטות: ${name}`, branch: 'main', content: Buffer.from(JSON.stringify(all, null, 1)).toString('base64'), ...(cur ? { sha: cur.sha } : {}) });
+      return all[name] || [];
+    } catch (e) { if (i === 2) throw e; }
+  }
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
   const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
   if (!process.env.ADMIN_PASSWORD) return res.status(503).json({ error: 'no password set' });
+  if (b.action === 'kfSelf') {  // a voice actor's own link: no password, only the key made for their name
+    const name = String(b.name || '').normalize('NFC').slice(0, 120), list = kfClean(b.list);
+    const want = Buffer.from(kfKey(name)), got = Buffer.from(String(b.k || ''));
+    if (!name || list == null || want.length !== got.length || !crypto.timingSafeEqual(want, got)) { await new Promise(r => setTimeout(r, 1500)); return res.status(401).json({ error: 'link' }); }
+    if (!process.env.GH_TOKEN) return res.status(503).json({ error: 'no github token' });
+    try { return res.status(200).json({ ok: true, list: await kfWrite(name, list) }); } catch (e) { return res.status(502).json({ error: String(e.message || e) }); }
+  }
   if (!okPassword(req.headers['x-admin-password'])) {
     await new Promise(r => setTimeout(r, 1500)); // slows down guessing
     return res.status(401).json({ error: 'password' });
   }
   if (b.action === 'check') return res.status(200).json({ ok: true });
+  if (b.action === 'kfLink') { const name = String(b.name || '').normalize('NFC').slice(0, 120); return res.status(200).json({ ok: true, k: kfKey(name) }); }
+  if (b.action === 'kfSet') {
+    const name = String(b.name || '').normalize('NFC').slice(0, 120), list = kfClean(b.list);
+    if (!name || list == null) return res.status(400).json({ error: 'list' });
+    try { return res.status(200).json({ ok: true, list: await kfWrite(name, list) }); } catch (e) { return res.status(502).json({ error: String(e.message || e) }); }
+  }
 
   if (b.action === 'views') {
     // page views from Vercel Web Analytics (read only; VERCEL_TOKEN never leaves the server)
