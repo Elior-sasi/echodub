@@ -30,8 +30,47 @@ for p in d["prods"]:
 ops = json.load(open(P("public/openings.json")))
 have = {e.get("mp4") for v in ops.values() for e in (v if isinstance(v, list) else [v])}
 have |= {str(v.get("trailer")) for v in ov.values() if isinstance(v, dict) and v.get("trailer")}  # trailers already set by hand (הארי פוטר)
+
+ORD = {"ראשון": 1, "שני": 2, "שלישי": 3, "רביעי": 4, "חמישי": 5, "שישי": 6}
+def embed_id(e):
+    """which opening / ending a YouTube / Facebook item is, from its label: (end, season, number); None parts = not said"""
+    t = str(e.get("t") or "")
+    end = 1 if ("סיום" in t or e.get("end")) else 0
+    m = re.search(r"עונה\s*(\d+)", t)
+    season = int(m.group(1)) if m else e.get("s")
+    t2 = re.sub(r"עונה\s*\d+", "", t)
+    num = next((v for w, v in ORD.items() if w in t2), None)
+    if num is None:
+        m = re.search(r"(\d+)", t2)
+        num = int(m.group(1)) if m else e.get("n")
+    return end, season, num
+def drop_dup_embeds(ops):
+    """a YouTube / Facebook item whose opening is now on R2 too: only the R2 video stays (Elior 28.12, Muse's conversion);
+    an embed of another opening (opening 2 while R2 has only 1), or one that can't be told apart, stays"""
+    gone = []
+    for k, v in ops.items():
+        L = v if isinstance(v, list) else [v]
+        r2 = [x for x in L if str(x.get("mp4", "")).startswith(PUB) and not x.get("tr")]
+        em = [x for x in L if x.get("yt") or x.get("fb")]
+        if not r2 or not em: continue
+        drop = []
+        for x in em:
+            end, season, num = embed_id(x)
+            same = [y for y in r2 if bool(y.get("end")) == bool(end)]
+            kin = [y for y in em if bool(embed_id(y)[0]) == bool(end)]
+            if season is not None:
+                hit = [y for y in same if (y.get("s") or None) == season and (num is None or (y.get("n") or 1) == num)]
+            elif num is not None:
+                hit = [y for y in same if not y.get("s") and (y.get("n") or 1) == num]
+            else:  # no number: only when it's the one embed of its kind and R2 has exactly one of that kind
+                hit = same if len(kin) == 1 and len(same) == 1 and not same[0].get("s") else []
+            if len(hit) == 1: drop.append(x)
+        if drop:
+            ops[k] = [x for x in L if x not in drop]
+            gone += [f"{k}: {x.get('t') or ('yt ' + x['yt'] if x.get('yt') else 'fb')}" for x in drop]
+    return gone
 RX = re.compile(r"^(.+?)(?:\s*\((\d{4})\))?(?:\s*\(עונה (\d+)\))?(?:\s*\((\d{4})\))?\s*-\s*(פתיח|שיר סיום|טריילר) מדובב(?:\s+(\d+))?\.mp4$", re.I)
-out = {"opening": [], "ending": [], "trailer": [], "no_title": [], "two_titles": [], "bad": []}
+out = {"opening": [], "ending": [], "trailer": [], "embed_removed": [], "no_title": [], "two_titles": [], "bad": []}
 for key in keys:
     m = RX.match(norm(key.split("/")[-1]))
     if not m: continue
@@ -83,6 +122,7 @@ for key in keys:
     own.sort(key=lambda x: (1 if x.get("end") else 0, x.get("s") or 1, x.get("n") or 1))
     L = own + [x for x in L if x not in own]
     ops[t] = L; have.add(url)
-if out["opening"] or out["ending"] or out["trailer"]:
+out["embed_removed"] = drop_dup_embeds(ops)
+if out["opening"] or out["ending"] or out["trailer"] or out["embed_removed"]:
     json.dump(ops, open(P("public/openings.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(out, sys.stdout, ensure_ascii=False, indent=1); print()
