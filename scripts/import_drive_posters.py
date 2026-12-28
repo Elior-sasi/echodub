@@ -6,7 +6,7 @@ LIST.json is {"<drive file id>": {"name": "<file name>", "modifiedTime": "<RFC 3
 (a plain {"<id>": "<name>"} also works; then files count as equally new).
 
 Rules:
-- only files named "<title> (<year>).<jpg|jpeg|png|webp>"; a name without a year in brackets is left alone
+- only files named "<title> (<year>).<jpg|jpeg|png|webp>" or "<title> <year>.<ext>"; a name without a year is left alone
 - matched to a title on the site by its name (or another name of it) and its year (the year shown on the site,
   hand edits included); two titles with that name and year = skipped and reported, never guessed
 - several files for one title: the newest (modifiedTime) wins
@@ -20,7 +20,7 @@ from io import BytesIO
 from PIL import Image
 
 STATE = 'data/drive-posters.json'
-NAME = re.compile(r'^(.*\S)\s*\((\d{4})\)\s*\.(?:jpe?g|png|webp)$', re.I)
+NAME = re.compile(r'^(.*\S)\s*(?:\((\d{4})\)|\s(\d{4}))\s*\.(?:jpe?g|png|webp)$', re.I)  # "<title> (2025).jpg" or "<title> 2025.jpg" (Elior 28.12)
 
 
 def nz(s):
@@ -70,7 +70,7 @@ def main():
             mm = NAME.match(fn.strip())
             if not mm:
                 continue  # no "(year)": not part of the rule
-            key = (nz(mm.group(1)), int(mm.group(2)))
+            key = (nz(mm.group(1)), int(mm.group(2) or mm.group(3)))
         if key not in best or mt > best[key][2]:
             best[key] = (fid, fn, mt)
 
