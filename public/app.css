@@ -935,4 +935,5 @@ html.a-hc .fs-o input:checked+span,html.a-hc .br-ch .chip[aria-current]{border-c
 @media(max-width:520px){.kfp-i{flex-wrap:wrap}.kfp-b{width:100%;justify-content:flex-end}}
 .kfp-i .btn:disabled{opacity:.35;cursor:default}
 
-.fsoc{margin:0 0 10px}.fsoc .fb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.18));text-decoration:none;font-weight:600}.fsoc .fb:hover,.fsoc .fb:focus-visible{border-color:#1877f2}.fsoc .fb svg{color:#1877f2;flex:none}
+.hb-fb .ni{color:#1877f2}
+.nfb .ni{color:#1877f2}
