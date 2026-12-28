@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """New videos in the R2 bucket go to their title's page (Elior 27.12).
 "<title> - פתיח מדובב.mp4" = an opening, "<title> - שיר סיום מדובב.mp4" = an ending song.
+"<title> - טריילר מדובב.mp4" = a dubbed trailer (tr:1, shown as the title's trailer, Elior 28.12).
 "<title> (<year>) - …" picks one of several titles with the same name.
 Reads the bucket with a read-only key (secrets R2_ACCOUNT_ID / R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY),
 writes public/openings.json + a still per video in public/opthumbs. Never replaces anything already there."""
@@ -28,8 +29,9 @@ for p in d["prods"]:
         by.setdefault(norm(t), set()).add(k)
 ops = json.load(open(P("public/openings.json")))
 have = {e.get("mp4") for v in ops.values() for e in (v if isinstance(v, list) else [v])}
-RX = re.compile(r"^(.+?)(?:\s*\((\d{4})\))?(?:\s*\(עונה (\d+)\))?(?:\s*\((\d{4})\))?\s*-\s*(פתיח|שיר סיום) מדובב(?:\s+(\d+))?\.mp4$", re.I)
-out = {"opening": [], "ending": [], "no_title": [], "two_titles": [], "bad": []}
+have |= {str(v.get("trailer")) for v in ov.values() if isinstance(v, dict) and v.get("trailer")}  # trailers already set by hand (הארי פוטר)
+RX = re.compile(r"^(.+?)(?:\s*\((\d{4})\))?(?:\s*\(עונה (\d+)\))?(?:\s*\((\d{4})\))?\s*-\s*(פתיח|שיר סיום|טריילר) מדובב(?:\s+(\d+))?\.mp4$", re.I)
+out = {"opening": [], "ending": [], "trailer": [], "no_title": [], "two_titles": [], "bad": []}
 for key in keys:
     m = RX.match(norm(key.split("/")[-1]))
     if not m: continue
@@ -55,12 +57,15 @@ for key in keys:
     if season: e["s"] = int(season)
     if num and int(num) > 1: e["n"] = int(num)
     tag = (f" (עונה {season})" if season else "") + (f" {num}" if num else "")
+    if kind == "טריילר":
+        if any(x.get("tr") for x in L): out["bad"].append(f"{key}: כבר יש טריילר לכותר"); continue
+        e["tr"] = 1; L.append(e); ops[t] = L; have.add(url); out["trailer"].append(t); continue
     if kind == "שיר סיום":
         e["end"] = 1; L.append(e); out["ending"].append(t + tag)
     else:
         L.insert(0, e); out["opening"].append(t + tag)
     # this title's own files: openings by season and number, then ending songs; labels made here unless set by hand
-    own = [x for x in L if str(x.get("mp4", "")).startswith(PUB)]
+    own = [x for x in L if str(x.get("mp4", "")).startswith(PUB) and not x.get("tr")]
     AUTO = re.compile(r"^(פתיח|שיר סיום)( - עונה \d+)?( \d+| \(\d+\))?$")
     seasons = any(x.get("s") for x in own)
     for x in own:
@@ -78,6 +83,6 @@ for key in keys:
     own.sort(key=lambda x: (1 if x.get("end") else 0, x.get("s") or 1, x.get("n") or 1))
     L = own + [x for x in L if x not in own]
     ops[t] = L; have.add(url)
-if out["opening"] or out["ending"]:
+if out["opening"] or out["ending"] or out["trailer"]:
     json.dump(ops, open(P("public/openings.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(out, sys.stdout, ensure_ascii=False, indent=1); print()
