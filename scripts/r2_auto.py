@@ -84,6 +84,26 @@ def drop_dup_embeds(ops):
             ops[k] = [x for x in L if x not in drop]
             gone += [f"{k}: {x.get('t') or ('yt ' + x['yt'] if x.get('yt') else 'fb')}" for x in drop]
     return gone
+def relabel(L):
+    # this title's own files: openings by season and number, then ending songs; labels made here unless set by hand
+    own = [x for x in L if str(x.get("mp4", "")).startswith(PUB) and not x.get("tr")]
+    AUTO = re.compile(r"^(פתיח|שיר סיום)( - עונה \d+)?( \d+| \(\d+\))?$")
+    seasons = any(x.get("s") for x in own)
+    for x in own:
+        if x.get("t") and not AUTO.match(x["t"]): continue
+        base = "שיר סיום" if x.get("end") else "פתיח"
+        many = sum(1 for y in own if bool(y.get("end")) == bool(x.get("end")) and (not seasons or (y.get("s") or 1) == (x.get("s") or 1))) > 1
+        if seasons:
+            x["t"] = f"{base} - עונה {x.get('s') or 1}" + (f" ({x.get('n') or 1})" if many else "")
+        elif many:
+            x["t"] = f"{base} {x.get('n') or 1}"
+        elif x.get("end"):
+            x["t"] = base
+        else:
+            x.pop("t", None)
+    own.sort(key=lambda x: (1 if x.get("end") else 0, x.get("s") or 1, x.get("n") or 1))
+    return own + [x for x in L if x not in own]
+
 RX = re.compile(r"^(.+?)(?:\s*\((\d{4})\))?(?:\s*\(עונה (\d+)\))?(?:\s*\((\d{4})\))?\s*-\s*(פתיח|שיר סיום|טריילר) מדובב(?:\s+(\d+))?\.mp4$", re.I)
 out = {"opening": [], "ending": [], "trailer": [], "embed_removed": [], "file_gone": [], "no_title": [], "two_titles": [], "bad": []}
 for key in keys:
@@ -118,27 +138,15 @@ for key in keys:
         e["end"] = 1; L.append(e); out["ending"].append(t + tag)
     else:
         L.insert(0, e); out["opening"].append(t + tag)
-    # this title's own files: openings by season and number, then ending songs; labels made here unless set by hand
-    own = [x for x in L if str(x.get("mp4", "")).startswith(PUB) and not x.get("tr")]
-    AUTO = re.compile(r"^(פתיח|שיר סיום)( - עונה \d+)?( \d+| \(\d+\))?$")
-    seasons = any(x.get("s") for x in own)
-    for x in own:
-        if x.get("t") and not AUTO.match(x["t"]): continue
-        base = "שיר סיום" if x.get("end") else "פתיח"
-        many = sum(1 for y in own if bool(y.get("end")) == bool(x.get("end")) and (not seasons or (y.get("s") or 1) == (x.get("s") or 1))) > 1
-        if seasons:
-            x["t"] = f"{base} - עונה {x.get('s') or 1}" + (f" ({x.get('n') or 1})" if many else "")
-        elif many:
-            x["t"] = f"{base} {x.get('n') or 1}"
-        elif x.get("end"):
-            x["t"] = base
-        else:
-            x.pop("t", None)
-    own.sort(key=lambda x: (1 if x.get("end") else 0, x.get("s") or 1, x.get("n") or 1))
-    L = own + [x for x in L if x not in own]
+    L = relabel(L)
     ops[t] = L; have.add(url)
 out["embed_removed"] = drop_dup_embeds(ops)
+for t in ops:  # labels follow what is there now (a file renamed or removed changes the count)
+    L0 = ops[t] if isinstance(ops[t], list) else [ops[t]]
+    if any(str(x.get("mp4", "")).startswith(PUB) for x in L0):
+        L1 = relabel(json.loads(json.dumps(L0)))
+        if json.dumps(L1, ensure_ascii=False) != json.dumps(L0, ensure_ascii=False): ops[t] = L1; out.setdefault("relabeled", []).append(t)
 out["file_gone"] = gone_files
-if out["opening"] or out["ending"] or out["trailer"] or out["embed_removed"] or gone_files:
+if out["opening"] or out["ending"] or out["trailer"] or out["embed_removed"] or gone_files or out.get("relabeled"):
     json.dump(ops, open(P("public/openings.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(out, sys.stdout, ensure_ascii=False, indent=1); print()
