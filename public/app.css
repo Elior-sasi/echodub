@@ -923,7 +923,7 @@ html.a-hc .fs-o input:checked+span,html.a-hc .br-ch .chip[aria-current]{border-c
 .st-was{display:block;color:var(--mu);font-size:.9rem;font-weight:400;margin:2px 0 0}
 .st-l .stn{display:flex;flex-direction:column;gap:2px}.st-l .stn .st-was{margin:0}
 /* person page year filter: every year visible, wrapped over lines (Kobi 28.12: the early years were cut off with no way to reach them) */
-.jump.yrs{flex-wrap:wrap;overflow:visible;margin-inline:0}
+.jump.yrs{flex-wrap:nowrap;overflow-x:auto;margin-inline:0;scroll-padding-inline:16px}
 .jump.yrs .chip{min-height:40px;padding-inline:12px}
 /* featured-character picker (/kf) */
 .kfp-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -937,3 +937,6 @@ html.a-hc .fs-o input:checked+span,html.a-hc .br-ch .chip[aria-current]{border-c
 
 .hb-fb .ni{color:#1877f2}
 .nfb .ni{color:#1877f2}
+.jump.yrs .chip[aria-pressed=true],.jump.yrs .chip.on{color:var(--tx);border:2px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box;font-weight:700}
+html.a-hc .jump.yrs .chip[aria-pressed=true],html.a-hc .jump.yrs .chip.on{background:var(--bg);border-color:currentColor}
+@media(forced-colors:active){.jump.yrs .chip[aria-pressed=true]{border-color:Highlight}}
