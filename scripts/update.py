@@ -1027,6 +1027,17 @@ def official_names(prods, tm, cache):
             p['title'] = cache[ck]; n += 1
     log('official names from the wiki + TMDB:', n)
 
+def short_plot(t):
+    """TMDB overviews run long; the site's plots are a line or two (Elior 28.12): whole sentences up to ~170 characters"""
+    t = re.sub(r'\s+', ' ', t or '').strip()
+    S = re.split(r'(?<=[.!?])\s+', t)
+    out = ''
+    for x in S:
+        if out and (len(out) >= 60 or len(out) + 1 + len(x) > 170):
+            break
+        out = (out + ' ' + x).strip()
+    return out if len(out) <= 200 else out[:out.rfind(' ', 0, 170)].rstrip(',;:-') + '...'
+
 def add_tmdb_plots(prods, limit=700):
     """a Hebrew plot from TMDB for a dubbed title that has none (Elior 28.12): only when TMDB has the same original name
     and a year within one of ours, and a Hebrew overview; nothing guessed. Cached, so a title is asked once."""
@@ -1078,7 +1089,7 @@ def add_tmdb_plots(prods, limit=700):
             if asked % 100 == 0:
                 save_cache('tmdb', cache)
         if cache.get(ck):
-            p['plot'] = cache[ck]; filled += 1
+            p['plot'] = short_plot(cache[ck]); filled += 1
     save_cache('tmdb', cache)
     log('tmdb: plots filled', filled, '(asked', asked, ')')
     return filled
