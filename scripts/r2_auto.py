@@ -11,6 +11,7 @@ PUB = "https://pub-e74a67901205478f876316bd3eef42ea.r2.dev/"
 BUCKET = os.environ.get("R2_BUCKET", "echodub")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def P(*a): return os.path.join(ROOT, *a)
+def tk(s): return re.sub(r"[?!.:]+", "", norm(s)).strip()  # a file name may leave out the title's "?" (לאן נעלמה כרמן סן דיאגו?)
 def norm(s): return re.sub(r"\s+", " ", unicodedata.normalize("NFC", s).replace("׳", "'").replace("’", "'")).strip()
 
 s3 = boto3.client("s3", endpoint_url=f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com",
@@ -21,12 +22,12 @@ for page in s3.get_paginator("list_objects_v2").paginate(Bucket=BUCKET):
 
 d = json.load(open(P("public/data.json")))
 ov = json.load(open(P("public/overrides.json")))
-merged = set((ov.get("_tmerge") or {}).keys())
+merged = set((ov.get("_tmerge") or {}).keys()) | set((ov.get("_tparts") or {}).keys())
 by = {}
 for p in d["prods"]:
     k = p["title"] + "|" + str(p.get("y1") or "")
     for t in [p["title"]] + list(p.get("aka") or []):
-        by.setdefault(norm(t), set()).add(k)
+        by.setdefault(tk(t), set()).add(k)
 ops = json.load(open(P("public/openings.json")))
 # a video deleted or renamed in the bucket leaves the site too (Elior 28.12): only files really in the bucket stay
 live = {PUB + urllib.parse.quote(k) for k in keys}
@@ -115,7 +116,7 @@ for key in keys:
     url = PUB + urllib.parse.quote(key)
     if url in have: continue
     name, year, season, kind, num = m.group(1), m.group(2) or m.group(4), m.group(3), m.group(5), m.group(6)
-    cands = sorted(by.get(norm(name), set()))
+    cands = sorted(by.get(tk(name), set()))
     if year: cands = [c for c in cands if c.endswith("|" + year)]
     if not cands: out["no_title"].append(key); continue
     if len(cands) > 1: out["two_titles"].append(key + " → " + ", ".join(cands)); continue
