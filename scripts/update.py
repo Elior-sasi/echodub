@@ -1466,6 +1466,8 @@ def merge_spellings(prods):
         p['cr'] = out
 
 INVIS = re.compile('[\u200b\u200c\u200d\u2060\ufeff\u200e\u200f\u202a-\u202e\u2066-\u2069]')
+TITLE_FIX = {'לאן נעלמה כרמן סן דיאגו?': 'לאן נעלמה כרמן סאן-דייגו?'}  # Elior/Muse 28.12: as on the opening's logo
+
 def clean_role(r):
     """Invisible characters out (a zero-width space made "צין-פאו" a different name from the picture's file, Muse 27.12),
     and a part said twice once ("ג'וליאנה / ג'וליאנה (דיבור)" -> "ג'וליאנה (דיבור)")."""
@@ -2279,6 +2281,10 @@ def compact(base):
                     r[2] = re.sub(r'^טכנאית?\s+מיקס$', 'מיקס', r[2])
                     r[2] = re.sub(r'^(?:טכנאית?\s+)?(הקלטה ומיקס|הקלטה)$', r'טכנאי/ת \1', r[2])  # one gender-neutral name for the recording job
                     r[2] = re.sub(r'^טכנאית?(?=\s)', 'טכנאי/ת', r[2])  # "טכנאי סאונד" for a woman too: one neutral name for every technician job
+        if p.get('title') in TITLE_FIX:  # the spelling on the show's own logo (the old one stays as an address + search name)
+            p['aka'] = list(dict.fromkeys([p['title']] + (p.get('aka') or [])))
+            p['title'] = TITLE_FIX[p['title']]
+            if p.get('base') in TITLE_FIX: p['base'] = TITLE_FIX[p['base']]
         q = {k: v for k, v in p.items() if k not in ('src', 'cr') and v not in (None, '', [], False)}
         if q.get('orig'):
             q['orig'] = re.sub(r'\s*\((?:19|20)\d\d\)\s*$', '', q['orig'])  # the year was only there to tell two shows apart
