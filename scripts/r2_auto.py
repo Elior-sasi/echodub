@@ -60,16 +60,20 @@ def embed_id(e):
         num = int(m.group(1)) if m else e.get("n")
     return end, season, num
 def drop_dup_embeds(ops):
-    """a YouTube / Facebook item whose opening is now on R2 too: only the R2 video stays (Elior 28.12, Muse's conversion);
-    an embed of another opening (opening 2 while R2 has only 1), or one that can't be told apart, stays"""
+    """a YouTube / Facebook item whose opening is now on R2 too is hidden ("dup": the R2 url), not deleted (Elior 28.12):
+    if that R2 file later leaves the bucket, the embed shows again by itself. An embed of another opening stays shown."""
     gone = []
     for k, v in ops.items():
         L = v if isinstance(v, list) else [v]
         r2 = [x for x in L if str(x.get("mp4", "")).startswith(PUB) and not x.get("tr")]
+        urls = {x["mp4"] for x in r2}
         em = [x for x in L if x.get("yt") or x.get("fb")]
-        if not r2 or not em: continue
-        drop = []
         for x in em:
+            if x.get("dup") and x["dup"] not in urls:
+                x.pop("dup"); gone.append(f"{k}: shown again - {x.get('t') or 'embed'}")  # its R2 copy is gone
+        if not r2: continue
+        for x in em:
+            if x.get("dup"): continue
             end, season, num = embed_id(x)
             same = [y for y in r2 if bool(y.get("end")) == bool(end)]
             kin = [y for y in em if bool(embed_id(y)[0]) == bool(end)]
@@ -77,12 +81,11 @@ def drop_dup_embeds(ops):
                 hit = [y for y in same if (y.get("s") or None) == season and (num is None or (y.get("n") or 1) == num)]
             elif num is not None:
                 hit = [y for y in same if not y.get("s") and (y.get("n") or 1) == num]
-            else:  # no number: only when it's the one embed of its kind and R2 has exactly one of that kind
+            else:
                 hit = same if len(kin) == 1 and len(same) == 1 and not same[0].get("s") else []
-            if len(hit) == 1: drop.append(x)
-        if drop:
-            ops[k] = [x for x in L if x not in drop]
-            gone += [f"{k}: {x.get('t') or ('yt ' + x['yt'] if x.get('yt') else 'fb')}" for x in drop]
+            if len(hit) == 1:
+                x["dup"] = hit[0]["mp4"]
+                gone.append(f"{k}: hidden - {x.get('t') or ('yt ' + x['yt'] if x.get('yt') else 'fb')}")
     return gone
 def relabel(L):
     # this title's own files: openings by season and number, then ending songs; labels made here unless set by hand
