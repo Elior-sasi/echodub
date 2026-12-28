@@ -940,3 +940,8 @@ html.a-hc .fs-o input:checked+span,html.a-hc .br-ch .chip[aria-current]{border-c
 .jump.yrs .chip[aria-pressed=true],.jump.yrs .chip.on{color:var(--tx);border:2px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box;font-weight:700}
 html.a-hc .jump.yrs .chip[aria-pressed=true],html.a-hc .jump.yrs .chip.on{background:var(--bg);border-color:currentColor}
 @media(forced-colors:active){.jump.yrs .chip[aria-pressed=true]{border-color:Highlight}}
+.yrpk{display:flex;flex-direction:column;gap:10px}.yrs2{flex-wrap:wrap;gap:8px}.yrs2 .chip{min-height:40px;padding-inline:14px}
+.yrs .chip.dec[aria-expanded=true]{border:2px solid #6FA8FF;font-weight:700}
+.yrs2 .chip[aria-pressed=true]{color:var(--tx);border:2px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box;font-weight:700}
+html.a-hc .yrs2 .chip[aria-pressed=true],html.a-hc .yrs .chip.dec[aria-expanded=true]{background:var(--bg);border-color:currentColor}
+.yrpk .yrs{flex-wrap:wrap;overflow:visible}
