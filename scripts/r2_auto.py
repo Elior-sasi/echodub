@@ -28,6 +28,21 @@ for p in d["prods"]:
     for t in [p["title"]] + list(p.get("aka") or []):
         by.setdefault(norm(t), set()).add(k)
 ops = json.load(open(P("public/openings.json")))
+# a video deleted or renamed in the bucket leaves the site too (Elior 28.12): only files really in the bucket stay
+live = {PUB + urllib.parse.quote(k) for k in keys}
+gone_files = []
+if keys:  # an empty listing is a read problem, not an empty bucket - nothing is removed then
+    for t in list(ops):
+        L = ops[t] if isinstance(ops[t], list) else [ops[t]]
+        keep = [x for x in L if not (str(x.get("mp4", "")).startswith(PUB) and x["mp4"] not in live)]
+        for x in L:
+            if x not in keep:
+                gone_files.append(t + ": " + urllib.parse.unquote(x["mp4"][len(PUB):]))
+                th = str(x.get("poster") or "")
+                if th.startswith("/opthumbs/") and os.path.exists(P("public" + th.split("?")[0])): os.remove(P("public" + th.split("?")[0]))
+        if len(keep) != len(L):
+            if keep: ops[t] = keep
+            else: del ops[t]
 have = {e.get("mp4") for v in ops.values() for e in (v if isinstance(v, list) else [v])}
 have |= {str(v.get("trailer")) for v in ov.values() if isinstance(v, dict) and v.get("trailer")}  # trailers already set by hand (הארי פוטר)
 
@@ -70,7 +85,7 @@ def drop_dup_embeds(ops):
             gone += [f"{k}: {x.get('t') or ('yt ' + x['yt'] if x.get('yt') else 'fb')}" for x in drop]
     return gone
 RX = re.compile(r"^(.+?)(?:\s*\((\d{4})\))?(?:\s*\(עונה (\d+)\))?(?:\s*\((\d{4})\))?\s*-\s*(פתיח|שיר סיום|טריילר) מדובב(?:\s+(\d+))?\.mp4$", re.I)
-out = {"opening": [], "ending": [], "trailer": [], "embed_removed": [], "no_title": [], "two_titles": [], "bad": []}
+out = {"opening": [], "ending": [], "trailer": [], "embed_removed": [], "file_gone": [], "no_title": [], "two_titles": [], "bad": []}
 for key in keys:
     m = RX.match(norm(key.split("/")[-1]))
     if not m: continue
@@ -123,6 +138,7 @@ for key in keys:
     L = own + [x for x in L if x not in own]
     ops[t] = L; have.add(url)
 out["embed_removed"] = drop_dup_embeds(ops)
-if out["opening"] or out["ending"] or out["trailer"] or out["embed_removed"]:
+out["file_gone"] = gone_files
+if out["opening"] or out["ending"] or out["trailer"] or out["embed_removed"] or gone_files:
     json.dump(ops, open(P("public/openings.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(out, sys.stdout, ensure_ascii=False, indent=1); print()
