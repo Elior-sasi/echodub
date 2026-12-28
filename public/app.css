@@ -922,3 +922,6 @@ html.a-hc .fs-o input:checked+span,html.a-hc .br-ch .chip[aria-current]{border-c
 @media(forced-colors:active){.fs-o input:checked+span{border-color:Highlight}}
 .st-was{display:block;color:var(--mu);font-size:.9rem;font-weight:400;margin:2px 0 0}
 .st-l .stn{display:flex;flex-direction:column;gap:2px}.st-l .stn .st-was{margin:0}
+/* person page year filter: every year visible, wrapped over lines (Kobi 28.12: the early years were cut off with no way to reach them) */
+.jump.yrs{flex-wrap:wrap;overflow:visible;margin-inline:0}
+.jump.yrs .chip{min-height:40px;padding-inline:12px}
