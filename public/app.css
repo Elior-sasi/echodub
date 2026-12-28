@@ -920,3 +920,5 @@ html.a-still nav.tabs .tb-lens,html.a-still nav.tabs a .ni{transition:none}
 html.a-light .br-ch .chip[aria-current],html.a-light .fs-o input:checked+span{border-color:#B84A00}
 html.a-hc .fs-o input:checked+span,html.a-hc .br-ch .chip[aria-current]{border-color:currentColor}
 @media(forced-colors:active){.fs-o input:checked+span{border-color:Highlight}}
+.st-was{display:block;color:var(--mu);font-size:.9rem;font-weight:400;margin:2px 0 0}
+.st-l .stn{display:flex;flex-direction:column;gap:2px}.st-l .stn .st-was{margin:0}
