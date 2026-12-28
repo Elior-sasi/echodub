@@ -1027,6 +1027,62 @@ def official_names(prods, tm, cache):
             p['title'] = cache[ck]; n += 1
     log('official names from the wiki + TMDB:', n)
 
+def add_tmdb_plots(prods, limit=700):
+    """a Hebrew plot from TMDB for a dubbed title that has none (Elior 28.12): only when TMDB has the same original name
+    and a year within one of ours, and a Hebrew overview; nothing guessed. Cached, so a title is asked once."""
+    key = os.environ.get('TMDB_KEY', '').strip()
+    if not key:
+        return 0
+    cache = load_cache('tmdb')
+    auth = {'Authorization': 'Bearer ' + key} if len(key) > 40 else {}
+    def tm(path, **q):
+        if not auth:
+            q['api_key'] = key
+        url = 'https://api.themoviedb.org/3' + path + '?' + urllib.parse.urlencode(q)
+        req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/json', **auth})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read().decode())
+    nk = lambda x: re.sub(r'[^0-9a-z\u0590-\u05ff]+', '', (x or '').lower())
+    asked = filled = 0
+    for p in prods:
+        if p.get('plot') or not p['cr'] or not p.get('orig') or not p.get('y1'):
+            continue
+        orig = re.sub(r'\s*\((?:19|20)\d\d\)\s*$', '', p['orig']).strip()
+        ck = f"plot|{p['title']}|{p.get('y1')}|v1"
+        if ck not in cache:
+            if asked >= limit:
+                continue
+            asked += 1
+            got = ''
+            kinds = ['tv', 'movie'] if p.get('kind') == 'סדרה' else ['movie', 'tv'] if p.get('kind') == 'סרט' else ['tv', 'movie']
+            try:
+                for kd in kinds:
+                    res = tm(f'/search/{kd}', query=orig, language='he-IL', include_adult='false').get('results') or []
+                    for r in res[:8]:
+                        on = r.get('original_name') or r.get('original_title') or ''
+                        en = r.get('name') or r.get('title') or ''
+                        yr = (r.get('first_air_date') or r.get('release_date') or '')[:4]
+                        if not yr.isdigit() or abs(int(yr) - int(p['y1'])) > 1:
+                            continue
+                        if nk(on) != nk(orig) and nk(en) != nk(orig):
+                            continue
+                        ov = (r.get('overview') or '').strip()
+                        if ov and re.search('[\u0590-\u05FF]', ov):
+                            got = ov
+                        break
+                    if got:
+                        break
+            except Exception:
+                continue  # asked again another night
+            cache[ck] = got
+            if asked % 100 == 0:
+                save_cache('tmdb', cache)
+        if cache.get(ck):
+            p['plot'] = cache[ck]; filled += 1
+    save_cache('tmdb', cache)
+    log('tmdb: plots filled', filled, '(asked', asked, ')')
+    return filled
+
 def add_tmdb_posters(prods, limit=2600):
     key = os.environ.get('TMDB_KEY', '').strip()
     if not key:
@@ -2710,6 +2766,7 @@ def main():
     log('english names given in hebrew:', tr)
     hebrew_by_sound(base['prods'])
     add_tmdb_posters(base['prods'])
+    add_tmdb_plots(base['prods'])
     one_episode(base['prods'])
     drop_empty_twins(base['prods'])
     vod_one(base['prods'])
