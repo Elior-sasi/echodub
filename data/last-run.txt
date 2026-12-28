@@ -54,7 +54,7 @@ movieland: 17 titles with data
 wiki: articles 166
 wiki: 3 titles with data
 hotcinema: 14 titles with data
-cartoons: series 479 to read 413
+cartoons: series 479 to read 66
 cartoons: 66 titles with data
 english names given in hebrew: 1020
 english names matched to hebrew by sound: 61
@@ -63,6 +63,7 @@ poster suggestions for review: 75
 official names from the wiki + TMDB: 7
 tmdb: streaming services added for 249
 tmdb: looked up 0
+tmdb: plots filled 228 (asked 446 )
 dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הדרדסים 1981 The Smurfs
 dropped empty twin סמי הכבאי 1987 Sam Tân
@@ -130,12 +131,12 @@ posters: 3007
   joined: אנגרי בירדס - הסרט 3 2026 <- אנגרי בירדס 3 2026
 joined duplicate titles: 57
 company names dropped from credits 116
-israeli cinema posters: found 189 used 9
+israeli cinema posters: found 192 used 9
 more posters: looked up 0 in use 239
 studio parts: archive crew credits placed 14
 trailers: looked up by name 0
 trailers: known 358 matched 158
-now showing (Planet, Cinema City): 5 dubbed, marked 0 ['אנגריבירדס3', 'אנגריבירדסהסרט3', 'הקסעולםמכושף', 'הקרבעלהבית', 'חתולתעלול']
+now showing (Planet, Cinema City): 4 dubbed, marked 0 ['אנגריבירדס3', 'אנגריבירדסהסרט3', 'הקסעולםמכושף', 'חתולתעלול']
 united king: films 1352 pages read 77 posters 0 premieres 22 trailers 39
 freetv error HTTP Error 403: Forbidden
 freetv error HTTP Error 403: Forbidden
@@ -145,9 +146,9 @@ FREE TV matched 57 of 63
   joined: קרוקודייל לייל 2022 <- קרוקודייל לייל 2022
 joined duplicate titles: 1
 character pictures from the dub wiki 16185
-character pictures: asked 0 titles with pictures 2183 pictures 22320
+character pictures: asked 0 titles with pictures 2272 pictures 22960
 birth dates for 991 people
 dub years from the wiki: 1540
 song names moved to music: 231
-titles set by hand: 16
-merged: +399 titles, +22656 credits, total 3996 titles
+titles set by hand: 20
+merged: +399 titles, +22656 credits, total 4000 titles
