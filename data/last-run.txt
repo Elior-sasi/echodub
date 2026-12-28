@@ -1,5 +1,5 @@
 dubdb: pages in category 1678
-dubdb: changed pages 6
+dubdb: changed pages 3
 dubdb: posters to resolve 0
 dubdb: english-hebrew name pairs 3580
 dubdb: 1641 titles with data
@@ -54,7 +54,7 @@ movieland: 17 titles with data
 wiki: articles 166
 wiki: 3 titles with data
 hotcinema: 14 titles with data
-cartoons: series 479 to read 0
+cartoons: series 479 to read 413
 cartoons: 66 titles with data
 english names given in hebrew: 1020
 english names matched to hebrew by sound: 61
@@ -136,7 +136,7 @@ studio parts: archive crew credits placed 14
 trailers: looked up by name 0
 trailers: known 358 matched 158
 now showing (Planet, Cinema City): 5 dubbed, marked 0 ['אנגריבירדס3', 'אנגריבירדסהסרט3', 'הקסעולםמכושף', 'הקרבעלהבית', 'חתולתעלול']
-united king: films 1351 pages read 77 posters 0 premieres 22 trailers 39
+united king: films 1352 pages read 77 posters 0 premieres 22 trailers 39
 freetv error HTTP Error 403: Forbidden
 freetv error HTTP Error 403: Forbidden
 freetv: dubbed titles 63
@@ -144,8 +144,8 @@ yes matched 61 of 66
 FREE TV matched 57 of 63
   joined: קרוקודייל לייל 2022 <- קרוקודייל לייל 2022
 joined duplicate titles: 1
-character pictures from the dub wiki 16183
-character pictures: asked 0 titles with pictures 2183 pictures 22319
+character pictures from the dub wiki 16185
+character pictures: asked 0 titles with pictures 2183 pictures 22320
 birth dates for 991 people
 dub years from the wiki: 1540
 song names moved to music: 231
