@@ -62,7 +62,7 @@ module.exports = async (req, res) => {
 <linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#6FA8FF"/></linearGradient>
 </defs>
 <rect width="1200" height="630" fill="#0b0c0f"/><rect width="1200" height="630" fill="url(#o)"/><rect width="1200" height="630" fill="url(#b)"/>
-${round && pic ? `<circle cx="${1200 - 90 - 200}" cy="315" r="210" fill="#FF8A3D"/>` : ''}
+${round && pic ? `<circle cx="${1200 - 90 - 200}" cy="315" r="210" fill="url(#w)"/>` : ''}
 ${k ? t(right, top - size * 0.95, k, 32, '#FF8A3D', 500) : ''}
 ${lines.map((l, i) => t(right, top + i * size * 1.08, l, size, '#f2f2f4', 700)).join('')}
 ${s ? t(right, top + (lines.length - 1) * size * 1.08 + 62, s, 34, '#b8b8c2', 400) : ''}

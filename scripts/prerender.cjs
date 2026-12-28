@@ -90,7 +90,7 @@ if (!shell.includes(LOADING) || !shell.includes('<title>')) throw new Error('ind
 
 // share picture (design A, Elior 26.12): made by /api/og from the details given here; a picture set by hand ("ogimage") wins
 const num = n => Number(n).toLocaleString('he-IL');
-const ogUrl = o => o.hand || `${SITE}/api/og?` + new URLSearchParams(Object.entries({ h: o.h, k: o.k || '', s: o.s || '', i: o.i || '', r: o.r ? '1' : '' }).filter(([, v]) => v)).toString();
+const ogUrl = o => o.hand || `${SITE}/api/og?` + new URLSearchParams(Object.entries({ h: o.h, k: o.k || '', s: o.s || '', i: o.i || '', r: o.r ? '1' : '', v: o.r ? '2' : '' }).filter(([, v]) => v)).toString();
 function page(url, title, desc, body, img, type, ld, og) {
   const head = [
     `<title>${esc(title)}</title>`,
