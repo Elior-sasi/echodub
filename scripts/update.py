@@ -2782,6 +2782,12 @@ def main():
     add_tmdb_plots(base['prods'])
     one_episode(base['prods'])
     drop_empty_twins(base['prods'])
+    try:  # titles Elior removed from the site (overrides _tdrop "title|y1", 29.12: a fake dub)
+        _dr = set(json.load(open(os.path.join(ROOT, 'public', 'overrides.json'), encoding='utf-8')).get('_tdrop') or [])
+        if _dr:
+            _n = len(base['prods']); base['prods'][:] = [p for p in base['prods'] if f"{p.get('title')}|{p.get('y1')}" not in _dr]; log('titles dropped by _tdrop', _n - len(base['prods']))
+    except Exception as e:
+        log('_tdrop FAILED', e)
     vod_one(base['prods'])
     try:
         anim_check(base['prods'])
