@@ -1060,9 +1060,9 @@ html.a-light .ie{color:#9a4a10}html.a-light .ie-bar{color:#9a4a10}
 /* header buttons on one row with the logo (Elior 29.12, option א) */
 @media(max-width:859px){header.top .hb{gap:0}header.top .hb-b{min-width:44px;padding:2px 2px;font-size:.66rem}}
 /* phone header as a grid: logo and the three buttons always share the first row, search below (29.12: with large iPhone text they wrapped) */
-@media(max-width:859px){header.top .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px}header.top .bar>.brand{grid-column:1;grid-row:1;min-width:0}header.top .bar>.hb{grid-column:2;grid-row:1;position:static;margin:0}header.top .bar>.search{grid-column:1/-1;grid-row:2}header.top .bar>nav.main{display:none}header.top .brand b{font-size:1.6rem}}
+@media(max-width:859px){header.top .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px}header.top .bar>.brand{grid-column:1;grid-row:1;min-width:0}header.top .bar>.hb{grid-column:2;grid-row:1;position:static;margin:0}header.top .bar>.search{grid-column:1/-1;grid-row:2}header.top .bar>nav.main{display:none}header.top .brand b{font-size:1.95rem}header.top .brand>svg{width:48px;height:43px}}
 /* the logo keeps its full size; only very narrow screens shrink it (Elior 29.12: "הלוגו קטן יותר?") */
-@media(max-width:359px){header.top .brand b{font-size:clamp(1.25rem,6.6vw,1.6rem)}header.top .brand small{font-size:.74rem}}
+@media(max-width:359px){header.top .brand b{font-size:clamp(1.25rem,7.6vw,1.95rem)}header.top .brand>svg{width:40px;height:36px}header.top .brand small{font-size:.74rem}}
 /* the bottom bar is never a page-scroll area: swiping across it always moves the lens, also right after scrolling the page (Elior 29.12) */
 nav.tabs{touch-action:none;overscroll-behavior:contain}
 
