@@ -209,7 +209,7 @@ export default async function handler(req, res) {
       return res.status(502).json({ error: String(e.message || e) });
     }
   }
-  if (b.action === 'aka' || b.action === 'since' || b.action === 'tmerge' || b.action === 'untmerge' || b.action === 'qok' || b.action === 'rolefix') {
+  if (b.action === 'aka' || b.action === 'since' || b.action === 'life' || b.action === 'tmerge' || b.action === 'untmerge' || b.action === 'qok' || b.action === 'rolefix') {
     // nicknames (_aka) and two entries of one title joined (_tmerge), kept in overrides.json
     const t = v => String(v || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 160);
     try {
@@ -229,6 +229,13 @@ export default async function handler(req, res) {
         all._rolefix = all._rolefix || {};
         all._rolefix[f] = Object.assign(all._rolefix[f] || {}, { [from]: to });
         map = all._rolefix; msg = 'תיקון דמות: ' + from + ' -> ' + to;
+      } else if (b.action === 'life') {
+        // a birth date set from the page itself (inline editing, Elior 29.12); '' clears it, a death date already there stays
+        const name = t(b.name), bd = String(b.birth || '');
+        if (!name || (bd && !/^\d{4}(-\d{2}-\d{2})?$/.test(bd))) return res.status(400).json({ error: 'life' });
+        all._life = all._life || {}; const old = all._life[name] || ['', ''];
+        if (bd || old[1]) all._life[name] = [bd, old[1] || '']; else delete all._life[name];
+        map = all._life; msg = 'תאריך לידה: ' + name;
       } else if (b.action === 'since') {
         // the year a voice actor started (from their own report): no credit of theirs shows before it
         const name = t(b.name), y = Number(b.year);
@@ -268,6 +275,7 @@ export default async function handler(req, res) {
       if ('distEn' in fields) f.distEn = t(fields.distEn, 120);
       if ('trailer' in fields) f.trailer = /^[\w-]{11}$/.test(String(fields.trailer || '')) ? fields.trailer : '';
       if ('kind' in fields) f.kind = ['סרט', 'סדרה', 'תוכנית', 'אחר'].includes(fields.kind) ? fields.kind : '';
+      if ('plot' in fields) f.plot = t(fields.plot, 1500);  // the plot, written by hand on the page (inline editing)
       // a TMDB poster approved from the review queue, or a suggestion turned down
       if ('tposter' in fields) f.tposter = /^\/[\w-]+\.(?:jpg|png)$/.test(String(fields.tposter || '')) ? fields.tposter : '';
       if ('pcno' in fields) f.pcno = fields.pcno ? true : undefined;
