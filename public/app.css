@@ -971,3 +971,13 @@ html.a-light .nr-s{background:var(--bg);border-color:var(--line,#ddd)}
 .nr-d button[aria-current=true]::before{width:20px;opacity:1}
 @media(prefers-reduced-motion:reduce){.hm-bg,.nr-d button::before{transition:none}}
 .fol-row.fr3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,5.4em),1fr));gap:8px;width:100%;justify-self:stretch}.fol-row.fr3 .btn{min-width:0;justify-content:center;padding-inline:8px;gap:6px}
+.adm-top{margin:4px 0 8px}.adm-q label{font-weight:700;display:block;margin-bottom:6px}.adm-q input{width:100%;min-height:48px;font-size:1.05rem}
+.adm-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px;scrollbar-width:none}.adm-tabs::-webkit-scrollbar{display:none}
+.adm-tabs [role=tab]{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line,#333);background:none;color:var(--tx);font:inherit;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.adm-tabs [role=tab][aria-selected=true]{border:2px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box;font-weight:700}
+.adm-b{min-width:22px;height:22px;border-radius:11px;background:var(--or);color:#0B0B0D;font-size:.8rem;font-weight:800;display:inline-grid;place-items:center;padding:0 6px}
+.adm-card{margin-top:10px;padding:14px;border-radius:16px;background:var(--card,#17171C);border:1px solid var(--line,#2a2a30)}
+.adm-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5em),1fr));gap:8px;margin-top:10px}.adm-acts .btn{justify-content:center;min-height:48px}
+.adm-fab{position:fixed;inset-inline-start:16px;bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:60;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--or);color:#0B0B0D;font:inherit;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.45);cursor:pointer}
+.adm-sh{border:0;border-radius:22px 22px 0 0;margin:auto auto 0;width:min(100%,560px);max-width:100%;padding:18px 16px calc(18px + env(safe-area-inset-bottom));background:var(--card,#17171C);color:var(--tx)}
+.adm-sh::backdrop{background:rgba(0,0,0,.55)}.adm-sh h2{margin:0 0 4px;font-size:1.15rem}.adm-sh>.btn{width:100%;margin-top:10px;justify-content:center;min-height:48px}
