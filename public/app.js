@@ -526,7 +526,7 @@ function person(name,prm){const L=people.get(name);if(!L)throw 0;
  const roleTags=[crew.some(x=>x.k==="director")?"בימוי דיבוב":"",voice.length?"דיבוב":"",crew.some(x=>x.k!=="music"&&/תרגום/.test(x.r||""))?"תרגום":"",crew.some(x=>x.k==="producer")?"הפקת דיבוב":"",crew.some(x=>x.k==="music")?(crew.filter(x=>x.k==="music").every(x=>/שירה|ביצוע|שיר |^"/.test(x.r||"שירה"))?"שירה":"מוזיקה"):""].filter(Boolean);
  render(`<div class="stack">
  <nav class="crumb" aria-label="מיקום">${voice.length?`<a href="/voices">מדבבים</a>`:`<a href="/directors">צוות</a>`}</nav>
- <section class="card hero pbg${bd?" bday":""}">${bd?confetti():""}${(u=>u?`<div class="hero-bg" aria-hidden="true" style="background-image:url('${esc(u).replace(/'/g,"%27")}')"></div>`:"")(PH[name])}${av(name,1)}<div style="flex:1;min-width:0"><div class="chips">${withJobs(roleTags,voice,crew).map(t=>`<span class="chip role">${t}</span>`).join("")}</div><h1>${esc(name)}</h1>${akaOf(name).length?`<p class="orig" style="margin:2px 0 0">${akaOf(name).length>1?"כינויים":"כינוי"}: ${akaOf(name).map(esc).join(", ")}</p>`:""}${bd?`<p class="bd-tag"><span aria-hidden="true">🎂</span> יום הולדת ${ltr(bd)} היום</p>`:""}<div class="fol-row">${folBtn("n",name)}${shareBtn(name+" - קרדיטים בדיבוב")}</div>${(()=>{try{return localStorage.getItem("ed-admin")}catch(e){return null}})()?`<a class="btn" style="align-self:flex-start;margin-top:8px" href="/admin?photo=${encodeURIComponent(name)}">${PH[name]?"החלפת התמונה":"הוספת תמונה"}</a>`:""}
+ <section class="card hero pbg${bd?" bday":""}">${bd?confetti():""}${(u=>u?`<div class="hero-bg" aria-hidden="true" style="background-image:url('${esc(u).replace(/'/g,"%27")}')"></div>`:"")(PH[name])}${av(name,1)}<div style="flex:1;min-width:0"><div class="chips">${withJobs(roleTags,voice,crew).map(t=>`<span class="chip role">${t}</span>`).join("")}</div><h1>${esc(name)}</h1>${akaOf(name).length?`<p class="orig" style="margin:2px 0 0">${akaOf(name).length>1?"כינויים":"כינוי"}: ${akaOf(name).map(esc).join(", ")}</p>`:""}${bd?`<p class="bd-tag"><span aria-hidden="true">🎂</span> יום הולדת ${ltr(bd)} היום</p>`:""}<div class="fol-row">${folBtn("n",name)}${shareBtn(name+" - קרדיטים בדיבוב")}</div>${plinks(name)}${(()=>{try{return localStorage.getItem("ed-admin")}catch(e){return null}})()?`<a class="btn" style="align-self:flex-start;margin-top:8px" href="/admin?photo=${encodeURIComponent(name)}">${PH[name]?"החלפת התמונה":"הוספת תמונה"}</a>`:""}
  <dl class="stats pinfo">${(()=>{const L=lifeOf(name);if(!L||!L[0])return"";const age=(b,e)=>{const B=new Date(b),E=e?new Date(e):new Date();let n=E.getFullYear()-B.getFullYear();if(E.getMonth()<B.getMonth()||(E.getMonth()===B.getMonth()&&E.getDate()<B.getDate()))n--;return n};const full=/^\d{4}-\d\d-\d\d$/.test(L[0]);return `<div class="${first?"":"wide "}top"><dt>תאריך לידה</dt><dd>${ltr(fmtDate(L[0]))}${!L[1]&&full?` <span class="muted">(${age(L[0])})</span>`:""}</dd></div>`+(L[1]?`<div class="wide top"><dt>תאריך פטירה</dt><dd>${ltr(fmtDate(L[1]))}${full&&/^\d{4}-\d\d-\d\d$/.test(L[1])?` <span class="muted">(בגיל ${age(L[0],L[1])})</span>`:""}</dd></div>`:"")})()}${first?`<div class="${lifeOf(name)&&lifeOf(name)[0]?"":"wide"}"><dt>תחילת פעילות</dt><dd>${ltr(fy(first))}</dd></div>`:""}</dl>${nStrip([voice.length&&["דיבוב",prodsV.size],voice.length&&chars.size&&["דמויות",chars.size],crew.length&&["צוות",new Set(crew.map(x=>x.p)).size]])}</dl></div></section>
  ${(PFACTS[name]||[]).length?`<section class="sec" aria-labelledby="pf-h"><h2 id="pf-h">בעולם הדיבוב</h2><ul class="facts">${PFACTS[name].map(f=>`<li>${esc(f)}</li>`).join("")}</ul></section>`:""}
  ${knownFor(name,voice)}
@@ -770,7 +770,61 @@ function meCard(){if(!GCID)return;/* hidden until the Google client ID is in */c
   if(!meSigned()&&!pend)meButton(sec.querySelector("#me-g"),()=>draw());
   sec.querySelector("#me-link")?.addEventListener("click",async e=>{const st2=sec.querySelector("#me-st");e.currentTarget.disabled=true;st2.textContent="שולח...";try{await meCall("link",{name});ME.st=null;draw()}catch(c){e.currentTarget.disabled=false;st2.textContent=c===401?"צריך להתחבר שוב.":"השליחה נכשלה. נסו שוב."}})};
  draw()}
+
+/* a person's own links from their page (overrides _plinks {name:{ig,web}}, Elior 29.12) */
+function plinks(n){const L=((OV&&OV._plinks)||{})[n];if(!L)return"";const a=[];if(L.ig)a.push(`<a class="btn plk" href="${esc(L.ig)}" target="_blank" rel="noopener nofollow ugc"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>אינסטגרם<span class="vh"> (נפתח בחלון חדש)</span></a>`);if(L.web)a.push(`<a class="btn plk" href="${esc(L.web)}" target="_blank" rel="noopener nofollow ugc"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>אתר<span class="vh"> (נפתח בחלון חדש)</span></a>`);return a.length?`<div class="plinks">${a.join("")}</div>`:""}
 const ME_ST={wait:["ממתין לאישור","wait"],ok:["אושר","ok"],no:["נדחה","no"]};
+
+/* "פרטים בדף" on /me (Elior 29.12): birth date (required), start year, other names, links - all go to the admin for approval */
+const HMON=["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+function meDetailsHtml(name,st){const now=new Date().getFullYear(),L=lifeOf(name),b=(L&&/^\d{4}-\d\d-\d\d$/.test(L[0]||""))?L[0].split("-").map(Number):[0,0,0];
+ const since=+(((OV&&OV._since)||{})[name]||0),lk=((OV&&OV._plinks)||{})[name]||{},aka=akaOf(name);
+ const pend=st.requests.some(r=>r.kind==="details"&&r.state==="wait");
+ const o=(a,z,sel,lab)=>{let h=`<option value="">${lab}</option>`;for(let i=a;a<z?i<=z:i>=z;a<z?i++:i--)h+=`<option value="${i}"${i===sel?" selected":""}>${i}</option>`;return h};
+ return `<section class="card stack" aria-labelledby="mf-h"><h2 id="mf-h">פרטים בדף</h2>${pend?'<p role="status"><b>שינוי קודם עוד ממתין לאישור.</b> אפשר לשלוח שוב, והשליחה האחרונה היא שתיבדק.</p>':""}
+ <form id="mf" class="stack" novalidate>
+ <fieldset class="me-fs"><legend>תאריך לידה <span aria-hidden="true" class="req">*</span><span class="vh"> (חובה)</span></legend><div class="me-three">
+  <label><span class="vh">יום</span><select id="mf-d" required aria-required="true">${o(1,31,b[2],"יום")}</select></label>
+  <label><span class="vh">חודש</span><select id="mf-m" required aria-required="true"><option value="">חודש</option>${HMON.map((m,i)=>`<option value="${i+1}"${i+1===b[1]?" selected":""}>${m}</option>`).join("")}</select></label>
+  <label><span class="vh">שנה</span><select id="mf-y" required aria-required="true">${o(now,1920,b[0],"שנה")}</select></label></div></fieldset>
+ <label>השנה שבה התחלתם לדבב<select id="mf-s">${o(now,1950,since,"לא לציין")}</select></label>
+ <fieldset class="me-fs"><legend>שמות נוספים</legend><p class="muted" style="margin:0">שם במה, איות אחר או שם קודם. אפשר למצוא אתכם בחיפוש גם בשמות האלה.</p>
+  <ul id="mf-ak" class="me-aka">${aka.map(a=>`<li><span>${esc(a)}</span><button type="button" class="btn" data-ak-x aria-label="הסרת ${esc(a)}">✕</button></li>`).join("")}</ul>
+  <div class="me-addrow"><label class="vh" for="mf-an">שם נוסף</label><input id="mf-an" maxlength="60" placeholder="שם נוסף"><button type="button" class="btn" id="mf-aa">הוספה</button></div></fieldset>
+ <fieldset class="me-fs"><legend>קישורים</legend>
+  <label>אינסטגרם<input id="mf-ig" type="url" inputmode="url" dir="ltr" placeholder="https://instagram.com/..." value="${esc(lk.ig||"")}"></label>
+  <label>אתר או סוכן<input id="mf-web" type="url" inputmode="url" dir="ltr" placeholder="https://..." value="${esc(lk.web||"")}"></label></fieldset>
+ <button class="btn pri" type="submit">שליחה לאישור</button><p id="mf-st" role="status" class="muted"></p></form></section>`}
+function meDetailsWire(name,prm){const f=$("#mf");if(!f)return;const st=$("#mf-st"),list=$("#mf-ak"),inp=$("#mf-an");
+ const add=()=>{const v=inp.value.trim().replace(/\s+/g," ");if(!v)return;if(list.children.length>=5){st.textContent="אפשר עד 5 שמות נוספים.";return}if([...list.querySelectorAll("span")].some(s=>s.textContent===v)){inp.value="";return}const li=document.createElement("li");li.innerHTML=`<span></span><button type="button" class="btn" data-ak-x>✕</button>`;li.firstChild.textContent=v;li.lastChild.setAttribute("aria-label","הסרת "+v);list.appendChild(li);inp.value="";inp.focus()};
+ $("#mf-aa").addEventListener("click",add);inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();add()}});
+ list.addEventListener("click",e=>{const x=e.target.closest("[data-ak-x]");if(x){x.closest("li").remove();inp.focus()}});
+ f.addEventListener("submit",async e=>{e.preventDefault();const d=+$("#mf-d").value,m=+$("#mf-m").value,y=+$("#mf-y").value;
+  for(const id of["mf-d","mf-m","mf-y"])$("#"+id).removeAttribute("aria-invalid");
+  if(!d||!m||!y){const bad=!d?"mf-d":!m?"mf-m":"mf-y";$("#"+bad).setAttribute("aria-invalid","true");st.textContent="צריך לבחור תאריך לידה מלא - יום, חודש ושנה.";$("#"+bad).focus();return}
+  const dt=new Date(Date.UTC(y,m-1,d));if(dt.getUTCDate()!==d){$("#mf-d").setAttribute("aria-invalid","true");st.textContent="התאריך הזה לא קיים. בדקו את היום והחודש.";$("#mf-d").focus();return}
+  const links={};for(const k of["ig","web"]){const v=$("#mf-"+k).value.trim();if(v&&!/^https:\/\/\S+$/.test(v)){st.textContent="קישור צריך להתחיל ב-https://";$("#mf-"+k).focus();return}if(v)links[k]=v}
+  const s=+$("#mf-s").value||null,aka=[...list.querySelectorAll("span")].map(x=>x.textContent);
+  const btn=f.querySelector("[type=submit]");btn.disabled=true;st.textContent="שולח...";
+  try{await meCall("details",{birth:dt.toISOString().slice(0,10),since:s,aka,links});ME.st=null;st.textContent="נשלח לאישור. אחרי האישור הפרטים יופיעו בדף.";btn.disabled=false}
+  catch(c){btn.disabled=false;st.textContent=c===401?"צריך להתחבר שוב.":"השליחה נכשלה. נסו שוב."}})}
+/* "הקרדיטים שלי" on /me: fix a credit's kind / role, or say it isn't theirs */
+function meFixHtml(name,st){const L=(people.get(name)||[]).slice().sort((a,b)=>(dy(b.p)||0)-(dy(a.p)||0)||a.p.title.localeCompare(b.p.title,"he"));if(!L.length)return"";
+ const wait=new Set(st.requests.filter(r=>r.kind==="fix"&&r.state==="wait").map(r=>r.what));
+ return `<section class="card stack" aria-labelledby="mx-h"><details class="me-fix"><summary><h2 id="mx-h">הקרדיטים שלי <span class="muted">(${L.length})</span></h2></summary><p class="muted">משהו לא נכון? "תיקון" שולח לאישור של מנהל האתר.</p><ul class="me-cr">${L.map((x,i)=>{const t=x.p.title.split("|")[0],y=dy(x.p);return `<li data-fx="${i}"><div class="me-crl"><a href="${pl(x.p.id)}">${esc(t)}</a>${y?` <span class="muted">· ${y}</span>`:""}<br><span class="muted">${esc(KIND[x.k]||x.k)}${x.r?" · "+esc(x.r):""}</span></div>${wait.has("תיקון: "+t)||wait.has("הסרה: "+t)?'<span class="me-pill wait">ממתין</span>':`<button type="button" class="btn" data-fx-o="${i}" aria-expanded="false">תיקון<span class="vh"> - ${esc(t)}</span></button>`}</li>`}).join("")}</ul><p id="mx-st" role="status" class="muted"></p></details></section>`}
+function meFixWire(name,prm){const ul=document.querySelector(".me-cr");if(!ul)return;const L=(people.get(name)||[]).slice().sort((a,b)=>(dy(b.p)||0)-(dy(a.p)||0)||a.p.title.localeCompare(b.p.title,"he")),st=$("#mx-st");
+ ul.addEventListener("click",async e=>{const ob=e.target.closest("[data-fx-o]");
+  if(ob){const i=+ob.dataset.fxO,x=L[i],li=ob.closest("li");let ed=li.querySelector(".me-fxe");if(ed){ed.remove();ob.setAttribute("aria-expanded","false");return}
+   ob.setAttribute("aria-expanded","true");ed=document.createElement("div");ed.className="me-fxe stack";
+   ed.innerHTML=`<div class="me-two"><label>תפקיד<select data-fk>${Object.entries(KIND).map(([k,v])=>`<option value="${k}"${k===x.k?" selected":""}>${v}</option>`).join("")}</select></label><label>דמות או פירוט<input data-fr value="${esc(x.r||"")}" maxlength="200"></label></div><label>הערה (לא חובה)<input data-fn maxlength="500"></label><div class="me-two"><button type="button" class="btn pri" data-fx-s="${i}">שליחת תיקון</button><button type="button" class="btn" data-fx-d="${i}">זה לא שלי</button></div>`;
+   li.appendChild(ed);ed.querySelector("[data-fr]").focus();return}
+  const sb=e.target.closest("[data-fx-s],[data-fx-d]");if(!sb)return;const del=sb.hasAttribute("data-fx-d"),i=+(sb.dataset.fxS??sb.dataset.fxD),x=L[i],ed=sb.closest(".me-fxe");
+  const kind=ed.querySelector("[data-fk]").value,role=ed.querySelector("[data-fr]").value.trim(),note=ed.querySelector("[data-fn]").value.trim();
+  if(!del&&kind===x.k&&role===(x.r||"")){st.textContent="לא שיניתם כלום. שנו את התפקיד או את הדמות, או בחרו \"זה לא שלי\".";ed.querySelector("[data-fr]").focus();return}
+  if(del&&!confirm(`לבקש להסיר את הקרדיט ב${x.p.title.split("|")[0]}?`))return;
+  sb.disabled=true;st.textContent="שולח...";
+  try{await meCall("fix",{key:x.p.okey,old:[name,x.k,x.r||"",...(Number.isInteger(x.part)?[x.part]:[])],del,kind,role,note});ME.st=null;const li=sb.closest("li");ed.remove();li.querySelector("[data-fx-o]")?.replaceWith(Object.assign(document.createElement("span"),{className:"me-pill wait",textContent:"ממתין"}));st.textContent=del?"הבקשה להסרה נשלחה לאישור.":"התיקון נשלח לאישור."}
+  catch(c){sb.disabled=false;st.textContent=c===401?"צריך להתחבר שוב.":"השליחה נכשלה. נסו שוב."}})}
 async function mePage(prm){render(`<div class="stack"><h1>הדף שלי</h1><p class="muted" role="status">טוען...</p></div>`,"הדף שלי");await READY;
  if(!meSigned()){render(`<div class="stack"><h1>הדף שלי</h1><section class="card stack"><p>כאן מדבבים, במאים, מתרגמים וכל מי שיש לו דף באתר מנהלים את הדף שלהם. צריך להתחבר עם החשבון שקושר לדף.</p><div id="me-g"></div></section></div>`,"הדף שלי");meButton($("#me-g"),()=>mePage(prm));return}
  const st=await meStatus(true);if(!st){render(`<div class="stack"><h1>הדף שלי</h1><p>לא הצלחנו לטעון. נסו שוב.</p></div>`,"הדף שלי");return}
@@ -797,6 +851,8 @@ async function mePage(prm){render(`<div class="stack"><h1>הדף שלי</h1><p c
  const opt=(sel)=>{let h="";for(let y=y0;y<=y1;y++)h+=`<option${y===sel?" selected":""}>${y}</option>`;return h};
  const kf=(KF[name]||[]);
  render(`<div class="stack me"><h1>הדף שלי</h1><section class="card me-hd">${av(name)}<div><b>${esc(name)}</b><div class="muted">מחובר/ת${st.google?" כ"+esc(st.google):""}</div></div>${out}</section>
+ ${meDetailsHtml(name,st)}
+ ${meFixHtml(name,st)}
  <section class="card stack" aria-labelledby="mk-h"><h2 id="mk-h">דמויות נבחרות</h2><p class="muted">${kf.length?kf.length+" מתוך 10 נבחרו":"עכשיו מוצגת בחירה אוטומטית"}. שינוי נשלח לאישור של מנהל האתר.</p><a class="btn" href="/kf?n=${encodeURIComponent(name)}&me=1">בחירת דמויות</a></section>
  <section class="card stack" aria-labelledby="mp-h"><h2 id="mp-h">תמונת פרופיל</h2><p class="muted">תמונה שלך, רצוי ריבועית. היא תופיע בדף אחרי אישור.</p><label class="btn" for="mp-f">בחירת תמונה</label><input type="file" id="mp-f" accept="image/*" class="vh"><p id="mp-st" role="status" class="muted"></p></section>
  <section class="card stack" aria-labelledby="md-h"><h2 id="md-h">רשימת הקרדיטים שלי</h2><div class="me-two"><label>משנה<select id="md-a">${opt(y0)}</select></label><label>עד שנה<select id="md-b">${opt(y1)}</select></label></div>
@@ -805,6 +861,7 @@ async function mePage(prm){render(`<div class="stack"><h1>הדף שלי</h1><p c
  <section class="card stack" aria-labelledby="mc-h"><h2 id="mc-h">קרדיט חסר</h2><form id="mc" class="stack" novalidate><label>כותר<input id="mc-t" required list="mc-tl"></label><datalist id="mc-tl">${P.filter(p=>p.cr.length).slice(0,4000).map(p=>`<option value="${esc(p.title)}">`).join("")}</datalist><label>דמות או תפקיד<input id="mc-r"></label><label>קישור למקור (לא חובה)<input id="mc-u" dir="ltr" type="url" inputmode="url" placeholder="https://"></label><label>הערה<textarea id="mc-o"></textarea></label><button class="btn pri" type="submit">שליחה לאישור</button><p id="mc-st" role="status" class="muted"></p></form></section>
  <section class="card stack" aria-labelledby="mr-h"><h2 id="mr-h">הבקשות שלי</h2>${st.requests.length?`<ul class="me-req">${st.requests.map(r=>`<li><span>${esc(r.kind==="link"?"קישור הדף":r.what||r.kind)}</span><span class="me-pill ${ME_ST[r.state][1]}">${ME_ST[r.state][0]}</span></li>`).join("")}</ul>`:'<p class="muted">עוד אין בקשות.</p>'}</section></div>`,"הדף שלי");
  $("#me-out").addEventListener("click",()=>{meOut();go("/")});
+ meDetailsWire(name,prm);meFixWire(name,prm);
  const rows=()=>meRows(name,+$("#md-a").value,+$("#md-b").value,$("#md-c").checked);
  const upd=()=>{const R=rows();$("#md-n").textContent=R.length?`${R.length} קרדיטים בטווח`:"אין קרדיטים בטווח הזה";$("#md-doc").href=`/me/doc?a=${$("#md-a").value}&b=${$("#md-b").value}${$("#md-c").checked?"&c=1":""}`};
  ["#md-a","#md-b","#md-c"].forEach(q=>$(q).addEventListener("change",upd));upd();
@@ -1158,10 +1215,12 @@ function admin(prm){
   rpLoad();
   /* requests from voice actors' own pages: link an account, featured characters, a profile photo (credits go to the reports above) */
   {const rp=$("#rp-list")?.closest("section");const sec=document.createElement("section");sec.className="card stack";sec.setAttribute("aria-labelledby","mq-h");sec.innerHTML='<h2 id="mq-h">בקשות לדפים אישיים <span id="mq-n"></span></h2><div id="mq-list"><p class="muted">טוען...</p></div><p id="mq-st" role="status" class="muted"></p><details><summary>חשבונות מקושרים</summary><div id="mq-links" class="stack"></div></details>';(rp||$("#view section")).before(sec);
-   let MQ=[];const kindTx={link:"קישור חשבון לדף",kf:"דמויות נבחרות",photo:"תמונת פרופיל"};
+   let MQ=[];const kindTx={link:"קישור חשבון לדף",kf:"דמויות נבחרות",photo:"תמונת פרופיל",details:"פרטים בדף",fix:"תיקון קרדיט"};
    const draw=()=>{$("#mq-n").textContent=MQ.length?`(${MQ.length})`:"";$("#mq-list").innerHTML=MQ.length?MQ.map((r,i)=>`<article class="row" style="flex-direction:column;align-items:stretch;gap:8px"><h3 style="margin:0;font-size:1.05rem">${esc(kindTx[r.kind]||r.kind)}: ${esc(r.name)}</h3>
     <p class="muted" style="margin:0">${r.google?"חשבון גוגל: "+esc(r.google)+"<br>":""}${r.mail?`מייל: <a href="mailto:${esc(r.mail)}" dir="ltr">${esc(r.mail)}</a>`:""}${r.kind==="link"&&!people.get(r.name)?"<br><b>שימו לב: אין באתר דף בשם הזה.</b>":""}</p>
     ${r.kind==="photo"&&r.image?`<img src="${esc(r.image)}" alt="התמונה שנשלחה" style="width:120px;height:120px;border-radius:50%;object-fit:cover">`:""}
+    ${r.kind==="details"&&r.data?`<dl class="mq-dl"><dt>תאריך לידה</dt><dd>${ltr(fmtDate(r.data.birth))}</dd>${r.data.since?`<dt>שנת התחלה</dt><dd>${r.data.since}</dd>`:""}${(r.data.aka||[]).length?`<dt>שמות נוספים</dt><dd>${r.data.aka.map(esc).join(", ")}</dd>`:""}${Object.values(r.data.links||{}).map(u=>`<dt>קישור</dt><dd><a href="${esc(u)}" target="_blank" rel="noopener nofollow" dir="ltr">${esc(u)}</a></dd>`).join("")}</dl>`:""}
+    ${r.kind==="fix"&&r.data?`<p style="margin:0"><b>${esc(r.data.key.split("|")[0])}</b> · ${esc(r.data.key.split("|")[1]||"")}<br>היה: ${esc(KIND[r.data.old[1]]||r.data.old[1])}${r.data.old[2]?" · "+esc(r.data.old[2]):""}<br>${r.data.del?"<b>מבקש להסיר - זה לא שלו</b>":"במקום: "+esc(KIND[r.data.kind]||r.data.kind)+(r.data.role?" · "+esc(r.data.role):"")}</p>`:""}
     ${r.kind==="kf"&&r.list?`<ol style="margin:0">${r.list.map(x=>`<li>${esc(x.r)} <span class="muted">· ${esc(x.t.split("|")[0])}</span></li>`).join("")}</ol>`:""}
     <div class="chips"><button type="button" class="btn pri" data-mq-ok="${i}">אישור</button><button type="button" class="btn" data-mq-no="${i}">דחייה</button></div></article>`).join(""):'<p class="muted">אין בקשות ממתינות.</p>'};
    const load=async()=>{try{MQ=(await call({action:"meQueue"})).items||[];draw()}catch(c){if(c===401){login();return}$("#mq-list").innerHTML='<p class="muted">לא הצלחנו לטעון את הבקשות.</p>'}};

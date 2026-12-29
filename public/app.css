@@ -1006,3 +1006,16 @@ html.a-light .me-pill.wait{background:#fff1e0;color:#8a4a00}html.a-light .me-pil
 .me-new input[type=search]{width:100%;min-height:48px;font-size:1.05em}
 .me-res{display:grid;gap:8px}.me-hit{display:flex;align-items:center;gap:12px;border:1px solid var(--ln,#2a2a33);border-radius:12px;padding:10px}
 .me-hit>div{flex:1;min-width:0}.me-hit .av{width:44px;height:44px}.me-hit .btn{min-height:44px;white-space:nowrap}
+
+/* /me details + credit fixes, person links (29.12) */
+.plinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.plk{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.me-fs{border:0;padding:0;margin:0;display:grid;gap:8px}.me-fs legend{font-weight:700;margin-bottom:6px;padding:0}.req{color:var(--or)}
+.me-three{display:grid;grid-template-columns:repeat(auto-fit,minmax(6em,1fr));gap:8px}.me-three select,#mf-s{min-height:48px;width:100%}
+.me-aka{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.me-aka li{display:flex;align-items:center;gap:6px;border:1px solid var(--ln2);border-radius:999px;padding:2px 4px 2px 12px}.me-aka .btn{min-height:40px;min-width:40px;padding:0 8px;border-radius:999px}
+.me-addrow{display:flex;gap:8px}.me-addrow input{flex:1;min-height:48px}.me-fs input[type=url]{min-height:48px;width:100%}
+[aria-invalid=true]{outline:2px solid #ff6b6b;outline-offset:2px}
+.me-fix>summary{cursor:pointer;list-style-position:inside}.me-fix>summary h2{display:inline}
+.me-cr{list-style:none;margin:0;padding:0;display:grid;gap:8px}.me-cr>li{border:1px solid var(--ln);border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.me-crl{flex:1;min-width:12em}.me-cr .btn{min-height:44px}.me-fxe{flex-basis:100%;border-top:1px solid var(--ln);padding-top:10px}.me-fxe input,.me-fxe select{min-height:48px;width:100%}
+.mq-dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}.mq-dl dd{margin:0;overflow-wrap:anywhere}
+.me-three select,#mf-s,.me-fxe select{width:100%;min-height:48px;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:0 12px;font:inherit;-webkit-appearance:none;appearance:none}

@@ -18,7 +18,7 @@ const sig = (n, ok) => crypto.createHmac('sha256', 'act:' + (process.env.ADMIN_P
 async function notify(n, kind, title, msg) {
   const topic = process.env.NTFY_TOPIC; if (!topic) return;
   const base = 'https://www.echodub.org', act = ok => `${base}/api/act?n=${n}&ok=${ok ? 1 : 0}&s=${sig(n, ok)}`;
-  const actions = (kind === 'link' || kind === 'kf') ? [{ action: 'http', label: 'אישור', url: act(true), method: 'POST', clear: true }, { action: 'http', label: 'דחייה', url: act(false), method: 'POST', clear: true }, { action: 'view', label: 'פתיחה', url: base + '/admin?tab=wait' }]
+  const actions = (kind === 'link' || kind === 'kf' || kind === 'details' || kind === 'fix') ? [{ action: 'http', label: 'אישור', url: act(true), method: 'POST', clear: true }, { action: 'http', label: 'דחייה', url: act(false), method: 'POST', clear: true }, { action: 'view', label: 'פתיחה', url: base + '/admin?tab=wait' }]
     : [{ action: 'view', label: 'פתיחה בדף הניהול', url: base + '/admin?tab=wait' }];
   try { await fetch('https://ntfy.sh', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic, title, message: msg, tags: ['microphone'], actions }) }); } catch (e) {}
 }
@@ -93,6 +93,32 @@ export default async function handler(req, res) {
       // the same shape as the site's report form, so it lists with the other reports and is added or dismissed there
       await open('credit', `קרדיט חסר: ${name} ב${title}`, [`**כותר:** ${title}`, `**שם:** ${name}`, `**תפקיד או דמות:** ${clip(b.role, 200) || '-'}`,
         `**מקור:** ${url || '-'}`, `**הערה:** ${clip(b.note, 1000) || '-'}`, '**מהדף האישי:** כן'], { what: 'קרדיט: ' + title, name }, ['דיווח', 'מדבב']);
+      return res.status(200).json({ ok: true });
+    }
+    if (b.action === 'details') {
+      // birth date (required), start year, other names, links - shown on the page after approval (Elior 29.12)
+      const birth = String(b.birth || ''), now = new Date().getFullYear(), m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(birth);
+      const dt = m && new Date(birth + 'T00:00:00Z');
+      if (!m || !dt || isNaN(dt) || dt.toISOString().slice(0, 10) !== birth || +m[1] < 1900 || +m[1] > now) return res.status(400).json({ error: 'birth' });
+      const since = Number.isInteger(b.since) && b.since >= 1930 && b.since <= now ? b.since : null;
+      const aka = Array.isArray(b.aka) ? [...new Set(b.aka.map(x => clip(x, 60)).filter(Boolean))].slice(0, 5) : [];
+      const lk = {}; for (const k of ['ig', 'web']) { const u = clip(b.links && b.links[k], 300); if (/^https:\/\/[^\s<>"]+$/.test(u)) lk[k] = u; }
+      const d = { birth, since, aka, links: lk };
+      await open('details', `פרטים בדף: ${name}`, [`**שם:** ${name}`, `**תאריך לידה:** ${birth}`, `**שנת התחלה:** ${since || '-'}`, `**שמות נוספים:** ${aka.join(', ') || '-'}`,
+        `**קישורים:** ${Object.values(lk).join(' ') || '-'}`, '```json\n' + JSON.stringify(d) + '\n```'], { what: 'פרטים בדף', name });
+      return res.status(200).json({ ok: true });
+    }
+    if (b.action === 'fix') {
+      // a credit of theirs fixed (kind / role) or marked as not theirs
+      const KINDS = ['cast', 'guest', 'director', 'producer', 'music', 'other'];
+      const key = clip(b.key, 300), o = Array.isArray(b.old) ? b.old : null;
+      if (!key || !o || !KINDS.includes(o[1])) return res.status(400).json({ error: 'fix' });
+      const old = [name, o[1], clip(o[2], 200), ...(Number.isInteger(o[3]) && o[3] >= 0 && o[3] < 10 ? [o[3]] : [])];
+      const del = !!b.del, kind = KINDS.includes(b.kind) ? b.kind : o[1], role = clip(b.role, 200);
+      if (!del && kind === old[1] && role === old[2]) return res.status(400).json({ error: 'same' });
+      const d = { key, old, del, kind, role }, t = key.split('|')[0];
+      await open('fix', (del ? 'הסרת קרדיט: ' : 'תיקון קרדיט: ') + `${name} ב${t}`, [`**שם:** ${name}`, `**כותר:** ${key.replace('|', ' · ')}`, `**היה:** ${old[2] || old[1]}`,
+        `**${del ? 'בקשה' : 'במקום'}:** ${del ? 'זה לא שלי - להסיר' : role || kind}`, `**הערה:** ${clip(b.note, 500) || '-'}`, '```json\n' + JSON.stringify(d) + '\n```'], { what: (del ? 'הסרה: ' : 'תיקון: ') + t, name });
       return res.status(200).json({ ok: true });
     }
     return res.status(400).json({ error: 'action' });

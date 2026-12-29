@@ -1,6 +1,7 @@
 // One-tap approve / reject from the admin's phone notification (ntfy, Elior 29.12).
 // The link carries an HMAC of the request number and the choice, made with ADMIN_PASSWORD; it works only while the request is open.
 import crypto from 'node:crypto';
+import { applyMe } from './_meapply.js';
 
 const REPO = 'Elior-sasi/echodub';
 export const sig = (n, ok) => crypto.createHmac('sha256', 'act:' + (process.env.ADMIN_PASSWORD || '')).update(n + ':' + (ok ? 1 : 0)).digest('base64url').slice(0, 24);
@@ -34,13 +35,14 @@ export default async function handler(req, res) {
     if (!i) return page('הבקשה לא נמצאה.', 404);
     if (i.state !== 'open') return page('הבקשה הזו כבר טופלה.');
     const m = MARK.exec(i.body || ''); let j = null; try { j = m ? JSON.parse(m[1]) : null; } catch (e) {}
-    if (!j || !['link', 'kf'].includes(j.kind) && ok) return page('את הבקשה הזו מאשרים בדף הניהול.');
+    if (!j || !['link', 'kf', 'details', 'fix'].includes(j.kind) && ok) return page('את הבקשה הזו מאשרים בדף הניהול.');
     if (ok && j.kind === 'link') await putJson('links.json', L => { L[j.uid] = j.name; }, 'קישור מדבב: ' + j.name);
     if (ok && j.kind === 'kf') {
       const code = ((i.body || '').match(/```json\n([\s\S]*?)\n```/) || [])[1] || '[]';
       const list = JSON.parse(code).slice(0, 10).map(x => ({ t: String(x.t || '').slice(0, 300), r: String(x.r || '').slice(0, 200) })).filter(x => x.t);
       await putJson('kf.json', K => { if (list.length) K[j.name] = list; else delete K[j.name]; }, 'דמויות בולטות: ' + j.name);
     }
+    if (ok && (j.kind === 'details' || j.kind === 'fix')) await applyMe(gh, j, i.body);
     if (j && j.kind === 'photo') await gh('/issues/' + n, 'PATCH', { body: (i.body || '').replace(/```\n[\s\S]*?\n```/, '(התמונה נדחתה והוסרה)') });
     await gh(`/issues/${n}/comments`, 'POST', { body: ok ? 'אושר מההתראה בטלפון.' : 'נדחה מההתראה בטלפון.' });
     await gh(`/issues/${n}`, 'PATCH', { state: 'closed', state_reason: ok ? 'completed' : 'not_planned' });
