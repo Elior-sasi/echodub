@@ -749,16 +749,16 @@ function editFab(){document.querySelector(".adm-fab")?.remove();document.querySe
 /* ===== a voice actor's own page (Elior 29.12): Google sign-in, link the page (admin approves), performance record, changes for approval ===== */
 const GCID="224314559932-mit0l7a5dffaq907b86av6ijgd9t1l2e.apps.googleusercontent.com"; /* the Web client ID from Google Cloud (Muse's task); empty = the Google button says it isn't on yet */
 const ME={tok:"",exp:0,st:null};
-try{const j=JSON.parse(sessionStorage.getItem("me-tok")||"null");if(j&&j.exp>Date.now()+60000){ME.tok=j.tok;ME.exp=j.exp}}catch(e){}
+try{const j=JSON.parse(localStorage.getItem("me-tok")||sessionStorage.getItem("me-tok")||"null");if(j&&j.exp>Date.now()+60000){ME.tok=j.tok;ME.exp=j.exp}}catch(e){}
 function meSigned(){return!!ME.tok&&ME.exp>Date.now()+30000}
-function meOut(){ME.tok="";ME.exp=0;ME.st=null;try{sessionStorage.removeItem("me-tok")}catch(e){}try{google.accounts.id.disableAutoSelect()}catch(e){}}
+function meOut(){ME.tok="";ME.exp=0;ME.st=null;try{sessionStorage.removeItem("me-tok");localStorage.removeItem("me-tok")}catch(e){}try{google.accounts.id.disableAutoSelect()}catch(e){}}
 async function meCall(action,data={}){if(!meSigned())throw 401;const r=await fetch("/api/me",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,idToken:ME.tok,...data})});if(r.status===401){meOut();throw 401}if(!r.ok)throw r.status;return r.json()}
 async function meStatus(force){if(!meSigned())return null;if(ME.st&&!force)return ME.st;try{ME.st=await meCall("status")}catch(e){ME.st=null}return ME.st}
 let GIS=null;function gisLoad(){return GIS||(GIS=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;s.onload=ok;s.onerror=no;document.head.appendChild(s)}))}
 async function meButton(box,after){if(!GCID){box.innerHTML='<p class="muted">הכניסה עם Google תופעל בקרוב.</p>';return}
  try{await gisLoad()}catch(e){box.innerHTML='<p class="muted">לא הצלחנו לטעון את הכניסה עם Google. נסו שוב מאוחר יותר.</p>';return}
- google.accounts.id.initialize({client_id:GCID,callback:r=>{try{const p=JSON.parse(atob(r.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));ME.tok=r.credential;ME.exp=p.exp*1000;ME.st=null;sessionStorage.setItem("me-tok",JSON.stringify({tok:ME.tok,exp:ME.exp}))}catch(e){}after&&after()},...(location.hostname==="www.echodub.org"?{ux_mode:"redirect",login_uri:"https://www.echodub.org/api/gsi"}:{ux_mode:"popup"}),itp_support:true});
- box.innerHTML="";const d=document.createElement("div");box.appendChild(d);google.accounts.id.renderButton(d,{click_listener:()=>{try{sessionStorage.setItem("me-back",location.pathname)}catch(e){}},theme:"filled_black",size:"large",text:"signin_with",shape:"pill",locale:"he",width:Math.min(320,box.clientWidth||320)})}
+ google.accounts.id.initialize({client_id:GCID,callback:r=>{try{const p=JSON.parse(atob(r.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));ME.tok=r.credential;ME.exp=p.exp*1000;ME.st=null;localStorage.setItem("me-tok",JSON.stringify({tok:ME.tok,exp:ME.exp}))}catch(e){}after&&after()},...(location.hostname==="www.echodub.org"?{ux_mode:"redirect",login_uri:"https://www.echodub.org/api/gsi"}:{ux_mode:"popup"}),itp_support:true});
+ box.innerHTML="";const d=document.createElement("div");box.appendChild(d);google.accounts.id.renderButton(d,{click_listener:()=>{try{localStorage.setItem("me-back",location.pathname)}catch(e){}},theme:"filled_black",size:"large",text:"signin_with",shape:"pill",locale:"he",width:Math.min(320,box.clientWidth||320)})}
 /* the card at the end of a person page */
 function meCard(){if(!GCID)return;/* hidden until the Google client ID is in */const path=decodeURIComponent(location.pathname);if(!path.startsWith("/n/"))return;const name=($("#view h1")?.textContent||"").trim();if(!name||!people.get(name))return;
  const sec=document.createElement("section");sec.className="card stack me-card";sec.setAttribute("aria-labelledby","mec-h");$("#view").appendChild(sec);
@@ -826,7 +826,7 @@ function meFixWire(name,prm){const ul=document.querySelector(".me-cr");if(!ul)re
   try{await meCall("fix",{key:x.p.okey,old:[name,x.k,x.r||"",...(Number.isInteger(x.part)?[x.part]:[])],del,kind,role,note});ME.st=null;const li=sb.closest("li");ed.remove();li.querySelector("[data-fx-o]")?.replaceWith(Object.assign(document.createElement("span"),{className:"me-pill wait",textContent:"ממתין"}));st.textContent=del?"הבקשה להסרה נשלחה לאישור.":"התיקון נשלח לאישור."}
   catch(c){sb.disabled=false;st.textContent=c===401?"צריך להתחבר שוב.":"השליחה נכשלה. נסו שוב."}})}
 async function mePage(prm){render(`<div class="stack"><h1>הדף שלי</h1><p class="muted" role="status">טוען...</p></div>`,"הדף שלי");await READY;
- if(!meSigned()){render(`<div class="stack"><h1>הדף שלי</h1><section class="card stack"><p>כאן מדבבים, במאים, מתרגמים וכל מי שיש לו דף באתר מנהלים את הדף שלהם. צריך להתחבר עם החשבון שקושר לדף.</p><div id="me-g"></div></section></div>`,"הדף שלי");meButton($("#me-g"),()=>mePage(prm));return}
+ if(!meSigned()){render(`<div class="stack"><h1>הדף שלי</h1><section class="card stack"><p>כאן מדבבים, במאים, מתרגמים וכל מי שיש לו דף באתר מנהלים את הדף שלהם. צריך להתחבר עם החשבון שקושר לדף.</p>${/[?&]err=1/.test(location.search)?'<p role="alert" class="me-err">ההתחברות לא הושלמה. נסו ללחוץ שוב על הכפתור.</p>':""}<div id="me-g"></div></section></div>`,"הדף שלי");meButton($("#me-g"),()=>mePage(prm));return}
  const st=await meStatus(true);if(!st){render(`<div class="stack"><h1>הדף שלי</h1><p>לא הצלחנו לטעון. נסו שוב.</p></div>`,"הדף שלי");return}
  const out=`<button type="button" class="btn" id="me-out">יציאה</button>`;
  if(!st.name){/* not linked yet (Elior 29.12, design א+ב): steps + find your page right here, for anyone with a page (voice, direction, translation...) */

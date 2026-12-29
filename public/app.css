@@ -1019,3 +1019,4 @@ html.a-light .me-pill.wait{background:#fff1e0;color:#8a4a00}html.a-light .me-pil
 .me-crl{flex:1;min-width:12em}.me-cr .btn{min-height:44px}.me-fxe{flex-basis:100%;border-top:1px solid var(--ln);padding-top:10px}.me-fxe input,.me-fxe select{min-height:48px;width:100%}
 .mq-dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}.mq-dl dd{margin:0;overflow-wrap:anywhere}
 .me-three select,#mf-s,.me-fxe select{width:100%;min-height:48px;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:0 12px;font:inherit;-webkit-appearance:none;appearance:none}
+.me-err{color:#ffb4b4;font-weight:700;margin:0}

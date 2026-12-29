@@ -13,5 +13,5 @@ export default function handler(req, res) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Referrer-Policy', 'no-referrer');
-  res.end(`<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>מתחברים...</title><body style="background:#0B0B0D;color:#fff;font:18px sans-serif;padding:24px">מתחברים...<script>(function(){var d=${data};var back="/me";try{back=sessionStorage.getItem("me-back")||"/me";if(!/^\\/[^\\/]/.test(back))back="/me";if(d)sessionStorage.setItem("me-tok",JSON.stringify(d));sessionStorage.removeItem("me-back")}catch(e){}location.replace(d?back:"/me?err=1")})()</script></body></html>`);
+  res.end(`<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>מתחברים...</title><body style="background:#0B0B0D;color:#fff;font:18px sans-serif;padding:24px">מתחברים...<script>(function(){var d=${data};var back="/me";try{back=localStorage.getItem("me-back")||sessionStorage.getItem("me-back")||"/me";if(!/^\\/[^\\/]/.test(back))back="/me";if(d)localStorage.setItem("me-tok",JSON.stringify(d));localStorage.removeItem("me-back");sessionStorage.removeItem("me-back")}catch(e){}location.replace(d?back:"/me?err=1")})()</script></body></html>`);
 }
