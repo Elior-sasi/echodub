@@ -15,7 +15,7 @@ export default async function handler(req, res) {
   const url = /^https:\/\//.test(b.url || '') ? clip(b.url, 500) : '';
   const mail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clip(b.mail, 200)) ? clip(b.mail, 200) : '';
   const body = [`**כותר:** ${title}`, `**שם:** ${name}`, `**תפקיד או דמות:** ${clip(b.role, 200) || '-'}`,
-    `**מקור:** ${url || '-'}`, `**הערה:** ${clip(b.note, 1000) || '-'}`, b.prod != null ? `**מזהה באתר:** ${Number(b.prod)}` : '', mail ? `**מייל (מוצפן):** ${seal(mail, token)}` : ''].filter(Boolean).join('\n\n');
+    `**מקור:** ${url || '-'}`, `**הערה:** ${clip(b.note, 1000) || '-'}`, /^\d{4}$/.test(String(b.since || '')) && +b.since >= 1950 && +b.since <= new Date().getFullYear() ? `**שנת התחלה:** ${+b.since}` : '', b.prod != null ? `**מזהה באתר:** ${Number(b.prod)}` : '', mail ? `**מייל (מוצפן):** ${seal(mail, token)}` : ''].filter(Boolean).join('\n\n');
   const r = await fetch('https://api.github.com/repos/Elior-sasi/echodub/issues', {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'echodub' },

@@ -658,6 +658,7 @@ async function fix(prm){const p=prm.has("p")?P[+prm.get("p")]:null, n=prm.get("n
  <label>כותר<input id="f-title" name="title" required value="${esc(p?p.title:"")}"></label>
  <label>שם האדם<input id="f-name" name="name" required value="${esc(n)}"></label>
  <label>תפקיד או דמות<input id="f-role" name="role"></label>
+ <label>השנה שבה התחלת לדבב (רק אם הדיווח הוא עלייך, לא חובה)<input id="f-since" name="since" type="number" inputmode="numeric" min="1950" max="${new Date().getFullYear()}" step="1"></label>
  <label>קישור למקור (לא חובה)<input dir="ltr" id="f-url" name="url" type="url" inputmode="url" placeholder="https://"></label>
  <label>הערה<textarea id="f-note" name="note"></textarea></label>
  <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="vh">
@@ -666,7 +667,7 @@ async function fix(prm){const p=prm.has("p")?P[+prm.get("p")]:null, n=prm.get("n
  $("#fx").addEventListener("submit",async e=>{e.preventDefault();const form=e.currentTarget,st=$("#fxs");const f=Object.fromEntries(new FormData(form));
   if(!f.title.trim()||!f.name.trim()){st.textContent="צריך למלא כותר ושם.";return}
   st.textContent="שולח...";
-  try{const r=await fetch("/api/suggest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:f.title.slice(0,200),name:f.name.slice(0,120),role:(f.role||"").slice(0,200),url:/^https:\/\//.test(f.url||"")?f.url.slice(0,500):"",note:(f.note||"").slice(0,1000),prod:p?p.id:null,site:f.site||""})});
+  try{const r=await fetch("/api/suggest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:f.title.slice(0,200),name:f.name.slice(0,120),role:(f.role||"").slice(0,200),url:/^https:\/\//.test(f.url||"")?f.url.slice(0,500):"",note:(f.note||"").slice(0,1000),since:/^\d{4}$/.test(f.since||"")?+f.since:null,prod:p?p.id:null,site:f.site||""})});
    if(!r.ok)throw new Error(r.status);
    form.reset();st.textContent="תודה! הדיווח נשלח, ונבדוק אותו לפני שנוסיף."}
   catch(err){st.textContent="השליחה נכשלה. נסו שוב מאוחר יותר."}
@@ -1010,7 +1011,7 @@ function admin(prm){
   const rpDraw=()=>{const box=$("#rp-list");if(!RP.length){box.innerHTML='<p class="muted">אין דיווחים פתוחים.</p>';return}
    box.innerHTML=RP.map((r,i)=>{if(Array.isArray(r.lines))return crCard(r,i);const p=(r.prod!==""&&P[+r.prod]&&P[+r.prod].title===r.title?P[+r.prod]:null)||P.find(x=>x.title===r.title);
     return `<article class="row" style="flex-direction:column;align-items:stretch;gap:8px" aria-labelledby="rp-${i}"><h3 id="rp-${i}" style="margin:0;font-size:1.05rem">${esc(r.name)} ב${esc(r.title)}</h3><div class="chips" style="gap:8px"><label style="flex:1">שם<input data-nm="${i}" list="rp-names" value="${esc(r.name)}"></label><label style="flex:1">כותר<input data-tt="${i}" list="rp-titles" value="${esc(p?p.title+(p.y1?" ("+p.y1+")":""):r.title)}"></label></div>
-    <p class="muted" style="margin:0">${p?"נמצא באתר: "+esc(p.title)+(p.y1?" · "+p.y1:""):"הכותר לא נמצא באתר בשם הזה"}${r.note?"<br>הערה: "+esc(r.note):""}${r.mail?`<br>מייל לתשובה: <a href="mailto:${esc(r.mail)}" dir="ltr">${esc(r.mail)}</a>`:""}${r.url?`<br><a href="${esc(r.url)}" target="_blank" rel="noopener" dir="ltr">${esc(r.url)}</a>`:""}</p>
+    <p class="muted" style="margin:0">${p?"נמצא באתר: "+esc(p.title)+(p.y1?" · "+p.y1:""):"הכותר לא נמצא באתר בשם הזה"}${r.note?"<br>הערה: "+esc(r.note):""}${r.since?`<br>שנת התחלה לפי הדיווח: <b>${esc(r.since)}</b> <button type="button" class="btn" data-since="${i}">לקבוע ל${esc(r.name)}</button>`:""}${r.mail?`<br>מייל לתשובה: <a href="mailto:${esc(r.mail)}" dir="ltr">${esc(r.mail)}</a>`:""}${r.url?`<br><a href="${esc(r.url)}" target="_blank" rel="noopener" dir="ltr">${esc(r.url)}</a>`:""}</p>
     ${true?`<div class="chips" style="gap:8px"><label style="flex:1">תפקיד<select data-k="${i}"><option value="cast">דיבוב</option><option value="guest">דיבוב אורח</option><option value="director">בימוי דיבוב</option><option value="producer">הפקת דיבוב</option><option value="music">מוזיקה ושירה</option><option value="other">תפקיד נוסף</option></select></label>
     <label style="flex:2">דמות או פירוט<input data-r="${i}" value="${esc(r.role)}"></label></div>`:""}
     <div class="chips"><button type="button" class="btn pri" data-ok="${i}">הוספה</button><button type="button" class="btn" data-no="${i}">דחייה</button></div></article>`}).join("")};
@@ -1059,7 +1060,7 @@ function admin(prm){
    try{st.textContent="מוסיף...";const res=await call({action:"creditMany",items});for(const it of items){const c=it.credit;if(!p.cr.some(x=>crSame(x,[c.name,c.kind,c.role])))p.cr.push([c.name,c.kind,c.role])}
     await call({action:"reportDone",n:r.n,ok:true});RP.splice(idx,1);rpDraw();$("#rp-n").textContent=RP.length?`(${RP.length} פתוחים)`:"";st.textContent=`נוספו ${res.n||items.length} קרדיטים ל${p.title}. באתר זה יופיע תוך דקה-שתיים.`}
    catch(c){if(c===401){login();return}st.textContent="ההוספה נכשלה. נסו שוב."}});
-  $("#rp-list").addEventListener("click",async e=>{const ok=e.target.closest("[data-ok]"),no=e.target.closest("[data-no]");if(!ok&&!no)return;
+  $("#rp-list").addEventListener("click",async e=>{{const sb=e.target.closest("[data-since]");if(sb){const r=RP[+sb.dataset.since],nm=(document.querySelector(`[data-nm="${sb.dataset.since}"]`)?.value||r.name).trim(),st=$("#rp-st");try{st.textContent="שומר...";await call({action:"since",name:MERGE[nm]||nm,year:+r.since});(OV._since=OV._since||{})[MERGE[nm]||nm]=+r.since;sb.disabled=true;sb.textContent="נקבע";st.textContent=`שנת ההתחלה של ${nm} נקבעה ל-${r.since}. באתר זה יופיע תוך דקה-שתיים.`}catch(c){if(c===401){login();return}st.textContent="השמירה נכשלה. נסו שוב."}return}}const ok=e.target.closest("[data-ok]"),no=e.target.closest("[data-no]");if(!ok&&!no)return;
    const i=+(ok||no).dataset.ok||+(ok||no).dataset.no||0,idx=ok?+ok.dataset.ok:+no.dataset.no,r=RP[idx],st=$("#rp-st");
    try{if(ok){const tv=$(`[data-tt="${idx}"]`).value.trim(),p=rpProd(tv)||((r.prod!==""&&P[+r.prod]&&P[+r.prod].title===r.title?P[+r.prod]:null)||P.find(x=>x.title===r.title));if(!p){st.textContent="הכותר לא נמצא באתר. בחרו כותר מהרשימה.";$(`[data-tt="${idx}"]`).focus();return}
      const nv=$(`[data-nm="${idx}"]`).value.trim()||r.name,kind=$(`[data-k="${idx}"]`).value,role=$(`[data-r="${idx}"]`).value.trim(),name=MERGE[nv]||nv;r.name=name;r.title=p.title;

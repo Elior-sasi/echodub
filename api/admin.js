@@ -118,7 +118,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, reports: L.filter(i => !i.pull_request).map(i => ({
         n: i.number, at: i.created_at, title: field(i.body, 'כותר'), name: field(i.body, 'שם'),
         role: field(i.body, 'תפקיד או דמות').replace(/^-$/, ''), url: field(i.body, 'מקור').replace(/^-$/, ''),
-        note: field(i.body, 'הערה').replace(/^-$/, ''), prod: field(i.body, 'מזהה באתר'), mail: unseal(field(i.body, 'מייל \\(מוצפן\\)')),
+        note: field(i.body, 'הערה').replace(/^-$/, ''), since: field(i.body, 'שנת התחלה'), prod: field(i.body, 'מזהה באתר'), mail: unseal(field(i.body, 'מייל \\(מוצפן\\)')),
         // credits read from a recording (api/credits.js): the lines to approve one by one
         year: field(i.body, 'שנה'), ep: field(i.body, 'פרק'), lines: (() => { const m = /\*\*שורות:\*\*\s*```\s*([\s\S]*?)```/.exec(i.body || ''); try { return m ? JSON.parse(m[1]) : null; } catch (_) { return null; } })() })) });
     } catch (e) {
@@ -174,7 +174,7 @@ export default async function handler(req, res) {
       return res.status(502).json({ error: String(e.message || e) });
     }
   }
-  if (b.action === 'aka' || b.action === 'tmerge' || b.action === 'untmerge' || b.action === 'qok' || b.action === 'rolefix') {
+  if (b.action === 'aka' || b.action === 'since' || b.action === 'tmerge' || b.action === 'untmerge' || b.action === 'qok' || b.action === 'rolefix') {
     // nicknames (_aka) and two entries of one title joined (_tmerge), kept in overrides.json
     const t = v => String(v || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 160);
     try {
@@ -194,7 +194,13 @@ export default async function handler(req, res) {
         all._rolefix = all._rolefix || {};
         all._rolefix[f] = Object.assign(all._rolefix[f] || {}, { [from]: to });
         map = all._rolefix; msg = 'תיקון דמות: ' + from + ' -> ' + to;
-      } else if (b.action === 'aka') {
+      } else if (b.action === 'since') {
+        // the year a voice actor started (from their own report): no credit of theirs shows before it
+        const name = t(b.name), y = Number(b.year);
+        if (!name || !Number.isInteger(y) || y < 1950 || y > new Date().getFullYear()) return res.status(400).json({ error: 'since' });
+        all._since = Object.assign(all._since || {}, { [name]: y });
+        map = all._since; msg = 'שנת התחלה: ' + name + ' ' + y;
+} else if (b.action === 'aka') {
         const name = t(b.name), nicks = (Array.isArray(b.nicks) ? b.nicks : []).map(t).filter(Boolean).slice(0, 10);
         if (!name) return res.status(400).json({ error: 'name' });
         map = all._aka || {};
