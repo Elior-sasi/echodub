@@ -12,6 +12,16 @@ const clip = (v, n) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').slice(0,
 export const uidOf = (sub, token) => crypto.createHmac('sha256', 'me:' + token).update(String(sub)).digest('base64url').slice(0, 22);
 export const MARK = /<!-- me:(\{.*?\}) -->/;
 
+
+// a phone notification to the admin (ntfy, topic in NTFY_TOPIC); link and featured-character requests get one-tap buttons
+const sig = (n, ok) => crypto.createHmac('sha256', 'act:' + (process.env.ADMIN_PASSWORD || '')).update(n + ':' + (ok ? 1 : 0)).digest('base64url').slice(0, 24);
+async function notify(n, kind, title, msg) {
+  const topic = process.env.NTFY_TOPIC; if (!topic) return;
+  const base = 'https://www.echodub.org', act = ok => `${base}/api/act?n=${n}&ok=${ok ? 1 : 0}&s=${sig(n, ok)}`;
+  const actions = (kind === 'link' || kind === 'kf') ? [{ action: 'http', label: 'אישור', url: act(true), method: 'POST', clear: true }, { action: 'http', label: 'דחייה', url: act(false), method: 'POST', clear: true }, { action: 'view', label: 'פתיחה', url: base + '/admin?tab=wait' }]
+    : [{ action: 'view', label: 'פתיחה בדף הניהול', url: base + '/admin?tab=wait' }];
+  try { await fetch('https://ntfy.sh', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic, title, message: msg, tags: ['microphone'], actions }) }); } catch (e) {}
+}
 async function verify(idToken) {
   const want = process.env.GOOGLE_CLIENT_ID;
   if (!want || !idToken) return null;
@@ -47,7 +57,8 @@ export default async function handler(req, res) {
   const open = async (kind, title, lines, extra = {}, labels = ['מדבב']) => {
     const mark = `<!-- me:${JSON.stringify({ uid, kind, ...extra })} -->`;
     const body = [mark, ...lines, who.email ? `**מייל (מוצפן):** ${seal(who.email, token)}` : ''].filter(Boolean).join('\n\n');
-    await gh('/issues', 'POST', { title, body, labels });
+    const made = await gh('/issues', 'POST', { title, body, labels });
+    await notify(made.number, kind, title, [extra.name ? 'דף: ' + extra.name : '', who.name ? 'חשבון גוגל: ' + who.name : '', who.email ? 'מייל: ' + who.email : ''].filter(Boolean).join('\n'));
   };
   try {
     const L = await links(), name = L[uid] || '';

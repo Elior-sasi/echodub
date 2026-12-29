@@ -22,5 +22,6 @@ export default async function handler(req, res) {
     body: JSON.stringify({ title: `קרדיט חסר: ${name} ב${title}`, body, labels: ['דיווח'] }),
   });
   if (!r.ok) return res.status(502).json({ error: 'github ' + r.status });
+  if (process.env.NTFY_TOPIC) { try { await fetch('https://ntfy.sh', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: process.env.NTFY_TOPIC, title: `דיווח: ${name} ב${title}`, message: clip(b.role, 200) || clip(b.note, 200) || 'דיווח חדש מהאתר', tags: ['memo'], actions: [{ action: 'view', label: 'פתיחה בדף הניהול', url: 'https://www.echodub.org/admin?tab=wait' }] }) }); } catch (e) {} }
   return res.status(200).json({ ok: true });
 }
