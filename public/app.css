@@ -1020,3 +1020,12 @@ html.a-light .me-pill.wait{background:#fff1e0;color:#8a4a00}html.a-light .me-pil
 .mq-dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}.mq-dl dd{margin:0;overflow-wrap:anywhere}
 .me-three select,#mf-s,.me-fxe select{width:100%;min-height:48px;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:0 12px;font:inherit;-webkit-appearance:none;appearance:none}
 .me-err{color:#ffb4b4;font-weight:700;margin:0}
+
+/* more featured characters → (29.12) */
+.kfw{position:relative}
+.kf-more{position:absolute;left:0;top:calc(50% - 40px);width:44px;height:44px;border-radius:50%;border:1px solid var(--ln2);background:rgba(11,11,13,.82);color:var(--tx);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;animation:kfb 1.4s ease-in-out infinite}
+.kf-more[hidden]{display:none}.kf-more.seen{animation:none}
+@keyframes kfb{0%,100%{transform:translateX(0)}50%{transform:translateX(-7px)}}
+@media (prefers-reduced-motion:reduce){.kf-more{animation:none}}
+html.a-still .kf-more{animation:none}
+html.a-light .kf-more{background:rgba(255,255,255,.9)}
