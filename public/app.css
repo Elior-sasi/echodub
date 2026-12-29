@@ -1040,3 +1040,10 @@ html.js #view .pre{display:none}html:not(.js) #view .skel{display:none}
 .gv-bit{background:#38EDF6;color:#05282c}.gv-pbx{background:#42A2EE;color:#fff}
 .give2 .give-b img{height:30px;width:auto;display:block}.gv-pbx img{height:28px}
 .give2 .give-b a:focus-visible{outline:3px solid var(--tx);outline-offset:3px}
+
+/* QA 29.12: on phones the accessibility button sits in the header, and pages end above the bottom bar */
+@media(max-width:859px){.a11y-fab{display:none!important}main{padding-bottom:calc(130px + env(safe-area-inset-bottom))}}
+.me-cr>li{flex-direction:column;align-items:stretch}.me-crr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--ln);padding-top:8px}.me-crr>.muted{flex:1;min-width:10em}
+.mgr{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:10px;border:2px solid transparent;background:linear-gradient(var(--sf2),var(--sf2)) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box;border-radius:14px;font-weight:700;color:var(--tx);text-decoration:none}
+.mc-tw{position:relative;display:grid;gap:6px}.mc-sg{list-style:none;margin:0;padding:0;border:1px solid var(--ln2);border-radius:12px;overflow:hidden;background:var(--sf)}.mc-sg li{padding:12px;min-height:44px;border-top:1px solid var(--ln);cursor:pointer}.mc-sg li:first-child{border-top:0}.mc-sg li:focus,.mc-sg li:hover{background:var(--sf2);outline:none}.mc-new{border:1px solid var(--ln2)!important;border-radius:12px;padding:12px!important}.mc-new legend{padding:0 4px}.mc-new input,.mc-new select{min-height:48px;width:100%}
+.me-cr>li.one{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center}.me-cr>li.one .me-crr{display:contents}.me-cr>li.one .me-crr>.muted{grid-column:1;grid-row:2}.me-cr>li.one .me-crr>.btn,.me-cr>li.one .me-crr>.me-pill{grid-column:2;grid-row:1/3}.me-cr>li.one .me-fxe{grid-column:1/-1}

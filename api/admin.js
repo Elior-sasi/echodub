@@ -153,7 +153,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, reports: L.filter(i => !i.pull_request).map(i => ({
         n: i.number, at: i.created_at, title: field(i.body, 'כותר'), name: field(i.body, 'שם'),
         role: field(i.body, 'תפקיד או דמות').replace(/^-$/, ''), url: field(i.body, 'מקור').replace(/^-$/, ''),
-        note: field(i.body, 'הערה').replace(/^-$/, ''), since: field(i.body, 'שנת התחלה'), prod: field(i.body, 'מזהה באתר'), mail: unseal(field(i.body, 'מייל \\(מוצפן\\)')),
+        note: field(i.body, 'הערה').replace(/^-$/, ''), since: field(i.body, 'שנת התחלה'), newT: field(i.body, 'כותר חדש') === 'כן' ? { y: +field(i.body, 'שנה') || null, kind: field(i.body, 'סוג').replace(/^-$/, ''), ch: field(i.body, 'ערוץ').replace(/^-$/, ''), studio: field(i.body, 'אולפן').replace(/^-$/, '') } : null, prod: field(i.body, 'מזהה באתר'), mail: unseal(field(i.body, 'מייל \\(מוצפן\\)')),
         // credits read from a recording (api/credits.js): the lines to approve one by one
         year: field(i.body, 'שנה'), ep: field(i.body, 'פרק'), lines: (() => { const m = /\*\*שורות:\*\*\s*```\s*([\s\S]*?)```/.exec(i.body || ''); try { return m ? JSON.parse(m[1]) : null; } catch (_) { return null; } })() })) });
     } catch (e) {
@@ -305,6 +305,27 @@ export default async function handler(req, res) {
     } catch (e) {
       return res.status(502).json({ error: String(e.message || e) });
     }
+  }
+  if (b.action === 'newTitle') {
+    // a title the site doesn't have, created by hand with its first credit (data/manual-titles.json, applied by the nightly update)
+    const t2 = (v, n) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+    const title = t2(b.title, 200), y = Number(b.y), kind = ['סרט', 'סדרה', 'תוכנית', 'אחר'].includes(b.kind) ? b.kind : 'אחר';
+    const c = b.credit || {}, name = t2(c.name, 80), ck = ['cast', 'guest', 'director', 'producer', 'music', 'other'].includes(c.kind) ? c.kind : 'cast', role = t2(c.role, 200);
+    if (!title || !Number.isInteger(y) || y < 1930 || y > new Date().getFullYear() + 2 || !name) return res.status(400).json({ error: 'newTitle' });
+    const TYPE = { 'סרט': 'סרט זר מדובב', 'סדרה': 'סדרת טלוויזיה זרה מדובבת', 'תוכנית': 'תוכנית זרה מדובבת', 'אחר': 'אחר' };
+    const ch = t2(b.platform, 120), studio = t2(b.studio, 120), key = title + '|' + y;
+    try {
+      for (let k = 0; k < 3; k++) {
+        const cur = await gh('/contents/data/manual-titles.json?ref=main');
+        const all = cur ? JSON.parse(Buffer.from(cur.content, 'base64').toString('utf8') || '{}') : {};
+        const m = all[key] = all[key] || { new: 1, set: {}, rest: [] };
+        m.new = 1; Object.assign(m.set, { title, base: title, y1: y, type: TYPE[kind], kind, ...(ch ? { platform: ch, channels: ch.split(/\s*,\s*/) } : {}), ...(studio ? { studio } : {}) });
+        m.rest = m.rest || []; if (!m.rest.some(r => r[0] === name && r[1] === ck && (r[2] || '') === role)) m.rest.push([name, ck, role]);
+        try { await gh('/contents/data/manual-titles.json', 'PUT', { message: 'כותר חדש: ' + title, branch: 'main', content: Buffer.from(JSON.stringify(all, null, 1)).toString('base64'), ...(cur ? { sha: cur.sha } : {}) }); break; }
+        catch (e) { if (k === 2) throw e; await new Promise(r => setTimeout(r, 500)); }
+      }
+      return res.status(200).json({ ok: true });
+    } catch (e) { return res.status(502).json({ error: String(e.message || e) }); }
   }
   if (b.action === 'credit') {
     // one credit added to a title by hand, or one credit taken off it (a hand-added one is simply dropped;
