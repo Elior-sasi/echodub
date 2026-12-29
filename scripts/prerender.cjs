@@ -114,6 +114,16 @@ function page(url, title, desc, body, img, type, ld, og) {
   return shell.replace(/<meta (?:property="og:[^"]+"|name="twitter:[^"]+")[^>]*>\n?/g, '').replace(/<meta name="description"[^>]*>\n?/, '').replace(/<title>[^<]*<\/title>/, head)
     .replace(LOADING, `<div class="wrap" id="view">${body}</div>`);
 }
+// short links /a/<id> (Elior 29.12): the same id as sid() in app.js; a small page with the full page's share card that moves on to the full page
+const sid = s => { let h = 0x811c9dc5; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); };
+const SHORTS = new Set();
+function writeShort(key, url, html) {
+  const id = sid(key); if (SHORTS.has(id)) return; SHORTS.add(id);
+  const metas = (html.match(/<(?:title|meta (?:property|name)="(?:og|twitter):)[^>]*>(?:[^<]*<\/title>)?/g) || []).join('\n').replace(/(<meta property="og:url" content=")[^"]*/, '$1' + SITE + '/a/' + id);
+  const to = JSON.stringify(url).replace(/</g, '\\u003c');
+  const dir = path.join(PUB, 'a', id); fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}${url}">\n${metas}\n<meta http-equiv="refresh" content="0;url=${esc(url)}"><script>location.replace(${to}+location.search+location.hash)</script></head><body style="background:#0B0B0D;color:#fff;font:18px sans-serif;padding:24px"><a href="${esc(url)}" style="color:#6FA8FF">המשך לדף</a></body></html>`);
+}
 function write(rel, html) {
   const dir = path.join(PUB, rel);
   fs.mkdirSync(dir, { recursive: true });
@@ -154,7 +164,7 @@ for (const p of shown) {
   const og = { hand: (OV[p.title + '|' + (p.y1 || '')] || {}).ogimage, h: p.title, i: p.poster,
     k: [p.kind && p.kind !== 'אחר' ? p.kind : '', y, (p.platform || '').split(', ')[0]].filter(Boolean).join(' · '),
     s: [nv ? (nv === 1 ? 'מדבב אחד' : `${num(nv)} מדבבים`) : '', dir.length ? `בימוי דיבוב: ${dir[0]}` : ''].filter(Boolean).join(' · ') };
-  write('p/' + p.slug, page(pl(p), t, desc, body, p.poster, p.kind === 'סרט' ? 'video.movie' : p.kind === 'סדרה' ? 'video.tv_show' : 'website', ld, og));
+  { const html = page(pl(p), t, desc, body, p.poster, p.kind === 'סרט' ? 'video.movie' : p.kind === 'סדרה' ? 'video.tv_show' : 'website', ld, og); write('p/' + p.slug, html); writeShort('t:' + p.title + '|' + (p.y1 || ''), pl(p), html); }
 }
 
 // a page per person
@@ -176,7 +186,7 @@ for (const [n, L] of people) {
   const chars = new Set(L.filter(x => (x.k === 'cast' || x.k === 'guest') && x.r).flatMap(x => x.r.split('/').map(r => r.trim()).filter(r => r && r !== 'דמויות שונות').map(r => x.p.title + '|' + (x.p.y1 || '') + '|' + r))).size;  // counted like the site
   const og = { h: n, i: pimg, r: !!pimg, k: [...new Set(L.map(x => JOB[x.k]).filter(Boolean))].slice(0, 2).join(' · '),
     s: [list.length === 1 ? 'הפקה אחת' : `${num(list.length)} הפקות`, chars > 1 ? `${num(chars)} דמויות` : ''].filter(Boolean).join(' · ') };
-  write('n/' + NSL.get(n), page(nl(n), t, desc, body, pimg, 'profile', pld, og));  // the person's share picture: design A with the round photo
+  { const html = page(nl(n), t, desc, body, pimg, 'profile', pld, og); write('n/' + NSL.get(n), html); writeShort('n:' + n, nl(n), html); }  // the person's share picture: design A with the round photo
 }
 
 // sitemap
