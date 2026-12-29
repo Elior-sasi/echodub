@@ -803,6 +803,8 @@ function ieOpen(title,html,save){document.querySelector("#ie-d")?.remove();const
  d.showModal();(d.querySelector("input,select,textarea")||d.querySelector("button")).focus()}
 const KOPT=k=>Object.entries(KIND).map(([v,t])=>`<option value="${v}"${v===k?" selected":""}>${t}</option>`).join("");
 function inlineEdit(){document.querySelector(".adm-fab")?.remove();if(!isAdm())return;const path=decodeURIComponent(location.pathname),seg=path.split("/").filter(Boolean),v=$("#view"),hero=v&&v.querySelector(".hero,.ch-hero");if(!hero)return;
+ /* once per drawn page: a second call (a redirect, a late list load) added a second bar and a second set of buttons (Elior 30.12) */
+ if(v.querySelector(".ie-bar"))return;
  if(seg[0]==="ch")return ieChar(v,hero,seg.slice(1).join("/"));
  let p=null,name="";if(seg[0]==="p")p=SLUG.get(seg[1]);else if(seg[0]==="n")name=($("#view h1")?.textContent||"").trim();if(!p&&!people.has(name))return;
  const bar=document.createElement("div");bar.className="ie-bar";bar.innerHTML=IEP+'<span>מצב עריכה - רק במכשיר שמחובר לניהול</span><span id="ie-g" role="status" class="ie-g"></span>';v.prepend(bar);if(IE_MSG&&Date.now()-IE_MSG.t<4000){const g=bar.querySelector("#ie-g"),m=IE_MSG.m;setTimeout(()=>g.textContent=m,60)}
