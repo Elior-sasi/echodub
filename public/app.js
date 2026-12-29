@@ -747,7 +747,7 @@ function editFab(){document.querySelector(".adm-fab")?.remove();document.querySe
  document.body.append(b,d)}
 
 /* ===== a voice actor's own page (Elior 29.12): Google sign-in, link the page (admin approves), performance record, changes for approval ===== */
-const GCID=""; /* the Web client ID from Google Cloud (Muse's task); empty = the Google button says it isn't on yet */
+const GCID="224314559932-mit0l7a5dffaq907b86av6ijgd9t1l2e.apps.googleusercontent.com"; /* the Web client ID from Google Cloud (Muse's task); empty = the Google button says it isn't on yet */
 const ME={tok:"",exp:0,st:null};
 try{const j=JSON.parse(sessionStorage.getItem("me-tok")||"null");if(j&&j.exp>Date.now()+60000){ME.tok=j.tok;ME.exp=j.exp}}catch(e){}
 function meSigned(){return!!ME.tok&&ME.exp>Date.now()+30000}
