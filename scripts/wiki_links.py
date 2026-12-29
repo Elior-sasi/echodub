@@ -37,6 +37,10 @@ for i in range(0,len(T),20):
         if re.search(r'מדבב|דיבוב',cats) or len(re.findall(r'דיבוב|מדבב|דובב|דיבב|מדובב',txt))>=3: ok.add(x['title'])
     time.sleep(1)
 out={n:t for n,t in exist.items() if t in ok}
+# a redirect may lead to someone else ("יואב כרם" -> "שי זורניצר"): keep it only when it shares a word with the name and isn't another person on the site
+allnames=set(names)
+w=lambda x:set(re.split(r"[\s\-]+",re.sub(r"\s*\(.*?\)","",x)))
+out={n:t for n,t in out.items() if t==n or (t not in allnames and w(n)&w(t))}
 import os
 old=json.load(open('public/wiki.json')) if os.path.exists('public/wiki.json') else {}
 for n,t in old.items():
