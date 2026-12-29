@@ -1,8 +1,8 @@
-dubdb: pages in category 1678
-dubdb: changed pages 3
-dubdb: posters to resolve 0
-dubdb: english-hebrew name pairs 3580
-dubdb: 1641 titles with data
+dubdb: pages in category 1680
+dubdb: changed pages 5
+dubdb: posters to resolve 2
+dubdb: english-hebrew name pairs 3581
+dubdb: 1643 titles with data
 edb: titles known 124 to check 0
 edb: 22 titles with data
 seret list error https://www.seret.co.il/movies/movies.asp?type=premiere HTTP Error 403: Forbidden
@@ -51,10 +51,10 @@ seret error 8653 HTTP Error 403: Forbidden
 seret: 1 titles with data
 movieland list error HTTP Error 403: Forbidden
 movieland: 17 titles with data
-wiki: articles 166
+wiki: articles 167
 wiki: 3 titles with data
 hotcinema: 14 titles with data
-cartoons: series 479 to read 66
+cartoons: series 479 to read 0
 cartoons: 66 titles with data
 english names given in hebrew: 1020
 english names matched to hebrew by sound: 61
@@ -62,8 +62,8 @@ tmdb: details filled for 293
 poster suggestions for review: 75
 official names from the wiki + TMDB: 7
 tmdb: streaming services added for 249
-tmdb: looked up 0
-tmdb: plots filled 228 (asked 446 )
+tmdb: looked up 1
+tmdb: plots filled 228 (asked 447 )
 dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הדרדסים 1981 The Smurfs
 dropped empty twin סמי הכבאי 1987 Sam Tân
@@ -71,7 +71,7 @@ dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הנסיך הקטן 2015 The Little Prince
 dropped empty twin מולאן 1998 Mulan
 animation check: not animation on TMDB 11
-posters: 3007
+posters: 3008
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: אג'י באג'י 2015 <- אג'י באג'י 2015
   joined: אלוויןןן!!! והצ'יפמאנקס 2015 <- אלוויןןן!!! והצ'יפמאנקס 2015
@@ -131,24 +131,22 @@ posters: 3007
   joined: אנגרי בירדס - הסרט 3 2026 <- אנגרי בירדס 3 2026
 joined duplicate titles: 57
 company names dropped from credits 116
-israeli cinema posters: found 192 used 9
-more posters: looked up 0 in use 239
+israeli cinema posters: found 197 used 9
+more posters: looked up 1 in use 239
 studio parts: archive crew credits placed 14
-trailers: looked up by name 0
-trailers: known 358 matched 158
-now showing (Planet, Cinema City): 4 dubbed, marked 0 ['אנגריבירדס3', 'אנגריבירדסהסרט3', 'הקסעולםמכושף', 'חתולתעלול']
-united king: films 1352 pages read 77 posters 0 premieres 22 trailers 39
-freetv error HTTP Error 403: Forbidden
-freetv error HTTP Error 403: Forbidden
+trailers: looked up by name 80
+trailers: known 359 matched 158
+now showing (Planet, Cinema City): 7 dubbed, marked 0 ['אנגריבירדס3', 'אנגריבירדסהסרט3', 'אנירוקי', 'האיהנעלם', 'הקסעולםמכושף', 'הקרבעלהבית', 'חתולתעלול']
+united king: films 1353 pages read 77 posters 0 premieres 22 trailers 39
 freetv: dubbed titles 63
 yes matched 61 of 66
 FREE TV matched 57 of 63
   joined: קרוקודייל לייל 2022 <- קרוקודייל לייל 2022
 joined duplicate titles: 1
-character pictures from the dub wiki 16185
-character pictures: asked 0 titles with pictures 2272 pictures 22960
+character pictures from the dub wiki 16186
+character pictures: asked 0 titles with pictures 2273 pictures 22961
 birth dates for 991 people
-dub years from the wiki: 1540
+dub years from the wiki: 1542
 song names moved to music: 231
-titles set by hand: 20
-merged: +399 titles, +22656 credits, total 4000 titles
+titles set by hand: 21
+merged: +400 titles, +22679 credits, total 4002 titles

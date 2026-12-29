@@ -438,7 +438,7 @@
 "premiere": "2026-12-03",
 "cr": [],
 "url": "https://hotcinema.co.il/movie/4040/fox-and-hare-save-the-forest",
-"now": true
+"now": false
 }
 },
 "3307": {
@@ -576,7 +576,7 @@
 "premiere": "2026-12-03",
 "cr": [],
 "url": "https://hotcinema.co.il/movie/3989/north",
-"now": true
+"now": false
 }
 },
 "4071": {
@@ -758,6 +758,10 @@
 "prod": null
 },
 "4139": {
+"v": 3,
+"prod": null
+},
+"4141": {
 "v": 3,
 "prod": null
 }
