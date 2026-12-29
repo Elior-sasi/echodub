@@ -1112,3 +1112,9 @@ html.a-light .rows.pgrid span.pss,html.a-light .rows.pgrid .rowl:not(:has(.pss))
 .fol-row.plr{justify-content:flex-start;gap:6px 14px}.fol-row.plr .plc{width:auto;min-width:50px}
 .fol-row.plr>.plc:first-child{flex:none;padding:0;min-width:50px}
 .kf li .ie-ch{background:rgba(11,11,13,.88);color:#FFB27A}
+
+/* admin: the voices' order (Elior 29.12) */
+.ie-ord{list-style:none;margin:0;padding:0;max-height:55vh;overflow:auto;counter-reset:o}
+.ie-ord li{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--ln);counter-increment:o}.ie-ord li:first-child{border:0}
+.ie-ord li::before{content:counter(o);min-width:1.6em;color:var(--mu);text-align:center}
+.ie-ord .ie-on{flex:1;min-width:0}.ie-ord .btn{width:44px;height:44px;min-height:44px;padding:0;flex:none}
