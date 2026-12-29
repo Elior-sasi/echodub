@@ -262,6 +262,22 @@ export default async function handler(req, res) {
       return res.status(502).json({ error: String(e.message || e) });
     }
   }
+  if (b.action === 'tdrop') {
+    // a title removed from the site by hand (Elior 29.12: fake dubs, "אין פה אופציה למחוק כותרים"): overrides _tdrop "title|y1";
+    // the page hides it at once and the nightly update leaves it out of data.json. undo puts it back.
+    const key = String(b.key || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 300);
+    if (!key.includes('|')) return res.status(400).json({ error: 'key' });
+    try {
+      const cur = await gh('/contents/public/overrides.json?ref=main');
+      const all = cur ? JSON.parse(Buffer.from(cur.content, 'base64').toString('utf8') || '{}') : {};
+      const L = new Set(all._tdrop || []); if (b.undo) L.delete(key); else L.add(key); all._tdrop = [...L];
+      await gh('/contents/public/overrides.json', 'PUT', { message: (b.undo ? 'החזרת כותר: ' : 'מחיקת כותר: ') + key, branch: 'main',
+        content: Buffer.from(JSON.stringify(all, null, 0)).toString('base64'), ...(cur ? { sha: cur.sha } : {}) });
+      return res.status(200).json({ ok: true, list: all._tdrop });
+    } catch (e) {
+      return res.status(502).json({ error: String(e.message || e) });
+    }
+  }
   if (b.action === 'edit' || b.action === 'editMany') {
     // title details set by hand (broadcaster, year, kind, studio); they win over the sources and survive the nightly update.
     // Only the fields sent are set, so a studio approved alone leaves the rest to the sources.
