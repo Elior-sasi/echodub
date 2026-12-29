@@ -2616,6 +2616,8 @@ def freetv_vod():
     save_cache('freetv', cache)
     log('freetv: dubbed titles', len(cache))
 
+VOD_SAME = {'הרפתקאות טינטין': 'טינטין (2011)'}
+
 def apply_vod(prods):
     """Mark the titles that yes and FREE TV offer dubbed, with the day each added them (for "עכשיו בדיבוב")."""
     by = {}
@@ -2625,6 +2627,8 @@ def apply_vod(prods):
         cache = load_cache(src)
         n = 0
         for t, v in cache.items():
+            if t in VOD_SAME:  # the service's name is another title's (yes "הרפתקאות טינטין" = Spielberg's film "טינטין", Elior 29.12)
+                t, v = VOD_SAME[t], {**v, 'k': 'סרט' if VOD_SAME[t].endswith(')') else v.get('k')}
             ym = re.search(r'\s*\(((?:19|20)\d\d)\)$', t)
             L = [p for p in by.get(tkey(t[:ym.start()] if ym else t), []) if p['cr']]
             L = [p for p in L if not v.get('k') or p.get('kind') == v['k']] or L
