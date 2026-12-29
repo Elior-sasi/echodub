@@ -110,6 +110,39 @@ export default async function handler(req, res) {
     } catch (e) {}
   };
   const unseal = s => { try { if (!s) return ''; const buf = Buffer.from(s.trim(), 'base64'), key = crypto.createHash('sha256').update('echodub-mail:' + process.env.GH_TOKEN).digest(); const dc = crypto.createDecipheriv('aes-256-gcm', key, buf.subarray(0, 12)); dc.setAuthTag(buf.subarray(12, 28)); return Buffer.concat([dc.update(buf.subarray(28)), dc.final()]).toString('utf8'); } catch (e) { return ''; } };
+  if (b.action === 'meQueue' || b.action === 'meDecide' || b.action === 'meLinks' || b.action === 'meUnlink') {
+    // requests from voice actors' own pages (api/me.js): link an account, featured characters, a profile photo
+    const field = (t, k) => ((t || '').match(new RegExp('\\*\\*' + k + ':\\*\\*\\s*(.*)')) || [])[1] || '';
+    const MARK = /<!-- me:(\{.*?\}) -->/, mk = i => { const m = MARK.exec(i.body || ''); try { return m ? JSON.parse(m[1]) : null; } catch (e) { return null; } };
+    const rd = async () => { const c = await gh('/contents/public/links.json?ref=main'); return { c, L: c ? JSON.parse(Buffer.from(c.content, 'base64').toString('utf8') || '{}') : {} }; };
+    const wr = async (L, c, msg) => gh('/contents/public/links.json', 'PUT', { message: msg, branch: 'main', content: Buffer.from(JSON.stringify(L, null, 1)).toString('base64'), ...(c ? { sha: c.sha } : {}) });
+    try {
+      if (b.action === 'meQueue') {
+        const I = (await gh('/issues?state=open&labels=' + encodeURIComponent('מדבב') + '&per_page=50')) || [];
+        const out = I.filter(i => !i.pull_request).map(i => ({ i, j: mk(i) })).filter(x => x.j && x.j.kind !== 'credit').map(({ i, j }) => {
+          const code = ((i.body || '').match(/```(?:json)?\n([\s\S]*?)\n```/) || [])[1] || '';
+          let list = null; if (j.kind === 'kf') try { list = JSON.parse(code); } catch (e) {}
+          return { n: i.number, at: i.created_at, kind: j.kind, name: j.name || '', uid: j.uid, google: field(i.body, 'שם בחשבון גוגל'), mail: unseal(field(i.body, 'מייל \\(מוצפן\\)')), list, image: j.kind === 'photo' ? code : '' };
+        });
+        return res.status(200).json({ ok: true, items: out });
+      }
+      if (b.action === 'meLinks') { const { L } = await rd(); return res.status(200).json({ ok: true, links: L }); }
+      if (b.action === 'meUnlink') {
+        const u = String(b.uid || ''); const { c, L } = await rd(); const nm = L[u];
+        if (nm) { delete L[u]; await wr(L, c, 'ביטול קישור מדבב: ' + nm); }
+        return res.status(200).json({ ok: true });
+      }
+      const n = Number(b.n); if (!Number.isInteger(n) || n < 1) return res.status(400).json({ error: 'n' });
+      const i = await gh('/issues/' + n); const j = i && mk(i);
+      if (!j) return res.status(404).json({ error: 'issue' });
+      if (b.ok && j.kind === 'link') { const { c, L } = await rd(); L[j.uid] = j.name; await wr(L, c, 'קישור מדבב: ' + j.name); }
+      // the photo itself leaves the public issue once decided
+      if (j.kind === 'photo') await gh('/issues/' + n, 'PATCH', { body: (i.body || '').replace(/```\n[\s\S]*?\n```/, b.ok ? '(התמונה עלתה לאתר)' : '(התמונה נדחתה והוסרה)') });
+      await gh(`/issues/${n}/comments`, 'POST', { body: b.ok ? 'אושר בדף הניהול.' : 'נדחה בדף הניהול.' });
+      await gh(`/issues/${n}`, 'PATCH', { state: 'closed', state_reason: b.ok ? 'completed' : 'not_planned' });
+      return res.status(200).json({ ok: true });
+    } catch (e) { return res.status(502).json({ error: String(e.message || e) }); }
+  }
   if (b.action === 'reports') {
     // open "missing credit" reports sent from the site (GitHub issues labelled דיווח)
     try {

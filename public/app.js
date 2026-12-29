@@ -274,7 +274,7 @@ function fixStats(root){root.querySelectorAll("dl.stats").forEach(dl=>{const kid
 function holdAt(nv,k){let on=true;const fix=()=>{if(!on||!nv.isConnected)return;const d=nv.getBoundingClientRect().top-k.vt;if(Math.abs(d)>.5)window.scrollBy(0,d)},off=()=>{on=false;["touchstart","wheel","keydown"].forEach(t=>window.removeEventListener(t,off))};
  nv.scrollLeft=k.vl;const c=nv.querySelector("[aria-current]");if(c){c.classList.toggle("nofv",!!k.tap);c.focus({preventScroll:true})}
  fix();requestAnimationFrame(fix);const h=nv.closest(".hero")||nv.parentElement;h.querySelectorAll("img").forEach(i=>i.complete||i.addEventListener("load",fix,{once:true}));["touchstart","wheel","keydown"].forEach(t=>window.addEventListener(t,off,{passive:true}));[120,400,900].forEach(t=>setTimeout(fix,t));setTimeout(off,2500)}
-function render(html,title){const v=$("#view");v.innerHTML=html;setTimeout(()=>{try{admOrganize()}catch(e){console.error(e)}try{editFab()}catch(e){console.error(e)}},0);if(!KEEP){v.classList.remove("fi");void v.offsetWidth;v.classList.add("fi")}fixDir(v);fixStats(v);document.title=(title?title+" - ":"")+"אקודאב";setNav();{/* the canonical link and og:url follow the page shown: iPhone's share sheet sends the canonical address, so after moving inside the site it shared the first page opened (Elior 27.12: The Boys was shared as Wizards of Waverly Place) */const u=location.origin+location.pathname+location.search;let c=document.querySelector('link[rel="canonical"]');if(!c){c=document.createElement("link");c.rel="canonical";document.head.appendChild(c)}c.href=u;const ou=document.querySelector('meta[property="og:url"]');if(ou)ou.content=u;const ot=document.querySelector('meta[property="og:title"]');if(ot)ot.content=document.title}if(KEEP){const k=KEEP;KEEP=null;const nv=k.vt!=null&&v.querySelector(".vsw");if(nv){holdAt(nv,k);return}window.scrollTo(0,k.y);requestAnimationFrame(()=>window.scrollTo(0,k.y));const r=v.querySelector(".yrs");if(r){const on=k.f&&r.querySelector('[aria-pressed="true"]');if(on)on.focus({preventScroll:true});r.scrollLeft=k.sl;requestAnimationFrame(()=>{r.scrollLeft=k.sl;window.scrollTo(0,k.y)})}return}{const r=v.querySelector(".yrs"),on=r&&r.querySelector('[aria-pressed="true"]');if(on&&on!==r.firstElementChild)requestAnimationFrame(()=>{r.scrollLeft+=on.getBoundingClientRect().left-r.getBoundingClientRect().left-(r.clientWidth-on.offsetWidth)/2})}const m=$("#main");m.focus({preventScroll:true});window.scrollTo(0,0)}
+function render(html,title){const v=$("#view");v.innerHTML=html;setTimeout(()=>{try{admOrganize()}catch(e){console.error(e)}try{editFab()}catch(e){console.error(e)}try{meCard()}catch(e){console.error(e)}},0);if(!KEEP){v.classList.remove("fi");void v.offsetWidth;v.classList.add("fi")}fixDir(v);fixStats(v);document.title=(title?title+" - ":"")+"אקודאב";setNav();{/* the canonical link and og:url follow the page shown: iPhone's share sheet sends the canonical address, so after moving inside the site it shared the first page opened (Elior 27.12: The Boys was shared as Wizards of Waverly Place) */const u=location.origin+location.pathname+location.search;let c=document.querySelector('link[rel="canonical"]');if(!c){c=document.createElement("link");c.rel="canonical";document.head.appendChild(c)}c.href=u;const ou=document.querySelector('meta[property="og:url"]');if(ou)ou.content=u;const ot=document.querySelector('meta[property="og:title"]');if(ot)ot.content=document.title}if(KEEP){const k=KEEP;KEEP=null;const nv=k.vt!=null&&v.querySelector(".vsw");if(nv){holdAt(nv,k);return}window.scrollTo(0,k.y);requestAnimationFrame(()=>window.scrollTo(0,k.y));const r=v.querySelector(".yrs");if(r){const on=k.f&&r.querySelector('[aria-pressed="true"]');if(on)on.focus({preventScroll:true});r.scrollLeft=k.sl;requestAnimationFrame(()=>{r.scrollLeft=k.sl;window.scrollTo(0,k.y)})}return}{const r=v.querySelector(".yrs"),on=r&&r.querySelector('[aria-pressed="true"]');if(on&&on!==r.firstElementChild)requestAnimationFrame(()=>{r.scrollLeft+=on.getBoundingClientRect().left-r.getBoundingClientRect().left-(r.clientWidth-on.offsetWidth)/2})}const m=$("#main");m.focus({preventScroll:true});window.scrollTo(0,0)}
 function route(){
  if(!LOADED)return; /* before the data is in, keep the prerendered page or skeleton - never a passing "not found" */
  if(!location.pathname.startsWith("/search"))$("#q").value="";
@@ -296,6 +296,7 @@ function route(){
  if(seg[0]==="fix")return fix(prm);
  if(seg[0]==="admin")return admin(prm);
  if(seg[0]==="kf")return kfPage(prm);
+ if(seg[0]==="me")return seg[1]==="doc"?meDoc(prm):mePage(prm);
  }catch(e){console.error(e)}
  notFound(seg)
 }
@@ -698,13 +699,13 @@ function kfPage(prm){const name=prm.get("n")||"",k=prm.get("k")||"";let pw="";tr
   if(b.dataset.up){const i=+b.dataset.up;[sel[i-1],sel[i]]=[sel[i],sel[i-1]];draw();const f=document.querySelector(`[data-up="${i-1}"]`)||document.querySelector(`[data-dn="${i-1}"]`);f&&f.focus();return}
   if(b.dataset.dn){const i=+b.dataset.dn;[sel[i+1],sel[i]]=[sel[i],sel[i+1]];draw();const f=document.querySelector(`[data-dn="${i+1}"]`)||document.querySelector(`[data-up="${i+1}"]`);f&&f.focus();return}
   if(b.id==="kfp-save"||b.id==="kfp-auto"){const list=b.id==="kfp-auto"?[]:sel.map(o=>({t:o.t,r:o.r}));const st=$("#kfp-st");st.textContent="שומר...";
-   try{const r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json",...(k?{}:{"x-admin-password":encodeURIComponent(pw)})},body:JSON.stringify(k?{action:"kfSelf",name,k,list}:{action:"kfSet",name,list})});if(!r.ok)throw r.status;
+   try{if(prm.get("me")){await meCall("kf",{list});draw("נשלח לאישור. הבחירה תופיע בדף אחרי שמנהל האתר יאשר.");return}const r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json",...(k?{}:{"x-admin-password":encodeURIComponent(pw)})},body:JSON.stringify(k?{action:"kfSelf",name,k,list}:{action:"kfSet",name,list})});if(!r.ok)throw r.status;
     KF[name]=list;if(!list.length)sel=[];draw(list.length?"נשמר. הדמויות יופיעו בדף בתוך דקה.":"נשמר. בדף תופיע שוב הבחירה האוטומטית.")}
    catch(err){st.textContent=err===401?"הקישור לא תקין. אפשר לבקש קישור חדש.":"השמירה לא הצליחה. כדאי לנסות שוב."}}})}
 
 /* ===== admin page tidy-up (Elior 29.12: "דף הניהול כל כך מסרבל") =====
  A: tabs, with what waits for approval first; B: one search box that brings every action for a person or title; C: an edit button on the site's own pages (admin device only) that opens the admin page on that action, filled in */
-const ADM_TABS=[["wait","לאישור",["דיווחים מהאתר","הצעות אולפן","פוסטרים לאישור","דוח איכות"]],["img","תמונות",["הוספת תמונה","הוספת כמה תמונות","תמונה לדמות","לוגו לאולפן","תמונות באתר"]],["ttl","כותרים",["עריכת פרטי כותר","הוספה מרשימה"]],["mrg","איחודים",["איחוד אנשים","איחוד כותרים","דמויות בולטות","כינויים"]],["vw","צפיות",["צפיות באתר"]]];
+const ADM_TABS=[["wait","לאישור",["בקשות מדבבים","דיווחים מהאתר","הצעות אולפן","פוסטרים לאישור","דוח איכות"]],["img","תמונות",["הוספת תמונה","הוספת כמה תמונות","תמונה לדמות","לוגו לאולפן","תמונות באתר"]],["ttl","כותרים",["עריכת פרטי כותר","הוספה מרשימה"]],["mrg","איחודים",["איחוד אנשים","איחוד כותרים","דמויות בולטות","כינויים"]],["vw","צפיות",["צפיות באתר"]]];
 /* actions: [id, label, for (p person / t title), tab, input id] */
 const ADM_ACT=[["photo","🖼️ תמונה","p","img","up-name"],["kf","⭐ דמויות בולטות","p","mrg","kfa-n"],["pmerge","🔗 איחוד עם שם אחר","p","mrg","mg-a"],["aka","✏️ כינוי","p","mrg","ak-n"],["report","➕ הוסף קרדיט","pt","wait","rpn-t"],["edit","📝 פרטי הכותר","t","ttl","ed-q"],["tmerge","🔗 איחוד כותרים","t","mrg","tm-a"]];
 function isAdm(){try{return!!localStorage.getItem("ed-admin")}catch(e){return false}}
@@ -744,6 +745,68 @@ function editFab(){document.querySelector(".adm-fab")?.remove();document.querySe
  d.innerHTML=`<h2 id="adm-sh-h">עריכה מהירה · ${esc(val)}</h2><p class="muted">רק במכשיר שמחובר לניהול</p><div class="adm-acts">${A.map(a=>`<a class="btn" href="/admin?do=${a[0]}&v=${encodeURIComponent(val)}">${a[1]}</a>`).join("")}</div><button type="button" class="btn" value="x">סגירה</button>`;
  b.addEventListener("click",()=>d.showModal());d.addEventListener("click",e=>{if(e.target===d||e.target.value==="x")d.close()});
  document.body.append(b,d)}
+
+/* ===== a voice actor's own page (Elior 29.12): Google sign-in, link the page (admin approves), performance record, changes for approval ===== */
+const GCID=""; /* the Web client ID from Google Cloud (Muse's task); empty = the Google button says it isn't on yet */
+const ME={tok:"",exp:0,st:null};
+try{const j=JSON.parse(sessionStorage.getItem("me-tok")||"null");if(j&&j.exp>Date.now()+60000){ME.tok=j.tok;ME.exp=j.exp}}catch(e){}
+function meSigned(){return!!ME.tok&&ME.exp>Date.now()+30000}
+function meOut(){ME.tok="";ME.exp=0;ME.st=null;try{sessionStorage.removeItem("me-tok")}catch(e){}try{google.accounts.id.disableAutoSelect()}catch(e){}}
+async function meCall(action,data={}){if(!meSigned())throw 401;const r=await fetch("/api/me",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,idToken:ME.tok,...data})});if(r.status===401){meOut();throw 401}if(!r.ok)throw r.status;return r.json()}
+async function meStatus(force){if(!meSigned())return null;if(ME.st&&!force)return ME.st;try{ME.st=await meCall("status")}catch(e){ME.st=null}return ME.st}
+let GIS=null;function gisLoad(){return GIS||(GIS=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;s.onload=ok;s.onerror=no;document.head.appendChild(s)}))}
+async function meButton(box,after){if(!GCID){box.innerHTML='<p class="muted">הכניסה עם Google תופעל בקרוב.</p>';return}
+ try{await gisLoad()}catch(e){box.innerHTML='<p class="muted">לא הצלחנו לטעון את הכניסה עם Google. נסו שוב מאוחר יותר.</p>';return}
+ google.accounts.id.initialize({client_id:GCID,callback:r=>{try{const p=JSON.parse(atob(r.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));ME.tok=r.credential;ME.exp=p.exp*1000;ME.st=null;sessionStorage.setItem("me-tok",JSON.stringify({tok:ME.tok,exp:ME.exp}))}catch(e){}after&&after()},ux_mode:"popup",itp_support:true});
+ box.innerHTML="";const d=document.createElement("div");box.appendChild(d);google.accounts.id.renderButton(d,{theme:"filled_black",size:"large",text:"signin_with",shape:"pill",locale:"he",width:Math.min(320,box.clientWidth||320)})}
+/* the card at the end of a person page */
+function meCard(){if(!GCID)return;/* hidden until the Google client ID is in */const path=decodeURIComponent(location.pathname);if(!path.startsWith("/n/"))return;const name=($("#view h1")?.textContent||"").trim();if(!name||!people.get(name))return;
+ const sec=document.createElement("section");sec.className="card stack me-card";sec.setAttribute("aria-labelledby","mec-h");$("#view").appendChild(sec);
+ const draw=async()=>{const st=await meStatus();
+  if(st&&st.name===name){sec.innerHTML=`<h2 id="mec-h">זה הדף שלך</h2><a class="btn pri" href="/me">לדף הניהול שלי</a>`;return}
+  if(st&&st.name){sec.remove();return}
+  const pend=st&&st.requests.some(r=>r.kind==="link"&&r.state==="wait");
+  sec.innerHTML=`<h2 id="mec-h">זה הדף שלך?</h2><p class="muted">אפשר לחבר אותו לחשבון שלך ולקבל דף ניהול אישי: תיעוד ביצועים להורדה, בחירת דמויות נבחרות ותמונה.</p>${pend?'<p role="status"><b>הבקשה נשלחה וממתינה לאישור של מנהל האתר.</b></p>':meSigned()?`<button type="button" class="btn pri" id="me-link">זה אני - לחבר את העמוד לחשבון שלי</button><p class="muted">הבקשה תעבור אישור של מנהל האתר.</p><p id="me-st" role="status" class="muted"></p>`:'<div id="me-g"></div>'}`;
+  if(!meSigned()&&!pend)meButton(sec.querySelector("#me-g"),()=>draw());
+  sec.querySelector("#me-link")?.addEventListener("click",async e=>{const st2=sec.querySelector("#me-st");e.currentTarget.disabled=true;st2.textContent="שולח...";try{await meCall("link",{name});ME.st=null;draw()}catch(c){e.currentTarget.disabled=false;st2.textContent=c===401?"צריך להתחבר שוב.":"השליחה נכשלה. נסו שוב."}})};
+ draw()}
+const ME_ST={wait:["ממתין לאישור","wait"],ok:["אושר","ok"],no:["נדחה","no"]};
+async function mePage(prm){render(`<div class="stack"><h1>הדף שלי</h1><p class="muted" role="status">טוען...</p></div>`,"הדף שלי");await READY;
+ if(!meSigned()){render(`<div class="stack"><h1>הדף שלי</h1><section class="card stack"><p>כאן מדבבים מנהלים את הדף שלהם באתר. צריך להתחבר עם החשבון שקושר לדף.</p><div id="me-g"></div></section></div>`,"הדף שלי");meButton($("#me-g"),()=>mePage(prm));return}
+ const st=await meStatus(true);if(!st){render(`<div class="stack"><h1>הדף שלי</h1><p>לא הצלחנו לטעון. נסו שוב.</p></div>`,"הדף שלי");return}
+ const out=`<button type="button" class="btn" id="me-out">יציאה</button>`;
+ if(!st.name){render(`<div class="stack"><h1>הדף שלי</h1><section class="card stack"><p>החשבון ${esc(st.google||"")} עוד לא מחובר לדף באתר.</p><p class="muted">היכנסו לדף שלכם באתר ובחרו שם "זה אני - לחבר את העמוד לחשבון שלי". אחרי אישור של מנהל האתר, הדף הזה ייפתח.</p>${st.requests.some(r=>r.kind==="link"&&r.state==="wait")?'<p><b>יש בקשה שממתינה לאישור.</b></p>':""}${out}</section></div>`,"הדף שלי");$("#me-out").addEventListener("click",()=>{meOut();go("/")});return}
+ const name=st.name,L=people.get(name)||[],ys=[...new Set(L.map(x=>cdy(x)||dy(x.p)).filter(Boolean))].sort((a,b)=>a-b),y0=ys[0]||new Date().getFullYear(),y1=Math.max(ys[ys.length-1]||y0,new Date().getFullYear());
+ const opt=(sel)=>{let h="";for(let y=y0;y<=y1;y++)h+=`<option${y===sel?" selected":""}>${y}</option>`;return h};
+ const kf=(KF[name]||[]);
+ render(`<div class="stack me"><h1>הדף שלי</h1><section class="card me-hd">${av(name)}<div><b>${esc(name)}</b><div class="muted">מחובר/ת${st.google?" כ"+esc(st.google):""}</div></div>${out}</section>
+ <section class="card stack" aria-labelledby="md-h"><h2 id="md-h">תיעוד ביצועים</h2><div class="me-two"><label>משנה<select id="md-a">${opt(y0)}</select></label><label>עד שנה<select id="md-b">${opt(y1)}</select></label></div>
+ <label class="me-chk"><input type="checkbox" id="md-c"> לכלול גם קרדיטי צוות (תמלול, תרגום ועוד)</label><p id="md-n" class="muted" role="status"></p>
+ <div class="me-two"><a class="btn pri" id="md-doc" href="#">מסמך להורדה</a><button type="button" class="btn" id="md-csv">קובץ CSV</button></div></section>
+ <section class="card stack" aria-labelledby="mk-h"><h2 id="mk-h">דמויות נבחרות</h2><p class="muted">${kf.length?kf.length+" מתוך 10 נבחרו":"עכשיו מוצגת בחירה אוטומטית"}. שינוי נשלח לאישור של מנהל האתר.</p><a class="btn" href="/kf?n=${encodeURIComponent(name)}&me=1">בחירת דמויות</a></section>
+ <section class="card stack" aria-labelledby="mp-h"><h2 id="mp-h">תמונת פרופיל</h2><p class="muted">תמונה שלך, רצוי ריבועית. היא תופיע בדף אחרי אישור.</p><label class="btn" for="mp-f">בחירת תמונה</label><input type="file" id="mp-f" accept="image/*" class="vh"><p id="mp-st" role="status" class="muted"></p></section>
+ <section class="card stack" aria-labelledby="mc-h"><h2 id="mc-h">קרדיט חסר</h2><form id="mc" class="stack" novalidate><label>כותר<input id="mc-t" required list="mc-tl"></label><datalist id="mc-tl">${P.filter(p=>p.cr.length).slice(0,4000).map(p=>`<option value="${esc(p.title)}">`).join("")}</datalist><label>דמות או תפקיד<input id="mc-r"></label><label>קישור למקור (לא חובה)<input id="mc-u" dir="ltr" type="url" inputmode="url" placeholder="https://"></label><label>הערה<textarea id="mc-o"></textarea></label><button class="btn pri" type="submit">שליחה לאישור</button><p id="mc-st" role="status" class="muted"></p></form></section>
+ <section class="card stack" aria-labelledby="mr-h"><h2 id="mr-h">הבקשות שלי</h2>${st.requests.length?`<ul class="me-req">${st.requests.map(r=>`<li><span>${esc(r.kind==="link"?"קישור הדף":r.what||r.kind)}</span><span class="me-pill ${ME_ST[r.state][1]}">${ME_ST[r.state][0]}</span></li>`).join("")}</ul>`:'<p class="muted">עוד אין בקשות.</p>'}</section></div>`,"הדף שלי");
+ $("#me-out").addEventListener("click",()=>{meOut();go("/")});
+ const rows=()=>meRows(name,+$("#md-a").value,+$("#md-b").value,$("#md-c").checked);
+ const upd=()=>{const R=rows();$("#md-n").textContent=R.length?`${R.length} קרדיטים בטווח`:"אין קרדיטים בטווח הזה";$("#md-doc").href=`/me/doc?a=${$("#md-a").value}&b=${$("#md-b").value}${$("#md-c").checked?"&c=1":""}`};
+ ["#md-a","#md-b","#md-c"].forEach(q=>$(q).addEventListener("change",upd));upd();
+ $("#md-csv").addEventListener("click",()=>{const R=rows(),q=v=>`"${String(v).replace(/"/g,'""')}"`;const csv="\ufeff"+[["כותר","שנה","סוג","דמות או תפקיד","אולפן דיבוב"],...R.map(r=>[r.t,r.y,r.k,r.r,r.s])].map(a=>a.map(q).join(",")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=`תיעוד ביצועים - ${name} ${$("#md-a").value}-${$("#md-b").value}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)});
+ $("#mp-f").addEventListener("change",async e=>{const f=e.target.files[0],st2=$("#mp-st");if(!f)return;st2.textContent="מכין...";try{const img=await createImageBitmap(f);const sz=Math.min(img.width,img.height),c=document.createElement("canvas");let side=480,q=.85,url="";for(let i=0;i<6;i++){c.width=c.height=side;c.getContext("2d").drawImage(img,(img.width-sz)/2,(img.height-sz)/2,sz,sz,0,0,side,side);url=c.toDataURL("image/jpeg",q);if(url.length<58000)break;q-=.1;side=Math.round(side*.85)}
+  st2.textContent="שולח...";await meCall("photo",{image:url});st2.textContent="התמונה נשלחה לאישור.";ME.st=null}catch(c){st2.textContent=c===401?"צריך להתחבר שוב.":"השליחה נכשלה. נסו תמונה אחרת."}e.target.value=""});
+ $("#mc").addEventListener("submit",async e=>{e.preventDefault();const st2=$("#mc-st"),t=$("#mc-t").value.trim();if(!t){st2.textContent="צריך כותר.";$("#mc-t").focus();return}st2.textContent="שולח...";try{await meCall("credit",{title:t,role:$("#mc-r").value.trim(),url:$("#mc-u").value.trim(),note:$("#mc-o").value.trim()});e.target.reset();st2.textContent="נשלח לאישור. תודה!";ME.st=null}catch(c){st2.textContent=c===401?"צריך להתחבר שוב.":"השליחה נכשלה. נסו שוב."}})}
+/* the rows of a performance record: dub credits (and crew if asked) in the years chosen, newest first */
+function meRows(name,a,b,crew){const L=(people.get(name)||[]).filter(x=>crew||VOICE.includes(x.k));const R=[];const seen=new Set();
+ for(const x of L){const y=cdy(x)||dy(x.p)||0;if(y&&(y<a||y>b))continue;if(!y&&a)continue;const id=x.p.okey+"|"+x.k+"|"+(x.r||"");if(seen.has(id))continue;seen.add(id);
+  const st=Array.isArray(x.p.studio)?x.p.studio.join(", "):(x.p.studio||"");R.push({t:x.p.title,y:y||"",k:x.p.kind==="אחר"?"":(x.p.kind||""),r:x.r||(x.k==="guest"?"תפקיד אורח":VOICE.includes(x.k)?"תפקיד לא צוין":({director:"בימוי דיבוב",producer:"הפקת דיבוב",music:"מוזיקה ושירה"}[x.k]||"תפקיד נוסף")),s:st||"-"})}
+ return R.sort((p,q)=>(q.y||0)-(p.y||0)||p.t.localeCompare(q.t,"he"))}
+async function meDoc(prm){await READY;const st=await meStatus();if(!st||!st.name){go("/me");return}const name=st.name,a=+prm.get("a")||0,b=+prm.get("b")||9999,crew=prm.get("c")==="1",R=meRows(name,a,b,crew);
+ const d=new Date(),today=`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`,url=location.origin+decodeURIComponent(nl(name));
+ render(`<div class="me-docw"><div class="me-noprint"><button type="button" class="btn pri" id="md-print">שמירה כ-PDF או הדפסה</button><a class="btn" href="/me">חזרה</a><p class="muted">באייפון: שיתוף ← הדפסה ← שמירה לקבצים.</p></div>
+ <article class="me-doc" aria-labelledby="mdoc-h"><div class="me-bar"></div><h1 id="mdoc-h">תיעוד ביצועים${crew?"":" בדיבוב"} - ${esc(name)}</h1><p class="me-sub">טווח: ${ltr(a+"-"+(b===9999?d.getFullYear():b))} · הופק ב-${ltr(today)} · ${crew?"כל הקרדיטים":"קרדיטי דיבוב בלבד"} · ${R.length} שורות</p>
+ ${R.length?`<table><thead><tr><th scope="col">כותר</th><th scope="col">שנה</th><th scope="col">סוג</th><th scope="col">דמות או תפקיד</th><th scope="col">אולפן דיבוב</th></tr></thead><tbody>${R.map(r=>`<tr><td>${esc(r.t)}</td><td>${r.y}</td><td>${esc(r.k)}</td><td>${esc(r.r)}</td><td>${esc(r.s)}</td></tr>`).join("")}</tbody></table>`:'<p>אין קרדיטים בטווח שנבחר.</p>'}
+ <footer class="me-foot"><span>הופק מארכיון הדיבוב אקודאב - echodub.org</span><span dir="ltr">${esc(url)}</span></footer></article></div>`,`תיעוד ביצועים - ${name}`);
+ $("#md-print").addEventListener("click",()=>window.print())}
 function admin(prm){
  let pw="";try{pw=localStorage.getItem("ed-admin")||""}catch(e){}
  const call=async(body)=>{const r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":encodeURIComponent(pw)},body:JSON.stringify(body)});if(!r.ok)throw r.status;return r.json()};
@@ -1070,6 +1133,24 @@ function admin(prm){
     await call({action:"reportDone",n:r.n,ok:!!ok});RP.splice(idx,1);rpDraw();st.textContent=ok?`נוסף: ${r.name} ב${r.title}. באתר זה יופיע תוך דקה-שתיים.`:"הדיווח נדחה ונסגר."}
    catch(c){if(c===401){login();return}st.textContent="הפעולה נכשלה. נסו שוב."}});
   rpLoad();
+  /* requests from voice actors' own pages: link an account, featured characters, a profile photo (credits go to the reports above) */
+  {const rp=$("#rp-list")?.closest("section");const sec=document.createElement("section");sec.className="card stack";sec.setAttribute("aria-labelledby","mq-h");sec.innerHTML='<h2 id="mq-h">בקשות מדבבים <span id="mq-n"></span></h2><div id="mq-list"><p class="muted">טוען...</p></div><p id="mq-st" role="status" class="muted"></p><details><summary>חשבונות מקושרים</summary><div id="mq-links" class="stack"></div></details>';(rp||$("#view section")).before(sec);
+   let MQ=[];const kindTx={link:"קישור חשבון לדף",kf:"דמויות נבחרות",photo:"תמונת פרופיל"};
+   const draw=()=>{$("#mq-n").textContent=MQ.length?`(${MQ.length})`:"";$("#mq-list").innerHTML=MQ.length?MQ.map((r,i)=>`<article class="row" style="flex-direction:column;align-items:stretch;gap:8px"><h3 style="margin:0;font-size:1.05rem">${esc(kindTx[r.kind]||r.kind)}: ${esc(r.name)}</h3>
+    <p class="muted" style="margin:0">${r.google?"חשבון גוגל: "+esc(r.google)+"<br>":""}${r.mail?`מייל: <a href="mailto:${esc(r.mail)}" dir="ltr">${esc(r.mail)}</a>`:""}${r.kind==="link"&&!people.get(r.name)?"<br><b>שימו לב: אין באתר דף בשם הזה.</b>":""}</p>
+    ${r.kind==="photo"&&r.image?`<img src="${esc(r.image)}" alt="התמונה שנשלחה" style="width:120px;height:120px;border-radius:50%;object-fit:cover">`:""}
+    ${r.kind==="kf"&&r.list?`<ol style="margin:0">${r.list.map(x=>`<li>${esc(x.r)} <span class="muted">· ${esc(x.t.split("|")[0])}</span></li>`).join("")}</ol>`:""}
+    <div class="chips"><button type="button" class="btn pri" data-mq-ok="${i}">אישור</button><button type="button" class="btn" data-mq-no="${i}">דחייה</button></div></article>`).join(""):'<p class="muted">אין בקשות ממתינות.</p>'};
+   const load=async()=>{try{MQ=(await call({action:"meQueue"})).items||[];draw()}catch(c){if(c===401){login();return}$("#mq-list").innerHTML='<p class="muted">לא הצלחנו לטעון את הבקשות.</p>'}};
+   sec.addEventListener("click",async e=>{const ok=e.target.closest("[data-mq-ok]"),no=e.target.closest("[data-mq-no]"),un=e.target.closest("[data-unlink]");const st=$("#mq-st");
+    if(un){if(!confirm("לבטל את הקישור של החשבון הזה?"))return;try{await call({action:"meUnlink",uid:un.dataset.unlink});un.closest("li").remove();st.textContent="הקישור בוטל."}catch(c){st.textContent="הביטול נכשל."}return}
+    if(!ok&&!no)return;const i=+(ok?ok.dataset.mqOk:no.dataset.mqNo),r=MQ[i];(ok||no).disabled=true;st.textContent="שומר...";
+    try{if(ok&&r.kind==="photo")await call({action:"upload",name:r.name,image:r.image});
+     if(ok&&r.kind==="kf"){await call({action:"kfSet",name:r.name,list:r.list});KF[r.name]=r.list}
+     await call({action:"meDecide",n:r.n,ok:!!ok});MQ.splice(i,1);draw();st.textContent=ok?`אושר: ${kindTx[r.kind]} של ${r.name}. באתר זה יופיע תוך דקה-שתיים.`:"נדחה."}
+    catch(c){if(c===401){login();return}(ok||no).disabled=false;st.textContent="הפעולה נכשלה. נסו שוב."}});
+   sec.querySelector("details").addEventListener("toggle",async e=>{if(!e.target.open)return;const box=$("#mq-links");box.textContent="טוען...";try{const L=(await call({action:"meLinks"})).links||{};const K=Object.keys(L);box.innerHTML=K.length?`<ul class="me-req">${K.map(u=>`<li><span>${esc(L[u])}</span><button type="button" class="btn" data-unlink="${esc(u)}">ביטול קישור</button></li>`).join("")}</ul>`:'<p class="muted">אין חשבונות מקושרים.</p>'}catch(c){box.textContent="לא הצלחנו לטעון."}});
+   load()}
   // poster review queue: one title at a time, our name against TMDB's closest match
   let PC=[],pcI=0;
   const pcDraw=()=>{const box=$("#pc"),x=PC[pcI];if(!x){box.innerHTML=`<p class="muted">${PC.length?"עברת על כל ההצעות.":"אין הצעות כרגע."}</p>`;return}

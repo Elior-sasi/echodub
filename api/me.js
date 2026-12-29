@@ -1,0 +1,91 @@
+// A voice actor's own page (Elior 29.12): sign in with Google, ask to link the account to their page,
+// then download a performance record and send changes (featured characters, photo, a missing credit) for the admin's approval.
+// Needs GOOGLE_CLIENT_ID (the Web client ID) and GH_TOKEN in Vercel.
+// Requests are GitHub issues labelled "מדבב". The Google account is kept only as a keyed hash (uid); the e-mail only encrypted.
+import crypto from 'node:crypto';
+
+const REPO = 'Elior-sasi/echodub';
+export const config = { api: { bodyParser: { sizeLimit: '1mb' } } };
+
+const seal = (t, k) => { const iv = crypto.randomBytes(12), key = crypto.createHash('sha256').update('echodub-mail:' + k).digest(), c = crypto.createCipheriv('aes-256-gcm', key, iv); const e = Buffer.concat([c.update(t, 'utf8'), c.final()]); return Buffer.concat([iv, c.getAuthTag(), e]).toString('base64'); };
+const clip = (v, n) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').slice(0, n).trim();
+export const uidOf = (sub, token) => crypto.createHmac('sha256', 'me:' + token).update(String(sub)).digest('base64url').slice(0, 22);
+export const MARK = /<!-- me:(\{.*?\}) -->/;
+
+async function verify(idToken) {
+  const want = process.env.GOOGLE_CLIENT_ID;
+  if (!want || !idToken) return null;
+  const r = await fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(idToken));
+  if (!r.ok) return null;
+  const t = await r.json();
+  if (t.aud !== want || !/^https:\/\/accounts\.google\.com$|^accounts\.google\.com$/.test(t.iss || '')) return null;
+  if (Number(t.exp || 0) * 1000 < Date.now()) return null;
+  return { sub: t.sub, email: t.email_verified === 'true' || t.email_verified === true ? t.email : '', name: t.name || '' };
+}
+
+export default async function handler(req, res) {
+  if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
+  const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+  const token = process.env.GH_TOKEN;
+  if (!token || !process.env.GOOGLE_CLIENT_ID) return res.status(503).json({ error: 'not configured' });
+  const who = await verify(b.idToken).catch(() => null);
+  if (!who) { await new Promise(r => setTimeout(r, 800)); return res.status(401).json({ error: 'sign-in' }); }
+  const uid = uidOf(who.sub, token);
+  const gh = async (path, method = 'GET', body) => {
+    const r = await fetch('https://api.github.com/repos/' + REPO + path, { method, headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'echodub' }, body: body ? JSON.stringify(body) : undefined });
+    if (r.status === 404 && method === 'GET') return null;
+    if (!r.ok) throw new Error(path + ' ' + r.status);
+    return r.json();
+  };
+  const links = async () => { const c = await gh('/contents/public/links.json?ref=main'); return c ? JSON.parse(Buffer.from(c.content, 'base64').toString('utf8') || '{}') : {}; };
+  const mine = async () => {
+    const L = (await gh('/issues?state=all&labels=' + encodeURIComponent('מדבב') + '&per_page=100')) || [];
+    return L.filter(i => !i.pull_request).map(i => { const m = MARK.exec(i.body || ''); let j = {}; try { j = m ? JSON.parse(m[1]) : {}; } catch (e) {} return { i, j }; })
+      .filter(x => x.j.uid === uid)
+      .map(({ i, j }) => ({ n: i.number, kind: j.kind, what: j.what || '', at: i.created_at, state: i.state === 'open' ? 'wait' : i.state_reason === 'completed' ? 'ok' : 'no' }));
+  };
+  const open = async (kind, title, lines, extra = {}, labels = ['מדבב']) => {
+    const mark = `<!-- me:${JSON.stringify({ uid, kind, ...extra })} -->`;
+    const body = [mark, ...lines, who.email ? `**מייל (מוצפן):** ${seal(who.email, token)}` : ''].filter(Boolean).join('\n\n');
+    await gh('/issues', 'POST', { title, body, labels });
+  };
+  try {
+    const L = await links(), name = L[uid] || '';
+    if (b.action === 'status') return res.status(200).json({ ok: true, name, google: who.name, requests: await mine() });
+    if (b.action === 'link') {
+      const want = clip(b.name, 120).normalize('NFC');
+      if (!want) return res.status(400).json({ error: 'name' });
+      if (name) return res.status(200).json({ ok: true, name });
+      const R = await mine();
+      if (R.some(r => r.kind === 'link' && r.state === 'wait')) return res.status(200).json({ ok: true, pending: true });
+      await open('link', `קישור מדבב: ${want}`, [`**שם בדף:** ${want}`, `**שם בחשבון גוגל:** ${clip(who.name, 120) || '-'}`], { what: want, name: want });
+      return res.status(200).json({ ok: true, pending: true });
+    }
+    if (!name) return res.status(403).json({ error: 'not linked' });
+    if (b.action === 'kf') {
+      const list = Array.isArray(b.list) ? b.list.slice(0, 10).map(x => ({ t: clip(x && x.t, 300), r: clip(x && x.r, 200) })).filter(x => x.t) : null;
+      if (!list) return res.status(400).json({ error: 'list' });
+      await open('kf', `דמויות נבחרות: ${name}`, [`**שם:** ${name}`, '```json\n' + JSON.stringify(list) + '\n```'], { what: 'דמויות נבחרות', name });
+      return res.status(200).json({ ok: true });
+    }
+    if (b.action === 'photo') {
+      const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(b.image || ''));
+      const bytes = m ? Buffer.from(m[1], 'base64') : null;
+      if (!bytes || bytes.length < 1000 || bytes.length > 45000 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return res.status(400).json({ error: 'image' });
+      await open('photo', `תמונת פרופיל: ${name}`, [`**שם:** ${name}`, '```\n' + String(b.image) + '\n```'], { what: 'תמונת פרופיל', name });
+      return res.status(200).json({ ok: true });
+    }
+    if (b.action === 'credit') {
+      const title = clip(b.title, 200);
+      if (!title) return res.status(400).json({ error: 'title' });
+      const url = /^https:\/\//.test(b.url || '') ? clip(b.url, 500) : '';
+      // the same shape as the site's report form, so it lists with the other reports and is added or dismissed there
+      await open('credit', `קרדיט חסר: ${name} ב${title}`, [`**כותר:** ${title}`, `**שם:** ${name}`, `**תפקיד או דמות:** ${clip(b.role, 200) || '-'}`,
+        `**מקור:** ${url || '-'}`, `**הערה:** ${clip(b.note, 1000) || '-'}`, '**מהדף האישי:** כן'], { what: 'קרדיט: ' + title, name }, ['דיווח', 'מדבב']);
+      return res.status(200).json({ ok: true });
+    }
+    return res.status(400).json({ error: 'action' });
+  } catch (e) {
+    return res.status(502).json({ error: String(e.message || e) });
+  }
+}
