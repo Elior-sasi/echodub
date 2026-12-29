@@ -1093,3 +1093,11 @@ html.a-light .rows.pgrid span.pss,html.a-light .rows.pgrid .rowl:not(:has(.pss))
 .plc:hover .btn.rnd,.plc:focus-visible .btn.rnd{border-color:var(--link)}.plc:focus-visible{outline:none}.plc:focus-visible .btn.rnd{outline:3px solid var(--link);outline-offset:2px}
 .plc .wk{font:700 1.15rem Georgia,"Times New Roman",serif;color:var(--link)}
 .plc .btn.rnd svg{color:var(--link)}
+
+/* the icons stay on the follow row also with large iPhone text (Elior 29.12 "נשברות השורות"): sizes kept in a narrow range */
+.fol-row.plr{gap:6px 4px}
+.fol-row.plr>.fol{flex:1 1 auto;min-width:0;height:44px;min-height:44px;font-size:clamp(14px,.95rem,16px);padding-inline:10px;gap:4px;overflow:hidden;white-space:nowrap}
+.fol-row.plr>.fol svg{width:18px;height:18px;flex:none}
+.plc{min-width:0;width:50px;font-size:clamp(10.5px,.7rem,12px);white-space:nowrap}
+.plc .btn.rnd{width:44px;height:44px;min-height:44px}
+.plc .btn.rnd svg{width:20px;height:20px}
