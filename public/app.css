@@ -1032,3 +1032,4 @@ html.a-light .kf-more{background:linear-gradient(rgba(255,255,255,.92),rgba(255,
 .me-link{display:flex;gap:8px}.me-link input{flex:1;min-width:0;min-height:48px;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:0 12px;font:inherit}.me-link .btn{min-height:48px}
 /* prerendered page: hidden behind the skeleton when JS runs (29.12) */
 html.js #view .pre{display:none}html:not(.js) #view .skel{display:none}
+.st-all{margin-top:14px;width:100%;min-height:48px}.chtile[hidden]{display:none}
