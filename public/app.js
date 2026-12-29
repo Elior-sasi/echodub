@@ -1165,6 +1165,8 @@ function admin(prm){
     ${r.kind==="kf"&&r.list?`<ol style="margin:0">${r.list.map(x=>`<li>${esc(x.r)} <span class="muted">· ${esc(x.t.split("|")[0])}</span></li>`).join("")}</ol>`:""}
     <div class="chips"><button type="button" class="btn pri" data-mq-ok="${i}">אישור</button><button type="button" class="btn" data-mq-no="${i}">דחייה</button></div></article>`).join(""):'<p class="muted">אין בקשות ממתינות.</p>'};
    const load=async()=>{try{MQ=(await call({action:"meQueue"})).items||[];draw()}catch(c){if(c===401){login();return}$("#mq-list").innerHTML='<p class="muted">לא הצלחנו לטעון את הבקשות.</p>'}};
+   /* a page left open misses new requests (29.12: request 27 came after the admin page loaded) - load again when the page comes back into view and every 2 minutes */
+   {let lt=Date.now();const again=()=>{if(!document.body.contains(sec)){document.removeEventListener("visibilitychange",vis);clearInterval(iv);return}if(document.visibilityState==="visible"&&Date.now()-lt>15000){lt=Date.now();load()}};const vis=()=>again();document.addEventListener("visibilitychange",vis);const iv=setInterval(()=>{lt=0;again()},120000)}
    sec.addEventListener("click",async e=>{const ok=e.target.closest("[data-mq-ok]"),no=e.target.closest("[data-mq-no]"),un=e.target.closest("[data-unlink]");const st=$("#mq-st");
     if(un){if(!confirm("לבטל את הקישור של החשבון הזה?"))return;try{await call({action:"meUnlink",uid:un.dataset.unlink});un.closest("li").remove();st.textContent="הקישור בוטל."}catch(c){st.textContent="הביטול נכשל."}return}
     if(!ok&&!no)return;const i=+(ok?ok.dataset.mqOk:no.dataset.mqNo),r=MQ[i];(ok||no).disabled=true;st.textContent="שומר...";
