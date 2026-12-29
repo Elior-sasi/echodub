@@ -1033,3 +1033,10 @@ html.a-light .kf-more{background:linear-gradient(rgba(255,255,255,.92),rgba(255,
 /* prerendered page: hidden behind the skeleton when JS runs (29.12) */
 html.js #view .pre{display:none}html:not(.js) #view .skel{display:none}
 .st-all{margin-top:14px;width:100%;min-height:48px}.chtile[hidden]{display:none}
+/* donate card: bit + PayBox, each in its own colour (Elior 29.12) */
+.give.give2{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 14px}
+.give2 .give-b{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.give2 .give-b a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font-weight:700;font-size:1.05em;text-decoration:none}
+.gv-bit{background:#38EDF6;color:#05282c}.gv-pbx{background:#42A2EE;color:#fff}
+.give2 .give-b img{height:30px;width:auto;display:block}.gv-pbx img{height:28px}
+.give2 .give-b a:focus-visible{outline:3px solid var(--tx);outline-offset:3px}
