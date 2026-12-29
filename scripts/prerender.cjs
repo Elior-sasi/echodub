@@ -112,7 +112,9 @@ function page(url, title, desc, body, img, type, ld, og) {
     ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : '',
   ].filter(Boolean).join('\n');
   return shell.replace(/<meta (?:property="og:[^"]+"|name="twitter:[^"]+")[^>]*>\n?/g, '').replace(/<meta name="description"[^>]*>\n?/, '').replace(/<title>[^<]*<\/title>/, head)
-    .replace(LOADING, `<div class="wrap" id="view">${body}</div>`);
+    // the plain page for search engines and no-JS readers stays in the HTML, but with JavaScript on the skeleton shows until the real page draws
+    // (Elior 29.12: the bare list showed for a few seconds when opening a link)
+    .replace(LOADING, LOADING.slice(0, -'</div>'.length) + `<div class="pre">${body}</div></div>`);
 }
 // short links /a/<id> (Elior 29.12): the same id as sid() in app.js; a small page with the full page's share card that moves on to the full page
 const sid = s => { let h = 0x811c9dc5; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); };
