@@ -203,8 +203,18 @@ function guessStudio(p){
   if(near.size!==1)continue;const studio=[...near][0],n=cnt.get(studio);
   if(n>=2&&n/of>=.75&&(!best||n>best.n))best={dir:d,studio,n,of}}
  return best}
+
+/* short links without Hebrew (Elior 29.12: an Instagram story cut a /n/קובי-ליקורמן link after "קובי").
+   /a/<id>: id = FNV-1a of "n:"+name or "t:"+title key, base36 - the same for a page as long as its name stays */
+const sid=s=>{let h=0x811c9dc5;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,0x01000193)>>>0}return h.toString(36)};
+const shortOf=(k,v)=>"https://www.echodub.org/a/"+sid(k+":"+v);
+let SHORT=null;function shortFind(id){if(!SHORT){SHORT=new Map();for(const n of people.keys())SHORT.set(sid("n:"+n),["n",n]);for(const o of Object.keys(MERGE||{}))if(!SHORT.has(sid("n:"+o)))SHORT.set(sid("n:"+o),["n",MERGE[o]]);for(const p of P)if(p.cr.length&&p.okey&&!SHORT.has(sid("t:"+p.okey)))SHORT.set(sid("t:"+p.okey),["t",p])}return SHORT.get(id)}
+function shortHere(){const path=decodeURIComponent(location.pathname),seg=path.split("/").filter(Boolean);
+ if(seg[0]==="n"){const n=NBY.get(seg.slice(1).join("/"))||($("#view h1")?.textContent||"").trim();if(people.has(n))return shortOf("n",n)}
+ if(seg[0]==="p"){const p=SLUG.get(seg[1]);if(p&&p.okey)return shortOf("t",p.okey)}
+ return location.href}
 function shareBtn(text){return `<button type="button" class="btn share" data-share="${esc(text)}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>שיתוף</button><span class="sr" role="status" data-share-st></span>`}
-document.addEventListener("click",async e=>{const b=e.target.closest("[data-share]");if(!b)return;const st=b.nextElementSibling,url=location.href,text=b.dataset.share;
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-share]");if(!b)return;const st=b.nextElementSibling,url=shortHere(),text=b.dataset.share;
  if(navigator.share){try{await navigator.share({title:document.title,text,url})}catch(err){}return}
  try{await navigator.clipboard.writeText(url);st.textContent="הקישור הועתק";b.lastChild.textContent="הקישור הועתק";setTimeout(()=>{b.lastChild.textContent="שיתוף";st.textContent=""},2500)}catch(err){prompt("העתיקו את הקישור:",url)}});
 // suggestions while typing in the search box (an accessible combobox)
@@ -287,6 +297,7 @@ function route(){
  const path=decodeURIComponent(location.pathname||"/");const prm=new URLSearchParams(location.search);const seg=path.split("/").filter(Boolean);
  try{
  if(!seg.length)return home();
+ if(seg[0]==="a"&&seg[1]){const hit=shortFind(seg[1]);if(hit){history.replaceState(null,"",(hit[0]==="n"?nl(hit[1]):pl(hit[1].id))+location.search);return route()}throw 0}
  if(seg[0]==="p"){let p=SLUG.get(seg[1]);if(!p&&/^\d+$/.test(seg[1])&&P[+seg[1]]){p=P[+seg[1]];history.replaceState(null,"","/p/"+encodeURIComponent(p.slug)+location.search)}if(!p)throw 0;if(p.mergedInto){p=p.mergedInto;history.replaceState(null,"","/p/"+encodeURIComponent(p.slug)+location.search)}return prod(p.id)}
  if(seg[0]==="n"){const s=seg.slice(1).join("/");let n=NBY.get(s)||s;if(!people.has(n)){const old=Object.keys(MERGE).find(k=>nameSlug(k)===s||k===s);if(old){n=MERGE[old];history.replaceState(null,"",nl(n)+location.search)}}return person(n,prm)}
  if(seg[0]==="c")return compare(seg.slice(1).join("/"));
@@ -857,6 +868,7 @@ async function mePage(prm){render(`<div class="stack"><h1>הדף שלי</h1><p c
  const opt=(sel)=>{let h="";for(let y=y0;y<=y1;y++)h+=`<option${y===sel?" selected":""}>${y}</option>`;return h};
  const kf=(KF[name]||[]);
  render(`<div class="stack me"><h1>הדף שלי</h1><section class="card me-hd">${av(name)}<div><b>${esc(name)}</b><div class="muted">מחובר/ת${st.google?" כ"+esc(st.google):""}</div></div>${out}</section>
+ <section class="card stack" aria-labelledby="ml-h"><h2 id="ml-h">הקישור לדף שלך</h2><p class="muted">קישור קצר בלי עברית - לא נשבר באינסטגרם, בוואטסאפ ובשאר האפליקציות.</p><div class="me-link"><input id="ml-u" readonly dir="ltr" value="${esc(shortOf("n",name))}" aria-label="הקישור לדף שלך"><button type="button" class="btn pri" id="ml-c">העתקה</button></div><p id="ml-st" role="status" class="muted"></p></section>
  ${meDetailsHtml(name,st)}
  ${meFixHtml(name,st)}
  <section class="card stack" aria-labelledby="mk-h"><h2 id="mk-h">דמויות נבחרות</h2><p class="muted">${kf.length?kf.length+" מתוך 10 נבחרו":"עכשיו מוצגת בחירה אוטומטית"}. שינוי נשלח לאישור של מנהל האתר.</p><a class="btn" href="/kf?n=${encodeURIComponent(name)}&me=1">בחירת דמויות</a></section>
@@ -868,6 +880,7 @@ async function mePage(prm){render(`<div class="stack"><h1>הדף שלי</h1><p c
  <section class="card stack" aria-labelledby="mr-h"><h2 id="mr-h">הבקשות שלי</h2>${st.requests.length?`<ul class="me-req">${st.requests.map(r=>`<li><span>${esc(r.kind==="link"?"קישור הדף":r.what||r.kind)}</span><span class="me-pill ${ME_ST[r.state][1]}">${ME_ST[r.state][0]}</span></li>`).join("")}</ul>`:'<p class="muted">עוד אין בקשות.</p>'}</section></div>`,"הדף שלי");
  $("#me-out").addEventListener("click",()=>{meOut();go("/")});
  meDetailsWire(name,prm);meFixWire(name,prm);
+ $("#ml-c").addEventListener("click",async()=>{const u=$("#ml-u").value;try{await navigator.clipboard.writeText(u);$("#ml-st").textContent="הקישור הועתק."}catch(e){$("#ml-u").select();$("#ml-st").textContent="סמנו את הקישור והעתיקו אותו."}});
  const rows=()=>meRows(name,+$("#md-a").value,+$("#md-b").value,$("#md-c").checked);
  const upd=()=>{const R=rows();$("#md-n").textContent=R.length?`${R.length} קרדיטים בטווח`:"אין קרדיטים בטווח הזה";$("#md-doc").href=`/me/doc?a=${$("#md-a").value}&b=${$("#md-b").value}${$("#md-c").checked?"&c=1":""}`};
  ["#md-a","#md-b","#md-c"].forEach(q=>$(q).addEventListener("change",upd));upd();

@@ -1029,3 +1029,4 @@ html.a-light .me-pill.wait{background:#fff1e0;color:#8a4a00}html.a-light .me-pil
 @media (prefers-reduced-motion:reduce){.kf-more{animation:none}}
 html.a-still .kf-more{animation:none}
 html.a-light .kf-more{background:linear-gradient(rgba(255,255,255,.92),rgba(255,255,255,.92)) padding-box,linear-gradient(90deg,#FF8A3D,#6FA8FF) border-box}
+.me-link{display:flex;gap:8px}.me-link input{flex:1;min-width:0;min-height:48px;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:0 12px;font:inherit}.me-link .btn{min-height:48px}
