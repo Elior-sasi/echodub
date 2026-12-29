@@ -705,7 +705,7 @@ function kfPage(prm){const name=prm.get("n")||"",k=prm.get("k")||"";let pw="";tr
 
 /* ===== admin page tidy-up (Elior 29.12: "דף הניהול כל כך מסרבל") =====
  A: tabs, with what waits for approval first; B: one search box that brings every action for a person or title; C: an edit button on the site's own pages (admin device only) that opens the admin page on that action, filled in */
-const ADM_TABS=[["wait","לאישור",["בקשות מדבבים","דיווחים מהאתר","הצעות אולפן","פוסטרים לאישור","דוח איכות"]],["img","תמונות",["הוספת תמונה","הוספת כמה תמונות","תמונה לדמות","לוגו לאולפן","תמונות באתר"]],["ttl","כותרים",["עריכת פרטי כותר","הוספה מרשימה"]],["mrg","איחודים",["איחוד אנשים","איחוד כותרים","דמויות בולטות","כינויים"]],["vw","צפיות",["צפיות באתר"]]];
+const ADM_TABS=[["wait","לאישור",["בקשות לדפים אישיים","דיווחים מהאתר","הצעות אולפן","פוסטרים לאישור","דוח איכות"]],["img","תמונות",["הוספת תמונה","הוספת כמה תמונות","תמונה לדמות","לוגו לאולפן","תמונות באתר"]],["ttl","כותרים",["עריכת פרטי כותר","הוספה מרשימה"]],["mrg","איחודים",["איחוד אנשים","איחוד כותרים","דמויות בולטות","כינויים"]],["vw","צפיות",["צפיות באתר"]]];
 /* actions: [id, label, for (p person / t title), tab, input id] */
 const ADM_ACT=[["photo","🖼️ תמונה","p","img","up-name"],["kf","⭐ דמויות בולטות","p","mrg","kfa-n"],["pmerge","🔗 איחוד עם שם אחר","p","mrg","mg-a"],["aka","✏️ כינוי","p","mrg","ak-n"],["report","➕ הוסף קרדיט","pt","wait","rpn-t"],["edit","📝 פרטי הכותר","t","ttl","ed-q"],["tmerge","🔗 איחוד כותרים","t","mrg","tm-a"]];
 function isAdm(){try{return!!localStorage.getItem("ed-admin")}catch(e){return false}}
@@ -772,10 +772,27 @@ function meCard(){if(!GCID)return;/* hidden until the Google client ID is in */c
  draw()}
 const ME_ST={wait:["ממתין לאישור","wait"],ok:["אושר","ok"],no:["נדחה","no"]};
 async function mePage(prm){render(`<div class="stack"><h1>הדף שלי</h1><p class="muted" role="status">טוען...</p></div>`,"הדף שלי");await READY;
- if(!meSigned()){render(`<div class="stack"><h1>הדף שלי</h1><section class="card stack"><p>כאן מדבבים מנהלים את הדף שלהם באתר. צריך להתחבר עם החשבון שקושר לדף.</p><div id="me-g"></div></section></div>`,"הדף שלי");meButton($("#me-g"),()=>mePage(prm));return}
+ if(!meSigned()){render(`<div class="stack"><h1>הדף שלי</h1><section class="card stack"><p>כאן מדבבים, במאים, מתרגמים וכל מי שיש לו דף באתר מנהלים את הדף שלהם. צריך להתחבר עם החשבון שקושר לדף.</p><div id="me-g"></div></section></div>`,"הדף שלי");meButton($("#me-g"),()=>mePage(prm));return}
  const st=await meStatus(true);if(!st){render(`<div class="stack"><h1>הדף שלי</h1><p>לא הצלחנו לטעון. נסו שוב.</p></div>`,"הדף שלי");return}
  const out=`<button type="button" class="btn" id="me-out">יציאה</button>`;
- if(!st.name){render(`<div class="stack"><h1>הדף שלי</h1><section class="card stack"><p>החשבון ${esc(st.google||"")} עוד לא מחובר לדף באתר.</p><p class="muted">היכנסו לדף שלכם באתר ובחרו שם "זה אני - לחבר את העמוד לחשבון שלי". אחרי אישור של מנהל האתר, הדף הזה ייפתח.</p>${st.requests.some(r=>r.kind==="link"&&r.state==="wait")?'<p><b>יש בקשה שממתינה לאישור.</b></p>':""}${out}</section></div>`,"הדף שלי");$("#me-out").addEventListener("click",()=>{meOut();go("/")});return}
+ if(!st.name){/* not linked yet (Elior 29.12, design א+ב): steps + find your page right here, for anyone with a page (voice, direction, translation...) */
+  const hi=(st.google||"").split(" ")[0],pend=st.requests.find(r=>r.kind==="link"&&r.state==="wait");
+  const step=(t,s)=>`<li class="ms-${s}"${s==="now"?' aria-current="step"':""}>${s==="ok"?'<span aria-hidden="true">✓ </span>':""}${t}</li>`;
+  render(`<div class="stack"><h1>${hi?"שלום "+esc(hi):"הדף שלי"}</h1><section class="card stack me-new">
+   <ol class="me-steps" aria-label="שלבים">${step("התחברת","ok")}${step("בחירת הדף",pend?"ok":"now")}${step("אישור מנהל האתר",pend?"now":"")}</ol>
+   ${pend?`<p role="status"><b>הבקשה נשלחה</b>${pend.name?` - לחבר את הדף <a href="${nl(pend.name)}">${esc(pend.name)}</a>`:""}. אחרי אישור של מנהל האתר, הדף ייפתח כאן.</p>`
+   :`<label for="me-q">איזה מהדפים באתר הוא שלך?</label><p class="muted" style="margin:0">מדבבים, במאים, מתרגמים, זמרים וכל מי שיש לו דף באתר.</p><input id="me-q" type="search" autocomplete="off" placeholder="השם שלך" aria-describedby="me-qs" value="${esc(st.google||"")}"><div id="me-res" class="me-res"></div><p id="me-qs" class="muted" role="status"></p><p class="muted" style="margin:0">אחרי שתבחרו, מנהל האתר יאשר את הבקשה והדף שלכם ייפתח כאן.</p>`}
+   ${out}</section></div>`,"הדף שלי");
+  $("#me-out").addEventListener("click",()=>{meOut();go("/")});
+  const q=$("#me-q");if(q){const res=$("#me-res"),qs=$("#me-qs"),loose=x=>String(x||"").replace(/[\u0591-\u05C7'"״׳\-–.\s]/g,"").replace(/[אויה]/g,"");
+   const draw=()=>{const k=loose(q.value);if(k.length<2){res.innerHTML="";qs.textContent="";return}
+    const words=q.value.trim().split(/\s+/).map(loose).filter(Boolean);
+    const L=[...people.keys()].filter(n=>!NOT_PERSON.has(n)).map(n=>{const ln=loose(n);const sc=ln===k?3:ln.startsWith(k)?2:words.every(w=>ln.includes(w))?1:0;return[n,sc]}).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||people.get(b[0]).length-people.get(a[0]).length).slice(0,6);
+    res.innerHTML=L.map(([n])=>`<div class="me-hit">${av(n)}<div><a href="${nl(n)}">${esc(n)}</a><br><span class="muted">${people.get(n).length} קרדיטים</span></div><button type="button" class="btn pri" data-me="${esc(n)}">זה אני<span class="vh"> - ${esc(n)}</span></button></div>`).join("");
+    qs.textContent=L.length?(L.length===1?"נמצא דף אחד":`נמצאו ${L.length} דפים`):"לא נמצא דף בשם הזה. נסו לכתוב רק שם פרטי או רק שם משפחה."};
+   let t;q.addEventListener("input",()=>{clearTimeout(t);t=setTimeout(draw,200)});draw();
+   res.addEventListener("click",async e=>{const b=e.target.closest("[data-me]");if(!b)return;b.disabled=true;b.textContent="שולח...";try{await meCall("link",{name:b.dataset.me});ME.st=null;mePage(prm)}catch(c){b.disabled=false;b.textContent="זה אני";qs.textContent=c===401?"צריך להתחבר שוב.":"השליחה נכשלה. נסו שוב."}})}
+  return}
  const name=st.name,L=people.get(name)||[],ys=[...new Set(L.map(x=>cdy(x)||dy(x.p)).filter(Boolean))].sort((a,b)=>a-b),y0=ys[0]||new Date().getFullYear(),y1=Math.max(ys[ys.length-1]||y0,new Date().getFullYear());
  const opt=(sel)=>{let h="";for(let y=y0;y<=y1;y++)h+=`<option${y===sel?" selected":""}>${y}</option>`;return h};
  const kf=(KF[name]||[]);
@@ -1140,7 +1157,7 @@ function admin(prm){
    catch(c){if(c===401){login();return}st.textContent="הפעולה נכשלה. נסו שוב."}});
   rpLoad();
   /* requests from voice actors' own pages: link an account, featured characters, a profile photo (credits go to the reports above) */
-  {const rp=$("#rp-list")?.closest("section");const sec=document.createElement("section");sec.className="card stack";sec.setAttribute("aria-labelledby","mq-h");sec.innerHTML='<h2 id="mq-h">בקשות מדבבים <span id="mq-n"></span></h2><div id="mq-list"><p class="muted">טוען...</p></div><p id="mq-st" role="status" class="muted"></p><details><summary>חשבונות מקושרים</summary><div id="mq-links" class="stack"></div></details>';(rp||$("#view section")).before(sec);
+  {const rp=$("#rp-list")?.closest("section");const sec=document.createElement("section");sec.className="card stack";sec.setAttribute("aria-labelledby","mq-h");sec.innerHTML='<h2 id="mq-h">בקשות לדפים אישיים <span id="mq-n"></span></h2><div id="mq-list"><p class="muted">טוען...</p></div><p id="mq-st" role="status" class="muted"></p><details><summary>חשבונות מקושרים</summary><div id="mq-links" class="stack"></div></details>';(rp||$("#view section")).before(sec);
    let MQ=[];const kindTx={link:"קישור חשבון לדף",kf:"דמויות נבחרות",photo:"תמונת פרופיל"};
    const draw=()=>{$("#mq-n").textContent=MQ.length?`(${MQ.length})`:"";$("#mq-list").innerHTML=MQ.length?MQ.map((r,i)=>`<article class="row" style="flex-direction:column;align-items:stretch;gap:8px"><h3 style="margin:0;font-size:1.05rem">${esc(kindTx[r.kind]||r.kind)}: ${esc(r.name)}</h3>
     <p class="muted" style="margin:0">${r.google?"חשבון גוגל: "+esc(r.google)+"<br>":""}${r.mail?`מייל: <a href="mailto:${esc(r.mail)}" dir="ltr">${esc(r.mail)}</a>`:""}${r.kind==="link"&&!people.get(r.name)?"<br><b>שימו לב: אין באתר דף בשם הזה.</b>":""}</p>

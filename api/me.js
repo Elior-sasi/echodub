@@ -52,7 +52,7 @@ export default async function handler(req, res) {
     const L = (await gh('/issues?state=all&labels=' + encodeURIComponent('מדבב') + '&per_page=100')) || [];
     return L.filter(i => !i.pull_request).map(i => { const m = MARK.exec(i.body || ''); let j = {}; try { j = m ? JSON.parse(m[1]) : {}; } catch (e) {} return { i, j }; })
       .filter(x => x.j.uid === uid)
-      .map(({ i, j }) => ({ n: i.number, kind: j.kind, what: j.what || '', at: i.created_at, state: i.state === 'open' ? 'wait' : i.state_reason === 'completed' ? 'ok' : 'no' }));
+      .map(({ i, j }) => ({ n: i.number, kind: j.kind, name: j.name || '', what: j.what || '', at: i.created_at, state: i.state === 'open' ? 'wait' : i.state_reason === 'completed' ? 'ok' : 'no' }));
   };
   const open = async (kind, title, lines, extra = {}, labels = ['מדבב']) => {
     const mark = `<!-- me:${JSON.stringify({ uid, kind, ...extra })} -->`;

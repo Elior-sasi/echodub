@@ -998,3 +998,11 @@ html.a-light .me-pill.wait{background:#fff1e0;color:#8a4a00}html.a-light .me-pil
 
 /* long links in report notes (29.12: a Wikipedia link ran off the phone screen) */
 .muted a,.muted{overflow-wrap:anywhere}
+
+/* /me before the account is linked (29.12) */
+.me-steps{display:flex;gap:8px;list-style:none;margin:0;padding:0;font-size:.9em}
+.me-steps li{flex:1;border-top:4px solid var(--ln,#3a3a44);padding-top:6px;color:var(--mu,#b9b9c0)}
+.me-steps .ms-ok{border-color:#2f9e5a}.me-steps .ms-now{border-color:var(--or,#FF8A3D);color:inherit;font-weight:700}
+.me-new input[type=search]{width:100%;min-height:48px;font-size:1.05em}
+.me-res{display:grid;gap:8px}.me-hit{display:flex;align-items:center;gap:12px;border:1px solid var(--ln,#2a2a33);border-radius:12px;padding:10px}
+.me-hit>div{flex:1;min-width:0}.me-hit .av{width:44px;height:44px}.me-hit .btn{min-height:44px;white-space:nowrap}
