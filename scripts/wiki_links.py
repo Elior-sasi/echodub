@@ -28,11 +28,13 @@ print('exist',len(exist),file=sys.stderr)
 # check article content mentions dubbing
 T=sorted(set(exist.values()));ok=set()
 for i in range(0,len(T),20):
-    B=T[i:i+20];j=api({'titles':'|'.join(B),'prop':'revisions','rvprop':'content','rvslots':'main'})
+    B=T[i:i+20];j=api({'titles':'|'.join(B),'prop':'revisions|categories','rvprop':'content','rvslots':'main','cllimit':'max'})
     for x in j['query']['pages']:
         try: txt=x['revisions'][0]['slots']['main']['content']
         except Exception: continue
-        if re.search(r'דיבוב|מדבב|דובב|דיבב|מדובב',txt): ok.add(x['title'])
+        cats=' '.join(c['title'] for c in x.get('categories') or [])
+        # the person is a voice actor: Wikipedia's dubbing category, or dubbing said in the article more than in passing
+        if re.search(r'מדבב|דיבוב',cats) or len(re.findall(r'דיבוב|מדבב|דובב|דיבב|מדובב',txt))>=3: ok.add(x['title'])
     time.sleep(1)
 out={n:t for n,t in exist.items() if t in ok}
 import os
