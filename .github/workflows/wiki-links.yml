@@ -1,0 +1,25 @@
+name: ערכי ויקיפדיה של מדבבים
+# which voice actors have a Hebrew Wikipedia article (public/wiki.json), for the Wikipedia button on their page
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/wiki_links.py']
+  schedule: [{ cron: '17 3 * * 0' }]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: wiki-links
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python scripts/wiki_links.py
+      - run: |
+          git config user.name "echodub-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/wiki.json
+          git diff --cached --quiet || (git commit -m "ערכי ויקיפדיה של מדבבים" && for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done)

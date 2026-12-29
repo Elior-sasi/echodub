@@ -1085,3 +1085,11 @@ html.a-light .rows.pgrid span.pss,html.a-light .rows.pgrid .rowl:not(:has(.pss))
 .vw-r{list-style:none;margin:0;padding:0}.vw-r li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--ln)}.vw-r li:first-child{border:0}.vw-r b{margin-inline-start:auto}
 .vw-ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:.95rem;flex:none}.vw-p{color:var(--mu);font-size:.85rem;min-width:2.6em;text-align:left}
 #vw-span{margin-top:12px}
+
+/* person page: round share/link icons with a caption beside "עקוב" (Elior 29.12) */
+.fol-row.plr{flex-wrap:wrap;align-items:flex-start;gap:8px 6px;width:100%}.fol-row.plr>:first-child{flex:1 1 5.2em;min-width:5.2em;padding-inline:10px;justify-content:center}
+.plc{display:inline-flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none!important;color:var(--tx2);font-size:.74rem;line-height:1.1;min-width:46px;flex:none}
+.plc .btn.rnd{width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;display:grid;place-items:center;margin:0}
+.plc:hover .btn.rnd,.plc:focus-visible .btn.rnd{border-color:var(--link)}.plc:focus-visible{outline:none}.plc:focus-visible .btn.rnd{outline:3px solid var(--link);outline-offset:2px}
+.plc .wk{font:700 1.15rem Georgia,"Times New Roman",serif;color:var(--link)}
+.plc .btn.rnd svg{color:var(--link)}
