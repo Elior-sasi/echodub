@@ -79,10 +79,10 @@ export default async function handler(req, res) {
     };
     try {
       const top = (L, k) => L.map(x => [String(x[k] || ''), +x.pageviews || 0]);
-      const [d, p7, p30, r7, r30] = await Promise.all([q('day', 29, 100), q('requestPath', 6, 12), q('requestPath', 29, 12), q('referrerHostname', 6, 8), q('referrerHostname', 29, 8)]);
+      const [d, p1, p7, p30, r1, r7, r30] = await Promise.all([q('day', 29, 100), q('requestPath', 0, 12), q('requestPath', 6, 12), q('requestPath', 29, 12), q('referrerHostname', 0, 10), q('referrerHostname', 6, 10), q('referrerHostname', 29, 10)]);
       const by = Object.fromEntries(d.map(x => [String(x.timestamp).slice(0, 10), [+x.pageviews || 0, +x.visitors || 0]]));
       return res.status(200).json({ ok: true, days: Array.from({ length: 30 }, (_, i) => [day(29 - i), ...(by[day(29 - i)] || [0, 0])]),
-        pages: { 7: top(p7, 'requestPath'), 30: top(p30, 'requestPath') }, refs: { 7: top(r7, 'referrerHostname'), 30: top(r30, 'referrerHostname') } });
+        pages: { 1: top(p1, 'requestPath'), 7: top(p7, 'requestPath'), 30: top(p30, 'requestPath') }, refs: { 1: top(r1, 'referrerHostname'), 7: top(r7, 'referrerHostname'), 30: top(r30, 'referrerHostname') } });
     } catch (e) {
       return res.status(502).json({ error: String(e.message || e), vercel: e.status || 0 });
     }

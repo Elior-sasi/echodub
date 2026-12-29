@@ -1078,3 +1078,10 @@ html.a-light .rows.pgrid span.pss,html.a-light .rows.pgrid .rowl:not(:has(.pss))
 .nohit{align-items:center;text-align:center;padding:28px 18px}.nohit h2{margin:6px 0 0}.nohit p{margin:0}
 .nh-w{display:block;width:96px;height:64px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2032%22%3E%3Cg%20stroke-linecap%3D%22round%22%20stroke-width%3D%223%22%3E%3Cpath%20stroke%3D%22%23FF8A3D%22%20d%3D%22M6%2012v8%22/%3E%3Cpath%20stroke%3D%22%23D8935E%22%20d%3D%22M13%206v20%22/%3E%3Cpath%20stroke%3D%22%23B39A9A%22%20d%3D%22M20%202v28%22/%3E%3Cpath%20stroke%3D%22%239AA3C8%22%20d%3D%22M27%208v16%22/%3E%3Cpath%20stroke%3D%22%237FA6EE%22%20d%3D%22M34%204v24%22/%3E%3Cpath%20stroke%3D%22%236FA8FF%22%20d%3D%22M41%2011v10%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 .nh-c{justify-content:center}
+
+/* admin views, simple (Elior 29.12) */
+.vw-big{display:flex;flex-direction:column;gap:4px}.vw-big b{font-size:2.8rem;font-weight:900;line-height:1}.vw-big span{color:var(--mu)}
+.vw-wk{list-style:none;margin:14px 0 4px;padding:0;display:flex;gap:8px;align-items:flex-end}.vw-wk li{flex:1;text-align:center;font-size:.8rem;color:var(--mu)}.vw-wk i{display:block;background:#3B82F6;border-radius:6px 6px 2px 2px;margin-bottom:4px}.vw-wk .t i{background:#FF8A3D}.vw-wk .t{color:var(--tx);font-weight:700}
+.vw-r{list-style:none;margin:0;padding:0}.vw-r li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--ln)}.vw-r li:first-child{border:0}.vw-r b{margin-inline-start:auto}
+.vw-ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:.95rem;flex:none}.vw-p{color:var(--mu);font-size:.85rem;min-width:2.6em;text-align:left}
+#vw-span{margin-top:12px}
