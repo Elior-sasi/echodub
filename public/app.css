@@ -1057,3 +1057,5 @@ html.js #view .pre{display:none}html:not(.js) #view .skel{display:none}
 .ie-c{border:1px solid var(--ln)!important;border-radius:12px;padding:10px!important}
 html.a-light .ie{color:#9a4a10}html.a-light .ie-bar{color:#9a4a10}
 .ie-s{align-self:flex-start;width:auto;flex:none}
+/* header buttons on one row with the logo (Elior 29.12, option א) */
+@media(max-width:859px){header.top .hb{gap:0}header.top .hb-b{min-width:44px;padding:2px 2px;font-size:.66rem}}
