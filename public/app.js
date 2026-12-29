@@ -504,7 +504,7 @@ function jumpNav(p,vers,hasCrew){if(partsBlock(p))return"";const has=k=>p.cr.som
  const J=[trOf(p)?["tr-h","טריילר"]:null,[].concat(OPS[p.title+"|"+(p.y1||"")]||[]).length?["k-op","פתיח"]:null,crew?["k-"+crew,"צוות הדיבוב"]:null,VOICE.find(has)?["k-"+VOICE.find(has),"מדבבים"]:null,hasCrew&&has("music")?["k-music","מוזיקה ושירה"]:null,epsOf(p).length?["k-eps","פרקים"]:null,factsOf(p).length?["k-facts","מאחורי הדיבוב"]:null,vers?["k-vers","גרסאות"]:null].filter(Boolean);
  return J.length<2?"":`<nav class="chips jump" aria-label="קפיצה לחלק בדף">${J.map(([id,t])=>`<button type="button" class="chip" data-jump="${id}">${t}</button>`).join("")}</nav>`}
 function prod(id){const p=P[id];if(!p)throw 0;
- const same=(a,b)=>(a.work||"")!==(b.work||"")?false:a.orig&&b.orig?tkey(a.orig)===tkey(b.orig):Math.abs((a.y1||0)-(b.y1||0))<=2,grp=(byBase.get(tkey(p.base))||[]).filter(x=>x!==p&&x.cr.length),vers=grp.filter(x=>same(x,p)),alike=grp.filter(x=>!same(x,p));
+ const same=(a,b)=>(a.work||"")!==(b.work||"")||(a.kind&&b.kind&&a.kind!=="אחר"&&b.kind!=="אחר"&&a.kind!==b.kind)?false:/* a series and a film of one name are never versions of each other (Elior 29.12: ספר הג'ונגל) */a.orig&&b.orig?tkey(a.orig)===tkey(b.orig):Math.abs((a.y1||0)-(b.y1||0))<=2,grp=(byBase.get(tkey(p.base))||[]).filter(x=>x!==p&&x.cr.length),vers=grp.filter(x=>same(x,p)),alike=grp.filter(x=>!same(x,p));
  const hasCrew=CREW.some(k=>p.cr.some(c=>c[1]===k));
  render(`<div class="stack">
  <nav class="crumb" aria-label="מיקום"><a href="/browse?type=${encodeURIComponent(p.kind)}">${p.kind==="סרט"?"סרטים":p.kind==="סדרה"?"סדרות":"כותרים"}</a>${p.y1?" › "+p.y1:""}</nav>
