@@ -22,7 +22,7 @@ async function notify(n, kind, title, msg) {
     : [{ action: 'view', label: 'פתיחה בדף הניהול', url: base + '/admin?tab=wait' }];
   try { await fetch('https://ntfy.sh', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic, title, message: msg, tags: ['microphone'], actions }) }); } catch (e) {}
 }
-async function verify(idToken) {
+export async function verify(idToken) {
   const want = process.env.GOOGLE_CLIENT_ID;
   if (!want || !idToken) return null;
   const r = await fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(idToken));

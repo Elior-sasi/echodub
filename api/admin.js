@@ -153,7 +153,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, reports: L.filter(i => !i.pull_request).map(i => ({
         n: i.number, at: i.created_at, title: field(i.body, 'כותר'), name: field(i.body, 'שם'),
         role: field(i.body, 'תפקיד או דמות').replace(/^-$/, ''), url: field(i.body, 'מקור').replace(/^-$/, ''),
-        note: field(i.body, 'הערה').replace(/^-$/, ''), since: field(i.body, 'שנת התחלה'), newT: field(i.body, 'כותר חדש') === 'כן' ? { y: +field(i.body, 'שנה') || null, kind: field(i.body, 'סוג').replace(/^-$/, ''), ch: field(i.body, 'ערוץ').replace(/^-$/, ''), studio: field(i.body, 'אולפן').replace(/^-$/, '') } : null, prod: field(i.body, 'מזהה באתר'), mail: unseal(field(i.body, 'מייל \\(מוצפן\\)')),
+        note: field(i.body, 'הערה').replace(/^-$/, ''), since: field(i.body, 'שנת התחלה'), newT: field(i.body, 'כותר חדש') === 'כן' ? { y: +field(i.body, 'שנה') || null, kind: field(i.body, 'סוג').replace(/^-$/, ''), ch: field(i.body, 'ערוץ').replace(/^-$/, ''), studio: field(i.body, 'אולפן').replace(/^-$/, '') } : null, prod: field(i.body, 'מזהה באתר'), by: field(i.body, 'נשלח ע״י'), byPage: field(i.body, 'דף באתר'), mail: unseal(field(i.body, 'מייל \\(מוצפן\\)')), mail: unseal(field(i.body, 'מייל \\(מוצפן\\)')),
         // credits read from a recording (api/credits.js): the lines to approve one by one
         year: field(i.body, 'שנה'), ep: field(i.body, 'פרק'), lines: (() => { const m = /\*\*שורות:\*\*\s*```\s*([\s\S]*?)```/.exec(i.body || ''); try { return m ? JSON.parse(m[1]) : null; } catch (_) { return null; } })() })) });
     } catch (e) {
