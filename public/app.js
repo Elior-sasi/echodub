@@ -807,6 +807,12 @@ async function meDoc(prm){await READY;const st=await meStatus();if(!st||!st.name
  ${R.length?`<table><thead><tr><th scope="col">כותר</th><th scope="col">שנה</th><th scope="col">סוג</th><th scope="col">דמות או תפקיד</th><th scope="col">אולפן דיבוב</th></tr></thead><tbody>${R.map(r=>`<tr><td>${esc(r.t)}</td><td>${r.y}</td><td>${esc(r.k)}</td><td>${esc(r.r)}</td><td>${esc(r.s)}</td></tr>`).join("")}</tbody></table>`:'<p>אין קרדיטים בטווח שנבחר.</p>'}
  <footer class="me-foot"><span>הופק מארכיון הדיבוב אקודאב - echodub.org</span><span dir="ltr">${esc(url)}</span></footer></article></div>`,`קרדיטים - ${name}`);
  $("#md-print").addEventListener("click",()=>window.print())}
+
+/* a report's title as people type it: "אוואטר: כשף האוויר האחרון (נטפליקס)", "הדרקון הראשון שלי (2025)" → the site's entry
+   (letters א/ו/י/ה and punctuation ignored; a year or a platform in brackets picks between entries of one name, else the newest) */
+function rpGuess(t){const loose=x=>String(x||"").replace(/\([^)]*\)/g,"").replace(/[\u0591-\u05C7'"״׳\-–:,.!?\s]/g,"").replace(/[אויה]/g,"");const hint=(String(t).match(/\(([^)]*)\)/)||[])[1]||"",hy=+(hint.match(/(19|20)\d\d/)||[])[0]||0,k=loose(t);if(!k)return null;
+ let L=P.filter(x=>x.cr.length&&loose(x.title)===k);if(!L.length){const k1=loose(String(t).split(":")[0]);L=P.filter(x=>x.cr.length&&k1.length>2&&loose(x.title.split(":")[0])===k1)}if(!L.length)return null;
+ const sc=x=>(hy&&(x.y1===hy||x.dubY===hy)?4:0)+(hint&&!hy&&String(x.platform||"").includes(hint.trim())?3:0);return L.sort((a,b)=>sc(b)-sc(a)||(b.y1||0)-(a.y1||0))[0]}
 function admin(prm){
  let pw="";try{pw=localStorage.getItem("ed-admin")||""}catch(e){}
  const call=async(body)=>{const r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":encodeURIComponent(pw)},body:JSON.stringify(body)});if(!r.ok)throw r.status;return r.json()};
@@ -1072,7 +1078,7 @@ function admin(prm){
     <details><summary>הטקסט כפי שנקרא מהמסך</summary><p style="white-space:pre-line;margin:6px 0 0">${esc(r.lines.join("\n"))}</p></details>
     <div class="chips"><button type="button" class="btn pri" data-crok="${i}">הוספת המסומנים</button><button type="button" class="btn" data-no="${i}">דחייה</button></div></article>`};
   const rpDraw=()=>{const box=$("#rp-list");if(!RP.length){box.innerHTML='<p class="muted">אין דיווחים פתוחים.</p>';return}
-   box.innerHTML=RP.map((r,i)=>{if(Array.isArray(r.lines))return crCard(r,i);const p=(r.prod!==""&&P[+r.prod]&&P[+r.prod].title===r.title?P[+r.prod]:null)||P.find(x=>x.title===r.title);
+   box.innerHTML=RP.map((r,i)=>{if(Array.isArray(r.lines))return crCard(r,i);const p=(r.prod!==""&&P[+r.prod]&&P[+r.prod].title===r.title?P[+r.prod]:null)||P.find(x=>x.title===r.title)||rpGuess(r.title);
     return `<article class="row" style="flex-direction:column;align-items:stretch;gap:8px" aria-labelledby="rp-${i}"><h3 id="rp-${i}" style="margin:0;font-size:1.05rem">${esc(r.name)} ב${esc(r.title)}</h3><div class="chips" style="gap:8px"><label style="flex:1">שם<input data-nm="${i}" list="rp-names" value="${esc(r.name)}"></label><label style="flex:1">כותר<input data-tt="${i}" list="rp-titles" value="${esc(p?p.title+(p.y1?" ("+p.y1+")":""):r.title)}"></label></div>
     <p class="muted" style="margin:0">${p?"נמצא באתר: "+esc(p.title)+(p.y1?" · "+p.y1:""):"הכותר לא נמצא באתר בשם הזה"}${r.note?"<br>הערה: "+esc(r.note):""}${r.since?`<br>שנת התחלה לפי הדיווח: <b>${esc(r.since)}</b> <button type="button" class="btn" data-since="${i}">לקבוע ל${esc(r.name)}</button>`:""}${r.mail?`<br>מייל לתשובה: <a href="mailto:${esc(r.mail)}" dir="ltr">${esc(r.mail)}</a>`:""}${r.url?`<br><a href="${esc(r.url)}" target="_blank" rel="noopener" dir="ltr">${esc(r.url)}</a>`:""}</p>
     ${true?`<div class="chips" style="gap:8px"><label style="flex:1">תפקיד<select data-k="${i}"><option value="cast">דיבוב</option><option value="guest">דיבוב אורח</option><option value="director">בימוי דיבוב</option><option value="producer">הפקת דיבוב</option><option value="music">מוזיקה ושירה</option><option value="other">תפקיד נוסף</option></select></label>
