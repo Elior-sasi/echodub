@@ -903,7 +903,23 @@ function ieChars(v,onTitle){const seen=new Set();if(onTitle)for(const a of v.que
    w.addEventListener("click",async ev=>{const b=ev.target.closest("[data-mv]");if(!b||b.disabled)return;ev.preventDefault();ev.stopPropagation();const j=i+ +b.dataset.mv;
     const list=lis.map(x=>({t:P[+x.dataset.kp].okey,r:x.dataset.kr}));[list[i],list[j]]=[list[j],list[i]];
     try{await admCall({action:"kfSet",name:pname,list});KF[pname]=list;route();setTimeout(()=>{const f=document.querySelectorAll("#view .kf li")[j]?.querySelector(`[data-mv="${b.dataset.mv}"]:not([disabled])`)||document.querySelectorAll("#view .kf li")[j]?.querySelector("[data-mv]");f&&f.focus()},400)}catch(e){alert("לא נשמר: "+e)}});
-   li.append(w)})}}
+   li.append(w)});
+  /* touch: press and hold a card, then drag it sideways to its new place (Elior 30.12 "לא צריך חצים, אפשר מגע"); the arrows stay for keyboard / VoiceOver only */
+  const save=async L=>{try{await admCall({action:"kfSet",name:pname,list:L});KF[pname]=L;route()}catch(e){alert("לא נשמר: "+e)}};
+  let D=null;const T=()=>lis.map(x=>x.getBoundingClientRect());
+  ul.addEventListener("touchmove",e=>{if(D&&D.on)e.preventDefault()},{passive:false});ul.addEventListener("dragstart",e=>e.preventDefault());
+  lis.forEach((li,i)=>{li.addEventListener("contextmenu",e=>{if(D)e.preventDefault()});
+   li.addEventListener("pointerdown",e=>{if(e.target.closest("button")||e.button>0)return;D={li,i,x:e.clientX,y:e.clientY,on:0,id:e.pointerId,to:i};
+    D.t=setTimeout(()=>{if(!D)return;D.on=1;D.r=T();li.classList.add("kf-drag");try{li.setPointerCapture(D.id)}catch(x){}navigator.vibrate&&navigator.vibrate(15)},380)});
+   li.addEventListener("pointermove",e=>{if(!D||D.li!==li)return;const dx=e.clientX-D.x;
+    if(!D.on){if(Math.hypot(dx,e.clientY-D.y)>8){clearTimeout(D.t);D=null}return}
+    li.style.transform=`translateX(${dx}px) scale(1.05)`;const cx=D.r[i].left+D.r[i].width/2+dx;let to=i;D.r.forEach((r,k)=>{if(k!==i&&cx>r.left&&cx<r.right)to=k});
+    if(to!==D.to){D.to=to;lis.forEach((o,k)=>{if(o===li)return;const sh=to>i?(k>i&&k<=to?-1:0):(k<i&&k>=to?1:0);o.style.transform=sh?`translateX(${(D.r[i].left-D.r[k].left)*(sh?1:0)}px)`:""})}});
+   const end=e=>{if(!D||D.li!==li)return;clearTimeout(D.t);const d=D;D=null;if(!d.on)return;e.preventDefault();lis.forEach(o=>{o.style.transform="";o.classList.remove("kf-drag")});
+    const stop=ev=>{ev.preventDefault();ev.stopPropagation()};li.addEventListener("click",stop,{capture:true,once:true});setTimeout(()=>li.removeEventListener("click",stop,{capture:true}),500);
+    if(d.to===i)return;const list=lis.map(x=>({t:P[+x.dataset.kp].okey,r:x.dataset.kr})),[m]=list.splice(i,1);list.splice(d.to,0,m);save(list)};
+   li.addEventListener("pointerup",end);li.addEventListener("pointercancel",end)});
+  ul.classList.add("kf-edit")}}
 function ieBtn(label,cls,aria){const b=document.createElement("button");b.type="button";b.className="ie"+(cls?" "+cls:"");b.innerHTML=IEP+(label?`<span>${esc(label)}</span>`:"");if(aria)b.setAttribute("aria-label",aria);return b}
 /* one dialog for every edit: fields in, "שמירה" runs save(form) and redraws the page */
 function ieOpen(title,html,save){document.querySelector("#ie-d")?.remove();const d=document.createElement("dialog");d.id="ie-d";d.className="ie-d";d.setAttribute("aria-labelledby","ie-dh");

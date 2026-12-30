@@ -1242,3 +1242,10 @@ html.adm-view .plc.adm-only{display:none!important}
 .fe{display:flex;flex-direction:column;align-items:center;gap:8px}.fe-c{border-radius:14px;touch-action:none;cursor:grab;outline-offset:3px;box-shadow:0 0 0 2px var(--brand,#FF8A3D)}.fe-c:focus-visible{outline:3px solid var(--link)}.fe label{width:100%}
 .kf li{position:relative}.kf-mv{position:absolute;top:6px;inset-inline-end:6px;display:flex;gap:4px;z-index:2}.kf-mv button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line,#333);background:rgba(11,11,13,.85);color:#fff;font-size:18px;display:grid;place-items:center;cursor:pointer;position:relative}.kf-mv button::after{content:"";position:absolute;inset:-4px}.kf-mv button[disabled]{opacity:.35;cursor:default}.kf-mv button:focus-visible{outline:3px solid var(--link);outline-offset:2px}html.adm-view .kf-mv{display:none!important}
 .ie.kf-mv{top:124px;inset-inline:0;justify-content:center;border:0;background:none;padding:0;min-height:0;min-width:0;gap:8px}
+/* drag to reorder (30.12): arrows only for keyboard / screen readers, shown when focused */
+.ie.kf-mv button:not(:focus-visible){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0}
+.kf.kf-edit li{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;transition:transform .15s}
+.kf.kf-edit li img{-webkit-user-drag:none;-webkit-touch-callout:none}
+.kf li.kf-drag{transition:none;z-index:5;filter:drop-shadow(0 8px 18px rgba(0,0,0,.6))}
+.kf li.kf-drag img{outline:3px solid #FF8A3D;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.kf.kf-edit li{transition:none}}
