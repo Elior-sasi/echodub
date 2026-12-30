@@ -1122,3 +1122,8 @@ html.a-light .rows.pgrid span.pss,html.a-light .rows.pgrid .rowl:not(:has(.pss))
 .ie-w.ie-del{border-color:#f87171;color:#fca5a5;margin-top:24px}
 .pm-note{margin:-4px 0 10px;font-size:.9rem}
 .nr-t .btn{min-height:44px;padding:0 14px;font-size:.88rem;border-radius:10px}
+/* Elior 30.12: no hard line above "עכשיו בדיבוב" (the blurred backdrop now fades in at its top too), a smaller gap, and a smaller "לכל ההפקה" (36px drawn, 44px to tap) */
+.nr-sec{margin-top:-10px}
+.nr-sec>.hm-bg{top:-40px;height:380px;-webkit-mask:linear-gradient(transparent,#000 22%,#000 45%,transparent);mask:linear-gradient(transparent,#000 22%,#000 45%,transparent)}
+.nr-t .btn{min-height:36px;padding:0 12px;font-size:.85rem;border-radius:9px;position:relative}
+.nr-t .btn::after{content:"";position:absolute;inset:-4px -2px}
