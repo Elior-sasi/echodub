@@ -2271,7 +2271,8 @@
    "base": "בחזרה לעתיד",
    "y1": 1999,
    "type": "סדרת טלוויזיה זרה מדובבת",
-   "kind": "סדרה"
+   "kind": "סדרה",
+   "studio": "Tomitoot Productions"
   },
   "rest": [
    [
@@ -2293,7 +2294,8 @@
    "base": "קספר",
    "y1": 1999,
    "type": "סדרת טלוויזיה זרה מדובבת",
-   "kind": "סדרה"
+   "kind": "סדרה",
+   "studio": "Tomitoot Productions"
   },
   "rest": [
    [
@@ -2315,7 +2317,8 @@
    "base": "מקורון הצנון",
    "y1": 2000,
    "type": "סדרת טלוויזיה זרה מדובבת",
-   "kind": "סדרה"
+   "kind": "סדרה",
+   "studio": "Tomitoot Productions"
   },
   "rest": [
    [
@@ -2337,7 +2340,8 @@
    "base": "נפלאות מילי",
    "y1": 2001,
    "type": "סדרת טלוויזיה זרה מדובבת",
-   "kind": "סדרה"
+   "kind": "סדרה",
+   "studio": "Tomitoot Productions"
   },
   "rest": [
    [
@@ -2368,7 +2372,8 @@
    "platform": "בייבי",
    "channels": [
     "בייבי"
-   ]
+   ],
+   "studio": "Tomitoot Productions"
   },
   "rest": [
    [
@@ -2415,7 +2420,8 @@
    "base": "דיגי ושפריץ",
    "y1": 1998,
    "type": "סדרת טלוויזיה זרה מדובבת",
-   "kind": "סדרה"
+   "kind": "סדרה",
+   "studio": "Tomitoot Productions"
   },
   "rest": [
    [
