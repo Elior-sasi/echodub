@@ -1214,3 +1214,9 @@ html.a-light .pst-ph{background:linear-gradient(160deg,#ececf0,#dcdce1)}
  .wpa-nav .adm-tabs{width:100%}
 }
 .wl-t select{-webkit-appearance:none;appearance:none;background:var(--bg)!important;color:var(--tx)!important;min-height:44px;padding:0 12px!important;border:1px solid var(--ln)!important;border-radius:10px!important}
+/* "קישור לביו" toast (Elior 30.12) */
+.bio-toast{position:fixed;inset-inline:16px;bottom:calc(env(safe-area-inset-bottom) + 110px);z-index:70;display:grid;gap:2px;max-width:420px;margin-inline:auto;padding:12px 16px;border-radius:14px;background:#16161a;border:1.5px solid var(--or);color:var(--tx);box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s}
+.bio-toast.on{opacity:1;transform:none}.bio-toast span{font-size:1.1rem;font-weight:700;color:var(--or)}.bio-toast small{color:var(--mu)}
+@media (prefers-reduced-motion:reduce){.bio-toast{transition:none}}
+@media(min-width:900px){.bio-toast{bottom:24px}}
+html.a-light .bio-toast{background:#fff}
