@@ -78,6 +78,7 @@ for (const p of shown) for (const c of p.cr) {
   people.get(c[0]).push({ p, k: c[1], r: c[2] });
 }
 let PHOTOS = {}; try { PHOTOS = JSON.parse(fs.readFileSync(path.join(PUB, 'photos.json'), 'utf8')); } catch (e) {}  // photos Elior uploaded in the admin page
+for (const [a, b] of Object.entries(MERGE)) if (PHOTOS[a] && !PHOTOS[b]) PHOTOS[b] = PHOTOS[a];  // a merged name keeps either spelling's photo
 const NSL = new Map(), used = new Set();
 for (const n of people.keys()) { const s = nameSlug(n); let k = s, i = 2; while (used.has(k)) k = s + '-' + i++; used.add(k); NSL.set(n, k); }
 const pl = p => '/p/' + enc(p.slug), nl = n => '/n/' + enc(NSL.get(n));
