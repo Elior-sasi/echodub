@@ -368,7 +368,7 @@
 "premiere": "2026-11-19",
 "cr": [],
 "url": "https://hotcinema.co.il/movie/3979/jurassic-pet---the-lost-secret",
-"now": true
+"now": false
 }
 },
 "4093": {
@@ -800,6 +800,30 @@
 "prod": null
 },
 "4140": {
+"v": 3,
+"prod": null
+},
+"4109": {
+"v": 3,
+"prod": null
+},
+"4135": {
+"v": 3,
+"prod": null
+},
+"4137": {
+"v": 3,
+"prod": null
+},
+"4143": {
+"v": 3,
+"prod": null
+},
+"4113": {
+"v": 3,
+"prod": null
+},
+"4074": {
 "v": 3,
 "prod": null
 }

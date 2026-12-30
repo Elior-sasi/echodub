@@ -1,6 +1,6 @@
 dubdb: pages in category 1681
-dubdb: changed pages 5
-dubdb: posters to resolve 1
+dubdb: changed pages 1
+dubdb: posters to resolve 0
 dubdb: english-hebrew name pairs 3585
 dubdb: 1644 titles with data
 edb: titles known 124 to check 0
@@ -8,81 +8,8 @@ edb: 22 titles with data
 seret list error https://www.seret.co.il/movies/movies.asp?type=premiere HTTP Error 403: Forbidden
 seret list error https://www.seret.co.il/movies/index.asp HTTP Error 403: Forbidden
 seret list error https://www.seret.co.il/ HTTP Error 403: Forbidden
-seret: ids 73 to check 73
-seret error 8719 HTTP Error 403: Forbidden
-seret error 8709 HTTP Error 403: Forbidden
-seret error 8698 HTTP Error 403: Forbidden
-seret error 8697 HTTP Error 403: Forbidden
-seret error 8695 HTTP Error 403: Forbidden
-seret error 8694 HTTP Error 403: Forbidden
-seret error 8692 HTTP Error 403: Forbidden
-seret error 8691 HTTP Error 403: Forbidden
-seret error 8690 HTTP Error 403: Forbidden
-seret error 8689 HTTP Error 403: Forbidden
-seret error 8688 HTTP Error 403: Forbidden
-seret error 8687 HTTP Error 403: Forbidden
-seret error 8686 HTTP Error 403: Forbidden
-seret error 8685 HTTP Error 403: Forbidden
-seret error 8684 HTTP Error 403: Forbidden
-seret error 8683 HTTP Error 403: Forbidden
-seret error 8682 HTTP Error 403: Forbidden
-seret error 8679 HTTP Error 403: Forbidden
-seret error 8678 HTTP Error 403: Forbidden
-seret error 8677 HTTP Error 403: Forbidden
-seret error 8676 HTTP Error 403: Forbidden
-seret error 8675 HTTP Error 403: Forbidden
-seret error 8673 HTTP Error 403: Forbidden
-seret error 8671 HTTP Error 403: Forbidden
-seret error 8670 HTTP Error 403: Forbidden
-seret error 8669 HTTP Error 403: Forbidden
-seret error 8668 HTTP Error 403: Forbidden
-seret error 8667 HTTP Error 403: Forbidden
-seret error 8665 HTTP Error 403: Forbidden
-seret error 8664 HTTP Error 403: Forbidden
-seret error 8663 HTTP Error 403: Forbidden
-seret error 8662 HTTP Error 403: Forbidden
-seret error 8661 HTTP Error 403: Forbidden
-seret error 8660 HTTP Error 403: Forbidden
-seret error 8659 HTTP Error 403: Forbidden
-seret error 8658 HTTP Error 403: Forbidden
-seret error 8657 HTTP Error 403: Forbidden
-seret error 8656 HTTP Error 403: Forbidden
-seret error 8655 HTTP Error 403: Forbidden
-seret error 8654 HTTP Error 403: Forbidden
-seret error 8653 HTTP Error 403: Forbidden
-seret error 8652 HTTP Error 403: Forbidden
-seret error 8651 HTTP Error 403: Forbidden
-seret error 8650 HTTP Error 403: Forbidden
-seret error 8649 HTTP Error 403: Forbidden
-seret error 8645 HTTP Error 403: Forbidden
-seret error 8642 HTTP Error 403: Forbidden
-seret error 8641 HTTP Error 403: Forbidden
-seret error 8628 HTTP Error 403: Forbidden
-seret error 8618 HTTP Error 403: Forbidden
-seret error 8617 HTTP Error 403: Forbidden
-seret error 8614 HTTP Error 403: Forbidden
-seret error 8611 HTTP Error 403: Forbidden
-seret error 8608 HTTP Error 403: Forbidden
-seret error 8607 HTTP Error 403: Forbidden
-seret error 8606 HTTP Error 403: Forbidden
-seret error 8605 HTTP Error 403: Forbidden
-seret error 8604 HTTP Error 403: Forbidden
-seret error 8582 HTTP Error 403: Forbidden
-seret error 8581 HTTP Error 403: Forbidden
-seret error 8526 HTTP Error 403: Forbidden
-seret error 8506 HTTP Error 403: Forbidden
-seret error 8490 HTTP Error 403: Forbidden
-seret error 8486 HTTP Error 403: Forbidden
-seret error 8470 HTTP Error 403: Forbidden
-seret error 8465 HTTP Error 403: Forbidden
-seret error 8464 HTTP Error 403: Forbidden
-seret error 8460 HTTP Error 403: Forbidden
-seret error 8443 HTTP Error 403: Forbidden
-seret error 8332 HTTP Error 403: Forbidden
-seret error 8303 HTTP Error 403: Forbidden
-seret error 6008 HTTP Error 403: Forbidden
-seret error 505 HTTP Error 403: Forbidden
-seret: 1 titles with data
+seret: ids 86 to check 0
+seret: 2 titles with data
 movieland list error HTTP Error 403: Forbidden
 movieland: 17 titles with data
 wiki: articles 167
@@ -166,37 +93,25 @@ posters: 3008
   joined: אנגרי בירדס - הסרט 3 2026 <- אנגרי בירדס 3 2026
 joined duplicate titles: 57
 company names dropped from credits 116
-israeli cinema posters: found 197 used 9
-more posters: looked up 0 in use 239
+israeli cinema posters: found 159 used 8
+more posters: looked up 0 in use 240
 studio parts: archive crew credits placed 14
-trailers: looked up by name 1
+trailers: looked up by name 0
 trailers: known 362 matched 158
 now showing (Planet, Cinema City): 6 dubbed, marked 0 ['אנגריבירדס3', 'אנגריבירדסהסרט3', 'האיהנעלם', 'הקסעולםמכושף', 'הקרבעלהבית', 'חתולתעלול']
-united king: films 1352 pages read 0 posters 0 premieres 22 trailers 39
-freetv error HTTP Error 403: Forbidden
-freetv error HTTP Error 403: Forbidden
+united king list error <urlopen error timed out>
+united king: films 77 pages read 0 posters 0 premieres 22 trailers 39
 freetv: dubbed titles 63
-gadgety list error  HTTP Error 403: Forbidden
-gadgety list error tag/hot/ HTTP Error 403: Forbidden
-gadgety list error tag/partner/ HTTP Error 403: Forbidden
-gadgety list error tag/cellcom-tv/ HTTP Error 403: Forbidden
-gadgety list error tag/hbo-max/ HTTP Error 403: Forbidden
-gadgety list error streaming-content/ HTTP Error 403: Forbidden
-gadgety error https://www.gadgety.co.il/373339/cellcom-tv-dec-2026/ HTTP Error 403: Forbidden
-gadgety error https://www.gadgety.co.il/373633/hot-dec-2026/ HTTP Error 403: Forbidden
-gadgety error https://www.gadgety.co.il/373746/partner-tv-dec-2026/ HTTP Error 403: Forbidden
-gadgety error https://www.gadgety.co.il/373812/hbo-max-dec-2026/ HTTP Error 403: Forbidden
-gadgety error https://www.gadgety.co.il/375798/hbo-max-jan-2027/ HTTP Error 403: Forbidden
-gadgety error https://www.gadgety.co.il/376083/hot-jan-2027/ HTTP Error 403: Forbidden
-gadgety: lists read 0 titles {'Partner TV': 51, 'HOT': 169, 'Cellcom TV': 66, 'HBO Max': 18}
+gadgety: lists read 6 titles {'Partner TV': 51, 'HOT': 169, 'Cellcom TV': 66, 'HBO Max': 18}
 hop.co.il series 77
 www.luli.tv series 41
 senewo error HTTP Error 429: Too Many Requests
-senewo: too few dubbed titles 0
+senewo new error HTTP Error 429: Too Many Requests
+senewo: dubbed 144 new now 0
 hot_guide() FAILED HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
 The last 30x error message was:
 Found
-yes matched 61 of 66
+yes matched 62 of 67
 FREE TV matched 57 of 63
 Partner TV matched 3 of 51
 HOT matched 10 of 169
@@ -205,13 +120,13 @@ HBO Max matched 1 of 18
 הופ! matched 31 of 75
 Luli TV matched 15 of 41
 Netflix matched 0
-channel premieres matched 0
+channel premieres matched 11
   joined: קרוקודייל לייל 2022 <- קרוקודייל לייל 2022
 joined duplicate titles: 1
 character pictures from the dub wiki 16175
-character pictures: asked 0 titles with pictures 2273 pictures 22948
+character pictures: asked 0 titles with pictures 2274 pictures 22956
 birth dates for 991 people
 dub years from the wiki: 1543
 song names moved to music: 231
 titles set by hand: 30
-merged: +401 titles, +22718 credits, total 4010 titles
+merged: +401 titles, +22723 credits, total 4010 titles
