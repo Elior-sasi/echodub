@@ -1136,9 +1136,9 @@ html.adm-view .ie,html.adm-view .ie-bar,html.adm-view #view a[href^="/admin?"]{d
 .adm-vb{width:48px;height:48px;padding:0;justify-content:center;bottom:calc(env(safe-area-inset-bottom) + 112px)}
 .adm-vb span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* person header (Elior 30.12 "מקום ריק ליד עקוב"): name, roles, follow and the round icons all in the column beside the photo */
-@media(max-width:859px){.hero:has(.fol-up)>.zoom,.hero:has(.fol-up)>.pph{grid-row:1/span 4;align-self:start}
-.hero:has(.fol-up) .fol-up{grid-column:2!important;justify-self:start;margin-top:4px}
-.hero:has(.fol-up) .fol-row.plr{grid-column:2!important;justify-self:start;width:auto;margin-top:4px}}
+@media(max-width:859px){.hero:has(.fly)>.zoom,.hero:has(.fly)>.pph{grid-row:1/span 4;align-self:start}
+.hero:has(.fly) .fol-up{grid-column:2!important;justify-self:start;margin-top:4px}
+.hero:has(.fly) .fol-row.plr{grid-column:2!important;justify-self:start;width:auto;margin-top:4px}}
 /* ===== WordPress-like admin, in the site's colours (Elior 30.12, design ב) ===== */
 .wpa{display:grid;grid-template-columns:210px minmax(0,1fr);gap:20px;align-items:start}
 .wpa-nav{position:sticky;top:12px;background:#101013;border:1px solid var(--ln);border-radius:14px;padding:8px 0;overflow:hidden}
@@ -1222,11 +1222,18 @@ html.a-light .pst-ph{background:linear-gradient(160deg,#ececf0,#dcdce1)}
 html.a-light .bio-toast{background:#fff}
 /* person header on phones (Elior 30.12 "שהעיגולים יהיו באותה השורה"): the round icons get the whole width, in one row */
 @media(max-width:859px){
- .hero:has(.fol-up)>.zoom,.hero:has(.fol-up)>.pph{grid-row:1/span 3}
- .hero:has(.fol-up) .fol-row.plr{grid-column:1/-1!important;flex-wrap:nowrap;justify-content:flex-start;gap:6px 14px;width:100%;margin-top:10px}
- .hero:has(.fol-up) .fol-row.plr .plc{flex:0 1 auto;min-width:0}
+ .hero:has(.fly)>.zoom,.hero:has(.fly)>.pph{grid-row:1/span 3}
+ .hero:has(.fly) .fol-row.plr{grid-column:1/-1!important;flex-wrap:nowrap;justify-content:flex-start;gap:6px 14px;width:100%;margin-top:10px}
+ .hero:has(.fly) .fol-row.plr .plc{flex:0 1 auto;min-width:0}
 }
 /* person facts (Elior 30.12 "למה זה כזה רחב?"): age on the date's line, slimmer boxes */
 dl.pinfo div{padding:8px 12px}
 dl.pinfo dd{overflow-wrap:normal;white-space:nowrap;font-size:1rem}
 dl.pinfo dd .muted{font-size:.9em}
+
+/* "עקוב" in the icons' row (Elior 30.12, א עם ב): a smaller pill, the round icons beside it */
+.fol-row.fly{align-items:flex-start;flex-wrap:wrap!important;gap:8px 14px!important}
+.fol-row.fly>.btn.fol{flex:none!important;min-width:0!important;height:46px;min-height:46px;padding-inline:16px!important;border-radius:999px;margin:0;font-size:1rem}
+.fol-row.fly>.btn.fol[aria-pressed=true]{padding-inline:14px!important}
+
+html.adm-view .plc.adm-only{display:none!important}
