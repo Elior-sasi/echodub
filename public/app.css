@@ -1120,3 +1120,4 @@ html.a-light .rows.pgrid span.pss,html.a-light .rows.pgrid .rowl:not(:has(.pss))
 .ie-ord .ie-on{flex:1;min-width:0}.ie-ord .btn{width:44px;height:44px;min-height:44px;padding:0;flex:none}
 
 .ie-w.ie-del{border-color:#f87171;color:#fca5a5;margin-top:24px}
+.pm-note{margin:-4px 0 10px;font-size:.9rem}

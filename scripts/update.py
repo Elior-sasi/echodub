@@ -15,7 +15,7 @@ Sources (each optional; a failing source never breaks the others):
 
 Run: python scripts/update.py [--only dubdb,edb] [--limit N]
 """
-import json, re, os, sys, time, html, urllib.parse, urllib.request, argparse, datetime, hashlib
+import json, re, os, sys, time, html, urllib.parse, urllib.request, urllib.error, argparse, datetime, hashlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, 'data', 'cache')
@@ -2616,28 +2616,312 @@ def freetv_vod():
     save_cache('freetv', cache)
     log('freetv: dubbed titles', len(cache))
 
+# ---------------------------------------------------------------- more services for "עכשיו בדיבוב" (Elior 30.12, from Muse's check)
+HEB_MON = {'ינואר': 1, 'פברואר': 2, 'מרץ': 3, 'מרס': 3, 'אפריל': 4, 'מאי': 5, 'יוני': 6, 'יולי': 7, 'אוגוסט': 8,
+           'ספטמבר': 9, 'אוקטובר': 10, 'נובמבר': 11, 'דצמבר': 12}
+EN_MON = {m: i + 1 for i, m in enumerate(('jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'))}
+# Gadgety's monthly lists: slug of the article → the name shown on the site; Partner marks "(מדובב)", the others don't
+GADGETY = {'partner-tv': 'Partner TV', 'hot': 'HOT', 'cellcomg?-tv': 'Cellcom TV', 'hbo-max': 'HBO Max'}
+GADGETY_CACHE = {'Partner TV': 'g_partner', 'HOT': 'g_hot', 'Cellcom TV': 'g_cellcom', 'HBO Max': 'g_hbo'}
+
+def gadgety_item(left, right, h2, desc, y0, m0):
+    """One line of a Gadgety list → {t, en, y, k, d, dub} or None."""
+    dub = bool(re.search(r'מדובב|בדיבוב לעברית|דיבוב לעברית', left + ' ' + desc))
+    ym = re.search(r'\((?:שנת\s*)?((?:19|20)\d\d)\b[^)]*\)', left)
+    y = int(ym.group(1)) if ym and not re.search(r'שנים', ym.group(0)) else None
+    t = re.sub(r'\([^)]*\)', '', left)
+    season = bool(re.search(r'עונ(?:ה|ות)\s*\d', t + right))
+    t = re.sub(r',\s*עונ(?:ה|ות)\s*[\d\-–]+.*$', '', t).strip(' -–|')
+    he, _, en = t.partition(' / ')
+    he, en = he.strip(), en.strip()
+    if not re.search(r'[א-ת]', he):
+        return None
+    d = None
+    m = re.search(r'(\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?', right)
+    if m:
+        dd, mm = int(m.group(1)), int(m.group(2))
+        yy = int(m.group(3)) if m.group(3) else (y0 + 1 if mm < m0 - 6 else y0 - 1 if mm > m0 + 6 else y0)
+    else:
+        m = re.search(r'(?:ה-?|ב-?)(\d{1,2})\s*ב?(' + '|'.join(HEB_MON) + ')', right)
+        m2 = re.search(r'במהלך\s*(' + '|'.join(HEB_MON) + ')', right)
+        if m:
+            dd, mm = int(m.group(1)), HEB_MON[m.group(2)]
+        elif m2:
+            dd, mm = 1, HEB_MON[m2.group(1)]
+        else:
+            return None
+        yy = y0 + 1 if mm < m0 - 6 else y0 - 1 if mm > m0 + 6 else y0
+    try:
+        d = datetime.date(yy, mm, dd).isoformat()
+    except ValueError:
+        return None
+    k = 'סדרה' if season or re.search(r'סדר', right) else 'סרט' if re.search(r'סרט', right) else \
+        'סרט' if 'סרט' in h2 and 'סדרות' not in h2 else 'סדרה' if 'סדר' in h2 else ''
+    return {'t': he, 'en': en, 'y': y, 'k': k, 'd': d, 'dub': dub}
+
+def gadgety_vod():
+    """Gadgety's monthly "what's new" lists for Partner TV+, HOT, Cellcom TV and HBO Max (title + day). Partner marks the
+    dubbed ones; for the others only titles already in the database as dubbed are used (apply_vod)."""
+    seen = load_cache('gadgety_seen')  # article url → the day it was last read
+    found = set()
+    for page in ('', 'tag/hot/', 'tag/partner/', 'tag/cellcom-tv/', 'tag/hbo-max/', 'streaming-content/'):
+        try:
+            h = get('https://www.gadgety.co.il/' + page, 'utf-8', delay=1)
+        except Exception as e:
+            log('gadgety list error', page, e); continue
+        for m in re.finditer(r'https://www\.gadgety\.co\.il/\d+/((?:' + '|'.join(GADGETY) + r')-(' + '|'.join(EN_MON) + r')-(20\d\d))/', h):
+            found.add(m.group(0))
+    today = datetime.date.today()
+    caches = {n: load_cache(c) for n, c in GADGETY_CACHE.items()}
+    n_read = 0
+    for url in sorted(found | set(seen)):
+        m = re.search(r'/\d+/(.+)-(' + '|'.join(EN_MON) + r')-(20\d\d)/', url)
+        if not m:
+            continue
+        y0, m0 = int(m.group(3)), EN_MON[m.group(2)]
+        age = (today.year - y0) * 12 + today.month - m0
+        if age > 3 or (url in seen and age < -1):
+            continue  # older lists are done; read this month's and the next one's again (Gadgety updates them)
+        if url in seen and age > 0 and seen[url] > f'{y0}-{m0:02d}-28':
+            continue
+        name = next((n for s, n in GADGETY.items() if re.match(s + '$', m.group(1))), None)
+        if not name:
+            continue
+        try:
+            h = get(url, 'utf-8', delay=1)
+        except Exception as e:
+            log('gadgety error', url, e); continue
+        n_read += 1
+        seen[url] = today.isoformat()
+        body = h[h.find('entry-content'):] if 'entry-content' in h else h
+        h2, items = '', []
+        for b in re.finditer(r'<h2[^>]*>(.*?)</h2>|<(p|li)>\s*<strong>(.*?)</strong>(.*?)</\2>|<p>(.*?)</p>', body, re.S):
+            if b.group(1) is not None:
+                h2 = norm(re.sub(r'<[^>]+>', '', b.group(1)))
+                continue
+            if b.group(3) is not None:
+                whole = norm(re.sub(r'<[^>]+>', '', b.group(3) + b.group(4)))
+                sp = re.search(r'\s[–\-|]\s', whole)
+                if not sp:
+                    continue
+                items.append([whole[:sp.start()], whole[sp.end():], h2, ''])
+            elif items and b.group(5):
+                items[-1][3] += ' ' + norm(re.sub(r'<[^>]+>', '', b.group(5)))
+        c = caches[name]
+        for left, right, hh, desc in items:
+            it = gadgety_item(left, right, hh, desc, y0, m0)
+            if it:
+                t = it.pop('t')
+                old = c.get(t) or {}
+                it['d'] = min(old.get('d') or it['d'], it['d'])
+                it['dub'] = it['dub'] or old.get('dub', False)
+                c[t] = it
+    for n, c in caches.items():
+        save_cache(GADGETY_CACHE[n], c)
+    save_cache('gadgety_seen', seen)
+    log('gadgety: lists read', n_read, 'titles', {n: len(c) for n, c in caches.items()})
+
+def hop_vod(site, cache_name):
+    """New series on Hop! / Luli's own sites (WordPress): a series = a top category of their "shows", the day it went
+    up = its first episode's. All of Hop!'s bought shows are dubbed (their about page); only titles in the database
+    are used."""
+    cats, page = {}, 1
+    while page < 20:
+        try:
+            L = json.loads(get(f'https://{site}/wp-json/wp/v2/shows-category?per_page=100&page={page}&_fields=id,name,parent', 'utf-8', delay=0.5))
+        except Exception:
+            break
+        for x in L:
+            cats[x['id']] = (norm(x['name']), x['parent'])
+        if len(L) < 100:
+            break
+        page += 1
+    top = lambda i: i if not cats.get(i, ('', 0))[1] else top(cats[i][1])
+    first, page = {}, 1
+    while page < 40:
+        try:
+            L = json.loads(get(f'https://{site}/wp-json/wp/v2/shows?per_page=100&page={page}&_fields=date,shows-category', 'utf-8', delay=0.5))
+        except Exception:
+            break
+        for x in L:
+            for c in x.get('shows-category') or []:
+                t = top(c)
+                if t in cats:
+                    first[t] = min(first.get(t, '9'), x['date'][:10])
+        if len(L) < 100:
+            break
+        page += 1
+    if not first:
+        log(site, 'nothing read'); return
+    cache = load_cache(cache_name)
+    for i, d in first.items():
+        t = cats[i][0]
+        if re.search(r'קולנוע|ספיישל|שירים|הופ!? חוגג', t):
+            continue
+        cache[t] = {'d': min(cache.get(t, {}).get('d') or d, d), 'k': 'סדרה'}
+    save_cache(cache_name, cache)
+    log(site, 'series', len(first))
+
+def senewo_page(url):
+    for i in range(4):  # it answers 429 when asked quickly: one page every ~10s, and a minute's rest after a 429
+        try:
+            h = get(url, 'utf-8', tries=1, delay=10)
+            break
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or i == 3:
+                raise
+            time.sleep(60 * (i + 1))
+    for m in re.finditer(r'<script[^>]*>(\{"component".*?)</script>', h, re.S):
+        return json.loads(m.group(1))['props']
+    return {}
+
+def netflix_vod():
+    """Netflix Israel's titles with a Hebrew dub, from senewo.com (an outside catalogue - Netflix's own needs a sign-in).
+    A title counts as new when it is in Senewo's "new in Israel" list (30 days) or joins the dubbed list later."""
+    cache = load_cache('senewo')  # nfid → {en, y, k, d, first}
+    had = bool(cache)
+    today = datetime.date.today().isoformat()
+    dubbed, url, whole = {}, 'https://senewo.com/he/country/il/dubbed', False
+    for _ in range(30):
+        try:
+            p = senewo_page(url)
+        except Exception as e:
+            log('senewo error', e); break
+        for x in p.get('titles') or []:
+            dubbed[str(x['nfid'])] = x
+        url = p.get('next_url')
+        if not url:
+            whole = True; break
+    if len(dubbed) < 40:
+        log('senewo: too few dubbed titles', len(dubbed)); return
+    try:
+        new = {str(x['nfid']) for x in senewo_page('https://senewo.com/he/country/il/new').get('titles') or []}
+    except Exception as e:
+        log('senewo new error', e); new = set()
+    joined = had and whole and cache.get('_whole')  # "joined the dubbed list" only between two complete readings
+    for nf, x in dubbed.items():
+        e = cache.get(nf) or {'en': x['title'], 'y': x.get('year'), 'k': 'סדרה' if x.get('vtype') == 'series' else 'סרט',
+                              'first': today if joined else ''}
+        if (nf in new or (joined and nf not in cache)) and not e.get('d'):
+            try:
+                t = senewo_page(x['url'])
+                e['d'] = next((r.get('newdate') for r in (t.get('movie') or {}).get('regions') or [] if r.get('country_code') == 'IL'), None) or today
+            except Exception:
+                e['d'] = today
+            if e['first'] and e['first'] > e['d']:
+                e['d'] = e['first']  # the Hebrew dub joined an older title: the day it was seen dubbed
+        cache[nf] = e
+    cache['_whole'] = cache.get('_whole') or whole
+    save_cache('senewo', cache)
+    log('senewo: dubbed', len(dubbed), 'new now', len(new & set(dubbed)))
+
+# kids channels in HOT's guide → the names the site uses
+HOT_KIDS = {'הופ!': 'הופ!', 'דיסני': 'ערוץ דיסני', 'Zoom( זום )': 'ZOOM', "דיסני ג'וניור": "דיסני ג'וניור", "ניק ג'וניור": "ניק ג'וניור",
+            'HOT לולי': 'Luli TV', 'ניקלודיאון': 'ניקולודיאון', "ערוץ ג'וניור": "ערוץ ג'וניור", 'טין ניק': 'טין ניק', 'ZOOM TOON': 'Zoom Toon',
+            'DUCK TV': 'Duck TV', 'HOT באזז': 'HOT Buzz', 'לוגי': 'לוגי', 'יויו': 'Yoyo', 'בייבי': 'בייבי', 'ערוץ הכוכבים': 'ערוץ הכוכבים'}
+
+def hot_guide():
+    """Channel premieres: HOT's public TV guide (5 days ahead) for the kids channels. A show (or a season of it) that
+    wasn't on that channel in earlier runs is a premiere, dated by its first airing. The first run only learns."""
+    api = 'https://www.hot.net.il/HotCmsApiFront/api/ProgramsSchedual/'
+    def post(path, body):
+        req = urllib.request.Request(api + path, data=body.encode(), method='POST',
+                                     headers={'User-Agent': UA, 'Content-Type': 'application/json', 'Accept': 'application/json'})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            d = json.loads(r.read().decode('utf-8'))
+            return (json.loads(d) if isinstance(d, str) else d)['data']  # it answers JSON inside a JSON string
+    ch = {c['channelID']: HOT_KIDS[c['channelTitleHe']] for c in post('GetChannelsSchedual', '')['channelDetails'] if c['channelTitleHe'] in HOT_KIDS}
+    d0 = datetime.date.today()
+    progs = post('GetProgramsSchedual', json.dumps({'ProgramsStartDateTime': d0.strftime('%Y/%m/%d') + ' 00:00:00',
+                                                    'ProgramsEndDateTime': (d0 + datetime.timedelta(days=5)).strftime('%Y/%m/%d') + ' 23:59:59'}))['programsDetails']
+    cache = load_cache('hotguide')
+    base = not cache
+    seen = cache.setdefault('seen', {})   # "channel|show" → first day, "channel|show|season" too
+    prem = cache.setdefault('prem', {})   # "channel|show" → [day, season]
+    n = 0
+    for p in sorted(progs, key=lambda p: p['programStartTime']):
+        c = ch.get(p['channelID'])
+        if not c:
+            continue
+        t = norm(p['programTitle'])
+        sm = re.search(r'\s+(\d{1,2})$', t)
+        s = int(sm.group(1)) if sm else 0
+        t = t[:sm.start()] if sm else t
+        day = p['programStartTime'][:10].replace('/', '-')
+        k1, k2 = c + '|' + t, c + '|' + t + '|' + str(s)
+        new_show, new_season = k1 not in seen, k2 not in seen
+        seen.setdefault(k1, day); seen.setdefault(k2, day)
+        if base or not (new_show or (new_season and s > 1)):
+            continue
+        prem[k1] = [day, s if not new_show or s > 1 else 0]; n += 1
+    cut = (d0 - datetime.timedelta(days=60)).isoformat()
+    cache['prem'] = {k: v for k, v in prem.items() if v[0] >= cut}
+    save_cache('hotguide', cache)
+    log('hot guide: kids channels', len(ch), 'programmes', len(progs), 'new premieres', n, '(first run, learning)' if base else '')
+
+def apply_premieres(prods):
+    """Channel premieres from HOT's guide → p['prem'] = [[channel, day, season]] for titles in the database."""
+    by = {}
+    for p in prods:
+        if p['cr'] and p.get('kind') == 'סדרה':
+            by.setdefault(tkey(p['title']), []).append(p)
+            for a in p.get('aka') or []:
+                by.setdefault(tkey(a), []).append(p)
+    n = 0
+    for k, (day, s) in (load_cache('hotguide').get('prem') or {}).items():
+        c, t = k.split('|', 1)
+        L = list({id(p): p for p in by.get(tkey(t), [])}.values())
+        if len(L) == 1:
+            L[0].setdefault('prem', []).append([c, day, s]); n += 1
+    log('channel premieres matched', n)
+
 VOD_SAME = {'הרפתקאות טינטין': 'טינטין (2011)'}
 
 def apply_vod(prods):
-    """Mark the titles that yes and FREE TV offer dubbed, with the day each added them (for "עכשיו בדיבוב")."""
-    by = {}
+    """Mark the titles that streaming services and channels offer dubbed, with the day each added them (for "עכשיו בדיבוב").
+    yes, FREE TV and Partner TV mark the dubbed ones; for the other lists (HOT, Cellcom TV, HBO Max, Hop!, Luli) only
+    titles already in the database as dubbed count, of the same kind and year."""
+    by, byen = {}, {}
     for p in prods:
         by.setdefault(tkey(p['title']), []).append(p)
-    for src, name in (('yes', 'yes'), ('freetv', 'FREE TV')):
+        if p.get('orig'):
+            byen.setdefault(tkey(p['orig']), []).append(p)
+    srcs = [('yes', 'yes', 0), ('freetv', 'FREE TV', 0), ('g_partner', 'Partner TV', 'dub'), ('g_hot', 'HOT', 1),
+            ('g_cellcom', 'Cellcom TV', 1), ('g_hbo', 'HBO Max', 1), ('hop', 'הופ!', 1), ('luli', 'Luli TV', 1)]
+    for src, name, strict in srcs:
         cache = load_cache(src)
         n = 0
         for t, v in cache.items():
+            if strict == 'dub' and not v.get('dub'):
+                continue
             if t in VOD_SAME:  # the service's name is another title's (yes "הרפתקאות טינטין" = Spielberg's film "טינטין", Elior 29.12)
                 t, v = VOD_SAME[t], {**v, 'k': 'סרט' if VOD_SAME[t].endswith(')') else v.get('k')}
             ym = re.search(r'\s*\(((?:19|20)\d\d)\)$', t)
             L = [p for p in by.get(tkey(t[:ym.start()] if ym else t), []) if p['cr']]
-            L = [p for p in L if not v.get('k') or p.get('kind') == v['k']] or L
+            if not L and v.get('en'):
+                L = [p for p in byen.get(tkey(v['en']), []) if p['cr']]
             yr = int(ym.group(1)) if ym else v.get('y')
-            if yr and len(L) > 1:
-                L = [p for p in L if abs((p.get('y1') or 0) - int(yr)) <= 3] or L
-            if len(L) == 1:
+            if strict == 1:  # a list that doesn't say "dubbed": the same kind, and the year when it gives one
+                L = [p for p in L if v.get('k') and p.get('kind') == v['k'] and (not yr or abs((p.get('y1') or 0) - int(yr)) <= 1)]
+            else:
+                L = [p for p in L if not v.get('k') or p.get('kind') == v['k']] or L
+                if yr and len(L) > 1:
+                    L = [p for p in L if abs((p.get('y1') or 0) - int(yr)) <= 3] or L
+            if len(L) == 1 and v.get('d'):
                 L[0].setdefault('vod', []).append([name, v['d']]); n += 1
         log(name, 'matched', n, 'of', len(cache))
+    # Netflix (senewo): English names, matched by the original title + year
+    n = 0
+    for nf, v in load_cache('senewo').items():
+        if not isinstance(v, dict) or not v.get('d'):
+            continue
+        L = [p for p in byen.get(tkey(v.get('en') or ''), []) if p['cr'] and p.get('kind') == v.get('k')]
+        if v.get('y') and len(L) > 1:
+            L = [p for p in L if abs((p.get('y1') or 0) - int(v['y'])) <= 1]
+        if len(L) == 1:
+            L[0].setdefault('vod', []).append(['Netflix', v['d']]); n += 1
+    log('Netflix matched', n)
+    apply_premieres(prods)
 
 def anim_check(prods):
     """Titles marked 'אנימציה' (from Ishim) that TMDB doesn't list as animation - a list for review, nothing changed."""
@@ -2830,6 +3114,26 @@ def main():
         freetv_vod()
     except Exception as e:
         log('freetv FAILED', e)
+    try:
+        gadgety_vod()
+    except Exception as e:
+        log('gadgety_vod() FAILED', e)
+    try:
+        hop_vod('hop.co.il', 'hop')
+    except Exception as e:
+        log('hop FAILED', e)
+    try:
+        hop_vod('www.luli.tv', 'luli')
+    except Exception as e:
+        log('luli FAILED', e)
+    try:
+        netflix_vod()
+    except Exception as e:
+        log('netflix_vod() FAILED', e)
+    try:
+        hot_guide()
+    except Exception as e:
+        log('hot_guide() FAILED', e)
     try:
         apply_vod(base['prods'])
     except Exception as e:
