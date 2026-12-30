@@ -18251,7 +18251,7 @@
 }
 },
 "אימאגו": {
-"rev": 2477198,
+"rev": 2636196,
 "pv": 10,
 "prod": {
 "title": "אימאגו",
@@ -18366,6 +18366,9 @@
 "premiere": "",
 "title_other": "",
 "img_file": "Imago - logo (Hebrew).png",
+"char_files": {
+"זאין": "Zayn (Imago).png"
+},
 "url": "https://dubdb.fandom.com/wiki/%D7%90%D7%99%D7%9E%D7%90%D7%92%D7%95"
 }
 },
@@ -68977,7 +68980,7 @@
 }
 },
 "גשם של פלאפל": {
-"rev": 1137313,
+"rev": 2636262,
 "pv": 10,
 "prod": {
 "title": "גשם של פלאפל",
@@ -69175,7 +69178,7 @@
 }
 },
 "גשם של פלאפל 2": {
-"rev": 2354320,
+"rev": 2636807,
 "pv": 10,
 "prod": {
 "title": "גשם של פלאפל 2",
@@ -70675,7 +70678,7 @@
 }
 },
 "דאשר": {
-"rev": 2564768,
+"rev": 2636822,
 "pv": 10,
 "prod": {
 "title": "דאשר",
@@ -86139,7 +86142,7 @@
 }
 },
 "האי הנעלם": {
-"rev": 2630416,
+"rev": 2637939,
 "pv": 10,
 "prod": {
 "title": "האי הנעלם",
@@ -86339,7 +86342,7 @@
 "ג'יין": "Jane Molina (Forgotten Island).png",
 "מני": "Manny Molina (Forgotten Island).png",
 "זיפי פיית השיקויים": "Zippy the Potion Fairy (Forgotten Island).png",
-"ריינלדו": "Reynaldo.webp"
+"ריינלדו": "Reynaldo (Forgotten Island).png"
 },
 "url": "https://dubdb.fandom.com/wiki/%D7%94%D7%90%D7%99_%D7%94%D7%A0%D7%A2%D7%9C%D7%9D"
 }
@@ -136508,7 +136511,7 @@
 }
 },
 "חבורת האל": {
-"rev": 2485471,
+"rev": 2637940,
 "pv": 10,
 "prod": {
 "title": "חבורת האל",
@@ -136669,7 +136672,7 @@
 "סומוסלים": "",
 "טאיקוונהינדו": "",
 "גברת דוגמא": "",
-"קונגפודא": "",
+"קונגפודא": "Kungfuda (God's Gang).png",
 "מחבת": "",
 "כדור הארץ": "",
 "פצצה": "",
@@ -137369,7 +137372,7 @@
 }
 },
 "חבורת חשבונבונים": {
-"rev": 2435383,
+"rev": 2637923,
 "pv": 10,
 "prod": {
 "title": "חבורת חשבונבונים",
@@ -137381,94 +137384,99 @@
 "kind": "סדרה",
 "cr": [
 [
-"Dedi Zohar",
+"דדי זהר",
 "cast",
 "מקס"
 ],
 [
-"Noa Kashpizki",
+"נעה קשפיצקי",
 "cast",
 "ניני"
 ],
 [
-"Lauren Savir",
+"לורן סביר",
 "cast",
 "גו"
 ],
 [
-"Oded Manster",
+"עודד מנסטר",
 "cast",
 "מר זעפני"
 ],
 [
-"Eli Lulai",
+"אלי לולאי",
 "cast",
 "פירוקי"
 ],
 [
-"Eli Lulai",
+"אלי לולאי",
 "cast",
 "מסך אופנוע"
 ],
 [
-"Orna Katz",
+"אורנה כץ",
 "cast",
 "מסכית בלרינה"
 ],
 [
-"Dan Shatzberg",
+"דן שצברג",
 "cast",
 "מסך ספורטאי"
 ],
 [
-"Dan Shatzberg",
+"דן שצברג",
 "cast",
 "מכרסם המספרים הכחול"
 ],
 [
-"Dedi Zohar",
+"דדי זהר",
 "guest",
 ""
 ],
 [
-"Noa Kashpizki",
+"נעה קשפיצקי",
 "guest",
 ""
 ],
 [
-"Lauren Savir",
+"לורן סביר",
 "guest",
 ""
 ],
 [
-"Orna Katz",
+"אורנה כץ",
 "guest",
 ""
 ],
 [
-"Dan Shatzberg",
+"דן שצברג",
 "guest",
 ""
 ],
 [
-"Eli Lulai",
+"אלי לולאי",
 "guest",
 ""
 ],
 [
-"Roy Gurai",
+"רועי גוראי",
 "guest",
 ""
 ],
 [
-"Orna Katz",
+"אורנה כץ",
 "director",
 ""
 ],
 [
-"Yael Alalof",
+"הילה מערבי",
+"other",
+"תרגום"
+],
+[
+"יעל אללוף",
 "producer",
-""
+"ניהול הפקה"
 ]
 ],
 "premiere": "2012-09-27",
@@ -181751,7 +181759,7 @@
 }
 },
 "מחנה האלמוגים: שנות הילדות של בובספוג": {
-"rev": 2310396,
+"rev": 2635488,
 "pv": 10,
 "prod": {
 "title": "מחנה האלמוגים: שנות הילדות של בובספוג",
@@ -181929,7 +181937,7 @@
 "נרלין": "Narlene (Kamp Koral SpongeBob's Under Years).png",
 "נובי": "Nobby (Kamp Koral SpongeBob's Under Years).png",
 "גארי": "Gary (Kamp Koral SpongeBob's Under Years).png",
-"ססיל סטאר": "Cecil Star (The Patrick Star Show).png"
+"ססיל סטאר": "Cecil Star (Kamp Koral- SpongeBob's Under Years).png"
 },
 "url": "https://dubdb.fandom.com/wiki/%D7%9E%D7%97%D7%A0%D7%94_%D7%94%D7%90%D7%9C%D7%9E%D7%95%D7%92%D7%99%D7%9D%3A_%D7%A9%D7%A0%D7%95%D7%AA_%D7%94%D7%99%D7%9C%D7%93%D7%95%D7%AA_%D7%A9%D7%9C_%D7%91%D7%95%D7%91%D7%A1%D7%A4%D7%95%D7%92"
 }
@@ -217616,13 +217624,13 @@
 }
 },
 "סוניק בום": {
-"rev": 2271490,
+"rev": 2637223,
 "pv": 10,
 "prod": {
 "title": "סוניק בום",
 "orig": "Sonic Boom",
 "y1": 2015,
-"y2": 2015,
+"y2": null,
 "studio": "DubiDub Studios",
 "platform": "Arutz HaYeladim, HOT VOD Young",
 "kind": "סדרה",
@@ -248446,7 +248454,7 @@
 }
 },
 "פיניאס ופרב": {
-"rev": 2631094,
+"rev": 2636997,
 "pv": 10,
 "prod": {
 "title": "פיניאס ופרב",
@@ -248857,6 +248865,24 @@
 "גורי אלפי",
 "cast",
 "פול נער השליחויות",
+0
+],
+[
+"מיכל רשף",
+"cast",
+"גרטשן",
+0
+],
+[
+"מיכל רשף",
+"cast",
+"ג'ינג'ר היראנו",
+0
+],
+[
+"מיכל רשף",
+"cast",
+"סוזי ג'ונסון",
 0
 ],
 [
@@ -249412,6 +249438,12 @@
 1
 ],
 [
+"יובל קלו",
+"cast",
+"סוזי ג'ונסון",
+1
+],
+[
 "ליאור חקון",
 "cast",
 "מורה נהיגה",
@@ -249773,20 +249805,20 @@
 "ג'נגו": "Django Brown (Phineas and Ferb).png",
 "סטייסי היראנו": "Stacy Hirano (Phineas and Ferb).png",
 "וונסה דופנשמירץ": "Vanessa Doofenshmirtz (Phineas and Ferb).png",
-"סוזי ג'ונסון": "Suzy Johnson (Phineas and Ferb).png",
 "אירווינג דו בויס": "Irving Du Bois (Phineas and Ferb).png",
 "ג'ני בראון": "Jenny Brown (Phineas and Ferb).png",
 "דג'נגו בראון": "Django Brown (Phineas and Ferb).png",
-"גרטשן": "Gretchen (Phineas and Ferb).png",
 "אדיסון": "Adyson Sweetwater (Phineas and Ferb).png",
 "הולי": "Holly (Phineas and Ferb).png",
 "קייטי": "Katie (Phineas and Ferb).png",
 "מילי": "Milly (Phineas and Ferb).png",
-"ג'ינג'ר היראנו": "Ginger Hirano (Phineas and Ferb).png",
 "וויניפרד פלטשר": "Winifred Fletcher (Phineas and Ferb).png",
 "מיפ": "Meap (Phineas and Ferb).png",
 "בובי פאבולס": "Bobbi Fabulous (Phineas and Ferb).png",
 "מונטי מונוגרם": "Monty Monogram (Phineas and Ferb).png",
+"גרטשן": "Gretchen (Phineas and Ferb).png",
+"ג'ינג'ר היראנו": "Ginger Hirano (Phineas and Ferb).png",
+"סוזי ג'ונסון": "Suzy Johnson (Phineas and Ferb).png",
 "דן פוונמיר": "Dan Povenmire (Phineas and Ferb).png",
 "סוומפי מארש": "Jeff \"Swampy\" Marsh (Phineas and Ferb).png",
 "פרופסור פרנטיסיס": "Professor Parenthesis (Phineas and Ferb).png",

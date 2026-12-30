@@ -438,7 +438,7 @@
 "premiere": "2026-12-03",
 "cr": [],
 "url": "https://hotcinema.co.il/movie/4040/fox-and-hare-save-the-forest",
-"now": false
+"now": true
 }
 },
 "3307": {
@@ -576,7 +576,7 @@
 "premiere": "2026-12-03",
 "cr": [],
 "url": "https://hotcinema.co.il/movie/3989/north",
-"now": false
+"now": true
 }
 },
 "4071": {
@@ -762,6 +762,40 @@
 "prod": null
 },
 "4141": {
+"v": 3,
+"prod": null
+},
+"4147": {
+"v": 3,
+"prod": {
+"poster": "",
+"poster_sure": false,
+"title": "שועל וארנבת מצילים את היער - הקרנה רגישה",
+"y1": 2026,
+"kind": "סרט",
+"premiere": "2026-12-03",
+"cr": [],
+"url": "https://hotcinema.co.il/movie/4147/fox-and-hare-save-the-forest",
+"now": true
+}
+},
+"4144": {
+"v": 3,
+"prod": null
+},
+"4142": {
+"v": 3,
+"prod": null
+},
+"3551": {
+"v": 3,
+"prod": null
+},
+"2830": {
+"v": 3,
+"prod": null
+},
+"4145": {
 "v": 3,
 "prod": null
 }
