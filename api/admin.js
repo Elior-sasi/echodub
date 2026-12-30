@@ -298,6 +298,7 @@ export default async function handler(req, res) {
       if ('trailer' in fields) f.trailer = /^[\w-]{11}$/.test(String(fields.trailer || '')) ? fields.trailer : '';
       if ('kind' in fields) f.kind = ['סרט', 'סדרה', 'תוכנית', 'אחר'].includes(fields.kind) ? fields.kind : '';
       if ('plot' in fields) f.plot = t(fields.plot, 1500);
+      if ('eps' in fields) f.eps = t(fields.eps, 20);  // episode count, raised by "הוספת עונה" (Elior 30.12)
       if ('order' in fields) f.order = Array.isArray(fields.order) ? [...new Set(fields.order.map(n => t(n, 80)).filter(Boolean))].slice(0, 400) : [];  // the voices' order on the title page, set by hand  // the plot, written by hand on the page (inline editing)
       // a TMDB poster approved from the review queue, or a suggestion turned down
       if ('tposter' in fields) f.tposter = /^\/[\w-]+\.(?:jpg|png)$/.test(String(fields.tposter || '')) ? fields.tposter : '';
@@ -342,16 +343,16 @@ export default async function handler(req, res) {
     const t2 = (v, n) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
     const title = t2(b.title, 200), y = Number(b.y), kind = ['סרט', 'סדרה', 'תוכנית', 'אחר'].includes(b.kind) ? b.kind : 'אחר';
     const c = b.credit || {}, name = t2(c.name, 80), ck = ['cast', 'guest', 'director', 'producer', 'music', 'other'].includes(c.kind) ? c.kind : 'cast', role = t2(c.role, 200);
-    if (!title || !Number.isInteger(y) || y < 1930 || y > new Date().getFullYear() + 2 || !name) return res.status(400).json({ error: 'newTitle' });
+    if (!title || !Number.isInteger(y) || y < 1930 || y > new Date().getFullYear() + 2) return res.status(400).json({ error: 'newTitle' });
     const TYPE = { 'סרט': 'סרט זר מדובב', 'סדרה': 'סדרת טלוויזיה זרה מדובבת', 'תוכנית': 'תוכנית זרה מדובבת', 'אחר': 'אחר' };
-    const ch = t2(b.platform, 120), studio = t2(b.studio, 120), key = title + '|' + y;
+    const ch = t2(b.platform, 120), studio = t2(b.studio, 120), orig = t2(b.orig, 200), eps = t2(b.eps, 20), key = title + '|' + y;
     try {
       for (let k = 0; k < 3; k++) {
         const cur = await gh('/contents/data/manual-titles.json?ref=main');
         const all = cur ? JSON.parse(Buffer.from(cur.content, 'base64').toString('utf8') || '{}') : {};
         const m = all[key] = all[key] || { new: 1, set: {}, rest: [] };
-        m.new = 1; Object.assign(m.set, { title, base: title, y1: y, type: TYPE[kind], kind, ...(ch ? { platform: ch, channels: ch.split(/\s*,\s*/) } : {}), ...(studio ? { studio } : {}) });
-        m.rest = m.rest || []; if (!m.rest.some(r => r[0] === name && r[1] === ck && (r[2] || '') === role)) m.rest.push([name, ck, role]);
+        m.new = 1; Object.assign(m.set, { title, base: title, y1: y, type: TYPE[kind], kind, ...(ch ? { platform: ch, channels: ch.split(/\s*,\s*/) } : {}), ...(studio ? { studio } : {}), ...(orig ? { orig } : {}), ...(eps ? { eps } : {}) });
+        m.rest = m.rest || []; if (name && !m.rest.some(r => r[0] === name && r[1] === ck && (r[2] || '') === role)) m.rest.push([name, ck, role]);
         try { await gh('/contents/data/manual-titles.json', 'PUT', { message: 'כותר חדש: ' + title, branch: 'main', content: Buffer.from(JSON.stringify(all, null, 1)).toString('base64'), ...(cur ? { sha: cur.sha } : {}) }); break; }
         catch (e) { if (k === 2) throw e; await new Promise(r => setTimeout(r, 500)); }
       }
