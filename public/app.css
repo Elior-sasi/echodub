@@ -1220,3 +1220,9 @@ html.a-light .pst-ph{background:linear-gradient(160deg,#ececf0,#dcdce1)}
 @media (prefers-reduced-motion:reduce){.bio-toast{transition:none}}
 @media(min-width:900px){.bio-toast{bottom:24px}}
 html.a-light .bio-toast{background:#fff}
+/* person header on phones (Elior 30.12 "שהעיגולים יהיו באותה השורה"): the round icons get the whole width, in one row */
+@media(max-width:859px){
+ .hero:has(.fol-up)>.zoom,.hero:has(.fol-up)>.pph{grid-row:1/span 3}
+ .hero:has(.fol-up) .fol-row.plr{grid-column:1/-1!important;flex-wrap:nowrap;justify-content:flex-start;gap:6px 14px;width:100%;margin-top:10px}
+ .hero:has(.fol-up) .fol-row.plr .plc{flex:0 1 auto;min-width:0}
+}
