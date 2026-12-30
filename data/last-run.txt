@@ -1,5 +1,5 @@
 dubdb: pages in category 1680
-dubdb: changed pages 4
+dubdb: changed pages 5
 dubdb: posters to resolve 0
 dubdb: english-hebrew name pairs 3585
 dubdb: 1643 titles with data
@@ -166,7 +166,7 @@ posters: 3007
   joined: אנגרי בירדס - הסרט 3 2026 <- אנגרי בירדס 3 2026
 joined duplicate titles: 57
 company names dropped from credits 116
-israeli cinema posters: found 197 used 9
+israeli cinema posters: found 196 used 9
 more posters: looked up 0 in use 239
 studio parts: archive crew credits placed 14
 trailers: looked up by name 1
@@ -214,4 +214,4 @@ birth dates for 991 people
 dub years from the wiki: 1541
 song names moved to music: 231
 titles set by hand: 27
-merged: +401 titles, +22689 credits, total 4007 titles
+merged: +401 titles, +22696 credits, total 4007 titles
