@@ -2876,6 +2876,8 @@ def apply_premieres(prods):
     log('channel premieres matched', n)
 
 VOD_SAME = {'הרפתקאות טינטין': 'טינטין (2011)'}
+# a service's name for one title only on that service (HBO Max lists the series by its first season's name, Elior 30.12)
+VOD_SAME_SRC = {'HBO Max': {'הארי פוטר ואבן החכמים': 'הארי פוטר'}}
 
 def apply_vod(prods):
     """Mark the titles that streaming services and channels offer dubbed, with the day each added them (for "עכשיו בדיבוב").
@@ -2894,7 +2896,9 @@ def apply_vod(prods):
         for t, v in cache.items():
             if strict == 'dub' and not v.get('dub'):
                 continue
-            if t in VOD_SAME:  # the service's name is another title's (yes "הרפתקאות טינטין" = Spielberg's film "טינטין", Elior 29.12)
+            if t in VOD_SAME_SRC.get(name, {}):
+                t = VOD_SAME_SRC[name][t]
+            elif t in VOD_SAME:  # the service's name is another title's (yes "הרפתקאות טינטין" = Spielberg's film "טינטין", Elior 29.12)
                 t, v = VOD_SAME[t], {**v, 'k': 'סרט' if VOD_SAME[t].endswith(')') else v.get('k')}
             ym = re.search(r'\s*\(((?:19|20)\d\d)\)$', t)
             L = [p for p in by.get(tkey(t[:ym.start()] if ym else t), []) if p['cr']]
