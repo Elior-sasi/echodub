@@ -1127,3 +1127,8 @@ html.a-light .rows.pgrid span.pss,html.a-light .rows.pgrid .rowl:not(:has(.pss))
 .nr-sec>.hm-bg{top:-40px;height:380px;-webkit-mask:linear-gradient(transparent,#000 22%,#000 45%,transparent);mask:linear-gradient(transparent,#000 22%,#000 45%,transparent)}
 .nr-t .btn{min-height:36px;padding:0 12px;font-size:.85rem;border-radius:9px;position:relative}
 .nr-t .btn::after{content:"";position:absolute;inset:-4px -2px}
+/* the admin's "how visitors see it" switch (Elior 30.12) */
+.adm-vb{position:fixed;inset-inline-start:14px;bottom:calc(env(safe-area-inset-bottom) + 104px);z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:999px;border:1.5px solid #FF8A3D;background:rgba(11,11,13,.92);color:#FFB070;font:inherit;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.45);cursor:pointer}
+html.a-light .adm-vb{background:#fff;color:#9a4a10}
+html.adm-view .ie,html.adm-view .ie-bar,html.adm-view #view a[href^="/admin?"]{display:none!important}
+@media (min-width:900px){.adm-vb{bottom:24px}}
