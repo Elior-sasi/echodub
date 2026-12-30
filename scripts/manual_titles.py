@@ -14,6 +14,8 @@ def apply(prods, row, names_list=None):
     for key, m in load().items():
         t, y = key.rsplit('|', 1)
         c = [p for p in prods if p['title'] == t and (not y or not p.get('y1') or abs(p['y1'] - int(y)) <= 1)]
+        if m.get('other'):  # another dub of a title the site has (Gadi Levi's Casper, 1999 - not the 1998 one): only its own copy counts
+            c = [p for p in c if p.get('man')]
         if m.get('new'):  # a title no source has: added whole; one that a source brings later wins
             names = {r[0] for r in (m.get('rest') or [])} | {r[0] for x in (m.get('parts') or []) for r in x['cr']}
             def ours(q):  # the copy this file added before (marked, or older ones: every credit's name is from this file)
