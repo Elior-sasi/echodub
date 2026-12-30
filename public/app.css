@@ -1132,3 +1132,6 @@ html.a-light .rows.pgrid span.pss,html.a-light .rows.pgrid .rowl:not(:has(.pss))
 html.a-light .adm-vb{background:#fff;color:#9a4a10}
 html.adm-view .ie,html.adm-view .ie-bar,html.adm-view #view a[href^="/admin?"]{display:none!important}
 @media (min-width:900px){.adm-vb{bottom:24px}}
+/* the switch as a small round button, its words for screen readers and on hover (it covered the boxes - Elior 30.12) */
+.adm-vb{width:48px;height:48px;padding:0;justify-content:center;bottom:calc(env(safe-area-inset-bottom) + 112px)}
+.adm-vb span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
