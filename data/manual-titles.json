@@ -2589,31 +2589,5 @@
     "חפצים שונים"
    ]
   ]
- },
- "The Boys|2019": {
-  "new": true,
-  "set": {
-   "title": "The Boys",
-   "base": "The Boys",
-   "y1": 2019,
-   "type": "סדרת לייב אקשן",
-   "kind": "סדרה",
-   "orig": "The Boys",
-   "platform": "Prime Video",
-   "channels": [
-    "Prime Video"
-   ],
-   "genres": [
-    "אקשן",
-    "גיבורי על"
-   ]
-  },
-  "rest": [
-   [
-    "בר קליין",
-    "cast",
-    ""
-   ]
-  ]
  }
 }
