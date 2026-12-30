@@ -853,12 +853,12 @@ function ieChar(v,hero,raw){const e=chOfRaw(raw);if(!e)return;
 const chOfRaw=raw=>{const [n0,f0]=String(raw).split("/").map(x=>{try{return decodeURIComponent(x)}catch(_){return x}}),L0=CHN.get(tkey(n0));if(!L0)return null;return f0?L0.find(x=>x.fr===f0)||null:L0.length===1?L0[0]:null};
 /* a 2:3 frame editor for a character picture (Elior 30.12: "לערוך, לא להחליף" - move / zoom the current picture like the profile circle) */
 function frameEd(cv,zr,st){const F={img:null,cx:0,cy:0,w:0,R:2/3};
- const maxW=()=>Math.min(F.img.width,F.img.height*F.R),minW=()=>Math.max(30,maxW()/8);
- const clamp=()=>{F.w=Math.min(maxW(),Math.max(minW(),F.w));const h=F.w/F.R,fit=(v,len,d)=>d<=len?Math.min(len-d/2,Math.max(d/2,v)):len/2;F.cx=fit(F.cx,F.img.width,F.w);F.cy=fit(F.cy,F.img.height,h);
+ const fillW=()=>Math.min(F.img.width,F.img.height*F.R),maxW=()=>fillW()/0.7,minW=()=>Math.max(30,fillW()/8);
+ const clamp=()=>{F.w=Math.min(maxW(),Math.max(minW(),F.w));const h=F.w/F.R,fit=(v,len,d)=>{const sl=d*.45;return Math.min(len-d/2+sl,Math.max(d/2-sl,v))};F.cx=fit(F.cx,F.img.width,F.w);F.cy=fit(F.cy,F.img.height,h);
   zr.value=Math.round(100*Math.log(maxW()/F.w)/Math.log(maxW()/minW()))};
- const paint=(c,W)=>{const g=c.getContext("2d"),H=W/F.R,k=W/F.w;g.fillStyle="#16171B";g.fillRect(0,0,W,H);g.drawImage(F.img,(-F.cx+F.w/2)*k,(-F.cy+F.w/F.R/2)*k,F.img.width*k,F.img.height*k)};
+ const paint=(c,W)=>{const g=c.getContext("2d"),H=W/F.R,k=W/F.w;g.fillStyle="#16171B";g.fillRect(0,0,W,H);if(!F.soft){const t=document.createElement("canvas");t.width=12;t.height=18;const q=t.getContext("2d"),sw=Math.min(F.img.width,F.img.height*F.R);q.drawImage(F.img,(F.img.width-sw)/2,(F.img.height-sw/F.R)/2,sw,sw/F.R,0,0,12,18);F.soft=t}g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";g.drawImage(F.soft,0,0,W,H);g.fillStyle="rgba(0,0,0,.25)";g.fillRect(0,0,W,H);g.restore();g.drawImage(F.img,(-F.cx+F.w/2)*k,(-F.cy+F.w/F.R/2)*k,F.img.width*k,F.img.height*k)};
  const draw=()=>{if(F.img)paint(cv,cv.width)};
- const whole=()=>{F.cx=F.img.width/2;F.cy=F.img.height/2;F.w=maxW();clamp();draw()};
+ const whole=()=>{F.cx=F.img.width/2;F.cy=F.img.height/2;F.w=fillW();clamp();draw()};
  const pts=new Map();let pinch=0;
  cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const[a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
  cv.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId)||!F.img)return;const[px,py]=pts.get(e.pointerId),css=cv.getBoundingClientRect().width;
@@ -868,7 +868,7 @@ function frameEd(cv,zr,st){const F={img:null,cx:0,cy:0,w:0,R:2/3};
  cv.addEventListener("wheel",e=>{if(!F.img)return;e.preventDefault();F.w*=e.deltaY>0?1.08:1/1.08;clamp();draw();F.moved=1},{passive:false});
  cv.addEventListener("keydown",e=>{if(!F.img)return;const m=F.w*.05,K={ArrowLeft:[-m,0],ArrowRight:[m,0],ArrowUp:[0,-m],ArrowDown:[0,m],"+":"in","=":"in","-":"out"}[e.key];if(!K)return;e.preventDefault();if(K==="in")F.w/=1.08;else if(K==="out")F.w*=1.08;else{F.cx+=K[0];F.cy+=K[1]}clamp();draw();F.moved=1});
  zr.addEventListener("input",()=>{if(!F.img)return;F.w=maxW()*Math.pow(minW()/maxW(),zr.value/100);clamp();draw();F.moved=1});
- F.set=img=>{F.img=img;F.moved=0;const css=Math.min(220,cv.parentElement.clientWidth||220);cv.width=Math.round(css*(window.devicePixelRatio||1));cv.height=Math.round(cv.width/F.R);cv.style.width=css+"px";cv.style.height=Math.round(css/F.R)+"px";whole()};
+ F.set=img=>{F.img=img;F.soft=null;F.moved=0;const css=Math.min(220,cv.parentElement.clientWidth||220);cv.width=Math.round(css*(window.devicePixelRatio||1));cv.height=Math.round(cv.width/F.R);cv.style.width=css+"px";cv.style.height=Math.round(css/F.R)+"px";whole()};
  F.whole=()=>{whole();F.moved=1};
  F.out=()=>{const c=document.createElement("canvas");c.width=600;c.height=900;paint(c,600);return c.toDataURL("image/jpeg",.88)};
  return F}
@@ -879,7 +879,7 @@ async function loadPic(u){const one=src=>new Promise((ok,no)=>{const i=new Image
 /* the picture dialog of one character: from its page, a title's cast, or a person's "דמויות בולטות" (Elior 29.12 "תוסיף איפה שצריך"); 30.12: the picture is framed here - drag, pinch, zoom */
 function ieCharOpen(e){const k=tkey(e.name),has=!!chImgAny(e.name,e.L),own=!!CHM[k],cur=chImgAny(e.name,e.L),lab=has?"עריכת התמונה":"הוספת תמונה";
  ieOpen(lab+" · "+e.name,`<div class="fe" ${cur?"":"hidden"}><canvas class="fe-c" tabindex="0" role="img" aria-label="מסגור התמונה של ${esc(e.name)}. גוררים להזזה, צובטים או גוללים להגדלה, או מזיזים עם החצים ועם פלוס ומינוס במקלדת."></canvas>
-  <label>הגדלה<input class="fe-z" type="range" min="0" max="100" step="1"></label><div class="chips"><button class="btn" type="button" data-fe-whole>הכי גדול</button></div></div>
+  <label>הגדלה<input class="fe-z" type="range" min="0" max="100" step="1"></label><div class="chips"><button class="btn" type="button" data-fe-whole>התמונה כולה במסגרת</button></div></div>
   <label class="btn" for="ie-cf">${has?"בחירת תמונה אחרת":"בחירת תמונה"}</label><input type="file" id="ie-cf" name="f" accept="image/*" class="vh">${own?'<label class="me-chk"><input type="checkbox" name="del"> להסיר את התמונה שהועלתה, בלי להחליף</label>':""}<p class="muted" style="margin:0">התמונה תופיע בכל מקום שהדמות ${esc(e.name)} מופיעה בו, במסגרת שרואים כאן.</p>`,async(f,st)=>{const del=f.del&&f.del.checked,FE=f.__fe;
   if(del){await admCall({action:"charimgDelete",character:e.name});delete CHM[k];return"התמונה הוסרה."}
   if(!FE||!FE.img){st.textContent=cur?"התמונה עדיין נטענת, או שלא הצלחנו לטעון אותה לעריכה. אפשר לבחור תמונה אחרת.":"בחרו תמונה.";return false}
@@ -895,31 +895,7 @@ function ieCharOpen(e){const k=tkey(e.name),has=!!chImgAny(e.name,e.L),own=!!CHM
 const IECP='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>';
 function ieChBtn(e){const b=document.createElement("button");b.type="button";b.className="ie ie-ch";b.innerHTML=IECP;b.setAttribute("aria-label",(chImgAny(e.name,e.L)?"עריכת התמונה של ":"הוספת תמונה ל")+e.name);b.title=b.getAttribute("aria-label");b.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();ieCharOpen(e)});return b}
 function ieChars(v,onTitle){const seen=new Set();if(onTitle)for(const a of v.querySelectorAll('a.chl[href^="/ch/"]')){if(a.closest(".hero"))continue;const e=chOfRaw(a.getAttribute("href").slice(4));if(!e)continue;const key=e.k+"|"+e.fr+"|"+(a.closest("li,.row")?[...v.querySelectorAll("li,.row")].indexOf(a.closest("li,.row")):0);if(seen.has(key))continue;seen.add(key);a.after(ieChBtn(e))}
- for(const li of v.querySelectorAll(".kf li[data-kr]")){const p=P[+li.dataset.kp],e=p&&chFor(li.dataset.kr,p);if(e)li.append(ieChBtn(e))}
- /* move a featured character earlier / later in the row (Elior 30.12 "שתהיה לי אופציה גם להזיז אותה"): saves the shown order as the chosen list */
- const ul=v.querySelector(".kf");if(ul&&!onTitle){const lis=[...ul.querySelectorAll("li[data-kr]")],pname=(v.querySelector(".hero h1")?.textContent||"").trim();if(!people.has(pname))return;
-  lis.forEach((li,i)=>{const w=document.createElement("span");w.className="ie kf-mv";const r=li.dataset.kr;
-   w.innerHTML=`<button type="button" data-mv="-1" aria-label="להזיז את ${esc(r)} מקום אחד קדימה"${i?"":" disabled"}>${"\u2192"}</button><button type="button" data-mv="1" aria-label="להזיז את ${esc(r)} מקום אחד אחורה"${i<lis.length-1?"":" disabled"}>${"\u2190"}</button>`;
-   w.addEventListener("click",async ev=>{const b=ev.target.closest("[data-mv]");if(!b||b.disabled)return;ev.preventDefault();ev.stopPropagation();const j=i+ +b.dataset.mv;
-    const list=lis.map(x=>({t:P[+x.dataset.kp].okey,r:x.dataset.kr}));[list[i],list[j]]=[list[j],list[i]];
-    try{await admCall({action:"kfSet",name:pname,list});KF[pname]=list;route();setTimeout(()=>{const f=document.querySelectorAll("#view .kf li")[j]?.querySelector(`[data-mv="${b.dataset.mv}"]:not([disabled])`)||document.querySelectorAll("#view .kf li")[j]?.querySelector("[data-mv]");f&&f.focus()},400)}catch(e){alert("לא נשמר: "+e)}});
-   li.append(w)});
-  /* touch: press and hold a card, then drag it sideways to its new place (Elior 30.12 "לא צריך חצים, אפשר מגע"); the arrows stay for keyboard / VoiceOver only */
-  const save=async L=>{try{await admCall({action:"kfSet",name:pname,list:L});KF[pname]=L;route()}catch(e){alert("לא נשמר: "+e)}};
-  let D=null;const T=()=>lis.map(x=>x.getBoundingClientRect());
-  ul.addEventListener("touchmove",e=>{if(D&&D.on)e.preventDefault()},{passive:false});ul.addEventListener("dragstart",e=>e.preventDefault());
-  lis.forEach((li,i)=>{li.addEventListener("contextmenu",e=>{if(D)e.preventDefault()});
-   li.addEventListener("pointerdown",e=>{if(e.target.closest("button")||e.button>0)return;D={li,i,x:e.clientX,y:e.clientY,on:0,id:e.pointerId,to:i};
-    D.t=setTimeout(()=>{if(!D)return;D.on=1;D.r=T();li.classList.add("kf-drag");try{li.setPointerCapture(D.id)}catch(x){}navigator.vibrate&&navigator.vibrate(15)},380)});
-   li.addEventListener("pointermove",e=>{if(!D||D.li!==li)return;const dx=e.clientX-D.x;
-    if(!D.on){if(Math.hypot(dx,e.clientY-D.y)>8){clearTimeout(D.t);D=null}return}
-    li.style.transform=`translateX(${dx}px) scale(1.05)`;const cx=D.r[i].left+D.r[i].width/2+dx;let to=i;D.r.forEach((r,k)=>{if(k!==i&&cx>r.left&&cx<r.right)to=k});
-    if(to!==D.to){D.to=to;lis.forEach((o,k)=>{if(o===li)return;const sh=to>i?(k>i&&k<=to?-1:0):(k<i&&k>=to?1:0);o.style.transform=sh?`translateX(${(D.r[i].left-D.r[k].left)*(sh?1:0)}px)`:""})}});
-   const end=e=>{if(!D||D.li!==li)return;clearTimeout(D.t);const d=D;D=null;if(!d.on)return;e.preventDefault();lis.forEach(o=>{o.style.transform="";o.classList.remove("kf-drag")});
-    const stop=ev=>{ev.preventDefault();ev.stopPropagation()};li.addEventListener("click",stop,{capture:true,once:true});setTimeout(()=>li.removeEventListener("click",stop,{capture:true}),500);
-    if(d.to===i)return;const list=lis.map(x=>({t:P[+x.dataset.kp].okey,r:x.dataset.kr})),[m]=list.splice(i,1);list.splice(d.to,0,m);save(list)};
-   li.addEventListener("pointerup",end);li.addEventListener("pointercancel",end)});
-  ul.classList.add("kf-edit")}}
+ for(const li of v.querySelectorAll(".kf li[data-kr]")){const p=P[+li.dataset.kp],e=p&&chFor(li.dataset.kr,p);if(e)li.append(ieChBtn(e))}}
 function ieBtn(label,cls,aria){const b=document.createElement("button");b.type="button";b.className="ie"+(cls?" "+cls:"");b.innerHTML=IEP+(label?`<span>${esc(label)}</span>`:"");if(aria)b.setAttribute("aria-label",aria);return b}
 /* one dialog for every edit: fields in, "שמירה" runs save(form) and redraws the page */
 function ieOpen(title,html,save){document.querySelector("#ie-d")?.remove();const d=document.createElement("dialog");d.id="ie-d";d.className="ie-d";d.setAttribute("aria-labelledby","ie-dh");
