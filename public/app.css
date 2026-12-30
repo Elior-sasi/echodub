@@ -1226,3 +1226,7 @@ html.a-light .bio-toast{background:#fff}
  .hero:has(.fol-up) .fol-row.plr{grid-column:1/-1!important;flex-wrap:nowrap;justify-content:flex-start;gap:6px 14px;width:100%;margin-top:10px}
  .hero:has(.fol-up) .fol-row.plr .plc{flex:0 1 auto;min-width:0}
 }
+/* person facts (Elior 30.12 "למה זה כזה רחב?"): age on the date's line, slimmer boxes */
+dl.pinfo div{padding:8px 12px}
+dl.pinfo dd{overflow-wrap:normal;white-space:nowrap;font-size:1rem}
+dl.pinfo dd .muted{font-size:.9em}
