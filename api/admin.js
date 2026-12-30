@@ -209,7 +209,7 @@ export default async function handler(req, res) {
       return res.status(502).json({ error: String(e.message || e) });
     }
   }
-  if (b.action === 'aka' || b.action === 'since' || b.action === 'life' || b.action === 'tmerge' || b.action === 'untmerge' || b.action === 'qok' || b.action === 'rolefix') {
+  if (b.action === 'aka' || b.action === 'since' || b.action === 'plinks' || b.action === 'life' || b.action === 'tmerge' || b.action === 'untmerge' || b.action === 'qok' || b.action === 'rolefix') {
     // nicknames (_aka) and two entries of one title joined (_tmerge), kept in overrides.json
     const t = v => String(v || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 160);
     try {
@@ -242,7 +242,13 @@ export default async function handler(req, res) {
         if (!name || !Number.isInteger(y) || y < 1950 || y > new Date().getFullYear()) return res.status(400).json({ error: 'since' });
         all._since = Object.assign(all._since || {}, { [name]: y });
         map = all._since; msg = 'שנת התחלה: ' + name + ' ' + y;
-} else if (b.action === 'aka') {
+} else if (b.action === 'plinks') {
+        // a person's own links, set by the admin (Elior 30.12: the same fields the voice actor can send - Instagram and a site / video)
+        const name = t(b.name); if (!name) return res.status(400).json({ error: 'name' });
+        const v = {}; for (const k of ['ig', 'web']) { const u = String((b.links || {})[k] || '').trim().slice(0, 400); if (u && !/^https:\/\/[^\s"'<>]+$/.test(u)) return res.status(400).json({ error: 'link' }); if (u) v[k] = u; }
+        all._plinks = all._plinks || {}; if (Object.keys(v).length) all._plinks[name] = v; else delete all._plinks[name];
+        map = all._plinks; msg = 'קישורים: ' + name;
+      } else if (b.action === 'aka') {
         const name = t(b.name), nicks = (Array.isArray(b.nicks) ? b.nicks : []).map(t).filter(Boolean).slice(0, 10);
         if (!name) return res.status(400).json({ error: 'name' });
         map = all._aka || {};
