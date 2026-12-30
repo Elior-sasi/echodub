@@ -1,9 +1,9 @@
 dubdb: pages in category 1680
-dubdb: changed pages 10
+dubdb: changed pages 0
 dubdb: posters to resolve 0
 dubdb: english-hebrew name pairs 3582
 dubdb: 1643 titles with data
-edb: titles known 124 to check 0
+edb: titles known 124 to check 4
 edb: 22 titles with data
 seret list error https://www.seret.co.il/movies/movies.asp?type=premiere HTTP Error 403: Forbidden
 seret list error https://www.seret.co.il/movies/index.asp HTTP Error 403: Forbidden
@@ -96,7 +96,7 @@ tmdb: details filled for 293
 poster suggestions for review: 75
 official names from the wiki + TMDB: 7
 tmdb: streaming services added for 249
-tmdb: looked up 1
+tmdb: looked up 0
 tmdb: plots filled 228 (asked 447 )
 dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הדרדסים 1981 The Smurfs
@@ -166,42 +166,21 @@ posters: 3007
   joined: אנגרי בירדס - הסרט 3 2026 <- אנגרי בירדס 3 2026
 joined duplicate titles: 57
 company names dropped from credits 116
-israeli cinema posters: found 197 used 9
+israeli cinema posters: found 165 used 9
 more posters: looked up 0 in use 239
 studio parts: archive crew credits placed 14
-trailers feed error Disney Israel HTTP Error 503: Service Unavailable
-trailers feed error Disney Channel Israel HTTP Error 503: Service Unavailable
-trailers feed error Tulip Entertainment HTTP Error 503: Service Unavailable
-trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
-trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
-trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
-trailers feed error Red Cape HTTP Error 503: Service Unavailable
-trailers feed error סרטי נחשון HTTP Error 503: Service Unavailable
-trailers feed error Netflix Israel HTTP Error 503: Service Unavailable
 trailers: looked up by name 0
 trailers: known 360 matched 158
 now showing (Planet, Cinema City): 6 dubbed, marked 0 ['אנגריבירדס3', 'אנגריבירדסהסרט3', 'האיהנעלם', 'הקסעולםמכושף', 'הקרבעלהבית', 'חתולתעלול']
-united king: films 1352 pages read 77 posters 0 premieres 22 trailers 39
-freetv error HTTP Error 403: Forbidden
-freetv error HTTP Error 403: Forbidden
+united king list error <urlopen error timed out>
+united king: films 77 pages read 0 posters 0 premieres 22 trailers 39
 freetv: dubbed titles 63
-gadgety list error  HTTP Error 403: Forbidden
-gadgety list error tag/hot/ HTTP Error 403: Forbidden
-gadgety list error tag/partner/ HTTP Error 403: Forbidden
-gadgety list error tag/cellcom-tv/ HTTP Error 403: Forbidden
-gadgety list error tag/hbo-max/ HTTP Error 403: Forbidden
-gadgety list error streaming-content/ HTTP Error 403: Forbidden
-gadgety error https://www.gadgety.co.il/373339/cellcom-tv-dec-2026/ HTTP Error 403: Forbidden
-gadgety error https://www.gadgety.co.il/373633/hot-dec-2026/ HTTP Error 403: Forbidden
-gadgety error https://www.gadgety.co.il/373746/partner-tv-dec-2026/ HTTP Error 403: Forbidden
-gadgety error https://www.gadgety.co.il/373812/hbo-max-dec-2026/ HTTP Error 403: Forbidden
-gadgety error https://www.gadgety.co.il/375798/hbo-max-jan-2027/ HTTP Error 403: Forbidden
-gadgety error https://www.gadgety.co.il/376083/hot-jan-2027/ HTTP Error 403: Forbidden
-gadgety: lists read 0 titles {'Partner TV': 51, 'HOT': 169, 'Cellcom TV': 66, 'HBO Max': 18}
+gadgety: lists read 6 titles {'Partner TV': 51, 'HOT': 169, 'Cellcom TV': 66, 'HBO Max': 18}
 hop.co.il series 77
 www.luli.tv series 41
 senewo error HTTP Error 429: Too Many Requests
-senewo: too few dubbed titles 0
+senewo new error HTTP Error 429: Too Many Requests
+senewo: dubbed 96 new now 0
 hot_guide() FAILED HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
 The last 30x error message was:
 Found
