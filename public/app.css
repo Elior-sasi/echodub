@@ -1135,3 +1135,7 @@ html.adm-view .ie,html.adm-view .ie-bar,html.adm-view #view a[href^="/admin?"]{d
 /* the switch as a small round button, its words for screen readers and on hover (it covered the boxes - Elior 30.12) */
 .adm-vb{width:48px;height:48px;padding:0;justify-content:center;bottom:calc(env(safe-area-inset-bottom) + 112px)}
 .adm-vb span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* person header (Elior 30.12 "מקום ריק ליד עקוב"): name, roles, follow and the round icons all in the column beside the photo */
+@media(max-width:859px){.hero:has(.fol-up)>.zoom,.hero:has(.fol-up)>.pph{grid-row:1/span 4;align-self:start}
+.hero:has(.fol-up) .fol-up{grid-column:2!important;justify-self:start;margin-top:4px}
+.hero:has(.fol-up) .fol-row.plr{grid-column:2!important;justify-self:start;width:auto;margin-top:4px}}
