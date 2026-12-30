@@ -1533,7 +1533,7 @@ def merge_spellings(prods):
         p['cr'] = out
 
 INVIS = re.compile('[\u200b\u200c\u200d\u2060\ufeff\u200e\u200f\u202a-\u202e\u2066-\u2069]')
-TITLE_FIX = {'לאן נעלמה כרמן סן דיאגו?': 'לאן נעלמה כרמן סאן-דייגו?'}  # Elior/Muse 28.12: as on the opening's logo
+TITLE_FIX = {'לאן נעלמה כרמן סן דיאגו?': 'לאן נעלמה כרמן סאן-דייגו?', 'פנסטסי גול!': 'פנטסטי גול!'}  # Elior/Muse 28.12: as on the opening's logo
 
 def clean_role(r):
     """Invisible characters out (a zero-width space made "צין-פאו" a different name from the picture's file, Muse 27.12),
