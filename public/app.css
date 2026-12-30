@@ -547,7 +547,7 @@ ul.cl .cr-t:has(>.nmsC)>.cr-r{padding-inline-start:42px}
 ul.cl .cr-nm{display:inline-block;max-width:100%;background:rgba(138,180,255,.12);border-radius:99px;padding:3px 12px;margin:0 0 6px;font-size:.95rem;line-height:1.35}
 ul.cl .cr-nm a.nm{color:#8ab4ff}
 ul.cl .cr-nm .muted{font-size:.85em}
-ul.cl .cr-nm+.cr-m .cr-r{font-weight:700}
+ul.cl :is(.cr-nm,.cr-nms)+.cr-m .cr-r{font-weight:700}
 /* the logo keeps its colours after a tap: iPhone keeps :hover on the last tapped link, and a:hover painted "אקו" blue */
 .brand:hover,.brand:active,.brand:focus{color:var(--tx)}
 #ec-list .row{gap:8px}#ec-list .icon-ed{min-width:48px;min-height:48px}
@@ -589,23 +589,23 @@ dl.stats>div:not(.st1) .st-l .logo{width:60px;height:60px;padding:5px;border-rad
 .rows.pgrid .t .tp{display:inline}/* poster grids keep the fewest lines */
 /* cast rows on phones: the name sits close to its picture, and the pictures fill the space (option ב, Elior 24.12) */
 @media(max-width:699px){
- ul.cl li.cr:has(>.cr-nm){padding-block:14px!important}
- ul.cl .cr-nm+.cr-m:not(.by-ch){padding:0!important}
- ul.cl .cr-nm+.cr-m:not(.by-ch)>.av{width:46px!important;height:46px!important}
- ul.cl .cr-nm+.cr-m:not(.by-ch)>.av-i svg{width:42px;height:42px}
- ul.cl .cr-nm+.cr-m:not(.by-ch) .cr-r{font-size:1rem}
- ul.cl .cr-nm+.cr-m:not(.by-ch)>.chi{width:78px!important;height:78px!important}
+ ul.cl li.cr:has(>:is(.cr-nm,.cr-nms)){padding-block:14px!important}
+ ul.cl :is(.cr-nm,.cr-nms)+.cr-m:not(.by-ch){padding:0!important}
+ ul.cl :is(.cr-nm,.cr-nms)+.cr-m:not(.by-ch)>.av{width:46px!important;height:46px!important}
+ ul.cl :is(.cr-nm,.cr-nms)+.cr-m:not(.by-ch)>.av-i svg{width:42px;height:42px}
+ ul.cl :is(.cr-nm,.cr-nms)+.cr-m:not(.by-ch) .cr-r{font-size:1rem}
+ ul.cl :is(.cr-nm,.cr-nms)+.cr-m:not(.by-ch)>.chi{width:78px!important;height:78px!important}
  ul.cl .cr-nm~ul.cr-all{padding-block:10px 0;padding-inline-start:94px}
  ul.cl .cr-nm~ul.cr-all .chs{width:112px;height:112px}
  ul.cl .cr-nm~.cr-mo{margin-block:10px 0;margin-inline-start:94px}
 }
 /* Elior's iPhone uses Display Zoom, so it is 320px wide: never smaller here than the 96px it had before */
 @media(max-width:359px){
- ul.cl .cr-nm+.cr-m:not(.by-ch){gap:8px}
- ul.cl .cr-nm+.cr-m:not(.by-ch) .cr-r .nw{white-space:normal}
- ul.cl .cr-nm+.cr-m:not(.by-ch)>.av{width:46px!important;height:46px!important}
- ul.cl .cr-nm+.cr-m:not(.by-ch)>.av-i svg{width:34px;height:34px}
- ul.cl .cr-nm+.cr-m:not(.by-ch)>.chi{width:78px!important;height:78px!important}
+ ul.cl :is(.cr-nm,.cr-nms)+.cr-m:not(.by-ch){gap:8px}
+ ul.cl :is(.cr-nm,.cr-nms)+.cr-m:not(.by-ch) .cr-r .nw{white-space:normal}
+ ul.cl :is(.cr-nm,.cr-nms)+.cr-m:not(.by-ch)>.av{width:46px!important;height:46px!important}
+ ul.cl :is(.cr-nm,.cr-nms)+.cr-m:not(.by-ch)>.av-i svg{width:34px;height:34px}
+ ul.cl :is(.cr-nm,.cr-nms)+.cr-m:not(.by-ch)>.chi{width:78px!important;height:78px!important}
  ul.cl .cr-nm~ul.cr-all{padding-inline-start:76px}
  ul.cl .cr-nm~ul.cr-all>li{gap:8px}
  ul.cl .cr-nm~ul.cr-all .chs{width:100px;height:100px}
@@ -615,14 +615,14 @@ dl.stats>div:not(.st1) .st-l .logo{width:60px;height:60px;padding:5px;border-rad
 .av-n{background:#2b2440;color:#c7b0ff}
 .sg-n{display:inline-block;max-width:100%}
 /* cast rows (ח2): a bit smaller pictures so the character's name fits on one line (Elior 25.12, "NEW") */
-ul.cl .cr-nm+.cr-m:not(.by-ch)>.chi{width:96px!important;height:96px!important}
-ul.cl .cr-nm+.cr-m:not(.by-ch)>.av{width:60px!important;height:60px!important}
-ul.cl .cr-nm+.cr-m:not(.by-ch)>.av-i svg{width:30px;height:30px}
+ul.cl :is(.cr-nm,.cr-nms)+.cr-m:not(.by-ch)>.chi{width:96px!important;height:96px!important}
+ul.cl :is(.cr-nm,.cr-nms)+.cr-m:not(.by-ch)>.av{width:60px!important;height:60px!important}
+ul.cl :is(.cr-nm,.cr-nms)+.cr-m:not(.by-ch)>.av-i svg{width:30px;height:30px}
 /* narrow screens (iPhone Display Zoom ~320px): smaller pictures so the character's name stays on one line (Elior 25.12) */
 @media(max-width:359px){
- ul.cl .cr-nm+.cr-m:not(.by-ch)>.chi{width:78px!important;height:78px!important}
- ul.cl .cr-nm+.cr-m:not(.by-ch)>.av{width:46px!important;height:46px!important}
- ul.cl .cr-nm+.cr-m:not(.by-ch)>.av-i svg{width:23px;height:23px}}
+ ul.cl :is(.cr-nm,.cr-nms)+.cr-m:not(.by-ch)>.chi{width:78px!important;height:78px!important}
+ ul.cl :is(.cr-nm,.cr-nms)+.cr-m:not(.by-ch)>.av{width:46px!important;height:46px!important}
+ ul.cl :is(.cr-nm,.cr-nms)+.cr-m:not(.by-ch)>.av-i svg{width:23px;height:23px}}
 /* a voice's other characters: same picture size as the first row and the name lined up under the first row's name (Elior 25.12: the 100-112px pictures squeezed the name into one word a line) */
 @media(max-width:699px){
  ul.cl .cr-nm~ul.cr-all{padding-inline-start:70px}
@@ -1241,3 +1241,7 @@ html.adm-view .plc.adm-only{display:none!important}
 /* character picture frame (30.12) */
 .fe{display:flex;flex-direction:column;align-items:center;gap:8px}.fe-c{border-radius:14px;touch-action:none;cursor:grab;outline-offset:3px;box-shadow:0 0 0 2px var(--brand,#FF8A3D)}.fe-c:focus-visible{outline:3px solid var(--link)}.fe label{width:100%}
 .fe-c.fe-o{border-radius:0;box-shadow:none}
+
+/* several voices of one character: chips side by side (31.12) */
+.cr-nms{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}.cr-nms .cr-nm{margin:0}
+.cr-nms+.cr-m .cr-r{font-weight:700}.cr-nms+.cr-m:not(.by-ch){padding:0!important}.cr-nms+.cr-m:not(.by-ch)>.chi{width:78px!important;height:78px!important}
