@@ -1237,3 +1237,6 @@ dl.pinfo dd .muted{font-size:.9em}
 .fol-row.fly>.btn.fol[aria-pressed=true]{padding-inline:14px!important}
 
 html.adm-view .plc.adm-only{display:none!important}
+
+/* character picture frame (30.12) */
+.fe{display:flex;flex-direction:column;align-items:center;gap:8px}.fe-c{border-radius:14px;touch-action:none;cursor:grab;outline-offset:3px;box-shadow:0 0 0 2px var(--brand,#FF8A3D)}.fe-c:focus-visible{outline:3px solid var(--link)}.fe label{width:100%}

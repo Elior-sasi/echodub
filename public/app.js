@@ -851,16 +851,49 @@ function ieChar(v,hero,raw){const e=chOfRaw(raw);if(!e)return;
  const bar=document.createElement("div");bar.className="ie-bar";bar.innerHTML=IEP+'<span>מצב עריכה - רק במכשיר שמחובר לניהול</span><span id="ie-g" role="status" class="ie-g"></span>';v.prepend(bar);if(IE_MSG&&Date.now()-IE_MSG.t<4000){const g=bar.querySelector("#ie-g"),m=IE_MSG.m;setTimeout(()=>g.textContent=m,60)}
  const has=!!chImgAny(e.name,e.L),b=ieBtn(has?"החלפת תמונה":"הוספת תמונה","ie-w");hero.querySelector("h1").after(b);b.addEventListener("click",()=>ieCharOpen(e))}
 const chOfRaw=raw=>{const [n0,f0]=String(raw).split("/").map(x=>{try{return decodeURIComponent(x)}catch(_){return x}}),L0=CHN.get(tkey(n0));if(!L0)return null;return f0?L0.find(x=>x.fr===f0)||null:L0.length===1?L0[0]:null};
-/* the picture dialog of one character: from its page, a title's cast, or a person's "דמויות בולטות" (Elior 29.12 "תוסיף איפה שצריך") */
-function ieCharOpen(e){const k=tkey(e.name),has=!!chImgAny(e.name,e.L),own=!!CHM[k],lab=has?"החלפת תמונה":"הוספת תמונה",cur=chImgAny(e.name,e.L);
- ieOpen(lab+" · "+e.name,`${cur?`<img src="${esc(cur)}" alt="התמונה הנוכחית של ${esc(e.name)}" style="width:80px;height:110px;border-radius:12px;object-fit:cover;align-self:center">`:""}<label class="btn" for="ie-cf">בחירת תמונה</label><input type="file" id="ie-cf" name="f" accept="image/*" class="vh"><img id="ie-cpv" alt="" hidden style="width:110px;height:150px;border-radius:16px;object-fit:cover;align-self:center">${own?'<label class="me-chk"><input type="checkbox" name="del"> להסיר את התמונה שהועלתה, בלי להחליף</label>':""}<p class="muted" style="margin:0">התמונה תופיע בכל מקום שהדמות ${esc(e.name)} מופיעה בו.</p>`,async(f,st)=>{const del=f.del&&f.del.checked,url=f.dataset.img||"";if(!del&&!url){st.textContent="בחרו תמונה.";return false}
-  if(del){await admCall({action:"charimgDelete",character:e.name});delete CHM[k];return"התמונה הוסרה."}const r=await admCall({action:"charimg",character:e.name,image:url});CHM[k]=r&&r.img?RAW+String(r.img).replace(/^\//,""):url;return"התמונה של "+e.name+" נשמרה."});
- if(!window.__ieCF){window.__ieCF=1;document.addEventListener("change",async ev=>{if(ev.target.id!=="ie-cf")return;const file=ev.target.files[0],f=ev.target.form;if(!file)return;
-  try{const img=await createImageBitmap(file),z=Math.min(1,600/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*z);c.height=Math.round(img.height*z);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
-   const u=c.toDataURL("image/jpeg",.88);f.dataset.img=u;const pv=f.querySelector("#ie-cpv");pv.src=u;pv.hidden=false;f.querySelector("#ie-st").textContent="התמונה מוכנה - לחצו שמירה."}catch(err){f.querySelector("#ie-st").textContent="אי אפשר לקרוא את הקובץ. נסו תמונה אחרת."}})}}
+/* a 2:3 frame editor for a character picture (Elior 30.12: "לערוך, לא להחליף" - move / zoom the current picture like the profile circle) */
+function frameEd(cv,zr,st){const F={img:null,cx:0,cy:0,w:0,R:2/3};
+ const maxW=()=>Math.min(F.img.width,F.img.height*F.R),minW=()=>Math.max(30,maxW()/8);
+ const clamp=()=>{F.w=Math.min(maxW(),Math.max(minW(),F.w));const h=F.w/F.R,fit=(v,len,d)=>d<=len?Math.min(len-d/2,Math.max(d/2,v)):len/2;F.cx=fit(F.cx,F.img.width,F.w);F.cy=fit(F.cy,F.img.height,h);
+  zr.value=Math.round(100*Math.log(maxW()/F.w)/Math.log(maxW()/minW()))};
+ const paint=(c,W)=>{const g=c.getContext("2d"),H=W/F.R,k=W/F.w;g.fillStyle="#16171B";g.fillRect(0,0,W,H);g.drawImage(F.img,(-F.cx+F.w/2)*k,(-F.cy+F.w/F.R/2)*k,F.img.width*k,F.img.height*k)};
+ const draw=()=>{if(F.img)paint(cv,cv.width)};
+ const whole=()=>{F.cx=F.img.width/2;F.cy=F.img.height/2;F.w=maxW();clamp();draw()};
+ const pts=new Map();let pinch=0;
+ cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const[a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+ cv.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId)||!F.img)return;const[px,py]=pts.get(e.pointerId),css=cv.getBoundingClientRect().width;
+  if(pts.size===1){F.cx-=(e.clientX-px)*F.w/css;F.cy-=(e.clientY-py)*F.w/css}pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)F.w*=pinch/d;pinch=d}clamp();draw();F.moved=1});
+ const up=e=>{pts.delete(e.pointerId);pinch=0};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+ cv.addEventListener("wheel",e=>{if(!F.img)return;e.preventDefault();F.w*=e.deltaY>0?1.08:1/1.08;clamp();draw();F.moved=1},{passive:false});
+ cv.addEventListener("keydown",e=>{if(!F.img)return;const m=F.w*.05,K={ArrowLeft:[-m,0],ArrowRight:[m,0],ArrowUp:[0,-m],ArrowDown:[0,m],"+":"in","=":"in","-":"out"}[e.key];if(!K)return;e.preventDefault();if(K==="in")F.w/=1.08;else if(K==="out")F.w*=1.08;else{F.cx+=K[0];F.cy+=K[1]}clamp();draw();F.moved=1});
+ zr.addEventListener("input",()=>{if(!F.img)return;F.w=maxW()*Math.pow(minW()/maxW(),zr.value/100);clamp();draw();F.moved=1});
+ F.set=img=>{F.img=img;F.moved=0;const css=Math.min(220,cv.parentElement.clientWidth||220);cv.width=Math.round(css*(window.devicePixelRatio||1));cv.height=Math.round(cv.width/F.R);cv.style.width=css+"px";cv.style.height=Math.round(css/F.R)+"px";whole()};
+ F.whole=()=>{whole();F.moved=1};
+ F.out=()=>{const c=document.createElement("canvas");c.width=600;c.height=900;paint(c,600);return c.toDataURL("image/jpeg",.88)};
+ return F}
+/* the current picture as a canvas: straight when the host allows it, else through a public image proxy (pictures from other sites) */
+async function loadPic(u){const one=src=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin="anonymous";i.referrerPolicy="no-referrer";i.onload=()=>ok(i);i.onerror=no;i.src=src});
+ let im;try{im=await one(u)}catch(e){im=await one("https://images.weserv.nl/?url="+encodeURIComponent(u.replace(/^https?:\/\//,"")))}
+ const k=Math.min(1,2000/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toDataURL();return c}
+/* the picture dialog of one character: from its page, a title's cast, or a person's "דמויות בולטות" (Elior 29.12 "תוסיף איפה שצריך"); 30.12: the picture is framed here - drag, pinch, zoom */
+function ieCharOpen(e){const k=tkey(e.name),has=!!chImgAny(e.name,e.L),own=!!CHM[k],cur=chImgAny(e.name,e.L),lab=has?"עריכת התמונה":"הוספת תמונה";
+ ieOpen(lab+" · "+e.name,`<div class="fe" ${cur?"":"hidden"}><canvas class="fe-c" tabindex="0" role="img" aria-label="מסגור התמונה של ${esc(e.name)}. גוררים להזזה, צובטים או גוללים להגדלה, או מזיזים עם החצים ועם פלוס ומינוס במקלדת."></canvas>
+  <label>הגדלה<input class="fe-z" type="range" min="0" max="100" step="1"></label><div class="chips"><button class="btn" type="button" data-fe-whole>הכי גדול</button></div></div>
+  <label class="btn" for="ie-cf">${has?"בחירת תמונה אחרת":"בחירת תמונה"}</label><input type="file" id="ie-cf" name="f" accept="image/*" class="vh">${own?'<label class="me-chk"><input type="checkbox" name="del"> להסיר את התמונה שהועלתה, בלי להחליף</label>':""}<p class="muted" style="margin:0">התמונה תופיע בכל מקום שהדמות ${esc(e.name)} מופיעה בו, במסגרת שרואים כאן.</p>`,async(f,st)=>{const del=f.del&&f.del.checked,FE=f.__fe;
+  if(del){await admCall({action:"charimgDelete",character:e.name});delete CHM[k];return"התמונה הוסרה."}
+  if(!FE||!FE.img){st.textContent=cur?"התמונה עדיין נטענת, או שלא הצלחנו לטעון אותה לעריכה. אפשר לבחור תמונה אחרת.":"בחרו תמונה.";return false}
+  if(!FE.moved&&!FE.fresh){st.textContent="לא שיניתם את המסגור. גוררים את התמונה או מגדילים אותה, ואז שומרים.";return false}
+  const url=FE.out(),r=await admCall({action:"charimg",character:e.name,image:url});CHM[k]=r&&r.img?RAW+String(r.img).replace(/^\//,"")+"?v="+Date.now():url;setTimeout(route,600);return"התמונה של "+e.name+" נשמרה."});
+ const dlg=document.querySelector(".fe")?.closest("form");if(!dlg)return;const st=dlg.querySelector("#ie-st"),box=dlg.querySelector(".fe");
+ const FE=dlg.__fe=frameEd(box.querySelector(".fe-c"),box.querySelector(".fe-z"),st);box.querySelector("[data-fe-whole]").addEventListener("click",()=>FE.whole());
+ if(cur){st.textContent="טוען את התמונה...";loadPic(cur).then(c=>{FE.set(c);st.textContent=""}).catch(()=>{box.hidden=true;st.textContent="את התמונה הזאת אי אפשר לערוך כאן (האתר שלה לא מאפשר). אפשר לבחור תמונה אחרת ולמסגר אותה."})}
+ dlg.querySelector("#ie-cf").addEventListener("change",async ev=>{const file=ev.target.files[0];if(!file)return;
+  try{const bm=await createImageBitmap(file),z=Math.min(1,2000/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*z);c.height=Math.round(bm.height*z);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(bm,0,0,c.width,c.height);
+   box.hidden=false;FE.set(c);FE.fresh=1;st.textContent="אפשר לגרור ולהגדיל, ואז לשמור."}catch(err){st.textContent="אי אפשר לקרוא את הקובץ. נסו תמונה אחרת."}})}
 /* a small picture button beside every character link on a title page, and on each "דמויות בולטות" card of a person page */
 const IECP='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>';
-function ieChBtn(e){const b=document.createElement("button");b.type="button";b.className="ie ie-ch";b.innerHTML=IECP;b.setAttribute("aria-label",(chImgAny(e.name,e.L)?"החלפת התמונה של ":"הוספת תמונה ל")+e.name);b.title=b.getAttribute("aria-label");b.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();ieCharOpen(e)});return b}
+function ieChBtn(e){const b=document.createElement("button");b.type="button";b.className="ie ie-ch";b.innerHTML=IECP;b.setAttribute("aria-label",(chImgAny(e.name,e.L)?"עריכת התמונה של ":"הוספת תמונה ל")+e.name);b.title=b.getAttribute("aria-label");b.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();ieCharOpen(e)});return b}
 function ieChars(v,onTitle){const seen=new Set();if(onTitle)for(const a of v.querySelectorAll('a.chl[href^="/ch/"]')){if(a.closest(".hero"))continue;const e=chOfRaw(a.getAttribute("href").slice(4));if(!e)continue;const key=e.k+"|"+e.fr+"|"+(a.closest("li,.row")?[...v.querySelectorAll("li,.row")].indexOf(a.closest("li,.row")):0);if(seen.has(key))continue;seen.add(key);a.after(ieChBtn(e))}
  for(const li of v.querySelectorAll(".kf li[data-kr]")){const p=P[+li.dataset.kp],e=p&&chFor(li.dataset.kr,p);if(e)li.append(ieChBtn(e))}}
 function ieBtn(label,cls,aria){const b=document.createElement("button");b.type="button";b.className="ie"+(cls?" "+cls:"");b.innerHTML=IEP+(label?`<span>${esc(label)}</span>`:"");if(aria)b.setAttribute("aria-label",aria);return b}
