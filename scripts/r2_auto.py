@@ -122,10 +122,12 @@ for key in keys:
     if len(cands) > 1: out["two_titles"].append(key + " → " + ", ".join(cands)); continue
     t = cands[0]
     try:
-        dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", url], timeout=120).strip())
+        # read through a signed link: the public r2.dev address may be switched off (Elior 31.12 - videos play only on the site)
+        src = s3.generate_presigned_url("get_object", Params={"Bucket": BUCKET, "Key": key}, ExpiresIn=900)
+        dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src], timeout=120).strip())
         h = hashlib.md5(url.encode()).hexdigest()[:12]
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(dur * .3), "-i", url, "-frames:v", "1", "-vf", "scale=960:-2", "-q:v", "4", P("public/opthumbs", h + ".jpg")], check=True, timeout=180)
-        w, hh = map(int, subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0:s=x", url], timeout=120).decode().strip().split("x")[:2])
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(dur * .3), "-i", src, "-frames:v", "1", "-vf", "scale=960:-2", "-q:v", "4", P("public/opthumbs", h + ".jpg")], check=True, timeout=180)
+        w, hh = map(int, subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0:s=x", src], timeout=120).decode().strip().split("x")[:2])
     except Exception as e:
         out["bad"].append(f"{key}: {e}"); continue
     e = {"mp4": url, "poster": f"/opthumbs/{h}.jpg"}
