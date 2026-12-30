@@ -895,7 +895,15 @@ function ieCharOpen(e){const k=tkey(e.name),has=!!chImgAny(e.name,e.L),own=!!CHM
 const IECP='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>';
 function ieChBtn(e){const b=document.createElement("button");b.type="button";b.className="ie ie-ch";b.innerHTML=IECP;b.setAttribute("aria-label",(chImgAny(e.name,e.L)?"עריכת התמונה של ":"הוספת תמונה ל")+e.name);b.title=b.getAttribute("aria-label");b.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();ieCharOpen(e)});return b}
 function ieChars(v,onTitle){const seen=new Set();if(onTitle)for(const a of v.querySelectorAll('a.chl[href^="/ch/"]')){if(a.closest(".hero"))continue;const e=chOfRaw(a.getAttribute("href").slice(4));if(!e)continue;const key=e.k+"|"+e.fr+"|"+(a.closest("li,.row")?[...v.querySelectorAll("li,.row")].indexOf(a.closest("li,.row")):0);if(seen.has(key))continue;seen.add(key);a.after(ieChBtn(e))}
- for(const li of v.querySelectorAll(".kf li[data-kr]")){const p=P[+li.dataset.kp],e=p&&chFor(li.dataset.kr,p);if(e)li.append(ieChBtn(e))}}
+ for(const li of v.querySelectorAll(".kf li[data-kr]")){const p=P[+li.dataset.kp],e=p&&chFor(li.dataset.kr,p);if(e)li.append(ieChBtn(e))}
+ /* move a featured character earlier / later in the row (Elior 30.12 "שתהיה לי אופציה גם להזיז אותה"): saves the shown order as the chosen list */
+ const ul=v.querySelector(".kf");if(ul&&!onTitle){const lis=[...ul.querySelectorAll("li[data-kr]")],pname=(v.querySelector(".hero h1")?.textContent||"").trim();if(!people.has(pname))return;
+  lis.forEach((li,i)=>{const w=document.createElement("span");w.className="ie kf-mv";const r=li.dataset.kr;
+   w.innerHTML=`<button type="button" data-mv="-1" aria-label="להזיז את ${esc(r)} מקום אחד קדימה"${i?"":" disabled"}>${"\u2192"}</button><button type="button" data-mv="1" aria-label="להזיז את ${esc(r)} מקום אחד אחורה"${i<lis.length-1?"":" disabled"}>${"\u2190"}</button>`;
+   w.addEventListener("click",async ev=>{const b=ev.target.closest("[data-mv]");if(!b||b.disabled)return;ev.preventDefault();ev.stopPropagation();const j=i+ +b.dataset.mv;
+    const list=lis.map(x=>({t:P[+x.dataset.kp].okey,r:x.dataset.kr}));[list[i],list[j]]=[list[j],list[i]];
+    try{await admCall({action:"kfSet",name:pname,list});KF[pname]=list;route();setTimeout(()=>{const f=document.querySelectorAll("#view .kf li")[j]?.querySelector(`[data-mv="${b.dataset.mv}"]:not([disabled])`)||document.querySelectorAll("#view .kf li")[j]?.querySelector("[data-mv]");f&&f.focus()},400)}catch(e){alert("לא נשמר: "+e)}});
+   li.append(w)})}}
 function ieBtn(label,cls,aria){const b=document.createElement("button");b.type="button";b.className="ie"+(cls?" "+cls:"");b.innerHTML=IEP+(label?`<span>${esc(label)}</span>`:"");if(aria)b.setAttribute("aria-label",aria);return b}
 /* one dialog for every edit: fields in, "שמירה" runs save(form) and redraws the page */
 function ieOpen(title,html,save){document.querySelector("#ie-d")?.remove();const d=document.createElement("dialog");d.id="ie-d";d.className="ie-d";d.setAttribute("aria-labelledby","ie-dh");
