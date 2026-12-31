@@ -33768,7 +33768,7 @@
 }
 },
 "בוב הבנאי (Tomitoot Productions)": {
-"rev": 2357078,
+"rev": 2640678,
 "pv": 10,
 "prod": {
 "title": "בוב הבנאי",
@@ -33776,7 +33776,7 @@
 "y1": 2000,
 "y2": null,
 "studio": "Tomitoot Productions",
-"platform": "Israeli Educational Television, Hop!",
+"platform": "Israeli Educational Television, Arutz HaYeladim, Hop!",
 "kind": "סדרה",
 "cr": [
 [
@@ -146187,7 +146187,7 @@
 }
 },
 "טוש ופרי": {
-"rev": 2382687,
+"rev": 2639952,
 "pv": 10,
 "prod": {
 "title": "טוש ופרי",
@@ -146230,6 +146230,11 @@
 ],
 [
 "עדי קוזלובסקי",
+"guest",
+""
+],
+[
+"גילן שחף",
 "guest",
 ""
 ],
@@ -268940,7 +268945,7 @@
 }
 },
 "קיף": {
-"rev": 2500479,
+"rev": 2640122,
 "pv": 10,
 "prod": {
 "title": "קיף",
@@ -268992,6 +268997,16 @@
 "סבתא רבא רבא"
 ],
 [
+"תמי ברק",
+"cast",
+"פרופסור טוטסי"
+],
+[
+"תמי ברק",
+"cast",
+"אמא של מזכירי"
+],
+[
 "גילן שחף",
 "cast",
 "הארי באנס"
@@ -269000,6 +269015,16 @@
 "גילן שחף",
 "cast",
 "סטיב המנקה"
+],
+[
+"גילן שחף",
+"cast",
+"פלאם בינגו"
+],
+[
+"גילן שחף",
+"cast",
+"הובי"
 ],
 [
 "גילן שחף",
@@ -269042,6 +269067,11 @@
 "רנה"
 ],
 [
+"בר סביר",
+"cast",
+"רייצ'ל"
+],
+[
 "גלעד שמואלי",
 "cast",
 "רג'י (2023-2024)"
@@ -269070,6 +269100,31 @@
 "יובל בינדר",
 "cast",
 "טארין"
+],
+[
+"יובל בינדר",
+"cast",
+"אד"
+],
+[
+"יובל בינדר",
+"cast",
+"צ'רי ברי"
+],
+[
+"יובל בינדר",
+"cast",
+"אאוצ'י הקטן"
+],
+[
+"יובל בינדר",
+"cast",
+"לואיס הקטן"
+],
+[
+"יובל בינדר",
+"cast",
+"תינוק השנה החדשה"
 ],
 [
 "גלעד שמואלי",
@@ -269299,8 +269354,12 @@
 "טרי באנס": "Terri Buns (Kiff).png",
 "הלן": "Helen (Kiff).png",
 "סבתא רבא רבא": "Ghost Grannie (Kiff).png",
+"פרופסור טוטסי": "Professor Totsy (Kiff).png",
+"אמא של מזכירי": "Secretary Mom (Kiff).png",
 "הארי באנס": "Harry Buns (Kiff).png",
 "סטיב המנקה": "Sweepy Steve (Kiff).png",
+"פלאם בינגו": "Flam Bingo (Kiff).png",
+"הובי": "Hobart Angstrom (Kiff).png",
 "קיר העזים": "The Wall of Goat (Kiff).png",
 "המנהל מזכירי": "Principal Secretary (Kiff).png",
 "רוי פוקס": "Roy Fox (Kiff).png",
@@ -269308,11 +269367,17 @@
 "המורה צביה / המורה דיר": "Miss Deer Teacher (Kiff).png",
 "קנדל פוקס": "Candle Fox (Kiff).png",
 "רנה": "Renée (Kiff).png",
+"רייצ'ל": "Rachel Racona (Kiff).png",
 "רג'י": "Reggie (Kiff).png",
 "טרוור אנגסטרום": "Trevor Angstrom (Kiff).png",
 "ביליאם": "Billiam (Kiff).png",
 "המזכיר הנסיך": "Secretary Prince (Kiff).png",
 "טארין": "Tarryn Plue (Kiff The Haunting of Miss McGravy's House).png",
+"אד": "Ed (Kiff).png",
+"צ'רי ברי": "Cherry Berry (Kiff).png",
+"אאוצ'י הקטן": "Lil' Ouchie Boo Boo (Kiff).png",
+"לואיס הקטן": "Little Louis (Kiff).png",
+"תינוק השנה החדשה": "Baby New Year (Kiff).png",
 "גלרביך": "Glarbin Gloobin (Kiff).png",
 "גברת סופלה / מאופל": "Miss Moufflé (Kiff).png",
 "רוח רפאים זאב": "Ghost Wolf (Kiff).png",

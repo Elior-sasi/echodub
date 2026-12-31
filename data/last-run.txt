@@ -1,5 +1,5 @@
 dubdb: pages in category 1681
-dubdb: changed pages 1
+dubdb: changed pages 3
 dubdb: posters to resolve 0
 dubdb: english-hebrew name pairs 3585
 dubdb: 1644 titles with data
@@ -96,18 +96,21 @@ company names dropped from credits 116
 israeli cinema posters: found 159 used 8
 more posters: looked up 0 in use 240
 studio parts: archive crew credits placed 14
+trailers feed error Disney Channel Israel HTTP Error 503: Service Unavailable
+trailers feed error Disney Junior Israel HTTP Error 503: Service Unavailable
+trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
+trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
 trailers: looked up by name 0
 trailers: known 362 matched 158
 now showing (Planet, Cinema City): 6 dubbed, marked 0 ['אנגריבירדס3', 'אנגריבירדסהסרט3', 'האיהנעלם', 'הקסעולםמכושף', 'הקרבעלהבית', 'חתולתעלול']
-united king list error <urlopen error timed out>
-united king: films 77 pages read 0 posters 0 premieres 22 trailers 39
+united king: films 1352 pages read 77 posters 0 premieres 22 trailers 39
 freetv: dubbed titles 63
 gadgety: lists read 6 titles {'Partner TV': 51, 'HOT': 169, 'Cellcom TV': 66, 'HBO Max': 18}
 hop.co.il series 77
 www.luli.tv series 41
 senewo error HTTP Error 429: Too Many Requests
 senewo new error HTTP Error 429: Too Many Requests
-senewo: dubbed 144 new now 0
+senewo: dubbed 48 new now 0
 hot_guide() FAILED HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
 The last 30x error message was:
 Found
@@ -120,13 +123,13 @@ HBO Max matched 1 of 18
 הופ! matched 31 of 75
 Luli TV matched 15 of 41
 Netflix matched 0
-channel premieres matched 11
+channel premieres matched 0
   joined: קרוקודייל לייל 2022 <- קרוקודייל לייל 2022
 joined duplicate titles: 1
-character pictures from the dub wiki 16175
-character pictures: asked 0 titles with pictures 2274 pictures 22956
+character pictures from the dub wiki 16185
+character pictures: asked 0 titles with pictures 2274 pictures 22966
 birth dates for 991 people
 dub years from the wiki: 1543
 song names moved to music: 231
 titles set by hand: 30
-merged: +401 titles, +22723 credits, total 4010 titles
+merged: +401 titles, +22724 credits, total 4010 titles
