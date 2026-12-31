@@ -2889,13 +2889,39 @@ def apply_premieres(prods):
             by.setdefault(tkey(p['title']), []).append(p)
             for a in p.get('aka') or []:
                 by.setdefault(tkey(a), []).append(p)
-    n = 0
+    key = os.environ.get('TMDB_KEY', '').strip()
+    meta = load_cache('tmdb')
+    auth = {'Authorization': 'Bearer ' + key} if len(key) > 40 else {}
+    def season_aired(p, s):
+        """The day TMDB says season s first aired (abroad), '' when unknown. Cached per show."""
+        m = meta.get(f"meta|{p['title']}|{p.get('y1') or ''}") or {}
+        if not key or m.get('tk') != 'tv' or not m.get('id'):
+            return ''
+        ck = f"seasons|{m['id']}"
+        if ck not in meta:
+            q = {} if auth else {'api_key': key}
+            try:
+                req = urllib.request.Request(f"https://api.themoviedb.org/3/tv/{m['id']}?" + urllib.parse.urlencode(q),
+                                             headers={'User-Agent': UA, 'Accept': 'application/json', **auth})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    meta[ck] = {str(x['season_number']): x.get('air_date') or '' for x in json.loads(r.read().decode()).get('seasons', [])}
+                time.sleep(0.05)
+            except Exception as e:
+                log('premiere season check error', p['title'], e); return ''
+        return meta[ck].get(str(s), '')
+    n = old_s = 0
     for k, (day, s) in (load_cache('hotguide').get('prem') or {}).items():
         c, t = k.split('|', 1)
         L = list({id(p): p for p in by.get(tkey(t), [])}.values())
         if len(L) == 1:
+            if s > 1:  # a season that first aired abroad over 3 years before is a rerun here (Elior 31.12)
+                a = season_aired(L[0], s)
+                if a and a < str(int(day[:4]) - 3) + day[4:]:
+                    old_s += 1; continue
             L[0].setdefault('prem', []).append([c, day, s]); n += 1
-    log('channel premieres matched', n)
+    if key:
+        save_cache('tmdb', meta)
+    log('channel premieres matched', n, 'old seasons dropped (TMDB)', old_s)
 
 VOD_SAME = {'הרפתקאות טינטין': 'טינטין (2011)'}
 # a service's name for one title only on that service (HBO Max lists the series by its first season's name, Elior 30.12)
