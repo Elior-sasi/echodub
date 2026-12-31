@@ -1320,3 +1320,7 @@ html.light .seas-i{background:#e3ecff;color:#1d4fae}
 .brand svg .wb{transform-box:view-box;animation:wvIn .9s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(var(--i)*70ms)}
 html.srch .brand svg .wb{animation:wvGo .8s ease-in-out infinite;animation-delay:calc(var(--i)*-130ms)}
 @media (prefers-reduced-motion:reduce){.brand svg .wb,html.srch .brand svg .wb{animation:none}}
+/* title page coloured from its poster (Elior 1.1.2027); not in light mode or high contrast */
+html:not(.a-light):not(.light):not(.a-hc) #view.ptint{background:radial-gradient(120% 60% at 70% 0,var(--tb) 0,var(--tb2) 70%)}
+html:not(.a-light):not(.light):not(.a-hc) #view.ptint :is(.card,.stats>div,dl.stats div,section.sec,.sec>ul,.cr){background-color:var(--tc)!important;border-color:var(--tl)!important}
+html:not(.a-light):not(.light):not(.a-hc) #view.ptint :is(a,h2){color:var(--ta)}
