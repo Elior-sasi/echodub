@@ -107,9 +107,12 @@ document.addEventListener("error",e=>{const v=e.target;if(!v||v.tagName!=="VIDEO
  const base=(v.getAttribute("src")||"").replace(/[&?]r=\d+$/,""),was=bx.classList.contains("playing"),t=v.currentTime||bx._vpAt||0;bx.classList.remove("buf");
  if(base.startsWith("/api/op")&&(bx._vpE||0)<2){bx._vpE=(bx._vpE||0)+1;v.addEventListener("loadedmetadata",()=>{if(t)try{v.currentTime=t}catch(_){}if(was)v.play().catch(()=>{})},{once:true});v.src=base+"&r="+Date.now();v.load();return}
  bx.classList.remove("playing","started","ctl");bx.classList.add("err");const m=bx.querySelector(".vp-er");if(m)m.hidden=false},true);
-for(const ev of ["waiting","playing","pause","seeked","canplay","timeupdate"])document.addEventListener(ev,e=>{const v=e.target;if(!v||v.tagName!=="VIDEO")return;const bx=v.closest(".vp");if(!bx)return;
+/* the first play: the wheel at once, until the picture moves (Elior 31.12); a stall later on: only after 0.4 s, so a short one doesn't flash it */
+for(const ev of ["play","waiting","playing","pause","seeked","canplay","timeupdate"])document.addEventListener(ev,e=>{const v=e.target;if(!v||v.tagName!=="VIDEO")return;const bx=v.closest(".vp");if(!bx)return;
  if(ev==="timeupdate"){if(v.currentTime)bx._vpAt=v.currentTime;return}
- clearTimeout(bx._vpW);if(ev==="waiting"){bx._vpW=setTimeout(()=>bx.classList.add("buf"),400);return}bx.classList.remove("buf");if(ev==="playing")bx._vpE=0},true);
+ if(ev==="play"){if(!v._vpRan&&v.readyState<3){clearTimeout(bx._vpW);bx.classList.add("buf")}return}
+ if(ev==="canplay"&&!v._vpRan&&!v.paused)return;/* the first play: keep the wheel until "playing" */
+ clearTimeout(bx._vpW);if(ev==="waiting"){if(v._vpRan)bx._vpW=setTimeout(()=>bx.classList.add("buf"),400);else bx.classList.add("buf");return}bx.classList.remove("buf");if(ev==="playing"){bx._vpE=0;v._vpRan=1}},true);
 document.addEventListener("keydown",e=>{const bx=e.target.closest&&e.target.closest(".vp");if(!bx||e.ctrlKey||e.metaKey||e.altKey)return;const v=bx.querySelector("video");if(!v)return;const k=e.code;
  if(k==="Space"||k==="KeyK"){if(e.target.tagName==="BUTTON"&&k==="Space")return;e.preventDefault();if(v.paused)v.play().catch(()=>{});else v.pause();return}
  if((k==="ArrowLeft"||k==="ArrowRight")&&!e.target.classList.contains("vp-v")){if(!v.duration)return;e.preventDefault();v.currentTime=Math.min(v.duration,Math.max(0,v.currentTime+(k==="ArrowRight"?5:-5)));vpShow(bx,3000);return}
