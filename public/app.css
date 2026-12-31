@@ -470,7 +470,7 @@ dl.stats>div:has(>dd>.st-l:only-child) .st-l a::after{content:"";position:absolu
 .op-l .op-b[aria-pressed="true"]::after{content:"מתנגן";margin-inline-start:auto;font-size:.85rem;color:var(--mu)}
 .op-l .op-b>span{align-items:flex-start;text-align:start;flex:1;min-width:0}
 /* voice-actor photo shrinks on narrow phones (Display Zoom / 320px) so the name keeps one line (Elior 23.12, שירז אלישע) */
-@media(max-width:599px){.hero{--avs:clamp(88px,calc(100vw - 258px),132px)}.hero:has(>.av-i)>.av-i svg{width:calc(var(--avs)*.42);height:calc(var(--avs)*.42)}}
+@media(max-width:599px){.hero{--avs:clamp(108px,calc(100vw - 200px),132px)}.hero:has(>.av-i)>.av-i svg{width:calc(var(--avs)*.42);height:calc(var(--avs)*.42)}}
 /* title page on narrow phones: the name gets more room - smaller poster column, tighter gaps, no balanced wrapping (Elior 23.12) */
 @media(max-width:599px){
  .hero.has-bg{grid-template-columns:50% minmax(0,1fr);column-gap:12px}/* 50%: Elior 23.12 (was 46%) */
@@ -1261,3 +1261,6 @@ html.adm-view .plc.adm-only{display:none!important}
 @media(max-width:859px){.hero:has(.fly) .fol-me{grid-column:2!important;order:3!important;align-self:start;justify-self:start;margin-top:10px}
  .hero:has(.fly)>.zoom,.hero:has(.fly)>.pph{grid-row:1/span 3}
  .hero:has(.fly) .fol-row.plr{grid-column:1/-1!important;margin-top:18px!important}}
+/* big text (Dynamic Type) makes the name column taller than the photo: the photo sits in the middle of it, no empty corner under it (Elior 31.12) */
+@media(max-width:859px){.hero:has(.fly)>.zoom,.hero:has(.fly)>.pph{align-self:center!important}}
+dl.pinfo dd{white-space:normal!important}dl.pinfo dd .muted{white-space:nowrap}
