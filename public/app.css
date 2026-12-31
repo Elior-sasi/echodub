@@ -1264,3 +1264,5 @@ html.adm-view .plc.adm-only{display:none!important}
 /* big text (Dynamic Type) makes the name column taller than the photo: the photo sits in the middle of it, no empty corner under it (Elior 31.12) */
 @media(max-width:859px){.hero:has(.fly)>.zoom,.hero:has(.fly)>.pph{align-self:center!important}}
 dl.pinfo dd{white-space:normal!important}dl.pinfo dd .muted{white-space:nowrap}
+/* title page, like the voice actor's card (31.12): "עקוב" in the column beside the poster */
+@media(max-width:859px){.hero:has(.tfly)>.zoom{grid-row:1/span 4!important;align-self:start}}
