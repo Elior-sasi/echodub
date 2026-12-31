@@ -123,7 +123,7 @@ export default async function handler(req, res) {
         const out = I.filter(i => !i.pull_request).map(i => ({ i, j: mk(i) })).filter(x => x.j && x.j.kind !== 'credit').map(({ i, j }) => {
           const code = ((i.body || '').match(/```(?:json)?\n([\s\S]*?)\n```/) || [])[1] || '';
           let list = null; if (j.kind === 'kf') try { list = JSON.parse(code); } catch (e) {}
-          return { n: i.number, at: i.created_at, kind: j.kind, data: ['details', 'fix'].includes(j.kind) ? meData(i.body) : null, name: j.name || '', uid: j.uid, google: field(i.body, 'שם בחשבון גוגל'), mail: unseal(field(i.body, 'מייל \\(מוצפן\\)')), list, image: j.kind === 'photo' ? code : '' };
+          return { n: i.number, at: i.created_at, kind: j.kind, data: ['details', 'fix'].includes(j.kind) ? meData(i.body) : null, name: j.name || '', uid: j.uid, google: field(i.body, 'שם בחשבון גוגל'), mail: unseal(field(i.body, 'מייל \\(מוצפן\\)')), list, image: (j.kind === 'photo' || j.kind === 'charimg') ? code : '', ch: j.ch || '', t: j.t || '' };
         });
         return res.status(200).json({ ok: true, items: out });
       }
@@ -139,7 +139,7 @@ export default async function handler(req, res) {
       if (b.ok && j.kind === 'link') { const { c, L } = await rd(); L[j.uid] = j.name; await wr(L, c, 'קישור מדבב: ' + j.name); }
       if (b.ok && (j.kind === 'details' || j.kind === 'fix')) await applyMe(gh, j, i.body);
       // the photo itself leaves the public issue once decided
-      if (j.kind === 'photo') await gh('/issues/' + n, 'PATCH', { body: (i.body || '').replace(/```\n[\s\S]*?\n```/, b.ok ? '(התמונה עלתה לאתר)' : '(התמונה נדחתה והוסרה)') });
+      if (j.kind === 'photo' || j.kind === 'charimg') await gh('/issues/' + n, 'PATCH', { body: (i.body || '').replace(/```\n[\s\S]*?\n```/, b.ok ? '(התמונה עלתה לאתר)' : '(התמונה נדחתה והוסרה)') });
       await gh(`/issues/${n}/comments`, 'POST', { body: b.ok ? 'אושר בדף הניהול.' : 'נדחה בדף הניהול.' });
       await gh(`/issues/${n}`, 'PATCH', { state: 'closed', state_reason: b.ok ? 'completed' : 'not_planned' });
       return res.status(200).json({ ok: true });

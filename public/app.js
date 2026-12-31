@@ -1117,6 +1117,36 @@ function meFixWire(name,prm){const ul=document.querySelector(".me-cr");if(!ul)re
   sb.disabled=true;st.textContent="שולח...";
   try{await meCall("fix",{key:x.p.okey,old:[name,x.k,x.r||"",...(Number.isInteger(x.part)?[x.part]:[])],del,kind,role,note});ME.st=null;const li=sb.closest(".me-crr");ed.remove();li.querySelector("[data-fx-o]")?.replaceWith(Object.assign(document.createElement("span"),{className:"me-pill wait",textContent:"ממתין"}));st.textContent=del?"הבקשה להסרה נשלחה לאישור.":"התיקון נשלח לאישור."}
   catch(c){sb.disabled=false;st.textContent=c===401?"צריך להתחבר שוב.":"השליחה נכשלה. נסו שוב."}})}
+/* "תמונות לדמויות" on a voice actor's own page (Elior 31.12, after Shirly Lilo asked how to add Lila's picture): their characters, missing pictures first;
+   a picture is framed like the admin's (a group picture works - frame the one character) and sent for the admin's approval */
+function meChars(name){const out=new Map();for(const x of people.get(name)||[]){if(!VOICE.includes(x.k)||!x.r||CH_BAD.test(x.r))continue;
+  for(const part of String(x.r).split("/")){const nm=chName(part);if(nm.length<2||CH_GEN.has(nm)||CH_BAD.test(nm)||/^(?:עוד|ועוד|ביצוע|שירה|מקהלה)/.test(nm)||/["“”]/.test(part))continue;const k=tkey(nm);if(!k)continue;
+   const img=chImg(x.p,part)||chImgKey(k,name,x.p,part),o=out.get(k);if(!o)out.set(k,{nm,p:x.p,img});else if(!o.img&&img){o.img=img;o.p=x.p}}}
+ return [...out.values()].sort((a,b)=>(!!a.img-!!b.img)||(dy(b.p)||0)-(dy(a.p)||0))}
+function meChHtml(name){const C=meChars(name);if(!C.length)return"";const miss=C.filter(c=>!c.img).length;
+ return `<section class="card stack" aria-labelledby="mci-h"><h2 id="mci-h">תמונות לדמויות</h2><p class="muted">${miss?`ל-${miss} מהדמויות שלך אין עדיין תמונה. `:""}אפשר להציע תמונה לכל דמות - גם תמונה של כמה דמויות יחד מתאימה, מסמנים בה את הדמות. התמונה תופיע אחרי אישור.</p>
+ ${C.length>8?`<label>חיפוש דמות או כותר<input type="search" id="mci-q" autocomplete="off"></label>`:""}<ul class="me-req mci">${C.map((c,i)=>`<li${i>=8?" hidden":""}><span class="mci-r">${c.img?chPic(c.img,"chi"):'<span class="chi ph" aria-hidden="true"></span>'}<span><b>${esc(c.nm)}</b><br><span class="muted">${esc(c.p.title)}${c.img?"":" · אין תמונה"}</span></span></span><button type="button" class="btn" data-mci="${i}">${c.img?"תמונה אחרת":"הוספת תמונה"}<span class="vh"> ל${esc(c.nm)}</span></button></li>`).join("")}</ul>
+ ${C.length>8?`<button type="button" class="btn" id="mci-all">הצגת כל ${C.length} הדמויות</button>`:""}<p id="mci-st" role="status" class="muted"></p></section>`}
+async function jpgFit(url,max){let q=.82;while(url.length>max&&q>.3){const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});const c=document.createElement("canvas");c.width=Math.round(im.width*(q<.5?.8:1));c.height=Math.round(im.height*(q<.5?.8:1));c.getContext("2d").drawImage(im,0,0,c.width,c.height);url=c.toDataURL("image/jpeg",q);q-=.1}return url}
+function meChWire(name){const sec=$("#mci-h")?.closest("section");if(!sec)return;const C=meChars(name);
+ $("#mci-all")?.addEventListener("click",e=>{sec.querySelectorAll(".mci li[hidden]").forEach(li=>li.hidden=false);e.target.remove();sec.querySelector(".mci li:nth-child(9) button")?.focus()});
+ $("#mci-q")?.addEventListener("input",e=>{const q=tkey(e.target.value),L=[...sec.querySelectorAll(".mci li")];let n=0;L.forEach((li,i)=>{const c=C[i],hit=q?tkey(c.nm+" "+c.p.title).includes(q):i<8;li.hidden=!hit;if(hit)n++});const all=$("#mci-all");if(all)all.hidden=!!q;$("#mci-st").textContent=q?(n?`${n} תוצאות`:"לא נמצא"):""});
+ sec.addEventListener("click",e=>{const b=e.target.closest("[data-mci]");if(!b)return;const c=C[+b.dataset.mci];if(!c)return;
+  document.querySelector("#mci-d")?.remove();const d=document.createElement("dialog");d.id="mci-d";d.className="ie-d";d.setAttribute("aria-labelledby","mci-dh");
+  d.innerHTML=`<form method="dialog" class="stack"><h2 id="mci-dh">תמונה ל${esc(c.nm)}</h2><p class="muted" style="margin:0">${esc(c.p.title)}</p>
+   <div class="fe" hidden><canvas class="fe-c" tabindex="0" role="img" aria-label="מסגור התמונה של ${esc(c.nm)}. גוררים להזזה, צובטים או גוללים להגדלה, או מזיזים עם החצים ועם פלוס ומינוס במקלדת."></canvas><label>הגדלה<input class="fe-z" type="range" min="0" max="100" step="1"></label><div class="chips"><button class="btn" type="button" data-fe-whole>התמונה כולה במסגרת</button></div></div>
+   <label class="btn" for="mci-f">בחירת תמונה</label><input type="file" id="mci-f" accept="image/*" class="vh"><p class="muted" style="margin:0">תמונה של כמה דמויות? מגדילים וגוררים עד שרק ${esc(c.nm)} במסגרת.</p>
+   <p id="mci-dst" role="status" class="muted"></p><div class="me-two"><button type="submit" class="btn pri">שליחה לאישור</button><button type="button" class="btn" data-x>ביטול</button></div></form>`;
+  document.body.appendChild(d);const f=d.querySelector("form"),st=d.querySelector("#mci-dst"),box=d.querySelector(".fe");
+  d.addEventListener("close",()=>{d.remove();b.focus()});d.querySelector("[data-x]").addEventListener("click",()=>d.close());
+  const FE=frameEd(box.querySelector(".fe-c"),box.querySelector(".fe-z"),st,{w:360});box.querySelector("[data-fe-whole]").addEventListener("click",()=>FE.whole());
+  d.querySelector("#mci-f").addEventListener("change",async ev=>{const file=ev.target.files[0];if(!file)return;
+   try{const bm=await createImageBitmap(file),z=Math.min(1,2000/Math.max(bm.width,bm.height)),cv=document.createElement("canvas");cv.width=Math.round(bm.width*z);cv.height=Math.round(bm.height*z);const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);g.drawImage(bm,0,0,cv.width,cv.height);
+    box.hidden=false;FE.set(cv);st.textContent="גוררים ומגדילים עד שהדמות במסגרת, ואז שולחים."}catch(err){st.textContent="אי אפשר לקרוא את הקובץ. נסו תמונה אחרת."}});
+  f.addEventListener("submit",async ev=>{ev.preventDefault();if(!FE.img){st.textContent="בחרו תמונה.";return}const sb=f.querySelector("[type=submit]");sb.disabled=true;st.textContent="שולח...";
+   try{const url=await jpgFit(FE.out(),58000);await meCall("charimg",{character:c.nm,title:c.p.title+(dy(c.p)?"|"+dy(c.p):""),image:url});ME.st=null;d.close();$("#mci-st").textContent=`התמונה של ${c.nm} נשלחה לאישור.`}
+   catch(x){sb.disabled=false;st.textContent=x===401?"צריך להתחבר שוב.":"השליחה נכשלה. נסו תמונה אחרת."}});
+  d.showModal();d.querySelector("label.btn").focus()})}
 async function mePage(prm){render(`<div class="stack"><h1>הדף שלי</h1><p class="muted" role="status">טוען...</p></div>`,"הדף שלי");await READY;
  if(!meSigned()){render(`<div class="stack"><h1>הדף שלי</h1><section class="card stack"><p>כאן מדבבים, במאים, מתרגמים וכל מי שיש לו דף באתר מנהלים את הדף שלהם. צריך להתחבר עם החשבון שקושר לדף.</p>${/[?&]err=1/.test(location.search)?'<p role="alert" class="me-err">ההתחברות לא הושלמה. נסו ללחוץ שוב על הכפתור.</p>':""}<div id="me-g"></div></section></div>`,"הדף שלי");meButton($("#me-g"),()=>mePage(prm));return}
  const st=await meStatus(true);if(!st){render(`<div class="stack"><h1>הדף שלי</h1><p>לא הצלחנו לטעון. נסו שוב.</p></div>`,"הדף שלי");return}
@@ -1148,6 +1178,7 @@ async function mePage(prm){render(`<div class="stack"><h1>הדף שלי</h1><p c
  ${meFixHtml(name,st)}
  <section class="card stack" aria-labelledby="mk-h"><h2 id="mk-h">דמויות נבחרות</h2><p class="muted">${kf.length?kf.length+" מתוך 10 נבחרו":"עכשיו מוצגת בחירה אוטומטית"}. שינוי נשלח לאישור של מנהל האתר.</p><a class="btn" href="/kf?n=${encodeURIComponent(name)}&me=1">בחירת דמויות</a></section>
  <section class="card stack" aria-labelledby="mp-h"><h2 id="mp-h">תמונת פרופיל</h2><p class="muted">תמונה שלך, רצוי ריבועית. היא תופיע בדף אחרי אישור.</p><label class="btn" for="mp-f">בחירת תמונה</label><input type="file" id="mp-f" accept="image/*" class="vh"><p id="mp-st" role="status" class="muted"></p></section>
+ ${meChHtml(name)}
  <section class="card stack" aria-labelledby="md-h"><h2 id="md-h">רשימת הקרדיטים שלי</h2><div class="me-two"><label>משנה<select id="md-a">${opt(y0)}</select></label><label>עד שנה<select id="md-b">${opt(y1)}</select></label></div>
  <label class="me-chk"><input type="checkbox" id="md-c"> לכלול גם קרדיטי צוות (תמלול, תרגום ועוד)</label><p id="md-n" class="muted" role="status"></p>
  <div class="me-two"><a class="btn pri" id="md-doc" href="#">מסמך להורדה</a><button type="button" class="btn" id="md-csv">קובץ CSV</button></div></section>
@@ -1163,6 +1194,7 @@ async function mePage(prm){render(`<div class="stack"><h1>הדף שלי</h1><p c
  $("#md-csv").addEventListener("click",()=>{const R=rows(),q=v=>`"${String(v).replace(/"/g,'""')}"`;const csv="\ufeff"+[["כותר","שנה","סוג","דמות או תפקיד","אולפן דיבוב"],...R.map(r=>[r.t,r.y,r.k,r.r,r.s])].map(a=>a.map(q).join(",")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=`קרדיטים - ${name} ${$("#md-a").value}-${$("#md-b").value}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)});
  $("#mp-f").addEventListener("change",async e=>{const f=e.target.files[0],st2=$("#mp-st");if(!f)return;st2.textContent="מכין...";try{const img=await createImageBitmap(f);const sz=Math.min(img.width,img.height),c=document.createElement("canvas");let side=480,q=.85,url="";for(let i=0;i<6;i++){c.width=c.height=side;c.getContext("2d").drawImage(img,(img.width-sz)/2,(img.height-sz)/2,sz,sz,0,0,side,side);url=c.toDataURL("image/jpeg",q);if(url.length<58000)break;q-=.1;side=Math.round(side*.85)}
   st2.textContent="שולח...";await meCall("photo",{image:url});st2.textContent="התמונה נשלחה לאישור.";ME.st=null}catch(c){st2.textContent=c===401?"צריך להתחבר שוב.":"השליחה נכשלה. נסו תמונה אחרת."}e.target.value=""});
+ meChWire(name);
  /* title suggestions while typing, and the new-title fields when nothing matches (QA 29.12) */
  {const inp=$("#mc-t"),sg=$("#mc-sg"),nw=$("#mc-new"),loose=x=>String(x||"").replace(/[\u0591-\u05C7'"״׳\-–:,.!?\s]/g,"").replace(/[אויה]/g,"");let tm;
   const known=v=>P.some(p=>p.cr.length&&p.title===v.trim());
@@ -1529,9 +1561,10 @@ function admin(prm){
   rpLoad();
   /* requests from voice actors' own pages: link an account, featured characters, a profile photo (credits go to the reports above) */
   {const rp=$("#rp-list")?.closest("section");const sec=document.createElement("section");sec.className="card stack";sec.setAttribute("aria-labelledby","mq-h");sec.innerHTML='<h2 id="mq-h">בקשות לדפים אישיים <span id="mq-n"></span></h2><div id="mq-list"><p class="muted">טוען...</p></div><p id="mq-st" role="status" class="muted"></p><details><summary>חשבונות מקושרים</summary><div id="mq-links" class="stack"></div></details>';(rp||$("#view section")).before(sec);
-   let MQ=[];const kindTx={link:"קישור חשבון לדף",kf:"דמויות נבחרות",photo:"תמונת פרופיל",details:"פרטים בדף",fix:"תיקון קרדיט"};
+   let MQ=[];const kindTx={link:"קישור חשבון לדף",kf:"דמויות נבחרות",photo:"תמונת פרופיל",details:"פרטים בדף",fix:"תיקון קרדיט",charimg:"תמונה לדמות"};
    const draw=()=>{$("#mq-n").textContent=MQ.length?`(${MQ.length})`:"";$("#mq-list").innerHTML=MQ.length?MQ.map((r,i)=>`<article class="row" style="flex-direction:column;align-items:stretch;gap:8px"><h3 style="margin:0;font-size:1.05rem">${esc(kindTx[r.kind]||r.kind)}: ${esc(r.name)}</h3>
     <p class="muted" style="margin:0">${r.google?"חשבון גוגל: "+esc(r.google)+"<br>":""}${r.mail?`מייל: <a href="mailto:${esc(r.mail)}" dir="ltr">${esc(r.mail)}</a>`:""}${r.kind==="link"&&!people.get(r.name)?"<br><b>שימו לב: אין באתר דף בשם הזה.</b>":""}</p>
+    ${r.kind==="charimg"&&r.image?`<p style="margin:0"><b>${esc(r.ch||"")}</b>${r.t?` <span class="muted">· ${esc(String(r.t).split("|")[0])}</span>`:""}</p><img src="${esc(r.image)}" alt="התמונה שנשלחה ל${esc(r.ch||"")}" style="width:110px;height:165px;border-radius:12px;object-fit:cover">${CHM[tkey(r.ch||"")]?'<p class="muted" style="margin:0">לדמות הזאת כבר יש תמונה - אישור יחליף אותה.</p>':""}`:""}
     ${r.kind==="photo"&&r.image?`<img src="${esc(r.image)}" alt="התמונה שנשלחה" style="width:120px;height:120px;border-radius:50%;object-fit:cover">`:""}
     ${r.kind==="details"&&r.data?`<dl class="mq-dl"><dt>תאריך לידה</dt><dd>${ltr(fmtDate(r.data.birth))}</dd>${r.data.since?`<dt>שנת התחלה</dt><dd>${r.data.since}</dd>`:""}${(r.data.aka||[]).length?`<dt>שמות נוספים</dt><dd>${r.data.aka.map(esc).join(", ")}</dd>`:""}${Object.values(r.data.links||{}).map(u=>`<dt>קישור</dt><dd><a href="${esc(u)}" target="_blank" rel="noopener nofollow" dir="ltr">${esc(u)}</a></dd>`).join("")}</dl>`:""}
     ${r.kind==="fix"&&r.data?`<p style="margin:0"><b>${esc(r.data.key.split("|")[0])}</b> · ${esc(r.data.key.split("|")[1]||"")}<br>היה: ${esc(KIND[r.data.old[1]]||r.data.old[1])}${r.data.old[2]?" · "+esc(r.data.old[2]):""}<br>${r.data.del?"<b>מבקש להסיר - זה לא שלו</b>":"במקום: "+esc(KIND[r.data.kind]||r.data.kind)+(r.data.role?" · "+esc(r.data.role):"")}</p>`:""}
@@ -1544,6 +1577,7 @@ function admin(prm){
     if(un){if(!confirm("לבטל את הקישור של החשבון הזה?"))return;try{await call({action:"meUnlink",uid:un.dataset.unlink});un.closest("li").remove();st.textContent="הקישור בוטל."}catch(c){st.textContent="הביטול נכשל."}return}
     if(!ok&&!no)return;const i=+(ok?ok.dataset.mqOk:no.dataset.mqNo),r=MQ[i];(ok||no).disabled=true;st.textContent="שומר...";
     try{if(ok&&r.kind==="photo")await call({action:"upload",name:r.name,image:r.image});
+     if(ok&&r.kind==="charimg"){const x=await call({action:"charimg",character:r.ch,image:r.image});CHM[tkey(r.ch)]=x&&x.img?RAW+String(x.img).replace(/^\//,""):r.image}
      if(ok&&r.kind==="kf"){await call({action:"kfSet",name:r.name,list:r.list});KF[r.name]=r.list}
      await call({action:"meDecide",n:r.n,ok:!!ok});MQ.splice(i,1);draw();st.textContent=ok?`אושר: ${kindTx[r.kind]} של ${r.name}. באתר זה יופיע תוך דקה-שתיים.`:"נדחה."}
     catch(c){if(c===401){login();return}(ok||no).disabled=false;st.textContent="הפעולה נכשלה. נסו שוב."}});

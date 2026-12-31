@@ -86,6 +86,16 @@ export default async function handler(req, res) {
       await open('photo', `תמונת פרופיל: ${name}`, [`**שם:** ${name}`, '```\n' + String(b.image) + '\n```'], { what: 'תמונת פרופיל', name });
       return res.status(200).json({ ok: true });
     }
+    if (b.action === 'charimg') {
+      // a picture for one of their characters (Elior 31.12), framed on their page; approved in the admin page like a profile photo
+      const ch = clip(b.character, 120).replace(/[<>]/g, ''), t = clip(b.title, 200).replace(/[<>]/g, '');
+      const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(b.image || ''));
+      const bytes = m ? Buffer.from(m[1], 'base64') : null;
+      if (!ch) return res.status(400).json({ error: 'character' });
+      if (!bytes || bytes.length < 1000 || bytes.length > 45000 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return res.status(400).json({ error: 'image' });
+      await open('charimg', `תמונה לדמות: ${ch} (${name})`, [`**שם:** ${name}`, `**דמות:** ${ch}`, `**כותר:** ${t.replace('|', ' · ') || '-'}`, '```\n' + String(b.image) + '\n```'], { what: 'תמונה לדמות: ' + ch, name, ch, t });
+      return res.status(200).json({ ok: true });
+    }
     if (b.action === 'credit') {
       const title = clip(b.title, 200);
       if (!title) return res.status(400).json({ error: 'title' });
