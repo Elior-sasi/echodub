@@ -1268,10 +1268,3 @@ dl.pinfo dd{white-space:normal!important}dl.pinfo dd .muted{white-space:nowrap}
 @media(max-width:859px){.hero:has(.tfly)>.zoom{grid-row:1/span 4!important;align-self:start}}
 /* voices page: a year (Elior 31.12) */
 .vy{display:flex;align-items:center;gap:10px;font-weight:600}.vy select{min-height:48px;min-width:9em;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:0 12px;font:inherit}
-/* new year's card (Elior 31.12): the year in a ring in the logo's colours + the sound wave */
-.ny{display:flex;gap:14px;align-items:center;position:relative}
-.ny-y{flex:none;width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.05rem;border:3px solid transparent;background:linear-gradient(var(--sf),var(--sf)) padding-box,linear-gradient(90deg,var(--or),var(--bl)) border-box}
-.ny-b{flex:1;min-width:0;padding-left:40px}.ny h2{margin:.1em 0;font-size:1.25rem}.ny p{margin:0;color:var(--tx2)}
-.ny-w{display:flex;gap:3px;align-items:flex-end;height:22px;margin-bottom:4px}.ny-w i{width:5px;border-radius:3px;background:var(--bl)}
-.ny-w i:nth-child(1){height:8px}.ny-w i:nth-child(2){height:16px;background:#6a7fd0}.ny-w i:nth-child(3){height:22px;background:#9a80a8}.ny-w i:nth-child(4){height:13px;background:#d0855a}.ny-w i:nth-child(5){height:18px;background:var(--or)}
-.ny-x{position:absolute;left:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--sf2);color:var(--tx2);display:flex;align-items:center;justify-content:center;cursor:pointer}.ny-x:hover{color:var(--tx)}
