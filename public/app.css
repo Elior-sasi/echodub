@@ -1266,3 +1266,5 @@ html.adm-view .plc.adm-only{display:none!important}
 dl.pinfo dd{white-space:normal!important}dl.pinfo dd .muted{white-space:nowrap}
 /* title page, like the voice actor's card (31.12): "עקוב" in the column beside the poster */
 @media(max-width:859px){.hero:has(.tfly)>.zoom{grid-row:1/span 4!important;align-self:start}}
+/* voices page: a year (Elior 31.12) */
+.vy{display:flex;align-items:center;gap:10px;font-weight:600}.vy select{min-height:48px;min-width:9em;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:0 12px;font:inherit}

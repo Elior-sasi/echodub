@@ -1725,17 +1725,21 @@ function admin(prm){
 init();
 
 // every voice: the busiest first, or all of them by letter; the search box filters the cards as you type
-function voices(prm){const az=prm.get("v")==="az",cnt=new Map();
- for(const [n,L] of people){const s=new Set(L.filter(x=>VOICE.includes(x.k)).map(x=>x.p));if(s.size)cnt.set(n,s.size)}
+function voices(prm){const az=prm.get("v")==="az",cnt=new Map(),yr=+prm.get("y")||0,ys=new Map();
+ /* a year (Elior 31.12, ice's "מדבבים מובילים 2025"): only productions DUBBED that year (cdy0, the credit's own dub year) */
+ for(const [n,L] of people){const s=new Set();for(const x of L){if(!VOICE.includes(x.k))continue;const y=cdy0(x);if(y)ys.set(y,(ys.get(y)||0)+1);if(!yr||y===yr)s.add(x.p)}if(s.size)cnt.set(n,s.size)}
+ const YRS=[...ys.keys()].filter(y=>y>=1950&&y<=new Date().getFullYear()+1).sort((a,b)=>b-a),q2=(v,y)=>"/voices"+((v||y)?"?"+[v?"v=az":"",y?"y="+y:""].filter(Boolean).join("&"):"");
  const L=[...cnt],card=([n,c])=>`<a class="tile av-on" href="${nl(n)}" data-n="${esc(n)}">${av(n)}<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="nm">${esc(n)}</span><span class="rl">${c} הפקות</span></div></a>`;
  let body;
- if(!az)body=`<div class="grid" id="vl">${L.sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"he")).slice(0,60).map(card).join("")}</div><p class="muted">60 הפעילים ביותר. את כולם אפשר לראות <a href="/voices?v=az">לפי א'-ב'</a>, או לחפש לפי שם.</p>`;
+ if(!az)body=`<div class="grid" id="vl">${L.sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"he")).slice(0,60).map(card).join("")}</div><p class="muted">60 הפעילים ביותר${yr?` ב-${yr}, לפי מספר ההפקות שדובבו באותה שנה`:""}. את כולם אפשר לראות <a href="${q2(1,yr)}">לפי א'-ב'</a>, או לחפש לפי שם.</p>`;
  else{const g=new Map();for(const x of L.sort((a,b)=>a[0].localeCompare(b[0],"he"))){const k=/[\u05d0-\u05ea]/.test(x[0][0])?x[0][0]:"#";if(!g.has(k))g.set(k,[]);g.get(k).push(x)}
   body=`<nav class="chips" aria-label="קפיצה לאות">${[...g.keys()].map(k=>`<a class="chip" href="#l-${k==="#"?"x":k}">${k}</a>`).join("")}</nav><div id="vl">${[...g].map(([k,xs])=>`<section class="sec" id="l-${k==="#"?"x":k}"><h2>${k}</h2><div class="grid">${xs.map(card).join("")}</div></section>`).join("")}</div>`}
- render(`<div class="stack"><h1>מדבבים <span class="muted" style="font-size:1rem;font-weight:400">(${L.length.toLocaleString("he")})</span></h1>
+ render(`<div class="stack"><h1>מדבבים${yr?` ב-${yr}`:""} <span class="muted" style="font-size:1rem;font-weight:400">(${L.length.toLocaleString("he")})</span></h1>
  <label><span class="vh">חיפוש מדבב לפי שם</span><input type="search" id="vq" placeholder="חיפוש לפי שם" autocomplete="off"></label>
- <div role="group" aria-label="סדר הרשימה" class="chips"><button type="button" class="chip" aria-pressed="${!az}" onclick="go('/voices')">הכי פעילים</button><button type="button" class="chip" aria-pressed="${az}" onclick="go('/voices?v=az')">לפי א'-ב'</button></div>
- ${body}<p id="vq-st" class="sr" role="status"></p></div>`,"מדבבים");
+ <div role="group" aria-label="סדר הרשימה" class="chips"><button type="button" class="chip" aria-pressed="${!az}" onclick="go('${q2(0,yr)}')">הכי פעילים</button><button type="button" class="chip" aria-pressed="${az}" onclick="go('${q2(1,yr)}')">לפי א'-ב'</button></div>
+ <label class="vy"><span>שנה</span> <select id="vy"><option value="">כל השנים</option>${YRS.map(y=>`<option value="${y}"${y===yr?" selected":""}>${y}</option>`).join("")}</select></label>
+ ${body}<p id="vq-st" class="sr" role="status"></p></div>`,yr?`מדבבים ב-${yr}`:"מדבבים");
+ $("#vy").addEventListener("change",e=>go(q2(az,+e.target.value||0)));
  const q=$("#vq");q.addEventListener("input",()=>{const k=tkey(q.value);
   if(k&&!az){const box=$("#vl");box.innerHTML=L.filter(([n])=>tkey(n).includes(k)).sort((a,b)=>b[1]-a[1]).slice(0,60).map(card).join("")}
   else if(!k&&!az){$("#vl").innerHTML=L.sort((a,b)=>b[1]-a[1]).slice(0,60).map(card).join("")}

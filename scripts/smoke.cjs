@@ -71,7 +71,7 @@ async function page(route) {
   const counts = {};
   for (const p of D.prods) for (const c of p.cr) counts[c[0]] = (counts[c[0]] || 0) + 1;
   const person = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
-  const routes = [['/', null], ['/voices', 'מדבבים'], ['/new', null], ['/browse', null], ['/search?q=' + encodeURIComponent('בובספוג'), null]];
+  const routes = [['/', null], ['/voices', 'מדבבים'], ['/voices?y=2025', 'מדבבים ב-2025'], ['/new', null], ['/browse', null], ['/search?q=' + encodeURIComponent('בובספוג'), null]];
   const ps = slugOf(busy);
   if (ps) routes.push(['/p/' + encodeURIComponent(ps), null]);
   routes.push(['/n/' + encodeURIComponent(nameSlug ? nameSlug(person) : person), null]);
