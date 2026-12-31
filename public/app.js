@@ -382,9 +382,13 @@ let ROT_IDS=new Set();function newRot(){const L=cinema().filter(p=>p.cr.length&&
   nr.addEventListener("focusin",()=>stop=1);nr.addEventListener("click",e=>{const b=e.target.closest(".nr-d button");if(!b)return;stop=1;go(nr,[...b.parentNode.children].indexOf(b))});
   let x0=null;nr.addEventListener("touchstart",e=>{stop=1;x0=e.touches[0].clientX},{passive:true});nr.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)go(nr,+(nr.dataset.i||0)+(dx<0?-1:1))},{passive:true})}
  new MutationObserver(arm).observe(document.documentElement,{childList:true,subtree:true});})();
+/* a civil new year's greeting on the home page (Elior 31.12): 31.12 to 2.1 only, gone for good once closed */
+function nyCard(){const d=new Date(),m=d.getMonth(),day=d.getDate();if(!((m===11&&day===31)||(m===0&&day<=2)))return"";
+ const y=m===11?d.getFullYear()+1:d.getFullYear(),k="ed-ny"+y;try{if(localStorage.getItem(k))return""}catch(e){}
+ return `<section class="card ny" aria-labelledby="ny-h"><div class="ny-y" aria-hidden="true">${y}</div><div class="ny-b"><div class="ny-w" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><h2 id="ny-h">שנה אזרחית טובה!</h2><p>לכל גולשי אקודאב - שתהיה שנה מלאה בקולות טובים ובדיבובים חדשים.</p></div><button type="button" class="ny-x" aria-label="סגירת הברכה" onclick="try{localStorage.setItem('${k}','1')}catch(e){}this.closest('.ny').remove()"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></section>`}
 function home(){
  const withCr=P.filter(p=>p.cr.length).length;const nw=newList().slice(0,8);
- render(`<div class="stack">
+ render(`<div class="stack">${nyCard()}
  <section class="card"><h1>כל הקולות שמאחורי הדיבוב העברי</h1>
  <p class="muted">מי דיבב את מי, בכל הסרטים והסדרות המדובבים לעברית.</p>
  <dl class="stats"><div><dt>כותרים</dt><dd>${withCr.toLocaleString("he")}</dd></div><div><dt>אנשים</dt><dd>${people.size.toLocaleString("he")}</dd></div></dl></section>
