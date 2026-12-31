@@ -1279,3 +1279,6 @@ dl.pinfo dd{white-space:normal!important}dl.pinfo dd .muted{white-space:nowrap}
 .ny-b{background:var(--sf);border-radius:12px;padding:6px 10px;margin-left:44px;padding-left:10px}
 /* "תמונות לדמויות" on a voice actor's own page */
 .mci-r{display:flex;gap:10px;align-items:center;min-width:0}.mci .chi{width:48px;height:64px;border-radius:10px}.mci li .btn{flex:none}
+/* big text on a phone (Elior 31.12 screenshot: one word a line beside the ring): the words wrap under the ring and take the whole width */
+.ny{flex-wrap:wrap}.ny-b{flex:1 1 13em;margin-left:0}.ny-b>.ny-w,.ny-b>h2{margin-left:48px}
+.ny-y{width:4.2em;height:4.2em;font-size:1rem}
