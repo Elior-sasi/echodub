@@ -306,7 +306,7 @@ export default async function handler(req, res) {
         f.seasons = L.map(x => ({ n: +x.n, ...(Number.isInteger(+x.y) && +x.y >= 1930 && +x.y <= 2100 ? { y: +x.y } : {}), ...(x.soon ? { soon: true } : {}) })).filter(x => Number.isInteger(x.n) && x.n >= 1 && x.n <= 99);
         if (!f.seasons.length) f.seasons = undefined; }
       if ('cs' in fields) { const o = {}; const src = fields.cs && typeof fields.cs === 'object' ? fields.cs : {};
-        for (const k of Object.keys(src).slice(0, 600)) { const nm = t(k, 120); const v = (Array.isArray(src[k]) ? src[k] : []).map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 99).slice(0, 60); if (nm && v.length) o[nm] = [...new Set(v)].sort((a, b) => a - b); }
+        for (const k of Object.keys(src).slice(0, 600)) { const nm = t(k, 200); const v = (Array.isArray(src[k]) ? src[k] : []).map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 99).slice(0, 60); if (nm && v.length) o[nm] = [...new Set(v)].sort((a, b) => a - b); }
         f.cs = Object.keys(o).length ? o : undefined; }
       if ('order' in fields) f.order = Array.isArray(fields.order) ? [...new Set(fields.order.map(n => t(n, 80)).filter(Boolean))].slice(0, 400) : [];  // the voices' order on the title page, set by hand  // the plot, written by hand on the page (inline editing)
       // a TMDB poster approved from the review queue, or a suggestion turned down

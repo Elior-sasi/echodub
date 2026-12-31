@@ -1311,3 +1311,5 @@ html.a-light .me-mn{box-shadow:0 14px 40px rgba(0,0,0,.18)}
 .seas-t{display:inline-block;align-self:flex-start;width:max-content;margin-top:6px;padding:2px 10px;border-radius:999px;background:rgba(111,168,255,.16);color:#a9c8ff;font-size:.85rem;font-weight:600}
 html.light .seas-t{background:#e3ecff;color:#1d4fae}
 li.cr>.ie-sz{margin-top:8px}
+.seas-i{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:999px;background:rgba(111,168,255,.16);color:#a9c8ff;font-size:.8rem;font-weight:600;vertical-align:middle;white-space:nowrap}
+html.light .seas-i{background:#e3ecff;color:#1d4fae}
