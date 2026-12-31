@@ -1323,4 +1323,3 @@ html.srch .brand svg .wb{animation:wvGo .8s ease-in-out infinite;animation-delay
 /* title page: the top card (poster, title, numbers) in one even colour from the poster; lists stay as they are (Elior 1.1.2027); not in light mode or high contrast */
 html.ptint:not(.a-light):not(.light):not(.a-hc) #view .stack>.hero{background:var(--tc)!important;border-color:var(--tl)!important}
 html.ptint:not(.a-light):not(.light):not(.a-hc) #view .stack>.hero :is(.card,.stats>div,dl.stats div,.stats,dl){background:var(--tb)!important;border-color:var(--tl)!important}
-html.ptint:not(.a-light):not(.light):not(.a-hc) #view .stack>.hero a:not(.btn):not(.chip){color:var(--ta)}
