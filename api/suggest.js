@@ -19,7 +19,7 @@ export default async function handler(req, res) {
   let page = '';
   if (who) { try { const L = await fetch('https://raw.githubusercontent.com/Elior-sasi/echodub/main/public/links.json?t=' + Date.now()).then(r => r.ok ? r.json() : {}); page = L[uidOf(who.sub, token)] || ''; } catch (e) {} }
   const mail = who && who.email ? who.email : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clip(b.mail, 200)) ? clip(b.mail, 200) : '';
-  const body = [`**כותר:** ${title}`, `**שם:** ${name}`, `**תפקיד או דמות:** ${clip(b.role, 200) || '-'}`,
+  const body = [`**כותר:** ${title}`, `**שם:** ${name}`, `**תפקיד או דמות:** ${clip(b.role, 200) || '-'}`, ...(/^[\d\s,\-–]{1,40}$/.test(String(b.seasons || '').trim()) && String(b.seasons).trim() ? [`**עונות:** ${String(b.seasons).trim()}`] : []),
     `**מקור:** ${url || '-'}`, `**הערה:** ${clip(b.note, 1000) || '-'}`, /^\d{4}$/.test(String(b.since || '')) && +b.since >= 1950 && +b.since <= new Date().getFullYear() ? `**שנת התחלה:** ${+b.since}` : '', b.prod != null ? `**מזהה באתר:** ${Number(b.prod)}` : '', who ? `**נשלח ע״י:** ${clip(who.name, 120) || 'חשבון גוגל'}` : '', page ? `**דף באתר:** ${page}` : '', mail ? `**מייל (מוצפן):** ${seal(mail, token)}` : ''].filter(Boolean).join('\n\n');
   const r = await fetch('https://api.github.com/repos/Elior-sasi/echodub/issues', {
     method: 'POST',

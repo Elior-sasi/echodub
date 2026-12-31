@@ -118,7 +118,7 @@ export default async function handler(req, res) {
       if (!title) return res.status(400).json({ error: 'title' });
       const url = /^https:\/\//.test(b.url || '') ? clip(b.url, 500) : '';
       // the same shape as the site's report form, so it lists with the other reports and is added or dismissed there
-      await open('credit', `קרדיט חסר: ${name} ב${title}`, [`**כותר:** ${title}`, `**שם:** ${name}`, `**תפקיד או דמות:** ${clip(b.role, 200) || '-'}`,
+      await open('credit', `קרדיט חסר: ${name} ב${title}`, [`**כותר:** ${title}`, `**שם:** ${name}`, `**תפקיד או דמות:** ${clip(b.role, 200) || '-'}`, ...(/^[\d\s,\-–]{1,40}$/.test(String(b.seasons || '').trim()) && String(b.seasons).trim() ? [`**עונות:** ${String(b.seasons).trim()}`] : []),
         `**מקור:** ${url || '-'}`, `**הערה:** ${clip(b.note, 1000) || '-'}`, '**מהדף האישי:** כן',
         // a title the site doesn't have yet (QA 29.12): its details, so the admin can create it with the credit
         ...(b.newTitle ? ['**כותר חדש:** כן', `**שנה:** ${Number.isInteger(b.newY) && b.newY > 1930 && b.newY <= new Date().getFullYear() + 2 ? b.newY : '-'}`,
