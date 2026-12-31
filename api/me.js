@@ -96,6 +96,22 @@ export default async function handler(req, res) {
       await open('charimg', `תמונה לדמות: ${ch} (${name})`, [`**שם:** ${name}`, `**דמות:** ${ch}`, `**כותר:** ${t.replace('|', ' · ') || '-'}`, '```\n' + String(b.image) + '\n```'], { what: 'תמונה לדמות: ' + ch, name, ch, t });
       return res.status(200).json({ ok: true });
     }
+    if (b.action === 'msg') {
+      // a message or a fault report from the voice actor's menu (Elior 31.12); a report may carry a picture of the page
+      const kind = b.kind === 'bug' ? 'bug' : 'msg', txt = String(b.text || '').replace(/[\u0000-\u0008\u000b-\u001f]/g, ' ').slice(0, 2000).trim().replace(/-->/g, '->').replace(/```/g, "'''");
+      const pg = /^\/[^\s<>"]*$/.test(String(b.page || '')) ? String(b.page).slice(0, 300) : '';
+      if (!txt) return res.status(400).json({ error: 'text' });
+      let img = '';
+      if (b.image) {
+        const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(b.image));
+        const bytes = m ? Buffer.from(m[1], 'base64') : null;
+        if (!bytes || bytes.length < 500 || bytes.length > 45000 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return res.status(400).json({ error: 'image' });
+        img = String(b.image);
+      }
+      await open(kind, (kind === 'bug' ? 'תקלה: ' : 'פנייה: ') + name, [`**שם:** ${name}`, `**עמוד:** ${pg ? 'https://www.echodub.org' + pg : '-'}`, `**דפדפן:** ${clip(b.ua, 200) || '-'}`, '> ' + txt.replace(/\n/g, '\n> '),
+        img ? '```\n' + img + '\n```' : ''], { what: kind === 'bug' ? 'דיווח על תקלה' : 'פנייה', name, txt, pg });
+      return res.status(200).json({ ok: true });
+    }
     if (b.action === 'credit') {
       const title = clip(b.title, 200);
       if (!title) return res.status(400).json({ error: 'title' });

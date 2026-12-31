@@ -43,7 +43,7 @@ export default async function handler(req, res) {
       await putJson('kf.json', K => { if (list.length) K[j.name] = list; else delete K[j.name]; }, 'דמויות בולטות: ' + j.name);
     }
     if (ok && (j.kind === 'details' || j.kind === 'fix')) await applyMe(gh, j, i.body);
-    if (j && (j.kind === 'photo' || j.kind === 'charimg')) await gh('/issues/' + n, 'PATCH', { body: (i.body || '').replace(/```\n[\s\S]*?\n```/, '(התמונה נדחתה והוסרה)') });
+    if (j && ['photo', 'charimg', 'bug'].includes(j.kind)) await gh('/issues/' + n, 'PATCH', { body: (i.body || '').replace(/```\n[\s\S]*?\n```/, '(התמונה נדחתה והוסרה)') });
     await gh(`/issues/${n}/comments`, 'POST', { body: ok ? 'אושר מההתראה בטלפון.' : 'נדחה מההתראה בטלפון.' });
     await gh(`/issues/${n}`, 'PATCH', { state: 'closed', state_reason: ok ? 'completed' : 'not_planned' });
     return page(ok ? 'אושר. באתר זה יופיע תוך דקה-שתיים.' : 'נדחה.');
