@@ -1254,3 +1254,10 @@ html.adm-view .plc.adm-only{display:none!important}
 /* several voices of one character: chips side by side (31.12) */
 .cr-nms{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}.cr-nms .cr-nm{margin:0}
 .cr-nms+.cr-m .cr-r{font-weight:700}.cr-nms+.cr-m:not(.by-ch){padding:0!important}.cr-nms+.cr-m:not(.by-ch)>.chi{width:78px!important;height:78px!important}
+
+/* person header, every page alike (Elior 31.12): "עקוב" under the name beside the photo, all the round icons in one row under them */
+.fol-me{margin-top:12px}.fol-me>.btn.fol{margin:0}
+.fol-row.fly{margin-top:16px!important;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:8px 12px!important}
+@media(max-width:859px){.hero:has(.fly) .fol-me{grid-column:2!important;order:3!important;align-self:start;justify-self:start;margin-top:10px}
+ .hero:has(.fly)>.zoom,.hero:has(.fly)>.pph{grid-row:1/span 3}
+ .hero:has(.fly) .fol-row.plr{grid-column:1/-1!important;margin-top:18px!important}}
