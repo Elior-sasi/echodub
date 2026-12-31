@@ -1177,17 +1177,17 @@ function meMenu(name,b){let m=$("#me-mn");if(m){m.remove();b.setAttribute("aria-
 let H2C=null;const h2cLoad=()=>H2C||(H2C=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js";s.onload=ok;s.onerror=()=>{H2C=null;no()};document.head.appendChild(s)}));
 /* the page as a picture (Safari can't take a real screenshot): drawn again from the page, the visible part only */
 async function pageShot(){await h2cLoad();const c=await html2canvas(document.body,{x:scrollX,y:scrollY,width:innerWidth,height:innerHeight,windowWidth:innerWidth,scale:Math.min(1.5,devicePixelRatio||1),useCORS:true,backgroundColor:getComputedStyle(document.body).backgroundColor,logging:false,ignoreElements:el=>el.id==="me-mn"});
- const k=Math.min(1,560/c.width),o=document.createElement("canvas");o.width=Math.round(c.width*k);o.height=Math.round(c.height*k);o.getContext("2d").drawImage(c,0,0,o.width,o.height);return jpgFit(o.toDataURL("image/jpeg",.7),58000)}
-async function fileShot(f){const bm=await createImageBitmap(f),k=Math.min(1,560/bm.width),c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);return jpgFit(c.toDataURL("image/jpeg",.75),58000)}
+ const k=Math.min(1,560/c.width),o=document.createElement("canvas");o.width=Math.round(c.width*k);o.height=Math.round(c.height*k);o.getContext("2d").drawImage(c,0,0,o.width,o.height);return jpgFit(o.toDataURL("image/jpeg",.7),40000)}
+async function fileShot(f){const bm=await createImageBitmap(f),k=Math.min(1,560/bm.width),c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);return jpgFit(c.toDataURL("image/jpeg",.75),40000)}
 async function meMsgOpen(kind,name,back){const bug=kind==="bug",page=location.pathname+location.search;let shot="";
  if(bug)try{shot=await pageShot()}catch(e){shot=""}
  document.querySelector("#mm-d")?.remove();const d=document.createElement("dialog");d.id="mm-d";d.className="ie-d";d.setAttribute("aria-labelledby","mm-h");
  d.innerHTML=`<form method="dialog" class="stack"><h2 id="mm-h">${bug?"דיווח על תקלה":"פנייה לאקודאב"}</h2>
   <label>${bug?"מה קרה?":"ההודעה"}<textarea id="mm-t" rows="5" maxlength="2000" required></textarea></label>
   ${bug?`<fieldset class="me-fs"><legend>צילום</legend><div id="mm-pv">${shot?`<img src="${shot}" alt="צילום של העמוד שיישלח">`:'<p class="muted" style="margin:0">לא הצלחנו לצלם את העמוד. אפשר לצרף צילום מסך מהגלריה.</p>'}</div>
-   <label class="me-chk"${shot?"":" hidden"}><input type="checkbox" id="mm-use" checked> לצרף את הצילום</label>
+   <label class="me-chk"${shot?"":" hidden"}><input type="checkbox" id="mm-use"> לצרף את הצילום</label>
    <label class="btn" for="mm-f">צילום מסך מהגלריה במקום</label><input type="file" id="mm-f" accept="image/*" class="vh"></fieldset>`:""}
-  <p class="muted" style="margin:0">נשלח יחד עם השם שלך${bug?" והעמוד שבו היית":""}. התשובה תגיע למייל של חשבון הגוגל.</p>
+  <p class="muted" style="margin:0">נשלח רק למנהל האתר, מוצפן, יחד עם השם שלך${bug?" והעמוד שבו היית":""}. התשובה תגיע למייל של חשבון הגוגל.</p>
   <p id="mm-st" role="status" class="muted"></p><div class="me-two"><button type="submit" class="btn pri">שליחה</button><button type="button" class="btn" data-x>ביטול</button></div></form>`;
  document.body.appendChild(d);const f=d.querySelector("form"),st=d.querySelector("#mm-st");d.addEventListener("close",()=>{d.remove();back&&back.focus()});d.querySelector("[data-x]").addEventListener("click",()=>d.close());
  d.querySelector("#mm-f")?.addEventListener("change",async e=>{const fl=e.target.files[0];if(!fl)return;try{shot=await fileShot(fl);d.querySelector("#mm-pv").innerHTML=`<img src="${shot}" alt="צילום המסך שיישלח">`;const u=d.querySelector("#mm-use");u.checked=true;u.closest("label").hidden=false}catch(x){st.textContent="אי אפשר לקרוא את הקובץ."}});

@@ -97,19 +97,20 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
     if (b.action === 'msg') {
-      // a message or a fault report from the voice actor's menu (Elior 31.12); a report may carry a picture of the page
-      const kind = b.kind === 'bug' ? 'bug' : 'msg', txt = String(b.text || '').replace(/[\u0000-\u0008\u000b-\u001f]/g, ' ').slice(0, 2000).trim().replace(/-->/g, '->').replace(/```/g, "'''");
+      // a message or a fault report from the voice actor's menu (Elior 31.12). The repository is public, so everything in it -
+      // the name, the text, the page, the browser and the picture - is sealed (AES-GCM, key from GH_TOKEN); only the admin page opens it
+      const kind = b.kind === 'bug' ? 'bug' : 'msg', txt = String(b.text || '').replace(/[\u0000-\u0008\u000b-\u001f]/g, ' ').slice(0, 2000).trim();
       const pg = /^\/[^\s<>"]*$/.test(String(b.page || '')) ? String(b.page).slice(0, 300) : '';
       if (!txt) return res.status(400).json({ error: 'text' });
       let img = '';
       if (b.image) {
         const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(b.image));
         const bytes = m ? Buffer.from(m[1], 'base64') : null;
-        if (!bytes || bytes.length < 500 || bytes.length > 45000 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return res.status(400).json({ error: 'image' });
+        if (!bytes || bytes.length < 500 || bytes.length > 30000 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return res.status(400).json({ error: 'image' });
         img = String(b.image);
       }
-      await open(kind, (kind === 'bug' ? 'תקלה: ' : 'פנייה: ') + name, [`**שם:** ${name}`, `**עמוד:** ${pg ? 'https://www.echodub.org' + pg : '-'}`, `**דפדפן:** ${clip(b.ua, 200) || '-'}`, '> ' + txt.replace(/\n/g, '\n> '),
-        img ? '```\n' + img + '\n```' : ''], { what: kind === 'bug' ? 'דיווח על תקלה' : 'פנייה', name, txt, pg });
+      const box = seal(JSON.stringify({ name, txt, pg, ua: clip(b.ua, 200), img }), token);
+      await open(kind, kind === 'bug' ? 'דיווח על תקלה ממדבב' : 'פנייה ממדבב', ['(התוכן מוצפן - נפתח רק בדף הניהול)', '```\n' + box + '\n```'], { what: kind === 'bug' ? 'דיווח על תקלה' : 'פנייה', sealed: 1 });
       return res.status(200).json({ ok: true });
     }
     if (b.action === 'credit') {

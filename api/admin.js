@@ -111,6 +111,8 @@ export default async function handler(req, res) {
     } catch (e) {}
   };
   const unseal = s => { try { if (!s) return ''; const buf = Buffer.from(s.trim(), 'base64'), key = crypto.createHash('sha256').update('echodub-mail:' + process.env.GH_TOKEN).digest(); const dc = crypto.createDecipheriv('aes-256-gcm', key, buf.subarray(0, 12)); dc.setAuthTag(buf.subarray(12, 28)); return Buffer.concat([dc.update(buf.subarray(28)), dc.final()]).toString('utf8'); } catch (e) { return ''; } };
+  // messages / fault reports from voice actors are sealed in the public issue (Elior 31.12): opened here only
+  const openBox = (j, code) => { if (!j.sealed) return {}; try { const o = JSON.parse(unseal(code) || '{}'); return { name: o.name || '', txt: o.txt || '', pg: o.pg || '', ua: o.ua || '', image: o.img || '' }; } catch (e) { return {}; } };
   if (b.action === 'meQueue' || b.action === 'meDecide' || b.action === 'meLinks' || b.action === 'meUnlink') {
     // requests from voice actors' own pages (api/me.js): link an account, featured characters, a profile photo
     const field = (t, k) => ((t || '').match(new RegExp('\\*\\*' + k + ':\\*\\*\\s*(.*)')) || [])[1] || '';
@@ -123,7 +125,7 @@ export default async function handler(req, res) {
         const out = I.filter(i => !i.pull_request).map(i => ({ i, j: mk(i) })).filter(x => x.j && x.j.kind !== 'credit').map(({ i, j }) => {
           const code = ((i.body || '').match(/```(?:json)?\n([\s\S]*?)\n```/) || [])[1] || '';
           let list = null; if (j.kind === 'kf') try { list = JSON.parse(code); } catch (e) {}
-          return { n: i.number, at: i.created_at, kind: j.kind, data: ['details', 'fix'].includes(j.kind) ? meData(i.body) : null, name: j.name || '', uid: j.uid, google: field(i.body, 'שם בחשבון גוגל'), mail: unseal(field(i.body, 'מייל \\(מוצפן\\)')), list, image: ['photo', 'charimg', 'bug'].includes(j.kind) ? code : '', ch: j.ch || '', t: j.t || '', txt: j.txt || '', pg: j.pg || '' };
+          return { n: i.number, at: i.created_at, kind: j.kind, data: ['details', 'fix'].includes(j.kind) ? meData(i.body) : null, name: j.name || '', uid: j.uid, google: field(i.body, 'שם בחשבון גוגל'), mail: unseal(field(i.body, 'מייל \\(מוצפן\\)')), list, image: ['photo', 'charimg'].includes(j.kind) ? code : '', ch: j.ch || '', t: j.t || '', ...openBox(j, code) };
         });
         return res.status(200).json({ ok: true, items: out });
       }
@@ -139,7 +141,7 @@ export default async function handler(req, res) {
       if (b.ok && j.kind === 'link') { const { c, L } = await rd(); L[j.uid] = j.name; await wr(L, c, 'קישור מדבב: ' + j.name); }
       if (b.ok && (j.kind === 'details' || j.kind === 'fix')) await applyMe(gh, j, i.body);
       // the photo itself leaves the public issue once decided
-      if (['photo', 'charimg', 'bug'].includes(j.kind)) await gh('/issues/' + n, 'PATCH', { body: (i.body || '').replace(/```\n[\s\S]*?\n```/, b.ok ? '(התמונה עלתה לאתר)' : '(התמונה נדחתה והוסרה)') });
+      if (['photo', 'charimg', 'bug', 'msg'].includes(j.kind)) await gh('/issues/' + n, 'PATCH', { body: (i.body || '').replace(/```\n[\s\S]*?\n```/, b.ok ? '(התמונה עלתה לאתר)' : '(התמונה נדחתה והוסרה)') });
       await gh(`/issues/${n}/comments`, 'POST', { body: b.ok ? 'אושר בדף הניהול.' : 'נדחה בדף הניהול.' });
       await gh(`/issues/${n}`, 'PATCH', { state: 'closed', state_reason: b.ok ? 'completed' : 'not_planned' });
       return res.status(200).json({ ok: true });
