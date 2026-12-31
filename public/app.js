@@ -530,6 +530,12 @@ function castSec(p,k,L){L=castOrd(p,L);const KL=k==="guest"&&p.kind!=="סדרה"
  ${list(G.map(actorRow),"v",G.length,"המדבבים")}</section>`}/* no "by character" view any more (Elior 23.12): each voice's characters have their own lines and pictures, and the search finds a character */
 /* seasons (Elior 31.12, Pokémon Horizons): "עונה 4" / "עונות 1-2" from a sorted list of numbers */
 /* "1-3, 5" / "2" / "עונה 4" -> [1,2,3,5] */
+/* the logo's sound waves move (Elior 31.12, from the mockup): once when the page opens, and gently while a search is typed / loading; none with reduced motion */
+(function logoWave(){const run=()=>{const s=document.querySelector(".brand svg");if(!s||s.dataset.wv)return;const pa=s.querySelector("path"),g=s.querySelector("#lg");if(!pa||!g)return;s.dataset.wv=1;
+ g.setAttribute("gradientUnits","userSpaceOnUse");g.setAttribute("x1","0");g.setAttribute("x2","52");g.setAttribute("y1","0");g.setAttribute("y2","0");
+ const X=[8,15,22,29,36,42],H=[[20,28],[14,34],[8,40],[14,34],[18,30],[21,27]];pa.remove();X.forEach((x,i)=>{const l=document.createElementNS("http://www.w3.org/2000/svg","line");l.setAttribute("x1",x);l.setAttribute("x2",x);l.setAttribute("y1",H[i][0]);l.setAttribute("y2",H[i][1]);l.setAttribute("stroke","url(#lg)");l.setAttribute("class","wb");l.style.setProperty("--i",i);l.style.transformOrigin=x+"px 24px";s.append(l)});
+ const q=document.getElementById("q");if(q){let t;const on=()=>{document.documentElement.classList.add("srch");clearTimeout(t);t=setTimeout(()=>document.documentElement.classList.remove("srch"),1400)};q.addEventListener("input",on)}};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run()})();
 function seasParse(t){const o=new Set();for(const m of String(t||"").matchAll(/(\d{1,2})\s*[-–]\s*(\d{1,2})|(\d{1,2})/g)){if(m[3]){const n=+m[3];if(n>=1&&n<=99)o.add(n)}else{const a=+m[1],b=+m[2];if(a>=1&&b<=99&&a<=b&&b-a<60)for(let n=a;n<=b;n++)o.add(n)}}return[...o].sort((a,b)=>a-b)}
 function seasLbl(L){L=[...new Set(L)].sort((a,b)=>a-b);if(!L.length)return"";const R=[];let a=L[0],b=L[0];for(const n of L.slice(1)){if(n===b+1){b=n;continue}R.push(a===b?a:a+"-"+b);a=b=n}R.push(a===b?a:a+"-"+b);return(L.length>1?"עונות ":"עונה ")+R.join(", ")}
 function castUpd(sec){const m=sec.querySelector(".seg [aria-pressed=true]")?.dataset.cm||"v",q=(sec.querySelector(".cl-q")?.value||"").trim().toLowerCase();let hits=0;

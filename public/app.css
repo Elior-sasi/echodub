@@ -1313,3 +1313,10 @@ html.light .seas-t{background:#e3ecff;color:#1d4fae}
 li.cr>.ie-sz{margin-top:8px}
 .seas-i{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:999px;background:rgba(111,168,255,.16);color:#a9c8ff;font-size:.8rem;font-weight:600;vertical-align:middle;white-space:nowrap}
 html.light .seas-i{background:#e3ecff;color:#1d4fae}
+
+/* logo waves (31.12) */
+@keyframes wvIn{0%{transform:scaleY(.15)}35%{transform:scaleY(1.35)}65%{transform:scaleY(.8)}100%{transform:scaleY(1)}}
+@keyframes wvGo{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1.25)}}
+.brand svg .wb{transform-box:view-box;animation:wvIn .9s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(var(--i)*70ms)}
+html.srch .brand svg .wb{animation:wvGo .8s ease-in-out infinite;animation-delay:calc(var(--i)*-130ms)}
+@media (prefers-reduced-motion:reduce){.brand svg .wb,html.srch .brand svg .wb{animation:none}}
