@@ -2820,9 +2820,21 @@ HOT_KIDS = {'הופ!': 'הופ!', 'דיסני': 'ערוץ דיסני', 'Zoom( ז
             'HOT לולי': 'Luli TV', 'ניקלודיאון': 'ניקולודיאון', "ערוץ ג'וניור": "ערוץ ג'וניור", 'טין ניק': 'טין ניק', 'ZOOM TOON': 'Zoom Toon',
             'DUCK TV': 'Duck TV', 'HOT באזז': 'HOT Buzz', 'לוגי': 'לוגי', 'יויו': 'Yoyo', 'בייבי': 'בייבי', 'ערוץ הכוכבים': 'ערוץ הכוכבים'}
 
+HOT_NEW = re.compile(r'^חדש!\s*|,\s*חדש!$|\s*[-.]\s*(?:פרקים חדשים|פרק חדש|חדש)!?$')
+
+def hot_title(raw):
+    """A guide title → (show, season, marked new). Drops the episode part ("- 19. ללא מוצא") and the guide's
+    "חדש!" / "פרקים חדשים!" mark, then a trailing season number."""
+    t = re.sub(r'\s+-\s+\d+\.\s.*$', '', norm(raw))
+    t2 = HOT_NEW.sub('', t).strip()
+    marked, t = t2 != t, t2
+    sm = re.search(r'\s+(\d{1,2})$', t)
+    return (t[:sm.start()] if sm else t), (int(sm.group(1)) if sm else 0), marked
+
 def hot_guide():
-    """Channel premieres: HOT's public TV guide (5 days ahead) for the kids channels. A show (or a season of it) that
-    wasn't on that channel in earlier runs is a premiere, dated by its first airing. The first run only learns."""
+    """Channel premieres: HOT's public TV guide (5 days ahead) for the kids channels. A premiere is a show the guide
+    marks "חדש!", or - after 4 weeks of learning what each channel airs - a show not aired there before or a season
+    higher than any aired there before (an older season coming back is a rerun, Elior 31.12)."""
     api = 'https://www.hot.net.il/HotCmsApiFront/api/ProgramsSchedual/'
     def post(path, body):
         req = urllib.request.Request(api + path, data=body.encode(), method='POST',
@@ -2835,29 +2847,39 @@ def hot_guide():
     progs = post('GetProgramsSchedual', json.dumps({'ProgramsStartDateTime': d0.strftime('%Y/%m/%d') + ' 00:00:00',
                                                     'ProgramsEndDateTime': (d0 + datetime.timedelta(days=5)).strftime('%Y/%m/%d') + ' 23:59:59'}))['programsDetails']
     cache = load_cache('hotguide')
-    base = not cache
-    seen = cache.setdefault('seen', {})   # "channel|show" → first day, "channel|show|season" too
-    prem = cache.setdefault('prem', {})   # "channel|show" → [day, season]
+    if 'seen' in cache:  # the old cache: keep what it learned, drop its premieres (mostly reruns)
+        mx = {}
+        for k, v in cache['seen'].items():
+            parts = k.split('|')
+            if len(parts) == 3:
+                t, s, _ = hot_title(parts[1] + (' ' + parts[2] if parts[2] != '0' else ''))
+                mx[parts[0] + '|' + t] = max(mx.get(parts[0] + '|' + t, 0), s)
+        cache = {'since': min(cache['seen'].values()), 'maxs': mx, 'prem': {}, 'marked': {}}
+    since = cache.setdefault('since', d0.isoformat())
+    learning = d0 < datetime.date.fromisoformat(since) + datetime.timedelta(days=28)
+    maxs = cache.setdefault('maxs', {})      # "channel|show" → highest season aired there
+    marked = cache.setdefault('marked', {})  # "channel|show|season" the guide marked new → first day
+    prem = cache.setdefault('prem', {})      # "channel|show" → [day, season]
     n = 0
     for p in sorted(progs, key=lambda p: p['programStartTime']):
         c = ch.get(p['channelID'])
         if not c:
             continue
-        t = norm(p['programTitle'])
-        sm = re.search(r'\s+(\d{1,2})$', t)
-        s = int(sm.group(1)) if sm else 0
-        t = t[:sm.start()] if sm else t
+        t, s, new = hot_title(p['programTitle'])
         day = p['programStartTime'][:10].replace('/', '-')
-        k1, k2 = c + '|' + t, c + '|' + t + '|' + str(s)
-        new_show, new_season = k1 not in seen, k2 not in seen
-        seen.setdefault(k1, day); seen.setdefault(k2, day)
-        if base or not (new_show or (new_season and s > 1)):
-            continue
-        prem[k1] = [day, s if not new_show or s > 1 else 0]; n += 1
+        k1 = c + '|' + t
+        prev = maxs.get(k1)
+        if new:
+            if k1 + '|' + str(s) not in marked:
+                marked[k1 + '|' + str(s)] = day
+                prem[k1] = [day, s]; n += 1
+        elif not learning and (prev is None or (s > 1 and s > prev)):
+            prem[k1] = [day, s if prev is not None or s > 1 else 0]; n += 1
+        maxs[k1] = max(prev or 0, s)
     cut = (d0 - datetime.timedelta(days=60)).isoformat()
     cache['prem'] = {k: v for k, v in prem.items() if v[0] >= cut}
     save_cache('hotguide', cache)
-    log('hot guide: kids channels', len(ch), 'programmes', len(progs), 'new premieres', n, '(first run, learning)' if base else '')
+    log('hot guide: kids channels', len(ch), 'programmes', len(progs), 'new premieres', n, '(learning until 4 weeks)' if learning else '')
 
 def apply_premieres(prods):
     """Channel premieres from HOT's guide → p['prem'] = [[channel, day, season]] for titles in the database."""
