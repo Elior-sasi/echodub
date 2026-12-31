@@ -268945,7 +268945,7 @@
 }
 },
 "קיף": {
-"rev": 2640122,
+"rev": 2640909,
 "pv": 10,
 "prod": {
 "title": "קיף",
@@ -269142,14 +269142,34 @@
 "גברת סופלה / מאופל"
 ],
 [
+"בר קליין",
+"cast",
+"רובי"
+],
+[
 "אלי לולאי",
 "cast",
-"רוח רפאים זאב"
+"רוח זאב"
+],
+[
+"אלי לולאי",
+"cast",
+"סנטאור קלאוס"
 ],
 [
 "אורי זלצמן",
 "cast",
 "טרולי"
+],
+[
+"אורי זלצמן",
+"cast",
+"ג'יאנקרלו"
+],
+[
+"אורי זלצמן",
+"cast",
+"דיג'יי אלן"
 ],
 [
 "ניר רון",
@@ -269170,6 +269190,26 @@
 "ערן מור",
 "cast",
 "מרקוס"
+],
+[
+"אלונה אלכסנדר",
+"cast",
+"בננה"
+],
+[
+"אלונה אלכסנדר",
+"cast",
+"ג'קי"
+],
+[
+"אלונה אלכסנדר",
+"cast",
+"פאווה"
+],
+[
+"דקלה הדר",
+"cast",
+"טיפי"
 ],
 [
 "חננאל אדרי",
@@ -269380,11 +269420,19 @@
 "תינוק השנה החדשה": "Baby New Year (Kiff).png",
 "גלרביך": "Glarbin Gloobin (Kiff).png",
 "גברת סופלה / מאופל": "Miss Moufflé (Kiff).png",
-"רוח רפאים זאב": "Ghost Wolf (Kiff).png",
+"רובי": "Robby Racona (Kiff).png",
+"רוח זאב": "Ghost Wolf (Kiff).png",
+"סנטאור קלאוס": "Centaur Claus (Kiff).png",
 "טרולי": "Trollie (Kiff).png",
+"ג'יאנקרלו": "Giancarlo Monteforla (Kiff).png",
+"דיג'יי אלן": "CDJ Alan (Kiff).png",
 "מר ריפפה": "Mr. Ri'Peppa (Kiff).png",
 "סקארם": "Scarm Scarmely (Kiff).png",
-"מרקוס": "Markus Plue (Kiff The Haunting of Miss McGravy's House).png"
+"מרקוס": "Markus Plue (Kiff The Haunting of Miss McGravy's House).png",
+"בננה": "Banana (Kiff).png",
+"ג'קי": "Jackie Pennidötter (Kiff).png",
+"פאווה": "Pawva Mugg (Kiff).png",
+"טיפי": "Tippy Snooker (Kiff).png"
 },
 "url": "https://dubdb.fandom.com/wiki/%D7%A7%D7%99%D7%A3"
 }

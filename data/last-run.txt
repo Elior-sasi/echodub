@@ -1,9 +1,9 @@
 dubdb: pages in category 1681
-dubdb: changed pages 3
+dubdb: changed pages 1
 dubdb: posters to resolve 0
 dubdb: english-hebrew name pairs 3585
 dubdb: 1644 titles with data
-edb: titles known 124 to check 0
+edb: titles known 124 to check 9
 edb: 22 titles with data
 seret list error https://www.seret.co.il/movies/movies.asp?type=premiere HTTP Error 403: Forbidden
 seret list error https://www.seret.co.il/movies/index.asp HTTP Error 403: Forbidden
@@ -93,20 +93,29 @@ posters: 3008
   joined: אנגרי בירדס - הסרט 3 2026 <- אנגרי בירדס 3 2026
 joined duplicate titles: 57
 company names dropped from credits 116
-israeli cinema posters: found 159 used 8
+israeli cinema posters: found 187 used 8
 more posters: looked up 0 in use 240
 studio parts: archive crew credits placed 14
-trailers feed error Disney Channel Israel HTTP Error 503: Service Unavailable
-trailers feed error Disney Junior Israel HTTP Error 503: Service Unavailable
-trailers feed error Tulip Entertainment HTTP Error 503: Service Unavailable
-trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
-trailers feed error Netflix Israel HTTP Error 503: Service Unavailable
-trailers: looked up by name 0
+trailers: looked up by name 1
 trailers: known 362 matched 158
 now showing (Planet, Cinema City): 6 dubbed, marked 0 ['אנגריבירדס3', 'אנגריבירדסהסרט3', 'האיהנעלם', 'הקסעולםמכושף', 'הקרבעלהבית', 'חתולתעלול']
-united king: films 1352 pages read 77 posters 0 premieres 22 trailers 39
+united king: films 1352 pages read 0 posters 0 premieres 22 trailers 39
+freetv error HTTP Error 403: Forbidden
+freetv error HTTP Error 403: Forbidden
 freetv: dubbed titles 63
-gadgety: lists read 6 titles {'Partner TV': 51, 'HOT': 169, 'Cellcom TV': 66, 'HBO Max': 18}
+gadgety list error  HTTP Error 403: Forbidden
+gadgety list error tag/hot/ HTTP Error 403: Forbidden
+gadgety list error tag/partner/ HTTP Error 403: Forbidden
+gadgety list error tag/cellcom-tv/ HTTP Error 403: Forbidden
+gadgety list error tag/hbo-max/ HTTP Error 403: Forbidden
+gadgety list error streaming-content/ HTTP Error 403: Forbidden
+gadgety error https://www.gadgety.co.il/373339/cellcom-tv-dec-2026/ HTTP Error 403: Forbidden
+gadgety error https://www.gadgety.co.il/373633/hot-dec-2026/ HTTP Error 403: Forbidden
+gadgety error https://www.gadgety.co.il/373746/partner-tv-dec-2026/ HTTP Error 403: Forbidden
+gadgety error https://www.gadgety.co.il/373812/hbo-max-dec-2026/ HTTP Error 403: Forbidden
+gadgety error https://www.gadgety.co.il/375798/hbo-max-jan-2027/ HTTP Error 403: Forbidden
+gadgety error https://www.gadgety.co.il/376083/hot-jan-2027/ HTTP Error 403: Forbidden
+gadgety: lists read 0 titles {'Partner TV': 51, 'HOT': 169, 'Cellcom TV': 66, 'HBO Max': 18}
 hop.co.il series 77
 www.luli.tv series 41
 senewo error HTTP Error 429: Too Many Requests
@@ -126,8 +135,8 @@ Netflix matched 0
 channel premieres matched 0 old seasons dropped (TMDB) 0
   joined: קרוקודייל לייל 2022 <- קרוקודייל לייל 2022
 joined duplicate titles: 1
-character pictures from the dub wiki 16185
-character pictures: asked 0 titles with pictures 2274 pictures 22966
+character pictures from the dub wiki 16192
+character pictures: asked 0 titles with pictures 2274 pictures 22973
 birth dates for 991 people
 dub years from the wiki: 1543
 song names moved to music: 231
