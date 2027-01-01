@@ -15633,7 +15633,7 @@
 }
 },
 "אי-שרדות אקשן": {
-"rev": 2614450,
+"rev": 2641104,
 "pv": 10,
 "prod": {
 "title": "אי-שרדות אקשן",
@@ -16854,7 +16854,7 @@
 }
 },
 "אי-שרדות מסביב לעולם": {
-"rev": 2639247,
+"rev": 2641110,
 "pv": 10,
 "prod": {
 "title": "אי-שרדות מסביב לעולם",
@@ -17038,7 +17038,7 @@
 ],
 "premiere": "",
 "title_other": "",
-"img_file": "Total Drama World Tour - logo (Hebrew).png",
+"img_file": "Total Drama World Tour - title card (Hebrew).png",
 "char_files": {
 "כריס מקלין": "Chris McLean (Total Drama World Tour).png",
 "שף האצ'ט": "Chef Hatchet (Total Drama World Tour).png",
@@ -46834,7 +46834,7 @@
 }
 },
 "בלואי": {
-"rev": 2375289,
+"rev": 2641227,
 "pv": 10,
 "prod": {
 "title": "בלואי",
@@ -46929,6 +46929,11 @@
 "תומר שביט",
 "cast",
 "מוכר"
+],
+[
+"מאיה מיטלפונקט",
+"cast",
+"דודה טריקסי"
 ],
 [
 "מונה מור",
@@ -47269,6 +47274,11 @@
 "תומר שביט",
 "other",
 "תרגום"
+],
+[
+"אסנת גונן-שביט",
+"music",
+"תרגום שירים"
 ],
 [
 "רחלי גליקמן",
@@ -161327,7 +161337,7 @@
 }
 },
 "לגו נינג'גו": {
-"rev": 2630257,
+"rev": 2641139,
 "pv": 10,
 "prod": {
 "title": "לגו נינג'גו",
@@ -212505,7 +212515,7 @@
 }
 },
 "נינג'גו (WildBrain)": {
-"rev": 2630528,
+"rev": 2641125,
 "pv": 10,
 "prod": {
 "title": "נינג'גו",
@@ -219650,7 +219660,7 @@
 }
 },
 "סופר סטרייקה": {
-"rev": 2606312,
+"rev": 2641478,
 "pv": 10,
 "prod": {
 "title": "סופר סטרייקה",
@@ -219943,6 +219953,11 @@
 ],
 [
 "תום שוורצברג",
+"cast",
+"לוקווידו"
+],
+[
+"דדי זהר",
 "cast",
 "לוקווידו"
 ],
@@ -286433,7 +286448,7 @@
 }
 },
 "שכחו את מיקי בבית": {
-"rev": 2628742,
+"rev": 2641753,
 "pv": 10,
 "prod": {
 "title": "שכחו את מיקי בבית",
@@ -286508,6 +286523,26 @@
 "תמי ברק",
 "director",
 ""
+],
+[
+"מיתר בר",
+"other",
+"עריכת דיאלוגים"
+],
+[
+"רועי גבע",
+"other",
+"מיקס"
+],
+[
+"אסף רוזנפלד",
+"other",
+"גרפיקה"
+],
+[
+"ענבר שטגר עזרא",
+"producer",
+"ניהול הפקה"
 ]
 ],
 "premiere": "2026-12-15",
@@ -295477,6 +295512,111 @@
 "טאש": "Ari Hauntington (Monster High, 2016).png"
 },
 "url": "https://dubdb.fandom.com/wiki/%D7%9E%D7%95%D7%A0%D7%A1%D7%98%D7%A8_%D7%94%D7%99%D7%99_-_%D7%91%D7%A8%D7%95%D7%9B%D7%99%D7%9D_%D7%94%D7%91%D7%90%D7%99%D7%9D"
+}
+},
+"מיקי, דונלד, גופי: שלושת המוסקטרים": {
+"rev": 2642694,
+"pv": 10,
+"prod": {
+"title": "מיקי, דונלד, גופי: שלושת המוסקטרים",
+"orig": "Mickey, Donald, Goofy: The Three Musketeers",
+"y1": 2004,
+"y2": null,
+"studio": "Raz Films Ltd.",
+"platform": "Disney+",
+"kind": "סרט",
+"cr": [
+[
+"אוהד שחר",
+"cast",
+"מיקי מאוס"
+],
+[
+"שי נובלמן",
+"cast",
+"דונלד דאק"
+],
+[
+"עמי מנדלמן",
+"cast",
+"גופי"
+],
+[
+"סיון שביט",
+"cast",
+"מיני מאוס"
+],
+[
+"לימור שפירא",
+"cast",
+"דייזי דאק"
+],
+[
+"מיכה אוזין סליאן",
+"cast",
+"פיט"
+],
+[
+"יעל עמית",
+"cast",
+"קלרבל"
+],
+[
+"אסף פריינטא",
+"cast",
+"טרובאדור"
+],
+[
+"שמעון כהן",
+"cast",
+"אח ביגל"
+],
+[
+"גיל זמק",
+"cast",
+"אח ביגל"
+],
+[
+"אלי גורנשטיין",
+"cast",
+"עובד באולפן"
+],
+[
+"שפרירה זכאי",
+"cast",
+"קריינית הודעה במוח של גופי"
+],
+[
+"גיל נתנזון",
+"cast",
+"קולות רקע"
+],
+[
+"שפרירה זכאי",
+"director",
+""
+],
+[
+"שפרירה זכאי",
+"producer",
+"ניהול הפקה"
+]
+],
+"premiere": "",
+"title_other": "",
+"img_file": "Mickey, Donald, Goofy The Three Musketeers - poster (Hebrew).jpg",
+"char_files": {
+"מיקי מאוס": "Mickey Mouse (Mickey, Donald, Goofy The Three Musketeers).png",
+"דונלד דאק": "Donald Duck (Mickey, Donald, Goofy The Three Musketeers).png",
+"גופי": "Goofy (Mickey, Donald, Goofy The Three Musketeers).png",
+"מיני מאוס": "Minnie Mouse (Mickey, Donald, Goofy The Three Musketeers).png",
+"דייזי דאק": "Daisy Duck (Mickey, Donald, Goofy The Three Musketeers).png",
+"פיט": "Pete (Mickey, Donald, Goofy The Three Musketeers).png",
+"קלרבל": "Clarabelle Cow (Mickey, Donald, Goofy The Three Musketeers).png",
+"טרובאדור": "Troubadour (Mickey, Donald, Goofy The Three Musketeers).png",
+"אח ביגל": "The Beagle Boys (Mickey, Donald, and Goofy The Three Musketeers).png"
+},
+"url": "https://dubdb.fandom.com/wiki/%D7%9E%D7%99%D7%A7%D7%99%2C_%D7%93%D7%95%D7%A0%D7%9C%D7%93%2C_%D7%92%D7%95%D7%A4%D7%99%3A_%D7%A9%D7%9C%D7%95%D7%A9%D7%AA_%D7%94%D7%9E%D7%95%D7%A1%D7%A7%D7%98%D7%A8%D7%99%D7%9D"
 }
 }
 }
