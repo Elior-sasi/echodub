@@ -1323,3 +1323,26 @@ html.srch .brand svg .wb{animation:wvGo .8s ease-in-out infinite;animation-delay
 /* title page: the top card (poster, title, numbers) in one even colour from the poster; lists stay as they are (Elior 1.1.2027); not in light mode or high contrast */
 html.ptint:not(.a-light):not(.light):not(.a-hc) #view .stack>.hero{background:var(--tc)!important;border-color:var(--tl)!important}
 html.ptint:not(.a-light):not(.light):not(.a-hc) #view .stack>.hero :is(.card,.stats>div,dl.stats div,.stats,dl){background:var(--tb)!important;border-color:var(--tl)!important}
+
+/* look round (Elior 1.1.2027, from the mockups: no glass, numbers as they were) */
+#view{position:relative;isolation:isolate}
+html:not(.a-light):not(.a-hc) #view::before{content:"";position:absolute;inset:-40px -40px auto;height:900px;z-index:-1;background:var(--pbg,none) center 20%/cover;filter:blur(70px) saturate(1.6) brightness(.55);opacity:.9;-webkit-mask:linear-gradient(#000 30%,transparent);mask:linear-gradient(#000 30%,transparent);pointer-events:none}
+.hero .zoom:has(img.pst){transform:perspective(900px) rotateY(8deg) rotateX(3deg);transform-origin:left center}
+.hero .zoom img.pst{border-radius:16px!important;box-shadow:18px 26px 50px #000c!important}
+.hero h1{font-weight:900!important;font-size:clamp(1.25rem,calc(2.5rem - .05rem * var(--len,12)),2rem)!important;line-height:1.08!important;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere}
+html:not(.a-light):not(.a-hc) .hero .btn.fol{box-shadow:0 10px 30px #f7934c44!important}
+#view section.sec>h2{display:flex;align-items:center;gap:10px;font-weight:900}
+#view section.sec>h2::before{content:"";flex:none;width:6px;height:1.1em;border-radius:3px;background:linear-gradient(#f7934c,#6ea8ff)}
+/* cast: each voice its own card, the character picture with the voice's photo beside it */
+#view .cl[data-mode]{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;display:grid;gap:12px}
+#view li.cr{background:var(--sf)!important;border:1px solid var(--ln)!important;border-radius:20px!important;padding:14px!important}
+#view li.cr .cr-m{position:relative}
+#view li.cr .chi{width:124px!important;height:124px!important;border-radius:20px!important;object-fit:cover;transform:rotate(-3deg);box-shadow:0 12px 26px #0009}
+#view li.cr .chi~.av,#view li.cr .cr-m:has(.chi) .av{position:absolute;left:92px;bottom:-8px;z-index:2;width:50px!important;height:50px!important;box-shadow:0 0 0 3px var(--sf),0 0 0 5px #6ea8ff!important}
+#view li.cr .cr-r a{font-weight:800}
+@media (prefers-reduced-motion:reduce){.hero .zoom:has(img.pst),#view li.cr .chi{transform:none}}
+html.a-still .hero .zoom:has(img.pst),html.a-still #view li.cr .chi{transform:none}
+/* title lists (person page): each title its own card, like the cast */
+#view .sec>.rows{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;display:grid;gap:10px}
+#view .sec>.rows>.row{background:var(--sf)!important;border:1px solid var(--ln)!important;border-radius:18px!important;padding:12px 14px!important}
+#view .sec>.rows .pss{border-radius:10px!important}
