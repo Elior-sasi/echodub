@@ -5,6 +5,8 @@
 import crypto from 'node:crypto';
 
 const REPO = 'Elior-sasi/echodub';
+// messages / fault reports go to a private repository (Elior 1.1.2027); until GH_TOKEN can write there they stay sealed in the public one
+const INBOX = 'Elior-sasi/echodub-inbox', INB = 1000000;
 export const config = { api: { bodyParser: { sizeLimit: '1mb' } } };
 
 const seal = (t, k) => { const iv = crypto.randomBytes(12), key = crypto.createHash('sha256').update('echodub-mail:' + k).digest(), c = crypto.createCipheriv('aes-256-gcm', key, iv); const e = Buffer.concat([c.update(t, 'utf8'), c.final()]); return Buffer.concat([iv, c.getAuthTag(), e]).toString('base64'); };
@@ -41,23 +43,24 @@ export default async function handler(req, res) {
   const who = await verify(b.idToken).catch(() => null);
   if (!who) { await new Promise(r => setTimeout(r, 800)); return res.status(401).json({ error: 'sign-in' }); }
   const uid = uidOf(who.sub, token);
-  const gh = async (path, method = 'GET', body) => {
-    const r = await fetch('https://api.github.com/repos/' + REPO + path, { method, headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'echodub' }, body: body ? JSON.stringify(body) : undefined });
+  const gh = async (path, method = 'GET', body, repo = REPO) => {
+    const r = await fetch('https://api.github.com/repos/' + repo + path, { method, headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'echodub' }, body: body ? JSON.stringify(body) : undefined });
     if (r.status === 404 && method === 'GET') return null;
     if (!r.ok) throw new Error(path + ' ' + r.status);
     return r.json();
   };
   const links = async () => { const c = await gh('/contents/public/links.json?ref=main'); return c ? JSON.parse(Buffer.from(c.content, 'base64').toString('utf8') || '{}') : {}; };
   const mine = async () => {
-    const L = (await gh('/issues?state=all&labels=' + encodeURIComponent('מדבב') + '&per_page=100')) || [];
+    const L = [...((await gh('/issues?state=all&labels=' + encodeURIComponent('מדבב') + '&per_page=100')) || []), ...((await gh('/issues?state=all&per_page=100', 'GET', null, INBOX).catch(() => null)) || []).map(i => ({ ...i, number: INB + i.number }))];
     return L.filter(i => !i.pull_request).map(i => { const m = MARK.exec(i.body || ''); let j = {}; try { j = m ? JSON.parse(m[1]) : {}; } catch (e) {} return { i, j }; })
       .filter(x => x.j.uid === uid)
       .map(({ i, j }) => ({ n: i.number, kind: j.kind, name: j.name || '', what: j.what || '', at: i.created_at, state: i.state === 'open' ? 'wait' : i.state_reason === 'completed' ? 'ok' : 'no' }));
   };
-  const open = async (kind, title, lines, extra = {}, labels = ['מדבב']) => {
+  const open = async (kind, title, lines, extra = {}, labels = ['מדבב'], priv = false) => {
     const mark = `<!-- me:${JSON.stringify({ uid, kind, ...extra })} -->`;
     const body = [mark, ...lines, who.email ? `**מייל (מוצפן):** ${seal(who.email, token)}` : ''].filter(Boolean).join('\n\n');
-    const made = await gh('/issues', 'POST', { title, body, labels });
+    let made = priv ? await gh('/issues', 'POST', { title, body }, INBOX).catch(() => null) : null;
+    if (!made) made = await gh('/issues', 'POST', { title, body, labels });
     await notify(made.number, kind, title, [extra.name ? 'דף: ' + extra.name : '', who.name ? 'חשבון גוגל: ' + who.name : '', who.email ? 'מייל: ' + who.email : ''].filter(Boolean).join('\n'));
   };
   try {
@@ -110,7 +113,7 @@ export default async function handler(req, res) {
         img = String(b.image);
       }
       const box = seal(JSON.stringify({ name, txt, pg, ua: clip(b.ua, 200), img }), token);
-      await open(kind, kind === 'bug' ? 'דיווח על תקלה ממדבב' : 'פנייה ממדבב', ['(התוכן מוצפן - נפתח רק בדף הניהול)', '```\n' + box + '\n```'], { what: kind === 'bug' ? 'דיווח על תקלה' : 'פנייה', sealed: 1 });
+      await open(kind, kind === 'bug' ? 'דיווח על תקלה ממדבב' : 'פנייה ממדבב', ['(התוכן מוצפן - נפתח רק בדף הניהול)', '```\n' + box + '\n```'], { what: kind === 'bug' ? 'דיווח על תקלה' : 'פנייה', sealed: 1 }, ['מדבב'], true);
       return res.status(200).json({ ok: true });
     }
     if (b.action === 'credit') {

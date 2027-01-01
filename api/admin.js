@@ -4,6 +4,8 @@ import crypto from 'node:crypto';
 import { applyMe, meData } from './_meapply.js';
 
 const REPO = 'Elior-sasi/echodub';
+// messages / fault reports from voice actors live in a private repository (Elior 1.1.2027); their numbers reach the page as INB + n
+const INBOX = 'Elior-sasi/echodub-inbox', INB = 1000000;
 export const config = { api: { bodyParser: { sizeLimit: '2mb' } } };
 
 // the same password typed on a phone may come with curly quotes or a trailing space; Hebrew letters arrive URL-encoded
@@ -24,8 +26,8 @@ const kfKey = name => crypto.createHmac('sha256', 'kf:' + (process.env.ADMIN_PAS
 const kfClean = L => Array.isArray(L) ? L.slice(0, 10).map(x => ({ t: String((x && x.t) || '').slice(0, 300), r: String((x && x.r) || '').slice(0, 200) })).filter(x => x.t) : null;
 async function kfWrite(name, list) {
   const token = process.env.GH_TOKEN;
-  const gh = async (path, method = 'GET', body) => {
-    const r = await fetch('https://api.github.com/repos/' + REPO + path, { method, headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'echodub' }, body: body ? JSON.stringify(body) : undefined });
+  const gh = async (path, method = 'GET', body, repo = REPO) => {
+    const r = await fetch('https://api.github.com/repos/' + repo + path, { method, headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'echodub' }, body: body ? JSON.stringify(body) : undefined });
     if (r.status === 404 && method === 'GET') return null;
     if (!r.ok) throw new Error(path + ' ' + r.status);
     return r.json();
@@ -90,8 +92,8 @@ export default async function handler(req, res) {
 
   const token = process.env.GH_TOKEN;
   if (!token) return res.status(503).json({ error: 'no github token' });
-  const gh = async (path, method = 'GET', body) => {
-    const r = await fetch('https://api.github.com/repos/' + REPO + path, {
+  const gh = async (path, method = 'GET', body, repo = REPO) => {
+    const r = await fetch('https://api.github.com/repos/' + repo + path, {
       method, headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'echodub' },
       body: body ? JSON.stringify(body) : undefined,
     });
@@ -122,7 +124,8 @@ export default async function handler(req, res) {
     try {
       if (b.action === 'meQueue') {
         const I = (await gh('/issues?state=open&labels=' + encodeURIComponent('מדבב') + '&per_page=50')) || [];
-        const out = I.filter(i => !i.pull_request).map(i => ({ i, j: mk(i) })).filter(x => x.j && x.j.kind !== 'credit').map(({ i, j }) => {
+        const IB = ((await gh('/issues?state=open&per_page=50', 'GET', null, INBOX).catch(() => null)) || []).map(i => ({ ...i, number: INB + i.number }));
+        const out = [...I, ...IB].filter(i => !i.pull_request).map(i => ({ i, j: mk(i) })).filter(x => x.j && x.j.kind !== 'credit').map(({ i, j }) => {
           const code = ((i.body || '').match(/```(?:json)?\n([\s\S]*?)\n```/) || [])[1] || '';
           let list = null; if (j.kind === 'kf') try { list = JSON.parse(code); } catch (e) {}
           return { n: i.number, at: i.created_at, kind: j.kind, data: ['details', 'fix'].includes(j.kind) ? meData(i.body) : null, name: j.name || '', uid: j.uid, google: field(i.body, 'שם בחשבון גוגל'), mail: unseal(field(i.body, 'מייל \\(מוצפן\\)')), list, image: ['photo', 'charimg'].includes(j.kind) ? code : '', ch: j.ch || '', t: j.t || '', ...openBox(j, code) };
@@ -135,15 +138,16 @@ export default async function handler(req, res) {
         if (nm) { delete L[u]; await wr(L, c, 'ביטול קישור מדבב: ' + nm); }
         return res.status(200).json({ ok: true });
       }
-      const n = Number(b.n); if (!Number.isInteger(n) || n < 1) return res.status(400).json({ error: 'n' });
-      const i = await gh('/issues/' + n); const j = i && mk(i);
+      let n = Number(b.n); if (!Number.isInteger(n) || n < 1) return res.status(400).json({ error: 'n' });
+      const rp = n > INB ? INBOX : REPO; if (n > INB) n -= INB;
+      const i = await gh('/issues/' + n, 'GET', null, rp); const j = i && mk(i);
       if (!j) return res.status(404).json({ error: 'issue' });
       if (b.ok && j.kind === 'link') { const { c, L } = await rd(); L[j.uid] = j.name; await wr(L, c, 'קישור מדבב: ' + j.name); }
       if (b.ok && (j.kind === 'details' || j.kind === 'fix')) await applyMe(gh, j, i.body);
       // the photo itself leaves the public issue once decided
-      if (['photo', 'charimg', 'bug', 'msg'].includes(j.kind)) await gh('/issues/' + n, 'PATCH', { body: (i.body || '').replace(/```\n[\s\S]*?\n```/, b.ok ? '(התמונה עלתה לאתר)' : '(התמונה נדחתה והוסרה)') });
-      await gh(`/issues/${n}/comments`, 'POST', { body: b.ok ? 'אושר בדף הניהול.' : 'נדחה בדף הניהול.' });
-      await gh(`/issues/${n}`, 'PATCH', { state: 'closed', state_reason: b.ok ? 'completed' : 'not_planned' });
+      if (['photo', 'charimg', 'bug', 'msg'].includes(j.kind)) await gh('/issues/' + n, 'PATCH', { body: (i.body || '').replace(/```\n[\s\S]*?\n```/, b.ok ? '(התמונה עלתה לאתר)' : '(התמונה נדחתה והוסרה)') }, rp);
+      await gh(`/issues/${n}/comments`, 'POST', { body: b.ok ? 'אושר בדף הניהול.' : 'נדחה בדף הניהול.' }, rp);
+      await gh(`/issues/${n}`, 'PATCH', { state: 'closed', state_reason: b.ok ? 'completed' : 'not_planned' }, rp);
       return res.status(200).json({ ok: true });
     } catch (e) { return res.status(502).json({ error: String(e.message || e) }); }
   }
