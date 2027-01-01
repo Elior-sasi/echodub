@@ -294,9 +294,9 @@
 "dub": false
 },
 "קליק לרצח": {
-"en": "Click for Murder",
+"en": "Click For Murder",
 "y": null,
-"k": "",
+"k": "סדרה",
 "d": "2026-12-01",
 "dub": false
 },
@@ -354,6 +354,258 @@
 "y": null,
 "k": "",
 "d": "2026-12-03",
+"dub": false
+},
+"משחר לטרף": {
+"en": "A Wolf's Prey",
+"y": null,
+"k": "סדרה",
+"d": "2027-01-07",
+"dub": false
+},
+"משמר המפרץ 2027": {
+"en": "Baywatch",
+"y": 2027,
+"k": "סדרה",
+"d": "2027-01-07",
+"dub": false
+},
+"הטירון": {
+"en": "The Rookie",
+"y": null,
+"k": "סדרה",
+"d": "2027-01-08",
+"dub": false
+},
+"תיקי רוקפורד": {
+"en": "The Rockford Files",
+"y": null,
+"k": "סדרה",
+"d": "2027-01-15",
+"dub": false
+},
+"המטרה: אפולו": {
+"en": "Apollo has Fallen",
+"y": null,
+"k": "סדרה",
+"d": "2027-01-17",
+"dub": false
+},
+"חקירה במצולות": {
+"en": "Vigil",
+"y": null,
+"k": "סדרה",
+"d": "2027-01-19",
+"dub": false
+},
+"מטלוק": {
+"en": "Matlock",
+"y": null,
+"k": "סדרה",
+"d": "2027-01-22",
+"dub": false
+},
+"נעלם": {
+"en": "Vanished",
+"y": null,
+"k": "סדרה",
+"d": "2027-01-24",
+"dub": false
+},
+"קראפופוליס": {
+"en": "Krapopolis",
+"y": null,
+"k": "סדרה",
+"d": "2027-01-26",
+"dub": false
+},
+"דם אירי": {
+"en": "Irish Blood",
+"y": null,
+"k": "סדרה",
+"d": "2027-01-28",
+"dub": false
+},
+"חקירה פרטית": {
+"en": "Private Eyes",
+"y": null,
+"k": "סדרה",
+"d": "2027-01-28",
+"dub": false
+},
+"חקירה פרטית: החוף המערבי": {
+"en": "Private Eyes: West Coast",
+"y": null,
+"k": "סדרה",
+"d": "2027-01-28",
+"dub": false
+},
+"מזכרת ממנו": {
+"en": "Reminders Of Him",
+"y": 2026,
+"k": "סרט",
+"d": "2027-01-09",
+"dub": false
+},
+"באקרומס": {
+"en": "Backrooms",
+"y": 2026,
+"k": "סרט",
+"d": "2027-01-10",
+"dub": false
+},
+"איך שיגעתי ת'שודדים": {
+"en": "No Signal",
+"y": 2025,
+"k": "סרט",
+"d": "2027-01-14",
+"dub": true
+},
+"השריקה": {
+"en": "Whistle",
+"y": 2025,
+"k": "סרט",
+"d": "2027-01-14",
+"dub": false
+},
+"מלך השנהב": {
+"en": "King Ivory",
+"y": 2025,
+"k": "סרט",
+"d": "2027-01-14",
+"dub": false
+},
+"סופר מריו גלקסי הסרט": {
+"en": "The Super Mario Galaxy Movie",
+"y": 2026,
+"k": "סרט",
+"d": "2027-01-16",
+"dub": false
+},
+"מפרץ ההרפתקאות: אי הדינוזאורים": {
+"en": "Paw Patrol 3: The Dino Movie",
+"y": 2026,
+"k": "סרט",
+"d": "2027-01-19",
+"dub": false
+},
+"יום השנה": {
+"en": "Anniversary",
+"y": 2025,
+"k": "סרט",
+"d": "2027-01-21",
+"dub": false
+},
+"הטיפול האחרון של פרויד": {
+"en": "Freud's Last Session",
+"y": 2023,
+"k": "סרט",
+"d": "2027-01-21",
+"dub": false
+},
+"מייקל": {
+"en": "Michael",
+"y": 2026,
+"k": "סרט",
+"d": "2027-01-23",
+"dub": false
+},
+"שליטי היקום": {
+"en": "Masters Of The Universe",
+"y": 2026,
+"k": "סרט",
+"d": "2027-01-24",
+"dub": false
+},
+"המכוון": {
+"en": "Tuner",
+"y": 2025,
+"k": "סרט",
+"d": "2027-01-28",
+"dub": false
+},
+"בגידות קטנות": {
+"en": "Two Women",
+"y": 2025,
+"k": "סרט",
+"d": "2027-01-28",
+"dub": false
+},
+"מאחורי דלתות המעבדה": {
+"en": "Sentient",
+"y": null,
+"k": "סדרה",
+"d": "2027-01-03",
+"dub": false
+},
+"אין יותר אופציות: עוקץ המיליארדים הישראלי": {
+"en": "Out of Options",
+"y": null,
+"k": "סדרה",
+"d": "2027-01-07",
+"dub": false
+},
+"אוהבת אותך עד מוות": {
+"en": "Love You to Death",
+"y": null,
+"k": "סדרה",
+"d": "2027-01-10",
+"dub": false
+},
+"אפשטיין: מין, כוח וסודות": {
+"en": "Epstein: Secrets, Power and Lies",
+"y": null,
+"k": "סדרה",
+"d": "2027-01-17",
+"dub": false
+},
+"נאומי אוסקה: המערכה השנייה": {
+"en": "Naomi Osaka: The Second Set",
+"y": null,
+"k": "סדרה",
+"d": "2027-01-19",
+"dub": false
+},
+"חיי שרה": {
+"en": "Sarah",
+"y": null,
+"k": "סדרה",
+"d": "2027-01-21",
+"dub": false
+},
+"לאון מרשאן: מעבר לזהב": {
+"en": "Léon Marchand: Beyond Gold",
+"y": null,
+"k": "סדרה",
+"d": "2027-01-24",
+"dub": false
+},
+"צפון קוריאה: יחידת העונג": {
+"en": "North Korea's Joy Division",
+"y": null,
+"k": "סדרה",
+"d": "2027-01-31",
+"dub": false
+},
+"כוכבים על דוכן הנאשמים": {
+"en": "The Accused: National Treasures on Trial",
+"y": null,
+"k": "",
+"d": "2027-01-03",
+"dub": false
+},
+"מגורש: סיפורו של הנסיך אנדרו": {
+"en": "Prince Andrew: Banished",
+"y": null,
+"k": "",
+"d": "2027-01-18",
+"dub": false
+},
+"מתיו פרי ומלכת הקטמין": {
+"en": "Matthew Perry and The Ketamine Queen",
+"y": null,
+"k": "",
+"d": "2027-01-24",
 "dub": false
 }
 }
