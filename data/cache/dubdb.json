@@ -1663,14 +1663,14 @@
 }
 },
 "'לילו וסטיץ": {
-"rev": 2560655,
+"rev": 2643659,
 "pv": 10,
 "prod": {
 "title": "'לילו וסטיץ",
 "orig": "Lilo & Stitch (2002)",
 "y1": 2002,
 "y2": null,
-"studio": "Raz Films Ltd.",
+"studio": "Zaza Studios",
 "platform": "Disney+",
 "kind": "סרט",
 "cr": [
@@ -1768,21 +1768,6 @@
 "נמרוד מור",
 "other",
 "הקלטה"
-],
-[
-"נמרוד מור",
-"other",
-""
-],
-[
-"נמרוד מור",
-"other",
-""
-],
-[
-"נמרוד מור",
-"other",
-"אולפני זזה}})"
 ]
 ],
 "premiere": "2002-07-04",
@@ -35009,7 +34994,7 @@
 }
 },
 "בובספוג מכנסמרובע": {
-"rev": 2625364,
+"rev": 2644294,
 "pv": 10,
 "prod": {
 "title": "בובספוג מכנסמרובע",
@@ -35047,6 +35032,11 @@
 ],
 [
 "לירון ברנס",
+"cast",
+"פטריק סטאר"
+],
+[
+"יובל בינדר",
 "cast",
 "פטריק סטאר"
 ],
@@ -35356,6 +35346,21 @@
 "קריין צרפתי"
 ],
 [
+"יובל גרבש",
+"cast",
+"האנס"
+],
+[
+"ברק חננאל",
+"cast",
+"האנס"
+],
+[
+"צביקה פורמן",
+"cast",
+"האנס"
+],
+[
 "צביקה שוורצברג",
 "cast",
 "איש הים"
@@ -35564,6 +35569,21 @@
 "שיר כהן",
 "cast",
 "סבתא מכנסמרובע"
+],
+[
+"גלעד קלטר",
+"cast",
+"גברת טנטקלס"
+],
+[
+"טליה ברקאי",
+"cast",
+"גברת טנטקלס"
+],
+[
+"שיר כהן",
+"cast",
+"גברת טנטקלס"
 ],
 [
 "יעל יעקב",
@@ -35841,6 +35861,11 @@
 "הרולד"
 ],
 [
+"ברק חננאל",
+"cast",
+"הרולד"
+],
+[
 "שרון בורגאוקר",
 "cast",
 "פרץ' פרקינס עוזי פוקס דג סנפיר"
@@ -35949,6 +35974,21 @@
 "שירלי לילו",
 "cast",
 "ליידי אפטורן ליידי סיבוב 333"
+],
+[
+"מיה קדוש",
+"cast",
+"הלן הלן הנבלית הלן הפושעת"
+],
+[
+"שירלי לילו",
+"cast",
+"הלן הלן הנבלית הלן הפושעת"
+],
+[
+"הדר שחף-מעיין",
+"cast",
+"הלן הלן הנבלית הלן הפושעת"
 ],
 [
 "מאיה מיטלפונקט",
@@ -36069,6 +36109,41 @@
 "יובל גרבש",
 "cast",
 "חילזון כישלון"
+],
+[
+"גיורא קנת",
+"cast",
+"סנטה קלאוס"
+],
+[
+"גדי לוי",
+"cast",
+"סנטה קלאוס"
+],
+[
+"צביקה פורמן",
+"cast",
+"סנטה קלאוס"
+],
+[
+"יובל גרבש",
+"cast",
+"סנטה קלאוס"
+],
+[
+"תומר שביט",
+"cast",
+"סנטה קלאוס"
+],
+[
+"אלי לולאי",
+"cast",
+"סנטה קלאוס"
+],
+[
+"גלעד קלטר",
+"cast",
+"סנטה קלאוס"
 ],
 [
 "עמי מנדלמן",
@@ -39028,6 +39103,7 @@
 "פאטצ'י הפיראט": "Patchy the Pirate (SpongeBob SquarePants).png",
 "פוטי התוכי": "Potty the Parrot (SpongeBob SquarePants).png",
 "קריין צרפתי": "French Narrator (SpongeBob SquarePants).png",
+"האנס": "Hans (SpongeBob SquarePants).png",
 "איש הים": "Mermaid Man (SpongeBob SquarePants).png",
 "נער הקסם/נער הפלא": "Barnacle Boy (SpongeBob SquarePants).png",
 "קפטן": "Painty the Pirate (SpongeBob SquarePants).png",
@@ -39036,6 +39112,7 @@
 "הרולד מכנסמרובע": "Harold SquarePants (SpongeBob SquarePants).png",
 "מרגרט מכנסמרובע": "Margaret SquarePants (SpongeBob SquarePants).png",
 "סבתא מכנסמרובע": "Grandma SquarePants (SpongeBob SquarePants).png",
+"גברת טנטקלס": "Mrs. Tentacles (SpongeBob SquarePants) (season 4-11).png",
 "אמא קראבס": "Mama Krabs (SpongeBob SquarePants).png",
 "סקוויליאם פנסיסן": "Squilliam Fancyson (SpongeBob SquarePants).png",
 "מנריי": "Man Ray (SpongeBob SquarePants).png",
@@ -39054,6 +39131,7 @@
 "סלאפי לאזלו": "Slappy Laszlo (The Patrick Star Show).png",
 "מאמא באס": "Mama Bass (SpongeBob SquarePants).png",
 "ליידי אפטורן ליידי סיבוב 333": "Lady Upturn (SpongeBob SquarePants).png",
+"הלן הלן הנבלית הלן הפושעת": "Helen the Felon (SpongeBob SquarePants).png",
 "נרלין": "Narlene (SpongeBob SquarePants).png",
 "נובי": "Nobby (SpongeBob SquarePants).png",
 "סקווידינה סטאר": "Squidina Star (older design) (SpongeBob SquarePants).png",
@@ -39065,6 +39143,7 @@
 "אבא פלנקטון": "Gordon Plankton (SpongeBob SquarePants).png",
 "מר קיפוד ים": "Sir Urchin (SpongeBob SquarePants).png",
 "חילזון כישלון": "Snail Fail (SpongeBob SquarePants).png",
+"סנטה קלאוס": "Santa Claus (SpongeBob SquarePants) (Christmas Who?).jpeg",
 "לקוח": "Customer (SpongeBob SquarePants).png",
 "הדג האטומי": "Atomic Flounder (SpongeBob SquarePants).png",
 "קפטן קרוּל": "Captain Cruel (SpongeBob SquarePants).png",
@@ -63058,7 +63137,7 @@
 }
 },
 "ג'נרטור רקס": {
-"rev": 2525285,
+"rev": 2644939,
 "pv": 10,
 "prod": {
 "title": "ג'נרטור רקס",
@@ -65162,7 +65241,7 @@
 }
 },
 "גורים וחברים": {
-"rev": 1359895,
+"rev": 2643833,
 "pv": 10,
 "prod": {
 "title": "גורים וחברים",
@@ -65279,11 +65358,6 @@
 ""
 ],
 [
-"תהל שוהם",
-"guest",
-""
-],
-[
 "אסף רוזנפלד",
 "guest",
 ""
@@ -65295,11 +65369,6 @@
 ],
 [
 "טלי נתנאל",
-"guest",
-""
-],
-[
-"שרון בורגאוקר",
 "guest",
 ""
 ],
@@ -70758,7 +70827,7 @@
 }
 },
 "דאשר": {
-"rev": 2636822,
+"rev": 2644008,
 "pv": 10,
 "prod": {
 "title": "דאשר",
@@ -106829,7 +106898,7 @@
 }
 },
 "המופע של פטריק": {
-"rev": 2616158,
+"rev": 2643934,
 "pv": 10,
 "prod": {
 "title": "המופע של פטריק",
@@ -106869,6 +106938,16 @@
 "שירלי לילו",
 "cast",
 "גברת פאף"
+],
+[
+"שירלי לילו",
+"cast",
+"מרגרט מכנסמרובע"
+],
+[
+"שירלי לילו",
+"cast",
+"גברת טנטקלס"
 ],
 [
 "רונה בקרמן",
@@ -107043,6 +107122,11 @@
 [
 "ערן מור",
 "cast",
+"מר חילזון"
+],
+[
+"ערן מור",
+"cast",
 "מנריי"
 ],
 [
@@ -107069,6 +107153,11 @@
 "ערן מור",
 "cast",
 "בנג'מין ב. ננה"
+],
+[
+"ערן מור",
+"cast",
+"ג'ף טנטקלס"
 ],
 [
 "ערן מור",
@@ -107158,6 +107247,11 @@
 [
 "אלונה אלכסנדר",
 "cast",
+"אינגה סטאר"
+],
+[
+"אלונה אלכסנדר",
+"cast",
 "הלב של פטריק"
 ],
 [
@@ -107166,19 +107260,9 @@
 "פאטי-פו"
 ],
 [
-"צביקה שוורצברג",
+"אלונה אלכסנדר",
 "cast",
-"ההולנדי המעופף"
-],
-[
-"אלי לולאי",
-"cast",
-"המלך נפטון"
-],
-[
-"עידו מוסרי",
-"cast",
-"המלך נפטון"
+"נרלין"
 ],
 [
 "תמיר גינזבורג",
@@ -107199,6 +107283,46 @@
 "ערן מור",
 "cast",
 "קפטן קוויזאר (מפרק 14)"
+],
+[
+"צביקה שוורצברג",
+"cast",
+"ההולנדי המעופף"
+],
+[
+"אלי לולאי",
+"cast",
+"המלך נפטון"
+],
+[
+"עידו מוסרי",
+"cast",
+"המלך נפטון"
+],
+[
+"אלי לולאי",
+"cast",
+"הרולד מכנסמרובע"
+],
+[
+"יובל בינדר",
+"cast",
+"הרולד מכנסמרובע"
+],
+[
+"יובל גרבש",
+"cast",
+"אדון קיפוד ים (פרקים 6)"
+],
+[
+"שמחה ברבירו",
+"cast",
+"אדון קיפוד ים (פרקים 20)"
+],
+[
+"אלי לולאי",
+"cast",
+"אדון קיפוד ים (מפרק 24)"
 ],
 [
 "שיר כהן",
@@ -107351,6 +107475,8 @@
 "פט האומלל": "Pat the Hapless (The Patrick Star Show).png",
 "סקווידינה סטאר": "Squidina Star (The Patrick Star Show).png",
 "גברת פאף": "Mrs. Puff (The Patrick Star Show).png",
+"מרגרט מכנסמרובע": "Margaret SquarePants (The Patrick Star Show).png",
+"גברת טנטקלס": "Nautalee Tentacles (The Patrick Star Show).png",
 "באני סטאר": "Bunny Star (The Patrick Star Show).png",
 "טופו טוד": "Tofu Todd (The Patrick Star Show).png",
 "ססיל סטאר": "Cecil Star (The Patrick Star Show).png",
@@ -107376,12 +107502,14 @@
 "הקריין הצרפתי": "French Narrator (The Patrick Star Show).png",
 "פרד": "Fred (The Patrick Star Show).png",
 "באבלבאס": "Bubble Bass (The Patrick Star Show).png",
+"מר חילזון": "Snail Fail (The Patrick Star Show).png",
 "מנריי": "Man Ray (The Patrick Star Show).png",
 "הארווי": "Harvey (The Patrick Star Show).png",
 "הבטן של פטריק": "Patrick's Stomach (The Patrick Star Show).png",
 "סקיפ": "Skip (The Patrick Star Show).png",
 "הנסיך שמיט": "Prince Shmeat (The Patrick Star Show).png",
 "בנג'מין ב. ננה": "Benjamin B. Nana (The Patrick Star Show).png",
+"ג'ף טנטקלס": "Jeff Tentacles (The Patrick Star Show).png",
 "ריקי סטאר": "Ricky Star (The Patrick Star Show).png",
 "מאמא באס": "Mama Bass (The Patrick Star Show).png",
 "ליידי אפטורן": "Lady Upturn (The Patrick Star Show).png",
@@ -107390,11 +107518,15 @@
 "טום הקטן דארטפיש": "Teensy Tom (The Patrick Star Show).png",
 "אחות דארטפיש": "Sister Dartfish (The Patrick Star Show).png",
 "הנסיכה המהוק": "Princess Hamhock (The Patrick Star Show).png",
+"אינגה סטאר": "Inga Star (Patrick Star Show).png",
 "הלב של פטריק": "Patrick's Heart (The Patrick Star Show).png",
 "פאטי-פו": "Patty Poo (The Patrick Star Show).png",
+"נרלין": "Narlene (The Patrick Star Show).png",
+"קפטן קוויזאר": "Captain Doug Quasar (The Patrick Star Show).png",
 "ההולנדי המעופף": "Flying Dutchman (The Patrick Star Show).png",
 "המלך נפטון": "King Neptune (The Patrick Star Show).png",
-"קפטן קוויזאר": "Captain Doug Quasar (The Patrick Star Show).png",
+"הרולד מכנסמרובע": "Harold SquarePants (The Patrick Star Show).png",
+"אדון קיפוד ים": "Sir Urchin (The Patrick Star Show).png",
 "פנטין פינקל": "Fentin Finkle (The Patrick Star Show).png",
 "מר סטיינמן": "Mr. Steinman (The Patrick Star Show).png",
 "ליילני": "Leilani (The Patrick Star Show).png",
@@ -117092,7 +117224,7 @@
 }
 },
 "הפוני הקטן שלי: חברות היא קסם": {
-"rev": 2572695,
+"rev": 2644355,
 "pv": 10,
 "prod": {
 "title": "הפוני הקטן שלי: חברות היא קסם",
@@ -144157,7 +144289,7 @@
 }
 },
 "טוטלי ספייס! (Elrom)": {
-"rev": 2523631,
+"rev": 2644352,
 "pv": 10,
 "prod": {
 "title": "טוטלי ספייס!",
@@ -145790,7 +145922,7 @@
 }
 },
 "טורבו": {
-"rev": 2495654,
+"rev": 2644041,
 "pv": 10,
 "prod": {
 "title": "טורבו",
@@ -224644,7 +224776,7 @@
 }
 },
 "סינדרלה 2: חלומות מתגשמים": {
-"rev": 2556038,
+"rev": 2643643,
 "pv": 10,
 "prod": {
 "title": "סינדרלה 2: חלומות מתגשמים",
@@ -259982,14 +260114,14 @@
 }
 },
 "צעצוע של סיפור": {
-"rev": 2573139,
+"rev": 2643661,
 "pv": 10,
 "prod": {
 "title": "צעצוע של סיפור",
 "orig": "Toy Story",
 "y1": 1996,
 "y2": null,
-"studio": "Raz Films Ltd.",
+"studio": "אולפני תות",
 "platform": "Disney+",
 "kind": "סרט",
 "cr": [
@@ -260095,6 +260227,11 @@
 ],
 [
 "שפרירה זכאי",
+"guest",
+""
+],
+[
+"סרטי רז בע\"מ",
 "guest",
 ""
 ],
@@ -268500,7 +268637,7 @@
 }
 },
 "קים פוסיבול": {
-"rev": 2503140,
+"rev": 2643787,
 "pv": 10,
 "prod": {
 "title": "קים פוסיבול",
@@ -268597,7 +268734,7 @@
 ""
 ],
 [
-"יורם יוספסברג Yuval segal",
+"יורם יוספסברג",
 "guest",
 ""
 ],
@@ -295515,14 +295652,14 @@
 }
 },
 "מיקי, דונלד, גופי: שלושת המוסקטרים": {
-"rev": 2642694,
+"rev": 2643639,
 "pv": 10,
 "prod": {
 "title": "מיקי, דונלד, גופי: שלושת המוסקטרים",
 "orig": "Mickey, Donald, Goofy: The Three Musketeers",
 "y1": 2004,
 "y2": null,
-"studio": "Raz Films Ltd.",
+"studio": "באולפני זזה",
 "platform": "Disney+",
 "kind": "סרט",
 "cr": [
@@ -295552,7 +295689,7 @@
 "דייזי דאק"
 ],
 [
-"מיכה אוזין סליאן",
+"מיכאל מורים",
 "cast",
 "פיט"
 ],
@@ -295593,6 +295730,11 @@
 ],
 [
 "שפרירה זכאי",
+"other",
+"תרגום"
+],
+[
+"שפרירה זכאי",
 "director",
 ""
 ],
@@ -295600,6 +295742,11 @@
 "שפרירה זכאי",
 "producer",
 "ניהול הפקה"
+],
+[
+"Disney Character Voices International, Inc.",
+"producer",
+""
 ]
 ],
 "premiere": "",
@@ -295617,6 +295764,170 @@
 "אח ביגל": "The Beagle Boys (Mickey, Donald, and Goofy The Three Musketeers).png"
 },
 "url": "https://dubdb.fandom.com/wiki/%D7%9E%D7%99%D7%A7%D7%99%2C_%D7%93%D7%95%D7%A0%D7%9C%D7%93%2C_%D7%92%D7%95%D7%A4%D7%99%3A_%D7%A9%D7%9C%D7%95%D7%A9%D7%AA_%D7%94%D7%9E%D7%95%D7%A1%D7%A7%D7%98%D7%A8%D7%99%D7%9D"
+}
+},
+"בית ספר להמצאות עם מארק רובר": {
+"rev": 2643816,
+"pv": 10,
+"prod": {
+"title": "בית ספר להמצאות עם מארק רובר",
+"orig": "Mark Rober's Schooled!",
+"y1": 2027,
+"y2": null,
+"studio": "Videofilm International",
+"platform": "Netflix",
+"kind": "סדרה",
+"cr": [
+[
+"יובל גרבש",
+"cast",
+"מארק רובר"
+],
+[
+"ליאור נמני",
+"cast",
+"מופקינס"
+],
+[
+"קובי ליקורמן",
+"cast",
+"מייסיו"
+],
+[
+"נבו עמרני",
+"cast",
+"קולטריין"
+],
+[
+"לורה שופוב",
+"cast",
+"אשה"
+],
+[
+"שירז אלישע",
+"cast",
+"ניקה"
+],
+[
+"שירז אלישע",
+"cast",
+"אודרי"
+],
+[
+"דניאל שופוב",
+"cast",
+"האן"
+],
+[
+"ליאור נמני",
+"cast",
+"הולנד"
+],
+[
+"שרון נמני",
+"cast",
+"קיילי"
+],
+[
+"דניאל שופוב",
+"cast",
+"אדריאן"
+],
+[
+"רז וקנין",
+"cast",
+"אסטון"
+],
+[
+"לורה שופוב",
+"cast",
+"אניקה"
+],
+[
+"טליה ברקאי",
+"cast",
+"איריס"
+],
+[
+"מור כהן",
+"cast",
+"ג'ון"
+],
+[
+"נועם טל",
+"cast",
+"אלחנדרו"
+],
+[
+"דן שצברג",
+"cast",
+"בוב המדען"
+],
+[
+"דן שצברג",
+"cast",
+"ג'ימי קימל"
+],
+[
+"דן שצברג",
+"cast",
+"ניק דיג'ובאני"
+],
+[
+"נבו עמרני",
+"cast",
+"פטריק רנה"
+],
+[
+"טליה ברקאי",
+"director",
+""
+],
+[
+"טל קלייפלד",
+"other",
+"תרגום"
+],
+[
+"שמעון לייבין",
+"other",
+"מיקס"
+],
+[
+"ליהיא לובטקין",
+"producer",
+"ניהול הפקה"
+],
+[
+"רעות בית הלחמי",
+"producer",
+"ניהול הפקה"
+],
+[
+"טוני ברמן",
+"producer",
+"ניהול הפקה"
+],
+[
+"דן שצברג",
+"producer",
+"ניהול הפקה"
+],
+[
+"מיה שחר",
+"producer",
+"ניהול הפקה"
+],
+[
+"אמי בכר",
+"producer",
+"מפיק ראשי"
+]
+],
+"premiere": "2027-01-01",
+"title_other": "",
+"img_file": "Mark Rober's Schooled! - poster.jpg",
+"url": "https://dubdb.fandom.com/wiki/%D7%91%D7%99%D7%AA_%D7%A1%D7%A4%D7%A8_%D7%9C%D7%94%D7%9E%D7%A6%D7%90%D7%95%D7%AA_%D7%A2%D7%9D_%D7%9E%D7%90%D7%A8%D7%A7_%D7%A8%D7%95%D7%91%D7%A8"
 }
 }
 }

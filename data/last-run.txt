@@ -1,9 +1,9 @@
-dubdb: pages in category 1682
-dubdb: changed pages 8
-dubdb: posters to resolve 2
-dubdb: english-hebrew name pairs 3585
-dubdb: 1645 titles with data
-edb: titles known 124 to check 7
+dubdb: pages in category 1683
+dubdb: changed pages 14
+dubdb: posters to resolve 1
+dubdb: english-hebrew name pairs 3586
+dubdb: 1646 titles with data
+edb: titles known 125 to check 105
 edb: 22 titles with data
 seret list error https://www.seret.co.il/movies/movies.asp?type=premiere HTTP Error 403: Forbidden
 seret list error https://www.seret.co.il/movies/index.asp HTTP Error 403: Forbidden
@@ -23,8 +23,8 @@ tmdb: details filled for 293
 poster suggestions for review: 74
 official names from the wiki + TMDB: 7
 tmdb: streaming services added for 237
-tmdb: looked up 0
-tmdb: plots filled 229 (asked 448 )
+tmdb: looked up 1
+tmdb: plots filled 229 (asked 449 )
 dropped empty twin בילבי 1969 Pippi Långstrump
 dropped empty twin הדרדסים 1981 The Smurfs
 dropped empty twin סמי הכבאי 1987 Sam Tân
@@ -33,7 +33,7 @@ dropped empty twin הנסיך הקטן 2015 The Little Prince
 dropped empty twin מולאן 1998 Mulan
 titles dropped by _tdrop 1
 animation check: not animation on TMDB 11
-posters: 3009
+posters: 3010
   joined: חתולים 44 2019 <- 44 חתולים 2019
   joined: אג'י באג'י 2015 <- אג'י באג'י 2015
   joined: אלוויןןן!!! והצ'יפמאנקס 2015 <- אלוויןןן!!! והצ'יפמאנקס 2015
@@ -92,13 +92,23 @@ posters: 3009
   joined: תעלול של מרוץ 2024 <- תעלול של מירוץ 2025
   joined: אנגרי בירדס - הסרט 3 2026 <- אנגרי בירדס 3 2026
 joined duplicate titles: 57
-company names dropped from credits 116
-israeli cinema posters: found 187 used 8
+company names dropped from credits 118
+israeli cinema posters: found 171 used 8
 more posters: looked up 0 in use 240
 studio parts: archive crew credits placed 14
+trailers feed error Disney Israel HTTP Error 503: Service Unavailable
+trailers feed error Disney Channel Israel HTTP Error 503: Service Unavailable
+trailers feed error Disney Junior Israel HTTP Error 503: Service Unavailable
+trailers feed error Tulip Entertainment HTTP Error 503: Service Unavailable
+trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
+trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
+trailers feed error Filmhouse Israel HTTP Error 503: Service Unavailable
+trailers feed error Red Cape HTTP Error 503: Service Unavailable
+trailers feed error סרטי נחשון HTTP Error 503: Service Unavailable
+trailers feed error Netflix Israel HTTP Error 503: Service Unavailable
 trailers: looked up by name 0
 trailers: known 362 matched 157
-now showing (Planet, Cinema City): 6 dubbed, marked 0 ['אנגריבירדס3', 'אנגריבירדסהסרט3', 'האיהנעלם', 'הקסעולםמכושף', 'הקרבעלהבית', 'חתולתעלול']
+now showing (Planet, Cinema City): 2 dubbed, marked 0 ['אנגריבירדס3', 'הקסעולםמכושף']
 united king: films 1353 pages read 77 posters 0 premieres 22 trailers 39
 freetv error HTTP Error 403: Forbidden
 freetv error HTTP Error 403: Forbidden
@@ -116,8 +126,7 @@ gadgety: lists read 0 titles {'Partner TV': 87, 'HOT': 169, 'Cellcom TV': 66, 'H
 hop.co.il series 77
 www.luli.tv series 41
 senewo error HTTP Error 429: Too Many Requests
-senewo new error HTTP Error 429: Too Many Requests
-senewo: dubbed 48 new now 0
+senewo: too few dubbed titles 0
 hot_guide() FAILED HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
 The last 30x error message was:
 Found
@@ -136,7 +145,7 @@ joined duplicate titles: 1
 character pictures from the dub wiki 16201
 character pictures: asked 0 titles with pictures 2275 pictures 22982
 birth dates for 991 people
-dub years from the wiki: 1544
+dub years from the wiki: 1545
 song names moved to music: 231
 titles set by hand: 31
-merged: +402 titles, +22744 credits, total 4012 titles
+merged: +403 titles, +22771 credits, total 4013 titles
